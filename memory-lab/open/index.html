@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="An interactive book on self-similarity. Open problems: what is not known in November 2026 about rough graphs, shadows and overlaps, a formula for the Assouad dimension of Weierstrass and Takagi graphs, and the proofs written by machines.">
+  <title>Self-similarity — Open problems</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/typeset.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body class="topic-open">
+  <a class="skip-link" href="#graphs">Skip to the first exhibit</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity: overview of the book" title="Overview of the book"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <nav class="topics" aria-label="Book topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><span class="topics-part">Research</span><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/" aria-current="page">Open problems</a></nav>
+    <nav class="progress" aria-label="Exhibits of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+  </header>
+
+  <main class="atlas" id="top">
+    <header class="opening typeset">
+      <h1>Open problems</h1>
+      <p class="lede">The four research topics of this book end with lists of results. This topic collects what those lists leave open in November 2026. For each question it says what is proved, what is only claimed, and what is not known. It also works on one of them. The first six chapters turn a question about rough graphs into a count, prove that the count gives the Assouad dimension and the whole Assouad spectrum, and show where the question now lives: in the density of the heights of the graph. Chapter 5 bounds the count on a grid, for every level at once. Chapter 6 finds ratios for which the Assouad dimension is larger than the box dimension. A proof checker accepted the formula of chapter 2 for the Takagi function with <i>b</i> = 2, one bound of chapter 5, and the example of chapter 6 with its fat level set.</p>
+      <p class="status-key not-typeset"><span><span class="status status-proved">Proved</span>published in a refereed journal or book, or accepted by one</span><span><span class="status status-preprint">Preprint</span>a public manuscript, not yet refereed as far as this book knows in November 2026</span><span><span class="status status-open">Open</span>no proof is known</span><span><span class="status status-ours">Ours</span>an argument or a computation made for this book; nobody else has checked it</span><span><span class="status status-formal">Formal</span>an argument of this book that the proof checker Lean accepted; no person has refereed it</span></p>
+      <nav class="contents not-typeset" aria-label="Contents"><ol>
+        <li><a href="#graphs"><span class="cell-no">1</span>Rough graphs</a></li>
+        <li><a href="#formula"><span class="cell-no">2</span>A formula</a></li>
+        <li><a href="#spectrum"><span class="cell-no">3</span>The spectrum</a></li>
+        <li><a href="#density"><span class="cell-no">4</span>Where the graph spends its time</a></li>
+        <li><a href="#grid"><span class="cell-no">5</span>A count on a grid</a></li>
+        <li><a href="#gap"><span class="cell-no">6</span>Where the two dimensions differ</a></li>
+        <li><a href="#shadows"><span class="cell-no">7</span>Shadows</a></li>
+        <li><a href="#beyond"><span class="cell-no">8</span>Overlaps beyond the line</a></li>
+        <li><a href="#machines"><span class="cell-no">9</span>Proofs written by machines</a></li>
+      </ol></nav>
+    </header>
+
+    <section class="chapter exhibit" id="graphs" data-short="Rough graphs">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">1</span>Rough graphs</h2>
+        <p>Take a wave φ of period 1, a whole number <i>b</i> ≥ 2 and a number <i>a</i> between 1/<i>b</i> and 1. Add the waves <i>a</i><sup><i>j</i></sup> φ(<i>b</i><sup><i>j</i></sup><i>x</i>) for <i>j</i> = 0, 1, 2, …. With the cosine φ(<i>x</i>) = cos 2π<i>x</i> the sum is the Weierstrass function. With the tent, the distance from <i>x</i> to the nearest whole number, it is the Takagi function. Both graphs are rough at every scale.</p>
+        <p>Write α for the number with <i>a</i> = <i>b</i><sup>−α</sup>. A column of width <i>r</i> holds a piece of the graph that is about <i>r</i><sup>α</sup> tall. <a href="/work/#measure">Box counting</a> therefore gives the dimension <i>D</i> = 2 − α. <span class="status status-proved">Proved</span> The Hausdorff dimension of the Weierstrass graph is the same number (Shen, 2018).</p>
+        <p><span class="status status-open">Open</span> The <a href="/zoom/#two-scales">Assouad dimension</a> of these graphs is not known. Fraser's book asks for it as Question 17.11.1. Four results surround the question.</p>
+        <ol class="frontier not-typeset">
+          <li><span class="status status-proved">Proved</span><div>For the Takagi function with <i>b</i> = 2 the Assouad dimension is 1 plus the largest Hausdorff dimension of a slice of the graph by a straight line. It is less than 2.<span class="who">Anttila, Bárány and Käenmäki, Ergodic Theory and Dynamical Systems 44 (2024)</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>For some Takagi functions with <i>b</i> &gt; 2 one slice is so fat that the Assouad dimension is larger than <i>D</i>. With <i>a</i> = (√5 + 1)/16 and <i>b</i> = 8 a level set has dimension at least 1/3. So the Assouad dimension is at least 1.333, and <i>D</i> = 1.231.<span class="who">Han Yu, Monatshefte für Mathematik 192 (2020)</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>The Assouad dimension is less than 2 for both functions, for every <i>a</i> and every whole number <i>b</i> with <i>ab</i> &gt; 1. This was not expected: the graph of Brownian motion and the graph of a typical Hölder function have Assouad dimension 2.<span class="who">Chrontsios Garitsis, arXiv:2608.11145 (August 2026)</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>The Assouad dimension is at least 1 plus the upper box dimension of any level set. A level set is the set of points where the function takes one given value: a horizontal slice of the graph. The proof needs a lower bound on the oscillation of the function, which the authors establish when <i>b</i> is large.<span class="who">Yu, Selmi, Liu and Liang, arXiv:2610.37477 (October 2026)</span></div></li>
+        </ol>
+        <p>So the question is about slices. The figure counts them. A window is a column of the graph of width <i>R</i>. A mesh cuts it into narrower columns of width <i>r</i>. The figure finds the window and the horizontal line for which the line meets the most mesh columns.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-slices">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Wave"><button data-wave="cos" aria-pressed="true">Weierstrass</button><button data-wave="tent" aria-pressed="false">Takagi</button></span><span class="tile-switch" role="group" aria-label="Base b"><span><i>b</i></span><button data-base="2" aria-pressed="true">2</button><button data-base="3" aria-pressed="false">3</button><button data-base="4" aria-pressed="false">4</button><button data-base="8" aria-pressed="false">8</button></span><button id="slice-yu" class="preset-button" aria-pressed="false">Yu's example</button></div>
+        <div class="figure-label"><label for="slice-a"><i>a</i></label><output id="slice-a-value" for="slice-a"></output></div>
+        <input id="slice-a" type="range" min="0.52" max="0.95" step="0.01" value="0.7">
+        <div class="exhibit-body">
+          <canvas id="slice-canvas" width="640" height="440" role="img" aria-label="The window in which one horizontal line meets the most mesh columns, stretched to fill the frame. The line, the mesh columns it meets and the square window are marked."></canvas>
+          <div class="exhibit-side">
+            <canvas id="slice-map" width="300" height="120" role="img" aria-label="The whole graph, with the window marked."></canvas>
+            <div class="figure-label"><label for="slice-window">Window</label><output id="slice-window-value" for="slice-window"></output></div>
+            <input id="slice-window" type="range" data-play="8" min="0" max="12" value="3">
+            <div class="figure-label"><label for="slice-mesh">Mesh</label><output id="slice-mesh-value" for="slice-mesh"></output></div>
+            <input id="slice-mesh" type="range" min="1" max="13" value="5">
+            <svg id="slice-plot" viewBox="0 0 300 170" role="img" aria-label="Logarithm of the largest count against the number of levels between window and mesh"></svg>
+            <dl class="readings">
+              <div><dt>Mesh columns that the line meets</dt><dd id="slice-count"></dd></div>
+              <div><dt>Largest count at this ratio, all windows</dt><dd id="slice-largest"></dd></div>
+              <div><dt>Squares of side <i>r</i> in the square window</dt><dd id="slice-squares"></dd></div>
+              <div><dt>Squares ÷ (<i>R</i>/<i>r</i> × columns met)</dt><dd id="slice-check"></dd></div>
+              <div><dt>Every mesh column is taller than <i>R</i></dt><dd id="slice-matched"></dd></div>
+              <div><dt>Growth of the largest count (blue line)</dt><dd id="slice-growth"></dd></div>
+              <div><dt>Growth of an average slice, 1 − α</dt><dd id="slice-typical"></dd></div>
+              <div><dt>1 + log count / log (<i>R</i>/<i>r</i>), largest ratio</dt><dd id="slice-bound"></dd></div>
+              <div><dt>Box dimension <i>D</i></dt><dd id="slice-box"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>Large picture: the window in which one line meets the most mesh columns, stretched to fill the frame. The ochre line is that line. The shaded boxes are the mesh columns that it meets. The ochre band is the square window: as tall as the window is wide. Small picture: the whole graph with the square marked. Plot: blue, the largest count for each number of levels between window and mesh, over all windows; ochre, the counts for the chosen level of window; dashed, the slope 1 − α.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>What the counts show</h3>
+        <p><em>Where the answer is known.</em> Press <b>Yu's example</b>. An average line meets 8<sup>0.231 <i>n</i></sup> columns of level <i>n</i>. The fattest line meets far more, and the gap widens with every level. Yu's theorem says that it must: the count grows at least like 8<sup><i>n</i>/3</sup>.</p>
+        <p><em>The Weierstrass function.</em> Return to the cosine with <i>b</i> = 2 and <i>a</i> = 0.7. The fattest line meets about three times as many columns as an average line. The figure reaches level 13. <span class="status status-ours">Ours</span> A longer run on 2<sup>25</sup> samples reaches level 19, with the whole graph as the window:</p>
+        <table class="data-table not-typeset" id="deep-table">
+          <thead><tr><th scope="col">Level</th><th scope="col">Fattest line</th><th scope="col">Average line</th><th scope="col">Ratio</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">10</th><td>148</td><td>44.1</td><td>3.36</td></tr>
+            <tr><th scope="row">13</th><td>412</td><td>120.3</td><td>3.42</td></tr>
+            <tr><th scope="row">16</th><td>1,112</td><td>324.4</td><td>3.43</td></tr>
+            <tr><th scope="row">19</th><td>3,050</td><td>844.4</td><td>3.61</td></tr>
+          </tbody>
+        </table>
+        <p>The ratio hardly moves over nine levels, while both counts grow twentyfold. For <i>a</i> = 0.8 it goes from 2.74 to 3.05. For <i>a</i> = 0.6 it grows, from 5.1 to 8.5, but only in step with the level. At this depth the counts give no sign that a slice of the Weierstrass graph with <i>b</i> = 2 is fatter than an average slice by more than a constant or a logarithm.</p>
+        <p>This is an observation, not a proof, and it has three limits. The depth is finite. A small gain in the exponent, of 0.02 say, looks like a slow drift over nine levels. And the count that decides the dimension is taken over all windows, at every depth of zoom; the samples reach only the first of them. The next chapter makes this exact. <code>node scripts/fattest_slices.mjs cos 0.7 2 25 6</code> repeats the run.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="formula" data-short="A formula">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">2</span>A formula</h2>
+        <p>Why do slices decide the Assouad dimension? The reason is the shape of a small window.</p>
+        <p>Zoom into a column of width <i>R</i>. The piece of the graph in it is about <i>R</i><sup>α</sup> tall, which is far more than <i>R</i>. The Assouad dimension counts inside a square of side <i>R</i>. Such a square cuts a thin band out of the column: the ochre band of the figure above. What the square sees is the graph near one height.</p>
+        <p>Inside the band the graph consists of steep strands. A mesh column that the middle line meets carries a strand. If the mesh column is taller than the band, the strand runs through at least half of the band and needs about <i>R</i>/<i>r</i> squares of side <i>r</i>. So the number of squares is about <i>R</i>/<i>r</i> times the number of mesh columns that the line meets. The figure above shows the quotient of the two. It stays between ½ and 4 whenever every mesh column is taller than <i>R</i>.</p>
+        <p>This leads to a formula. Call the columns [<i>i</i>/<i>b</i><sup><i>m</i></sup>, (<i>i</i> + 1)/<i>b</i><sup><i>m</i></sup>] the columns of level <i>m</i>.</p>
+        <div class="theorem not-typeset"><b>The fattest slice gives the dimension.</b> Let <i>f</i> be the sum of the waves <i>a</i><sup><i>j</i></sup> φ(<i>b</i><sup><i>j</i></sup><i>x</i>), for a whole number <i>b</i> ≥ 2, a number <i>a</i> between 1/<i>b</i> and 1, and a Lipschitz wave φ of period 1. Suppose that <i>f</i> is not Lipschitz. Let <i>S</i><sub><i>n</i></sub> be the largest number of columns of level <i>m</i> + <i>n</i>, inside one column of level <i>m</i>, on which <i>f</i> takes one common value. The maximum is over every <i>m</i>, every column and every value. Then <i>S</i><sub><i>n</i>+<i>k</i></sub> ≤ <i>S</i><sub><i>n</i></sub> <i>S</i><sub><i>k</i></sub>, and
+          <span class="display-math">dim<sub>A</sub> graph(<i>f</i>) = 1 + lim log <i>S</i><sub><i>n</i></sub> / (<i>n</i> log <i>b</i>) = 1 + inf log <i>S</i><sub><i>n</i></sub> / (<i>n</i> log <i>b</i>)</span>
+          The quasi-Assouad dimension of the graph is the same number.
+          <span class="who"><span class="status status-ours">Ours</span> An argument made for this book in November 2026. It is not refereed. The proof is below. It follows the pattern of the theorem of Anttila, Bárány and Käenmäki for <i>b</i> = 2 and the tent. Chapters 3 and 4 add the Assouad spectrum and a second form of the limit. <span class="status status-formal">Formal</span> For the Takagi function with <i>b</i> = 2, Lean accepted both directions of the formula. The statement is below the proof.</span></div>
+        <p>The Weierstrass and Takagi functions satisfy the condition for every whole number <i>b</i> with <i>ab</i> &gt; 1. The formula has four consequences.</p>
+        <ol class="frontier not-typeset">
+          <li><span class="status status-ours">Ours</span><div>The Assouad dimension is less than 2 exactly when some <i>S</i><sub><i>n</i></sub> is less than <i>b</i><sup><i>n</i></sup>: when, at some depth, no line meets every column inside a column. By the formula, the theorem of August 2026 says that this happens for the Weierstrass function.</div></li>
+          <li><span class="status status-ours">Ours</span><div>Every <i>n</i> gives an upper bound: the Assouad dimension is at most 1 + log <i>S</i><sub><i>n</i></sub> / (<i>n</i> log <i>b</i>). A computer can bound <i>S</i><sub><i>n</i></sub>. The table below does this for the Takagi function.</div></li>
+          <li><span class="status status-ours">Ours</span><div>The lower bound of October 2026 holds for every whole number <i>b</i> ≥ 2. A level set of upper box dimension <i>s</i> meets about <i>b</i><sup><i>ns</i></sup> columns of level <i>n</i>, for suitable <i>n</i>, and <i>S</i><sub><i>n</i></sub> is at least that. The oscillation bound that the preprint assumes is step 1 of the proof. The preprint proves that bound only when <i>b</i> is large, and its Question 6.1 asks whether it holds for smaller <i>b</i>. Step 1 gives it for every whole number <i>b</i> ≥ 2 with <i>a</i><i>b</i> &gt; 1. The preprint also allows <i>b</i> that are not whole numbers. The bound holds for those too, by a second argument below. Both arguments are short, and they may be in older papers that this book has not found.</div></li>
+          <li><span class="status status-open">Open</span><div>Question 17.11.1 becomes a question about one sequence of whole numbers. The Assouad dimension equals the box dimension exactly when <i>S</i><sub><i>n</i></sub> grows no faster than the count for an average line, <i>b</i><sup><i>n</i>(1 − α)</sup>, up to factors that grow more slowly than every power.</div></li>
+        </ol>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-tilts">
+        <div class="figure-label"><label for="tilt-product">Product <i>a</i>·<i>b</i></label><output id="tilt-product-value" for="tilt-product"></output></div>
+        <input id="tilt-product" type="range" data-play="10" min="1.05" max="3" step="0.005" value="1.4">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Examples"><button data-product="1.4" aria-pressed="true">Takagi, <i>a</i> = 0.7, <i>b</i> = 2</button><button data-product="1.618" aria-pressed="false">Yu's example</button><button data-product="2.4" aria-pressed="false">Takagi, <i>a</i> = 0.6, <i>b</i> = 4</button></span></div>
+        <canvas id="tilt-canvas" width="640" height="330" role="img" aria-label="Twelve rows. Row m shows the tilts of the columns of level m, each with the interval of tilts that can follow it."></canvas>
+        <dl class="readings readings-wide">
+          <div><dt>Ratio γ = 1/(<i>a</i>·<i>b</i>)</dt><dd id="tilt-ratio"></dd></div>
+          <div><dt>Largest tilts, ±1/(<i>a</i>·<i>b</i> − 1)</dt><dd id="tilt-reach"></dd></div>
+          <div><dt>The tilts in the limit form</dt><dd id="tilt-kind"></dd></div>
+          <div><dt>Dimension of the set of tilts</dt><dd id="tilt-dim"></dd></div>
+        </dl>
+        <figcaption>The tilts of the Takagi function with an even base. Row <i>m</i> holds the 2<sup><i>m</i></sup> sums ±γ ± γ<sup>2</sup> ± … ± γ<sup><i>m</i></sup> as ticks. The wash behind them is what the later terms can still reach. The ochre line marks the tilt 0. In Yu's example a tick of row 3 lies on it.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>What a zoom does to the graph</h3>
+        <p>Let <i>x</i> run through a column of level <i>m</i>, and let <i>u</i> run from 0 to 1 with it. The waves from number <i>m</i> on repeat the whole function: <i>f</i>(<i>x</i>) = <i>P</i>(<i>x</i>) + <i>a</i><sup><i>m</i></sup> <i>f</i>(<i>u</i>), where <i>P</i> is the sum of the first <i>m</i> waves. Across the column <i>P</i> changes by at most κ<i>a</i><sup><i>m</i></sup>, with κ = <i>L</i>/(<i>ab</i> − 1) and <i>L</i> the Lipschitz constant of φ. So the piece of the graph in the column is a copy of the graph of</p>
+        <p class="display-math not-typeset"><i>f</i>(<i>u</i>) + <i>q</i>(<i>u</i>),&emsp;0 ≤ <i>u</i> ≤ 1</p>
+        <p>shrunk by <i>b</i><sup>−<i>m</i></sup> across and by <i>a</i><sup><i>m</i></sup> upward. Here <i>q</i> is Lipschitz with constant κ, and <i>q</i>(0) = 0. Call <i>f</i> + <i>q</i> a <em>zoomed column</em>. A column of a zoomed column is again a zoomed column. This is why <i>S</i><sub><i>n</i>+<i>k</i></sub> ≤ <i>S</i><sub><i>n</i></sub> <i>S</i><sub><i>k</i></sub>, and why the limit in the formula exists and equals the infimum.</p>
+        <p>For the tent with an even base, <i>q</i> is a straight line: <i>q</i>(<i>u</i>) = <i>t</i><i>u</i>. The zoomed column is the graph itself, sheared. The tilt <i>t</i> is a sum ±γ ± γ<sup>2</sup> ± … ± γ<sup><i>m</i></sup> with γ = 1/(<i>ab</i>). The sign of γ<sup><i>l</i></sup> is + where the wave number <i>m</i> − <i>l</i> rises on the column. The figure shows these sums. They are the points of a <a href="/overlaps/#bernoulli">Bernoulli convolution</a>. If <i>ab</i> ≤ 2 they fill an interval. If <i>ab</i> &gt; 2 they form a Cantor set.</p>
+        <p>The tilt 0 returns at level <i>k</i> exactly when <i>ab</i> is a root of a polynomial of degree <i>k</i> − 1 whose coefficients are all +1 or −1. These are the parameters of Han Yu's theorem. At such a level the sum of the first waves is flat on some columns, and each of these columns holds an exact copy of the whole graph, without shear. Copies inside copies make one level set fat. In Yu's example <i>ab</i> is the golden ratio, γ − γ<sup>2</sup> − γ<sup>3</sup> = 0, and the tilt 0 returns at level 3.</p>
+        <p>For the cosine <i>q</i> is not a straight line. It is a slow wave: a tilt, a curvature, and smaller terms after them. The family of zoomed columns is then much larger than a set of tilts. This is what makes the Weierstrass function harder than the Takagi function.</p>
+
+        <h3>The proof</h3>
+        <p><em>Step 1: the height of a column.</em> The oscillation of <i>f</i> on an interval <i>J</i> is the difference between its largest and its smallest value there. There are constants <i>c</i> and <i>C</i> with <i>c</i>|<i>J</i>|<sup>α</sup> ≤ oscillation ≤ <i>C</i>|<i>J</i>|<sup>α</sup> for every interval <i>J</i> of length at most 1. The upper bound is classical. For the lower bound, suppose that the oscillations of the zoomed columns on [0, 1] were not bounded away from 0. The functions <i>q</i> are Lipschitz with one constant. So a sequence of zoomed columns would converge uniformly to a constant, and <i>f</i> would be a constant minus a Lipschitz function. That is excluded. Hence every column of level <i>m</i> has oscillation at least <i>c</i>′<i>a</i><sup><i>m</i></sup>, and every interval <i>J</i> contains a column wider than |<i>J</i>|/(2<i>b</i>).</p>
+        <p><em>Step 2: a mesh of tall columns.</em> Let <i>M</i>(<i>R</i>, <i>r</i>) be the largest number of mesh columns of width <i>r</i>, in a window of width <i>R</i>, that one horizontal line meets. Suppose that <i>R</i> ≤ <i>c</i><i>r</i><sup>α</sup>: every mesh column is at least as tall as the square. If the piece of graph in a mesh column meets the square, it is too tall to lie inside it, so it crosses the level of the top or of the bottom edge. Each level is met by at most <i>M</i> mesh columns of the window, and each column needs at most <i>R</i>/<i>r</i> + 2 squares. In the other direction, a mesh column that meets the middle line holds a piece of graph that covers half the height of the square, and needs at least <i>R</i>/(2<i>r</i>) squares. So the largest number of squares in a window is (<i>R</i>/<i>r</i>) <i>M</i>(<i>R</i>, <i>r</i>), up to a constant factor.</p>
+        <p><em>Step 3: a finer mesh.</em> Now let <i>R</i> &gt; <i>c</i><i>r</i><sup>α</sup>. Choose the width <i>r</i>* with <i>R</i> = <i>c</i><i>r</i>*<sup>α</sup>. By step 2 at most 2<i>M</i>(<i>R</i>, <i>r</i>*) columns of width <i>r</i>* meet the square. In each of them box counting applies: it holds about <i>r</i>*/<i>r</i> mesh columns, and each needs at most <i>C</i><i>r</i><sup>α − 1</sup> + 2 squares. The total is at most a constant times (<i>R</i>/<i>r</i>*) <i>M</i>(<i>R</i>, <i>r</i>*) (<i>r</i>*/<i>r</i>)<sup>2 − α</sup>. The same expression is a lower bound. A column of width <i>r</i>* that meets the middle line at a point <i>u</i> contains an interval around <i>u</i>, of a width comparable to <i>r</i>*, on which the function stays inside the square. On that interval every mesh column needs at least <i>c</i><i>r</i><sup>α − 1</sup> squares. So for every window and every mesh the largest number of squares is known up to a constant factor:</p>
+        <p class="display-math not-typeset">(<i>R</i>/<i>r</i>) <i>M</i>(<i>R</i>, <i>r</i>) for <i>r</i> ≥ <i>r</i>*,&emsp;(<i>R</i>/<i>r</i>*) <i>M</i>(<i>R</i>, <i>r</i>*) (<i>r</i>*/<i>r</i>)<sup>2 − α</sup> for <i>r</i> &lt; <i>r</i>*</p>
+        <p>Steps 2 and 3 together give: if β is the smallest exponent with <i>M</i>(<i>R</i>, <i>r</i>) ≤ <i>K</i>(<i>R</i>/<i>r</i>)<sup>β</sup> for all pairs with <i>R</i> ≤ <i>c</i><i>r</i><sup>α</sup>, then the Assouad dimension is the larger of 2 − α and 1 + β. This part holds for every continuous function that satisfies the two bounds of step 1. <span class="status status-ours">Ours</span> Both halves were checked on samples of four functions. In step 2 the quotient of the two sides stayed between ½ and 4 on every pair with tall mesh columns, as the proof demands. In step 3 it stayed between 0.54 and 1.11 on 59 pairs.</p>
+        <p><em>Step 4: all pairs.</em> Write β* for the limit of log <i>S</i><sub><i>n</i></sub> / (<i>n</i> log <i>b</i>). Every count <i>M</i>(<i>R</i>, <i>r</i>) is at most a constant times the <i>S</i><sub><i>n</i></sub> with <i>b</i><sup><i>n</i></sup> nearest to <i>R</i>/<i>r</i>, so β ≤ β*. For the converse take a column and a line that meets about <i>S</i><sub><i>n</i></sub> of its columns of width <i>r</i>. Cut the column into shorter windows of width <i>R</i>′ ≤ <i>c</i><i>r</i><sup>α</sup>, <i>j</i> levels down. The line meets at most <i>S</i><sub><i>j</i></sub> of them, so one of them holds at least <i>S</i><sub><i>n</i></sub>/<i>S</i><sub><i>j</i></sub> of the crossings. Because the limit is an infimum, <i>S</i><sub><i>n</i></sub> ≥ <i>b</i><sup>β*<i>n</i></sup>, and <i>S</i><sub><i>j</i></sub> ≤ <i>b</i><sup>(β* + ε)<i>j</i></sup> for large <i>j</i>. This gives β ≥ β* − ε′ for every ε′ &gt; 0. Finally β* ≥ 1 − α, because the average over all heights of the number of columns of level <i>n</i> that a line meets is already at least a constant times <i>b</i><sup><i>n</i>(1 − α)</sup>. So the larger of 2 − α and 1 + β is 1 + β*. The quasi-Assouad dimension uses only pairs of window and mesh that are far apart in scale. The pairs found in this step are of that kind, so it takes the same value.</p>
+        <p><span class="status status-formal">Formal</span> For the Takagi function with <i>b</i> = 2, Lean checked steps 1 to 4 in two forms: a bound on the count bounds the dimension, and a fat slice at every level gives points far apart in one ball. The theorem reads:</p>
+        <pre class="formal" id="formal-formula">theorem assouadDim_takagi_eq_rate {a : ℝ} (ha : 1 / 2 &lt; a) (ha1 : a &lt; 1) :
+    ∃ L : ℝ, Tendsto (fun n : ℕ =&gt; Real.log (fattestSlice a n) / n) atTop (𝓝 L) ∧
+      (∀ s : ℝ, 1 + L / Real.log 2 &lt; s → AssouadDimLE (graphOn (takagi a)) s) ∧
+      (∀ s : ℝ, s &lt; 1 + L / Real.log 2 → ¬ AssouadDimLE (graphOn (takagi a)) s)</pre>
+        <p>Here <code>fattestSlice a n</code> is <i>S</i><sub><i>n</i></sub>, and <code>L</code> is the limit of log <i>S</i><sub><i>n</i></sub> / <i>n</i>. Every number above 1 + <i>L</i> / log 2 bounds the Assouad dimension, and no number below it does. It rests on the three standard axioms of Lean only. What is not formal: other bases <i>b</i>, the cosine, the quasi-Assouad dimension, and chapters 3 and 4. The files are <code>lean/Fractals/FormulaCover.lean</code> and <code>lean/Fractals/Formula.lean</code>.</p>
+
+        <h3>Two questions of October 2026</h3>
+        <p>The October preprint ends with three questions. The formula above answers the third in part. This section answers the first, and the first part of the second.</p>
+        <p><span class="status status-ours">Ours</span> <b>The oscillation bound for every <i>b</i>.</b> The preprint calls a function <em>count-Hölder</em> of order α if its oscillation on every interval of length 2δ around a point is at least <i>c</i>δ<sup>α</sup>. Its lower bound for the Assouad dimension needs this. The preprint proves it for the Weierstrass and Takagi functions only when <i>b</i> is large, and it allows any real <i>b</i> &gt; 1. Its Question 6.1 asks about <i>b</i> close to 1. Step 1 above settles every whole number <i>b</i>. Here is an argument for every real <i>b</i> &gt; 1 with <i>ab</i> &gt; 1.</p>
+        <p>Zoom into an interval of length <i>b</i><sup>−<i>m</i></sup>. As in step 1, the function is the sum of the first <i>m</i> waves, which is Lipschitz after the zoom, and <i>a</i><sup><i>m</i></sup> times a function of the same kind with shifted waves: Σ <i>a</i><sup><i>j</i></sup> φ(<i>b</i><sup><i>j</i></sup><i>u</i> + θ<sub><i>j</i></sub>). When <i>b</i> is not a whole number, the shifts θ<sub><i>j</i></sub> can be anything. So it is enough to show one thing: no such function, plus a Lipschitz function with constant κ, is almost constant on [0, 1], with a bound that does not depend on the shifts.</p>
+        <p>Take a smooth bump ψ on (0, 1) and look at the Fourier coefficient of the zoomed function at the frequency <i>b</i><sup><i>J</i></sup>. The wave number <i>J</i> contributes about <i>a</i><sup><i>J</i></sup> times the integral of ψ. Every other wave has its frequency at least <i>b</i><sup><i>J</i> − 1</sup>(<i>b</i> − 1) away, and there the coefficient of a smooth bump is tiny. A Lipschitz function contributes at most a constant divided by <i>b</i><sup><i>J</i></sup>. A function within ε of a constant contributes at most ε times the integral of ψ. Since <i>ab</i> &gt; 1, the term <i>a</i><sup><i>J</i></sup> beats 1/<i>b</i><sup><i>J</i></sup> for one large <i>J</i>, and ε cannot be small. For the cosine this is the whole argument. The tent also has the overtones 3, 5, 7, …. An overtone of an earlier wave lands exactly on <i>b</i><sup><i>J</i></sup> only if a power of <i>b</i> is an odd whole number <i>k</i>. Then the overtones that land there add up to at most 1/(<i>k</i> − 1) ≤ ½ of the main term, because <i>a</i> &gt; 1/<i>b</i>. So the main term still wins.</p>
+        <p>A numerical test of the constants with <i>b</i> = 1.1 and <i>a</i> = 0.95, where <i>ab</i> is only 1.045, finds such a <i>J</i> at 145. The consequence: the lower bound of the preprint, 1 plus the largest upper box dimension of a level set, holds for the Weierstrass and Takagi functions for every real <i>b</i> &gt; 1 with <i>ab</i> &gt; 1. Heurteaux proved the bound for every choice of the shifts when <i>b</i> is transcendental, for any Lipschitz wave (Transactions of the AMS 355, 2003). That alone answers the question for transcendental <i>b</i>. The argument here is not refereed, and it is not formal.</p>
+        <p><span class="status status-formal">Formal</span> <b>No full level set.</b> Question 6.2 asks whether a count-Hölder function can have a level set of upper box dimension 1. Not if the function is also Hölder of the same order, as the Weierstrass and Takagi functions are. Near a point of a level set, within a distance δ, the function moves by at least <i>c</i>δ<sup>α</sup>/2 away from the level. By the Hölder bound it then stays away from the level on a whole interval of length 2ηδ, with η = (<i>c</i>/4<i>C</i>)<sup>1/α</sup>. So every level set has a hole of a fixed proportion at every point and every scale. Such a set is called porous, and a porous set on the line has Assouad dimension less than 1. The bound is the same for all levels. So for these functions the lower bound of the preprint is always less than 2. Lean accepted this for every function on [0, 1] that is Hölder and count-Hölder of one order α: theorem <code>assouadDimLE_levelSet_of_holder_countHolder</code> in <code>lean/Fractals/Porous.lean</code>. The second part of the question, whether a function that is only count-Hölder can have a full level set, stays open here.</p>
+        <h3>Numbers</h3>
+        <p><span class="status status-ours">Ours</span> For the Takagi function with <i>b</i> = 2 the zoomed columns are the graphs of <i>T</i>(<i>u</i>) + <i>t</i><i>u</i> with |<i>t</i>| ≤ 1/(2<i>a</i> − 1). A computer can bound <i>S</i><sub><i>n</i></sub> over all of these tilts at once. It cuts the tilts into small cells and widens every column by the largest error that a cell and the sampling can cause. <code>node scripts/takagi_bound.mjs 0.7 13 9</code> does this. The results:</p>
+        <table class="data-table not-typeset" id="bound-table">
+          <thead><tr><th scope="col"><i>a</i></th><th scope="col">Box dimension</th><th scope="col">Level <i>n</i></th><th scope="col"><i>S</i><sub><i>n</i></sub> is at most</th><th scope="col">Assouad dimension at most</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0.55</th><td>1.138</td><td>10</td><td>50</td><td>1.565</td></tr>
+            <tr><th scope="row">0.6</th><td>1.263</td><td>10</td><td>73</td><td>1.620</td></tr>
+            <tr><th scope="row">0.7</th><td>1.485</td><td>13</td><td>497</td><td>1.689</td></tr>
+            <tr><th scope="row">0.8</th><td>1.678</td><td>14</td><td>3,637</td><td>1.845</td></tr>
+            <tr><th scope="row">0.9</th><td>1.848</td><td>14</td><td>14,886</td><td>1.991</td></tr>
+          </tbody>
+        </table>
+        <p>The explicit bound in the paper of 2024 is above 1.99 for each of these values. The new bounds are computations in floating-point arithmetic with stated margins. They are not proofs that a second party has checked. They fall slowly as <i>n</i> grows, like a constant divided by <i>n</i>, so they are far from sharp: for <i>a</i> = 0.7 the bound was 1.848 at level 6, 1.736 at level 10 and 1.689 at level 13. <a href="#grid">Chapter 5</a> bounds every level at once and gives much more: 1.503 for <i>a</i> = 0.7.</p>
+        <p>For the Weierstrass function this direct count does not work: its zoomed columns are bent as well as tilted, and too many to list. The counts of chapter 1 are lower estimates of <i>S</i><sub><i>n</i></sub>, taken from the first levels of zoom only. The grid of <a href="#grid">chapter 5</a> encloses the bent columns too.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="spectrum" data-short="The spectrum">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">3</span>The spectrum</h2>
+        <p>The <a href="/zoom/#spectrum">Assouad spectrum</a> ties the window to the mesh. The mesh is <i>r</i> and the window is <i>R</i> = <i>r</i><sup>θ</sup>, for a fixed θ between 0 and 1. A small θ gives wide windows, and the spectrum tends to the box dimension. A θ near 1 gives windows barely wider than the mesh. Question 17.11.1 asks for the spectrum of the Weierstrass and Takagi graphs as well as for their Assouad dimension.</p>
+        <p>The count of chapter 2 answers this too. Write <i>D</i> = 2 − α for the box dimension and <i>A</i> for the Assouad dimension.</p>
+        <div class="theorem not-typeset"><b>The spectrum has one corner.</b> For the functions of chapter 2,
+          <span class="display-math">dim<sub>A</sub><sup>θ</sup> graph(<i>f</i>) = <i>D</i> + (<i>A</i> − <i>D</i>) · (1 − α)/α · θ/(1 − θ)&emsp;for θ ≤ α</span>
+          and it equals <i>A</i> for every θ ≥ α.
+          <span class="who"><span class="status status-ours">Ours</span> Not refereed. The proof is below.</span></div>
+        <p>The corner is at θ = α. There a mesh column is exactly as tall as the window is wide. The spectra of <a href="/zoom/#spectrum">Bedford–McMullen carpets</a> have the same shape, with the corner at log <i>m</i> / log <i>n</i>.</p>
+        <ol class="frontier not-typeset">
+          <li><span class="status status-proved">Proved</span><div>For every α-Hölder function the spectrum of the graph is at most (2 − α − θ)/(1 − θ) for θ below α. Some function reaches this bound for every θ.<span class="who">Chrontsios Garitsis and Tyson, Mathematical Proceedings of the Cambridge Philosophical Society 180 (2026)</span></div></li>
+          <li><span class="status status-ours">Ours</span><div>The formula with <i>A</i> = 2 is exactly that bound. So the bound is the largest of a family with one parameter, and the Weierstrass and Takagi graphs lie in the family.</div></li>
+          <li><span class="status status-ours">Ours</span><div>The same two authors ask whether a Weierstrass or Takagi graph reaches their bound for some <i>a</i> and <i>b</i>. By the formula it does so only if <i>A</i> = 2. The preprint of August 2026 excludes <i>A</i> = 2 for whole numbers <i>b</i>. So for whole numbers <i>b</i> the answer is no, if both arguments stand.</div></li>
+          <li><span class="status status-open">Open</span><div>The number <i>A</i> itself. Dimension, quasi-Assouad dimension and spectrum are now three faces of this one unknown.</div></li>
+        </ol>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-spectrum">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Base b"><span><i>b</i></span><button data-sbase="2" aria-pressed="true">2</button><button data-sbase="3" aria-pressed="false">3</button><button data-sbase="4" aria-pressed="false">4</button><button data-sbase="8" aria-pressed="false">8</button></span><span class="tile-switch" role="group" aria-label="What is known"><button data-known="takagi" aria-pressed="false">Takagi, <i>a</i> = 0.7: at most this</button><button data-known="yu" aria-pressed="false">Yu's example: at least this</button></span></div>
+        <div class="figure-label"><label for="spec-a"><i>a</i></label><output id="spec-a-value" for="spec-a"></output></div>
+        <input id="spec-a" type="range" min="0.52" max="0.95" step="0.01" value="0.7">
+        <div class="figure-label"><label for="spec-level">Assouad dimension <i>A</i></label><output id="spec-level-value" for="spec-level"></output></div>
+        <input id="spec-level" type="range" data-play="6" min="0" max="1" step="0.005" value="0.5">
+        <div class="exhibit-body">
+          <canvas id="spec-canvas" width="640" height="400" role="img" aria-label="The Assouad spectrum against θ: a curve that rises from the box dimension and is level from θ = α on. A shaded region shows every spectrum that the theorem allows."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><label for="spec-theta">θ</label><output id="spec-theta-value" for="spec-theta"></output></div>
+            <input id="spec-theta" type="range" min="0.01" max="0.99" step="0.01" value="0.3">
+            <dl class="readings">
+              <div><dt>Hölder exponent α, the corner</dt><dd id="spec-alpha"></dd></div>
+              <div><dt>Box dimension <i>D</i></dt><dd id="spec-box"></dd></div>
+              <div><dt>Assouad dimension <i>A</i>, chosen</dt><dd id="spec-assouad"></dd></div>
+              <div><dt>Spectrum at θ</dt><dd id="spec-value"></dd></div>
+              <div><dt>Largest possible for a Hölder graph</dt><dd id="spec-upper"></dd></div>
+              <div><dt>This θ is</dt><dd id="spec-side"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>Blue: the spectrum for the chosen Assouad dimension <i>A</i>. The shaded region holds every spectrum that the theorem allows for this α, from the level line at <i>D</i> to the dashed curve for <i>A</i> = 2. The dashed curve is also the bound of Chrontsios Garitsis and Tyson for all Hölder graphs. Below the corner the mesh columns are shorter than the window, above it they are taller. The two buttons set <i>A</i> to a value that is proved or computed: the bound of chapter 5 for the Takagi function, and Yu's lower bound 4/3.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Why the corner is at α</h3>
+        <p>Take a mesh <i>r</i> and the window <i>R</i> = <i>r</i><sup>θ</sup>. A mesh column is about <i>r</i><sup>α</sup> tall. If θ is above α, the window is shorter than that, and step 2 of the proof applies: the squares are (<i>R</i>/<i>r</i>) times the columns that a line meets. If θ is below α, the mesh is finer than the window can use, and step 3 applies: the count is that of the pair (<i>R</i>, <i>r</i>*) at the corner, times a box count inside each column of width <i>r</i>*. Insert <i>r</i>* = <i>R</i><sup>1/α</sup> and take logarithms. The exponents add up to the formula.</p>
+        <p>One thing is still needed: the fattest slices must be available at the right pairs of window and mesh, for every θ from α on. They are, because a count survives a small change of the function.</p>
+        <p><em>Step 5: a count found once is found at every deeper zoom.</em> Suppose that a line meets <i>N</i> columns of level <i>k</i> of a zoomed column <i>g</i>. Each of them is at least <i>c</i>′<i>a</i><sup><i>k</i></sup> tall. So each holds all heights between the line and a quarter of that amount above it, or below it. Shift the line by an eighth of that amount towards the larger group. At least <i>N</i>/2 columns still meet it, and they still do if <i>g</i> changes by less than an eighth of <i>c</i>′<i>a</i><sup><i>k</i></sup>. Now a zoomed column of level <i>m</i> differs from a deeper one with the same last <i>m</i> digits by at most κ(<i>ab</i>)<sup>−<i>m</i></sup>. This is small enough as soon as <i>m</i> is a fixed number of levels beyond <i>k</i>α/(1 − α), which is the condition that the mesh columns are taller than the window. Step 4 finds fat slices at that boundary. Step 5 carries them to every deeper level of window, and so to every θ between α and 1.</p>
+        <p>The spectrum is the upper spectrum too, since it never falls. The quasi-Assouad dimension is its limit at θ = 1, which is <i>A</i>.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="density" data-short="Where the graph spends its time">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">4</span>Where the graph spends its time</h2>
+        <p>There is a second way to say how fat a slice is. Ask how much of its time the function spends near one height. For a zoomed column <i>g</i> and a small number <i>s</i>, take the largest part of the interval from 0 to 1 on which <i>g</i> stays within <i>s</i> of one value. Call <i>P</i>(<i>s</i>) the largest such part over all values and all zoomed columns.</p>
+        <div class="theorem not-typeset"><b>The same number, as a density.</b> For the functions of chapter 2, <i>S</i><sub><i>n</i></sub> equals <i>b</i><sup><i>n</i></sup> <i>P</i>(<i>a</i><sup><i>n</i></sup>) up to constant factors. So <i>P</i>(<i>s</i>) decays like a power <i>s</i><sup>δ</sup>, with δ between 0 and 1, and
+          <span class="display-math">dim<sub>A</sub> graph(<i>f</i>) = 2 − α δ</span>
+          <span class="who"><span class="status status-ours">Ours</span> Not refereed. The proof is below.</span></div>
+        <p>If every zoomed column spreads its heights evenly, then δ = 1 and the Assouad dimension is the box dimension 2 − α. If some zoomed columns pile up near one height, then δ is smaller. The density of the heights of a function is called its <em>local time</em>. It is the subject of very recent work.</p>
+        <ol class="frontier not-typeset">
+          <li><span class="status status-proved">Proved</span><div>For the classical Takagi function, <i>a</i> = ½ and <i>b</i> = 2, the heights have no density: their distribution is singular.<span class="who">Buczolich (2008), as quoted in the preprint below</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>For <i>b</i> = 2 and <i>a</i> = 2<sup>−1/<i>m</i></sup> with <i>m</i> ≥ 7, the heights of the Takagi function have a density whose square is integrable. For almost every <i>a</i> between ½ and 1 the same holds for the function plus a drift that comes from the zoom. The curves that the authors study are built like the zoomed columns of this chapter: the function, plus the part of the sum that a zoom leaves behind.<span class="who">Imkeller, Menoukeu Pamen and Proske, arXiv:2107.07185 (revised in September 2026)</span></div></li>
+          <li><span class="status status-open">Open</span><div>For the Weierstrass function no density is proved. The authors of an earlier paper conjecture that their method reaches it.<span class="who">Imkeller, Menoukeu Pamen, dos Reis and Réveillac, arXiv:2009.03628</span></div></li>
+          <li><span class="status status-ours">Ours</span><div>If the densities of all zoomed columns stay below one bound, the Assouad dimension equals the box dimension. If the integrals of their squares stay below one bound, then δ ≥ ½ and the Assouad dimension is at most 2 − α/2. With <i>p</i>-th powers in place of squares it is at most 2 − α(1 − 1/<i>p</i>).</div></li>
+        </ol>
+        <p>So Question 17.11.1 is a question about local times, and the word that matters is <em>one</em>: one bound for all zoomed columns. The results above treat one function at a time. The bounds of <a href="#grid">chapter 5</a> can be read in this language too. A rate ρ of the fattest slice gives δ ≥ log(2/ρ) / log(1/<i>a</i>) for <i>b</i> = 2. For the Takagi function with <i>a</i> = 0.85 that is δ ≥ 0.995: no zoomed column puts more than a constant times <i>s</i><sup>0.995</sup> of its time within <i>s</i> of one height.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-density">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Wave"><button data-dwave="tent" aria-pressed="true">Takagi</button><button data-dwave="cos" aria-pressed="false">Weierstrass</button></span><span><i>b</i> = 2</span></div>
+        <div class="figure-label"><label for="dens-a"><i>a</i></label><output id="dens-a-value" for="dens-a"></output></div>
+        <input id="dens-a" type="range" min="0.55" max="0.95" step="0.01" value="0.7">
+        <div class="figure-label"><label for="dens-tilt">Tilt of the zoomed column</label><output id="dens-tilt-value" for="dens-tilt"></output></div>
+        <input id="dens-tilt" type="range" data-play="8" min="-2.5" max="2.5" step="0.05" value="0">
+        <div class="exhibit-body">
+          <canvas id="dens-canvas" width="640" height="360" role="img" aria-label="The density of the heights of the graph, as a histogram from the lowest to the highest value. A dashed line marks the density 1 of an even spread."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><label for="dens-bins">Bins</label><output id="dens-bins-value" for="dens-bins"></output></div>
+            <input id="dens-bins" type="range" data-play="6" min="5" max="11" step="1" value="8">
+            <svg id="dens-plot" viewBox="0 0 300 170" role="img" aria-label="Largest density and root mean square of the density against the number of bins"></svg>
+            <dl class="readings">
+              <div><dt>Largest density</dt><dd id="dens-sup"></dd></div>
+              <div><dt>Root mean square of the density</dt><dd id="dens-l2"></dd></div>
+              <div><dt>Share of the graph in the fullest bin</dt><dd id="dens-share"></dd></div>
+              <div><dt>Rise of the largest density, 512 to 2,048 bins</dt><dd id="dens-drift"></dd></div>
+              <div><dt>Tilts of the zoomed columns</dt><dd id="dens-reach"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>The heights of the graph on a quarter of a million points, sorted into bins. The density 1, the dashed line, is an even spread. For the Takagi function with <i>b</i> = 2 every zoomed column is the graph plus a tilt, so the slider runs through all of them up to ±3. For the Weierstrass function a tilt is only the first part of the change. On the plot, blue is the largest density and ochre its root mean square, for 32 to 2,048 bins.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Why the two counts agree</h3>
+        <p>Let a line meet <i>N</i> columns of level <i>n</i> of a zoomed column. Each of them is at most <i>C</i>′<i>a</i><sup><i>n</i></sup> tall, so on all of them the function stays within <i>C</i>′<i>a</i><sup><i>n</i></sup> of the line. Their total width is <i>N</i>/<i>b</i><sup><i>n</i></sup>. Hence <i>P</i>(<i>C</i>′<i>a</i><sup><i>n</i></sup>) ≥ <i>N</i>/<i>b</i><sup><i>n</i></sup>. In the other direction, take the set where the function stays within half the least height of a column from a value <i>v</i>. A column that meets this set is taller than the set is high, so it reaches one of the two lines at that distance from <i>v</i>. At most 2<i>S</i><sub><i>n</i></sub> columns do. Hence <i>P</i>(<i>c</i>′<i>a</i><sup><i>n</i></sup>/2) ≤ 2<i>S</i><sub><i>n</i></sub>/<i>b</i><sup><i>n</i></sup>. A constant in front of <i>s</i> does not change the power δ. Then <i>S</i><sub><i>n</i></sub> grows like <i>b</i><sup><i>n</i></sup><i>a</i><sup><i>n</i>δ</sup> = <i>b</i><sup><i>n</i>(1 − αδ)</sup>.</p>
+        <p>The fourth result of the list is Hölder's inequality: a density whose <i>p</i>-th power has integral at most <i>K</i> gives an interval of length <i>s</i> at most the mass <i>K</i><sup>1/<i>p</i></sup><i>s</i><sup>1 − 1/<i>p</i></sup>.</p>
+        <h3>What the measurements show</h3>
+        <p><span class="status status-ours">Ours</span> The table gives the largest density and the root mean square at 64 and at 16,384 bins, on four million points. For the Takagi function the range is over eight tilts between 0 and the largest one. For the Weierstrass function it is over five tilts between 0 and 4.</p>
+        <table class="data-table not-typeset" id="density-table">
+          <thead><tr><th scope="col">Function</th><th scope="col">Root mean square, 64 bins</th><th scope="col">Root mean square, 16,384 bins</th><th scope="col">Largest density, 64 bins</th><th scope="col">Largest density, 16,384 bins</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Takagi, 0.9</th><td>1.56 to 1.71</td><td>1.56 to 1.71</td><td>3.5 to 4.2</td><td>3.9 to 4.8</td></tr>
+            <tr><th scope="row">Takagi, 0.7</th><td>1.37 to 1.51</td><td>1.44 to 1.52</td><td>3.4 to 4.3</td><td>4.5 to 5.6</td></tr>
+            <tr><th scope="row">Takagi, 0.6</th><td>1.27 to 1.55</td><td>1.54 to 1.78</td><td>3.9 to 5.6</td><td>7.1 to 13.7</td></tr>
+            <tr><th scope="row">Weierstrass, 0.7</th><td>1.30 to 1.37</td><td>1.31 to 1.38</td><td>2.7 to 3.4</td><td>3.3 to 4.3</td></tr>
+            <tr><th scope="row">Weierstrass, 0.6</th><td>1.29 to 1.40</td><td>1.35 to 1.51</td><td>3.0 to 4.7</td><td>4.5 to 8.6</td></tr>
+          </tbody>
+        </table>
+        <p>For <i>a</i> = 0.7 and above, the root mean square has settled, for every tilt that was tried. This is what a density with an integrable square looks like, with one bound for all tilts. If that is true, the Assouad dimension of the Takagi graph with <i>a</i> = 0.7 is at most 2 − α/2 = 1.743, by an argument that needs no computer. The one bound for all tilts is still not proved. <a href="#grid">Chapter 5</a> reaches the number 2 − α/2, and lower ones, by another road. The largest density still creeps upward, by about 0.2 for each fourfold refinement. That is the growth of a logarithm, and a logarithm does not change δ. Part of the rise in the last column is not real: there a bin holds only 256 points, and the largest of many such counts comes out a few per cent too high. For <i>a</i> = 0.6 neither number has settled, and the data decide nothing.</p>
+        <p>The heights of a zoomed column are harder than a <a href="/overlaps/#bernoulli">Bernoulli convolution</a>. In a Bernoulli convolution each digit of the point adds its own term. In the heights of the Takagi function the digits enter in products of two. The preprint on local times says it in these words: Bernoulli convolutions belong to the first Rademacher chaos, the occupation measure to the second. The bounds on densities that settled the <a href="/projections/#slices">slices of products</a> are proved for sums of the first kind. <code>node scripts/height_density.mjs</code> repeats the table.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="grid" data-short="A count on a grid">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">5</span>A count on a grid</h2>
+        <p>The bounds of chapter 2 count the columns of one level. They fall slowly as the level grows. This chapter bounds the count for every level at once.</p>
+        <p>Take the Takagi function <i>T</i> with <i>b</i> = 2. A zoomed column is the function plus a tilt. Write the tilt about the centre: <i>g</i>(<i>u</i>) = <i>T</i>(<i>u</i>) + <i>t</i>(<i>u</i> − ½), with |<i>t</i>| ≤ 1/(2<i>a</i> − 1). Let <i>N</i><sub><i>n</i></sub>(<i>t</i>, <i>z</i>) be the number of columns of level <i>n</i> on which this zoomed column takes the height <i>z</i>. Cut the column into its two halves. Each half is a zoomed column again, scaled by <i>a</i>. Its tilt is (<i>t</i> + 1)/(2<i>a</i>) on the left and (<i>t</i> − 1)/(2<i>a</i>) on the right. So the count of one level is the sum of two counts of the level before:</p>
+        <p class="display-math not-typeset"><i>N</i><sub><i>n</i></sub>(<i>t</i>, <i>z</i>) = <i>N</i><sub><i>n</i> − 1</sub>((<i>t</i> + 1)/(2<i>a</i>), (<i>z</i> − (1 − <i>t</i>)/4)/<i>a</i>) + <i>N</i><sub><i>n</i> − 1</sub>((<i>t</i> − 1)/(2<i>a</i>), (<i>z</i> − (1 + <i>t</i>)/4)/<i>a</i>)</p>
+        <p>The fattest slice <i>S</i><sub><i>n</i></sub> of chapter 2 is the largest value of <i>N</i><sub><i>n</i></sub>. Now cut the tilts and the heights into cells, and keep one number <i>U</i> for each cell. One <em>step</em> replaces the number of a cell by a sum of two numbers, one for each half: the largest <i>U</i> over every cell that the image of the cell can meet.</p>
+        <div class="theorem not-typeset"><b>A table bounds every level.</b> Let the entries of a table <i>U</i> be at least 1, and let the step multiply no entry by more than ρ. Then <i>N</i><sub><i>n</i></sub> is at most ρ<sup><i>n</i></sup> times the entry of its cell, for every <i>n</i>. So <i>S</i><sub><i>n</i></sub> grows at most like ρ<sup><i>n</i></sup>, and
+          <span class="display-math">dim<sub>A</sub> graph(<i>T</i>) ≤ 1 + log<sub>2</sub> ρ</span>
+          <span class="who"><span class="status status-formal">Formal</span> Lean accepted the proof for the Takagi function with <i>b</i> = 2 and every ratio <i>a</i> = <i>p</i>/<i>q</i> between ½ and 1. The files are in <code>lean/Fractals</code>.</span></div>
+        <p>The reason is one line. If <i>N</i><sub><i>n</i> − 1</sub> is at most ρ<sup><i>n</i> − 1</sup><i>U</i> on every cell, the rule above gives <i>N</i><sub><i>n</i></sub> ≤ ρ<sup><i>n</i> − 1</sup> · (the step of <i>U</i>) ≤ ρ<sup><i>n</i></sup><i>U</i>. Such a table is a finite object. A computer can find it, and a second program can test it.</p>
+        <ol class="frontier not-typeset">
+          <li><span class="status status-formal">Formal</span><div>For <i>a</i> = 7/10 the Assouad dimension of the Takagi graph is at most 1.58. The table has 800 cells of tilt and 1,600 cells of height, and the rate ρ = 1.4882. Lean checked every step of the argument in its kernel. It ran the test of the 1,280,000 entries as a compiled program.<span class="who">Theorem <code>assouadDimLE_takagi_seven_tenths</code> in <code>lean/Fractals/Main.lean</code></span></div></li>
+          <li><span class="status status-ours">Ours</span><div>Finer grids, computed in floating-point arithmetic with stated margins, give more. For <i>a</i> = 0.7 the bound is 1.503 on 872 million cells; the box dimension is 1.485. For <i>a</i> = 0.8, 0.85 and 0.9 the bound is less than 0.003 above the box dimension.</div></li>
+          <li><span class="status status-ours">Ours</span><div id="sweep-claim">For every <i>a</i> from 0.52 to 0.98 the Assouad dimension is below 2 − α/2. Chapter 4 derived that bound from one bound on all local times, which is still not proved. Here it follows from 1,840 runs, one for each short interval of <i>a</i>. For every <i>a</i> from 0.8 to 0.98 the same runs put the Assouad dimension less than 0.011 above the box dimension, and from 0.86 on less than 0.005.</div></li>
+          <li><span class="status status-ours">Ours</span><div>The same count works for the cosine. For the Weierstrass function with <i>b</i> = 2 the Assouad dimension is at most 1.526 for <i>a</i> = 0.7, at most 1.683 for <i>a</i> = 0.8 and at most 1.851 for <i>a</i> = 0.9. From <i>a</i> = 0.8 on, the bound is less than 0.005 above the box dimension. These bounds use the formula of chapter 2, which is not refereed.</div></li>
+          <li><span class="status status-open">Open</span><div>Whether the Assouad dimension equals the box dimension for these ratios. From <i>a</i> = 0.75 on, the bounds come within 0.02 of it, and finer grids come closer. A grid always loses a little, so no grid proves equality. Near <i>a</i> = ½ the two are not always equal: see <a href="#gap">chapter 6</a>.</div></li>
+        </ol>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-grid">
+        <div class="figure-label"><span>Takagi, <i>b</i> = 2</span><span class="tile-switch" role="group" aria-label="Grid"><span>Grid</span><button data-gsize="coarse" aria-pressed="true">100 × 200</button><button data-gsize="fine" aria-pressed="false">200 × 400</button></span></div>
+        <div class="figure-label"><label for="grid-a"><i>a</i></label><output id="grid-a-value" for="grid-a"></output></div>
+        <input id="grid-a" type="range" min="0.55" max="0.95" step="0.01" value="0.7">
+        <div class="figure-label"><label for="grid-level">Steps</label><output id="grid-level-value" for="grid-level"></output></div>
+        <input id="grid-level" type="range" data-play="12" min="0" max="120" step="1" value="60">
+        <div class="exhibit-body">
+          <canvas id="grid-canvas" width="640" height="440" role="img" aria-label="The table on the grid: tilts across, heights upward. Cells with large entries are dark blue. A ring marks the largest entry."></canvas>
+          <div class="exhibit-side">
+            <dl class="readings">
+              <div><dt>A slice of this level meets at most</dt><dd id="grid-count"></dd></div>
+              <div><dt>That number to the power 1/steps</dt><dd id="grid-rate"></dd></div>
+              <div><dt>Largest factor of the last step, ρ</dt><dd id="grid-ratio"></dd></div>
+              <div><dt>Assouad dimension at most</dt><dd id="grid-dimension"></dd></div>
+              <div><dt>Box dimension</dt><dd id="grid-box"></dd></div>
+              <div><dt>2 − α/2</dt><dd id="grid-half"></dd></div>
+              <div><dt>Below 2 − α/2</dt><dd id="grid-verdict"></dd></div>
+              <div><dt>Cells in use</dt><dd id="grid-cells"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>Each pixel is one cell: a range of tilts across, a range of heights upward. The pale band holds every height that a zoomed column with that tilt reaches. The darker a cell, the larger its entry in the table. The ring marks the largest entry. Every step is one more level of columns. The largest factor of a step never rises. Both it and the root of the count are bounds for the rate; the page shows the smaller one as the dimension. Your browser computes the table as you move the sliders.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>What the grid loses</h3>
+        <p>A cell holds many pairs of tilt and height. For each half, the step takes the largest entry near the image of the cell. So the step counts as if the slice could move a little at every level, by a fixed part of the height of the columns of that level. Such moving slices meet more columns than a straight one. The loss shrinks with the cells:</p>
+        <table class="data-table not-typeset" id="grid-table">
+          <thead><tr><th scope="col">Cells of tilt × cells of height, <i>a</i> = 0.7</th><th scope="col">Rate at most</th><th scope="col">Assouad dimension at most</th><th scope="col">Above the box dimension by</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">200 × 400</th><td>1.5278</td><td>1.612</td><td>0.126</td></tr>
+            <tr><th scope="row">800 × 1,600</th><td>1.4731</td><td>1.559</td><td>0.074</td></tr>
+            <tr><th scope="row">6,400 × 12,800</th><td>1.4310</td><td>1.517</td><td>0.032</td></tr>
+            <tr><th scope="row">12,800 × 25,600</th><td>1.4231</td><td>1.509</td><td>0.024</td></tr>
+            <tr><th scope="row">25,600 × 51,200</th><td>1.4171</td><td>1.503</td><td>0.018</td></tr>
+          </tbody>
+        </table>
+        <p>The rate of an average slice is 2<i>a</i> = 1.4. Each doubling of the grid removes about a quarter of the distance to it. For <i>a</i> near ½ the loss shrinks more slowly, and for <i>a</i> from 0.8 on it is small already. This fits chapter 4. Where the density of the heights is smooth, a small move of the slice changes the count little.</p>
+        <h3>Numbers</h3>
+        <p><span class="status status-ours">Ours</span> The Takagi function with <i>b</i> = 2, on a grid of 6,400 cells of tilt and 12,800 cells of height. For <i>a</i> = 0.7 the grid is the finest of the table above.</p>
+        <table class="data-table not-typeset" id="grid-takagi">
+          <thead><tr><th scope="col"><i>a</i></th><th scope="col">Box dimension</th><th scope="col">Assouad dimension at most</th><th scope="col">Above the box dimension by</th><th scope="col">2 − α/2</th><th scope="col">Chapter 2 gave</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0.55</th><td>1.138</td><td>1.384</td><td>0.247</td><td>1.569</td><td>1.565</td></tr>
+            <tr><th scope="row">0.6</th><td>1.263</td><td>1.411</td><td>0.148</td><td>1.632</td><td>1.620</td></tr>
+            <tr><th scope="row">0.7</th><td>1.485</td><td>1.503</td><td>0.018</td><td>1.743</td><td>1.689</td></tr>
+            <tr><th scope="row">0.8</th><td>1.678</td><td>1.681</td><td>0.003</td><td>1.839</td><td>1.845</td></tr>
+            <tr><th scope="row">0.9</th><td>1.848</td><td>1.849</td><td>0.001</td><td>1.924</td><td>1.991</td></tr>
+            <tr><th scope="row">0.95</th><td>1.926</td><td>1.927</td><td>0.001</td><td>1.963</td><td>–</td></tr>
+            <tr><th scope="row">0.98</th><td>1.971</td><td>1.973</td><td>0.002</td><td>1.985</td><td>–</td></tr>
+          </tbody>
+        </table>
+        <p>The Weierstrass function with <i>b</i> = 2. For the cosine a zoomed column is more than a tilt, so a cell of the grid holds more. It fixes the last ten digits of the address of the column. These digits give the first ten terms of the smooth part exactly. What remains is a slope, which gets its own cells, and a bend, which is added to the margins. For <i>a</i> = 0.7 the bend is smaller than 0.0004. The grid has 1,024 words of digits, 200 cells of slope and 4,000 cells of height. For <i>a</i> = 0.65 it has 400 cells of slope and for <i>a</i> = 0.6 it has 800, because the slopes reach further there.</p>
+        <table class="data-table not-typeset" id="grid-weier">
+          <thead><tr><th scope="col"><i>a</i></th><th scope="col">Box dimension</th><th scope="col">Assouad dimension at most</th><th scope="col">Above the box dimension by</th><th scope="col">2 − α/2</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0.6</th><td>1.263</td><td>1.433</td><td>0.170</td><td>1.632</td></tr>
+            <tr><th scope="row">0.65</th><td>1.379</td><td>1.469</td><td>0.091</td><td>1.689</td></tr>
+            <tr><th scope="row">0.7</th><td>1.485</td><td>1.526</td><td>0.041</td><td>1.743</td></tr>
+            <tr><th scope="row">0.75</th><td>1.585</td><td>1.598</td><td>0.013</td><td>1.792</td></tr>
+            <tr><th scope="row">0.8</th><td>1.678</td><td>1.683</td><td>0.004</td><td>1.839</td></tr>
+            <tr><th scope="row">0.85</th><td>1.766</td><td>1.768</td><td>0.003</td><td>1.883</td></tr>
+            <tr><th scope="row">0.9</th><td>1.848</td><td>1.851</td><td>0.003</td><td>1.924</td></tr>
+            <tr><th scope="row">0.95</th><td>1.926</td><td>1.929</td><td>0.003</td><td>1.963</td></tr>
+          </tbody>
+        </table>
+        <p>The preprint of August 2026 proves that the dimension is below 2 for every whole number <i>b</i>. For the cosine it gives a number when <i>a</i><i>b</i> ≥ π + 1 (its Theorem 12), which needs <i>b</i> ≥ 5. For the Takagi function it gives a number when <i>a</i><i>b</i> ≥ 3 (its Theorem 13). So for <i>b</i> = 2 no number was known for the cosine, as far as this book knows. Where the preprint gives a number, the grid can be compared with it. For <i>b</i> = 5 and <i>a</i> = 0.9 the formula of the preprint gives 1.9990. The grid, with words of five digits, gives 1.9355. The box dimension is 1.9345.</p>
+        <h3>Every ratio at once</h3>
+        <p><span class="status status-ours">Ours</span> One run can serve a short interval of <i>a</i>: every image of a cell is taken over the whole interval. The interval from 0.52 to 0.98 was cut into 1,840 pieces of width 0.00025, and each piece got one run.</p>
+        <div class="inset-figure not-typeset" id="fig-sweep">
+          <div class="figure-label"><label for="sweep-a"><i>a</i> between</label><output id="sweep-a-value" for="sweep-a"></output></div>
+          <input id="sweep-a" type="range" min="0.52" max="0.98" step="0.00025" value="0.7">
+          <canvas id="sweep-canvas" width="640" height="330" role="img" aria-label="Three curves against the ratio a: the box dimension, the bound from the grid just above it, and the curve 2 minus alpha over 2 above both."></canvas>
+          <dl class="readings">
+            <div><dt>Assouad dimension at most</dt><dd id="sweep-bound"></dd></div>
+            <div><dt>Box dimension</dt><dd id="sweep-box"></dd></div>
+            <div><dt>2 − α/2 at the left end</dt><dd id="sweep-half"></dd></div>
+            <div><dt>Bound above the box dimension by</dt><dd id="sweep-gap"></dd></div>
+          </dl>
+          <p class="inset-caption">Blue: the bound from the grid, one value for each piece of <i>a</i>. Grey: the box dimension. Dashed: 2 − α/2. The bound holds for every <i>a</i> of the piece, not only for its ends.</p>
+        </div>
+        <p>On every piece the bound lies at least 0.01 below 2 − α/2. From <i>a</i> = 0.8 on it follows the box dimension closely: the largest distance is 0.0101, at <i>a</i> = 0.8, and from <i>a</i> = 0.86 on it is below 0.005. Below <i>a</i> = 0.7 the curve leaves the box dimension. That says little about the Assouad dimension there. The runs of this plot use coarser cells than the tables above, and for small <i>a</i> a grid loses most: for <i>a</i> = 0.55 the plot gives 1.44, and the finer grid of the table gives 1.384. For <i>a</i> below 0.545 many runs also end at their limit of 3,000 steps, before the largest factor has settled.</p>
+        <h3>Checks</h3>
+        <p>The table of the grid is also a bound for each level by itself. For <i>a</i> = 0.7 the grid of 3,200 by 6,400 cells says that a slice of level 12 meets at most 352 columns. The direct count of chapter 2 found a slice with 325 and proved that none has more than 342. For the Weierstrass function with <i>a</i> = 0.7 the grid allows 130 columns at level 10, in columns from level 8 on, and a search on samples found 104. In Yu's example with <i>b</i> = 8 the rate is at least 2, by his lower bound 4/3 for the dimension. The bound of the grid falls from 2.79 to 2.50 as the grid grows, and it stays above 2. The program in C and the script of this page are two separate programs for the same step, and they give the same numbers. A third program, the one that makes the table for Lean, works with exact fractions and takes a whole rectangle of cells for each image. On cells of the same size it gives the rate 1.4852 where the program in C gives 1.4836.</p>
+        <h3>What Lean checked</h3>
+        <p><span class="status status-formal">Formal</span> Five files of proofs, 2,100 lines, and one file with the table, for Lean 4 with the library Mathlib. They define the Takagi function as the sum of the series, the columns, the count on a slice, the fattest slice, and what it means that a set has Assouad dimension at most <i>s</i>. They prove the rule for the two halves and the theorem on tables. They prove that <i>S</i><sub><i>n</i> + <i>k</i></sub> ≤ <i>S</i><sub><i>n</i></sub><i>S</i><sub><i>k</i></sub>, so that the rate of growth of chapter 2 exists. And they prove the step from the count to the dimension: if every slice of every column meets at most <i>C</i>ρ<sup><i>n</i></sup> columns that are <i>n</i> levels finer, the dimension is at most 1 + log<sub>2</sub> ρ. The last theorem reads:</p>
+        <pre class="formal" id="formal-takagi">theorem assouadDimLE_takagi_seven_tenths :
+    AssouadDimLE (graphOn (takagi (7 / 10))) (158 / 100)</pre>
+        <p>Lean lists what a proof rests on. Here it lists its three standard axioms and one more entry: the run of the checker on the table, done by compiled code and not by the kernel. The statement before it, that every table which passes the checker gives the bound, rests on the three standard axioms only. No person has refereed the files. A reader should check that the definitions say what they should; they are short.</p>
+        <p>What Lean did not check: the finer grids, which a program in C computes with rounded numbers; the cosine, which needs the formula of chapter 2 and its bound on the height of the columns; and any lower bound.</p>
+        <p><code>node compute/lean_cert.mjs 7 10 800 1600 0.002</code> makes the table. <code>lean/check.sh</code> compiles the files. <code>compute/slicecert.c</code> is the program for the fine grids, and <code>compute/sweep.sh</code> runs it over the intervals of <i>a</i>.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="gap" data-short="Where the two dimensions differ">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">6</span>Where the two dimensions differ</h2>
+        <p>Chapter 5 bounds the Assouad dimension from above. For large <i>a</i> the bound comes close to the box dimension. Are the two always equal? For <i>b</i> = 2 no paper names a ratio <i>a</i> for which they differ, as far as this book knows. The construction is Han Yu's. His theorem is stated for <i>b</i> &gt; 2, but his proof works for <i>b</i> = 2 too (his Lemma 6.5 says so). What this chapter adds is the condition under which the construction beats the box dimension for <i>b</i> = 2, the ratios that meet it, the largest of them, and a proof in Lean.</p>
+        <p>A column of the Takagi graph is the whole graph, scaled, plus a tilt (chapter 2). For a column of level <i>k</i> the tilt is a sum of the terms ±(2<i>a</i>)<sup><i>j</i></sup>, <i>j</i> = 0 … <i>k</i> − 1, divided by (2<i>a</i>)<sup><i>k</i></sup>. The sign is + where the digit of the column is 0 and − where it is 1. If the sum is zero, the column has no tilt. It is then an exact copy of the whole graph, scaled by <i>a</i><sup><i>k</i></sup> in height. Its mirror image, the column with every digit changed, has no tilt either. The graph is symmetric, so the two copies lie at the same height.</p>
+        <p>Each copy holds two copies again. So one height lies on 2 columns of level <i>k</i>, on 4 columns of level 2<i>k</i>, and on 2<sup><i>j</i></sup> columns of level <i>j</i><i>k</i>. The fattest slice grows at least like 2<sup><i>n</i>/<i>k</i></sup>. An average slice grows like (2<i>a</i>)<sup><i>n</i></sup>.</p>
+        <div class="theorem not-typeset"><b>Copies at one height.</b> Let 2<i>a</i>, between 1 and 2, be a root of a polynomial with <i>k</i> terms whose coefficients are +1 and −1. Then the graph of the Takagi function with <i>b</i> = 2 has
+          <span class="display-math">dim<sub>A</sub> ≥ 1 + 1/<i>k</i></span>
+          If (2<i>a</i>)<sup><i>k</i></sup> &lt; 2, this is larger than the box dimension 1 + log<sub>2</sub>(2<i>a</i>).
+          <span class="who"><span class="status status-formal">Formal</span> Lean accepted the proof for the smallest case, <i>k</i> = 7. <span class="status status-ours">Ours</span> The general case, by the same argument.</span></div>
+        <p>The smallest case has seven terms: <i>x</i><sup>6</sup> + <i>x</i><sup>5</sup> + <i>x</i><sup>4</sup> − <i>x</i><sup>3</sup> − <i>x</i><sup>2</sup> − <i>x</i> − 1 has the root 2<i>a</i> = 1.08629. For <i>a</i> = 0.54314 the box dimension is 1.1194, and the Assouad dimension is at least 8/7 = 1.1429.</p>
+        <ol class="frontier not-typeset">
+          <li><span class="status status-formal">Formal</span><div>There is a ratio <i>a</i> between 0.54 and 0.545 for which the Takagi graph has upper box dimension below 8/7, and no number below 8/7 bounds its Assouad dimension. Lean checked every step in its kernel; no compiled code is involved.<span class="who">Theorem <code>exists_takagi_assouad_gt_box</code> in <code>lean/Fractals/Gap.lean</code></span></div></li>
+          <li><span class="status status-proved">Proved</span><div>The two results that this chapter joins. For whole numbers <i>b</i> &gt; 2 the same copies give dim<sub>A</sub> ≥ 1 + 1/<i>k</i>, and for large <i>b</i> that beats the box dimension. The proof of this theorem builds a level set of dimension 1/<i>k</i>, and that part holds for <i>b</i> = 2 as well. For <i>b</i> = 2 the Assouad dimension is 1 plus the largest Hausdorff dimension of a slice of the graph by a line.<span class="who">Han Yu, Monatshefte für Mathematik 192 (2020). Anttila, Bárány and Käenmäki, Ergodic Theory and Dynamical Systems 44 (2024)</span></div></li>
+          <li><span class="status status-ours">Ours</span><div>For <i>b</i> = 2 the copies win only when 2<i>a</i> is below 2<sup>1/<i>k</i></sup>, which is close to 1. An exact search finds no such root for 2 to 6 terms and for 8 terms, one for 7 terms, 7 for 9 terms, 3 for 10, 35 for 11. So <i>a</i> = 0.54314 is the largest ratio of this kind. There are infinitely many, and they gather at ½.</div></li>
+          <li><span class="status status-ours">Ours</span><div>For <i>a</i> = 0.54314 the grid of chapter 5 gives an Assouad dimension of at most 1.340, on 25,600 by 51,200 cells. So the dimension lies between 1.143 and 1.340 there. Its value is not known.</div></li>
+          <li><span class="status status-formal">Formal</span><div>A fat level set. The copies of every level form a Cantor set on one horizontal line, so the level set at that height has Hausdorff dimension at least 1/<i>k</i>. That is more than the box dimension of the graph minus 1. Marstrand's bound for slices holds for almost every line, and this line is an exception to it. Lean accepted the proof for <i>k</i> = 7.<span class="who">Theorem exists_takagi_fat_levelSet in lean/Fractals/LevelDim.lean</span></div></li>
+          <li><span class="status status-open">Open</span><div>Whether the two dimensions differ for any <i>a</i> above 0.5432, and whether they are equal for every <i>a</i> from some value on. Chapter 5 shows that they differ by less than 0.005 for every <i>a</i> from 0.86 to 0.98. The preprint of August 2026 asks whether the Assouad dimension is larger for all <i>a</i> and <i>b</i>.</div></li>
+        </ol>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-copies">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Example"><button data-copy="1111000" aria-pressed="true">7 terms</button><button data-copy="111110000" aria-pressed="false">9 terms</button><button data-copy="11111100000" aria-pressed="false">11 terms</button></span><span class="tile-switch" role="group" aria-label="Jump to a column"><button id="copy-jump" class="preset-button">The copy</button><button id="copy-jump-mirror" class="preset-button">Its mirror image</button></span></div>
+        <div class="figure-label"><label for="copy-column">Column to stretch</label><output id="copy-column-value" for="copy-column"></output></div>
+        <input id="copy-column" type="range" data-play="14" min="0" max="127" step="1" value="120">
+        <div class="exhibit-body">
+          <canvas id="copy-canvas" width="640" height="520" role="img" aria-label="Above: the Takagi graph with two columns marked and a horizontal line through both. Below: the chosen column, stretched, drawn over the whole graph."></canvas>
+          <div class="exhibit-side">
+            <dl class="readings">
+              <div><dt>Ratio <i>a</i></dt><dd id="copy-ratio"></dd></div>
+              <div><dt>2<i>a</i>, a root of the signed sum</dt><dd id="copy-root"></dd></div>
+              <div><dt>Box dimension</dt><dd id="copy-box"></dd></div>
+              <div><dt>Assouad dimension at least</dt><dd id="copy-lower"></dd></div>
+              <div><dt>Tilt of the stretched column</dt><dd id="copy-tilt"></dd></div>
+              <div><dt>Largest distance to the whole graph</dt><dd id="copy-distance"></dd></div>
+              <div><dt>Columns of level <i>k</i> on the line</dt><dd id="copy-count"></dd></div>
+              <div><dt>Columns of level 2<i>k</i> on the line</dt><dd id="copy-count-two"></dd></div>
+              <div><dt>This column is</dt><dd id="copy-verdict"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>Above: the graph for the chosen ratio. The two ochre columns are the copy and its mirror image, and the line is the height that every copy of every level lies on. Below: the column that the slider chooses, stretched to full size (blue), over the whole graph (grey). For the two marked columns the blue curve covers the grey one exactly. Every other column of that level comes out tilted. The counts are found on a million sample points; the copies alone give 2 and 4.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Why the copies give the dimension</h3>
+        <p>Let the column with address <i>w</i> and its mirror image be exact copies. The copy maps the point <i>x</i>* = <i>w</i>/(2<sup><i>k</i></sup> − 1) to itself, so the height <i>y</i>* of the graph at <i>x</i>* is mapped to itself too. Then <i>y</i>* lies on both copies, on the two copies inside each, and so on: on 2<sup><i>j</i></sup> columns of level <i>j</i><i>k</i>. All of them are of the same height <i>a</i><sup><i>j</i><i>k</i></sup> times the height of the graph, and <i>y</i>* sits at the same place in each.</p>
+        <p>Now take a window: one of these columns, of level <i>m</i>, and the square of its width around the line. Take a mesh of level <i>n</i> = <i>m</i> + <i>j</i><i>k</i>. If <i>n</i> is not too large, each of the 2<sup><i>j</i></sup> copies of level <i>n</i> in the window is taller than the square, so its piece of graph crosses the whole square from the line upward or downward and needs one mesh square for each step of its height: 2<sup><i>j</i><i>k</i></sup> of them. Different copies are a full column apart, so they share no mesh square. That makes 2<sup><i>j</i>(<i>k</i> + 1)</sup> squares for a window that is 2<sup><i>j</i><i>k</i></sup> mesh widths wide: the power 1 + 1/<i>k</i>. The condition on <i>n</i> can be met for every <i>j</i> by taking <i>m</i> large, because 2<i>a</i> &gt; 1. This is the argument that Lean checked. It uses nothing from chapter 2.</p>
+        <h3>Which ratios</h3>
+        <p><span class="status status-ours">Ours</span> For the box dimension to lose, 2<i>a</i> must be a root between 1 and 2<sup>1/<i>k</i></sup>. A root that close to 1 needs many terms. For up to 12 terms the roots were counted with exact arithmetic: none for 2 to 6 terms and for 8 terms, one for 7, seven for 9, three for 10, 35 for 11, three for 12. For 9 terms and more, <i>a</i> is below 2<sup>1/9</sup>/2 = 0.5401. So the largest ratio is the one with 7 terms.</p>
+        <p>One family has a simple form. Take <i>m</i> + 1 digits 1 and then <i>m</i> digits 0. The signed sum vanishes when <i>x</i><sup>2<i>m</i> + 1</sup> − 2<i>x</i><sup><i>m</i> + 1</sup> + 1 = 0. For every <i>m</i> ≥ 3 this has a root with <i>x</i><sup>2<i>m</i> + 1</sup> &lt; 2: at the root, <i>v</i> = <i>x</i><sup><i>m</i> + 1</sup> solves <i>v</i><sup>1/(<i>m</i> + 1)</sup> = <i>v</i>²/(2<i>v</i> − 1), and the left side is below the right at <i>v</i> = 3/2 exactly when <i>m</i> ≥ 3. So there is one such ratio for every <i>m</i> ≥ 3, and they fall to ½. The case <i>m</i> = 3 is the one above.</p>
+        <table class="data-table not-typeset" id="gap-table">
+          <thead><tr><th scope="col">Terms <i>k</i></th><th scope="col">Digits of the column</th><th scope="col"><i>a</i></th><th scope="col">Box dimension</th><th scope="col">Assouad dimension at least</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">7</th><td>1111000</td><td>0.54314</td><td>1.1194</td><td>1.1429</td></tr>
+            <tr><th scope="row">9</th><td>111110000</td><td>0.52553</td><td>1.0718</td><td>1.1111</td></tr>
+            <tr><th scope="row">11</th><td>11111100000</td><td>0.51690</td><td>1.0480</td><td>1.0909</td></tr>
+            <tr><th scope="row">14</th><td>00011101111000</td><td>0.50699</td><td>1.0200</td><td>1.0714</td></tr>
+          </tbody>
+        </table>
+        <p>The last row has the largest distance between the two numbers that the search found, 0.051.</p>
+        <h3>Checks</h3>
+        <p><span class="status status-ours">Ours</span> In the number field of the root, every column of level up to 21 was listed with its tilt and its height, in exact arithmetic. For 7 terms the columns without tilt are exactly the 2, 4 and 8 copies of levels 7, 14 and 21, and no other group of identical columns shares a height. A second search looked for pairs of identical columns at one height that are not mirror images, in any zoomed column and up to level 12. It found none with (2<i>a</i>)<sup><i>k</i></sup> &lt; 2. Such pairs do exist for larger ratios, for example at the golden ratio 2<i>a</i> = 1.618, but there they double the count only every third level, far less than an average slice grows.</p>
+        <p><span class="status status-ours">Ours</span> <b>Yu's largest level set.</b> Yu asks for the Hausdorff dimension of the largest level set of his example, <i>a</i> = (√5 + 1)/16 and <i>b</i> = 8 (Question 2 of arXiv:1611.04172). His copies give at least 1/3. The grid of chapter 5 gives at most about 0.44 for every level set. In exact arithmetic with √5, every fixed height of a copy of level 3 carries exactly 8 copies. The line at one of these heights meets 139,028 columns of level 15. Over each three levels the count grows by 9.08, 8.57 and 8.27, and the factor falls towards 8, the rate of the copies alone. So the numbers suggest that this level set has box dimension exactly 1/3. That is not a proof: the number of distinct zoomed columns on the line keeps growing, so no finite system of equations closes.</p>
+        <h3>What Lean checked</h3>
+        <p><span class="status status-formal">Formal</span> Four more files. They prove the symmetry of the function, the exact copy in column 120 of 128 when 2<i>a</i> is a root of the polynomial above, the existence of that root between 1.08 and 1.09, the count 2<sup><i>j</i></sup> on the line, the lower bound for every window as described, and an upper bound for the box dimension. The last theorem reads:</p>
+        <pre class="formal" id="formal-gap">theorem exists_takagi_assouad_gt_box :
+    ∃ a : ℝ, 27 / 50 &lt; a ∧ a &lt; 109 / 200 ∧
+      (∃ d : ℝ, d &lt; 8 / 7 ∧ BoxDimLE (graphOn (takagi a)) d) ∧
+      ∀ s : ℝ, s &lt; 8 / 7 → ¬ AssouadDimLE (graphOn (takagi a)) s</pre>
+        <p>A fifth file, <code>LevelDim.lean</code>, proves the fat level set: for the same ratio, the box dimension of the graph minus 1 is less than the Hausdorff dimension of one level set. It reaches the Hausdorff dimension through Mathlib's theorem on Hölder maps: reading the address of a point of the Cantor set as a binary number is Hölder with exponent 1/7, and the readings fill the interval from 0 to 1. Both theorems rest on the three standard axioms of Lean only. <code>BoxDimLE E d</code> says that <i>E</i> is covered by at most <i>C</i> (1/<i>r</i>)<sup><i>d</i></sup> balls of radius <i>r</i>, for all <i>r</i> up to 1. No person has refereed the files.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="shadows" data-short="Shadows">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">7</span>Shadows</h2>
+        <p>Project a set <i>F</i> onto a line or a plane and ask for the Assouad dimension of the shadow. For the Hausdorff dimension, <a href="/projections/#marstrand">Marstrand's theorem</a> gives one value for almost every direction. For the Assouad dimension there is only a lower bound.</p>
+        <ol class="frontier not-typeset">
+          <li><span class="status status-proved">Proved</span><div>For almost every direction the shadow of a planar set has Assouad dimension at least min {1, dim<sub>A</sub> <i>F</i>}. The value is not the same for almost every direction, even for a self-similar set. Take three copies of a square, each shrunk by a factor <i>c</i> between 1/5 and 1/3, in three of its corners. The shadow of the attractor has Assouad dimension log 3 / log (1/<i>c</i>) for every direction in one interval, and 1 for almost every direction in another.<span class="who">Fraser and Orponen, Proceedings of the London Mathematical Society 114 (2017)</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>Every upper semicontinuous function from the directions to [0, 1] is the function “direction ↦ Assouad dimension of the shadow” of some compact set in the plane.<span class="who">Fraser and Käenmäki, Proceedings of the American Mathematical Society 148 (2020)</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>In the plane the directions in which the lower bound fails are at most countably many. Orponen had proved in 2021 that they form a set of Hausdorff dimension 0.<span class="who">Wu, arXiv:2503.21923 (2025)</span></div></li>
+        </ol>
+        <p>In space the question is open, and one guess has just failed. Fraser's book asked, as Question 17.8.1, whether the exceptional planes of dimension <i>k</i> in a space of dimension <i>d</i> always form a set of dimension at most <i>k</i>(<i>d</i> − 1 − <i>k</i>). The guess came from a set on a line: its shadow is a point only on the planes at a right angle to that line.</p>
+        <p><span class="status status-preprint">Preprint</span> A flat square in space refutes the guess for planes (Selmi, October 2026). The figure shows why. Tilt the plane until it stands at a right angle to the square.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-square">
+        <div class="exhibit-body">
+          <canvas id="square-canvas" width="560" height="440" tabindex="0" role="img" aria-label="A square in space and its shadow on a plane. Drag or use the arrow keys to turn the view."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><label for="square-tilt">Angle between plane and square</label><output id="square-tilt-value" for="square-tilt"></output></div>
+            <input id="square-tilt" type="range" data-play="6" min="0" max="90" step="1" value="55">
+            <div class="figure-label"><label for="square-turn">Turn of the plane</label><output id="square-turn-value" for="square-turn"></output></div>
+            <input id="square-turn" type="range" data-play="6" min="0" max="180" step="1" value="20">
+            <dl class="readings">
+              <div><dt>Area of the shadow</dt><dd id="square-area"></dd></div>
+              <div><dt>Assouad dimension of the shadow</dt><dd id="square-dim"></dd></div>
+              <div><dt>This plane is</dt><dd id="square-verdict"></dd></div>
+              <div><dt>Dimension of the set of all planes</dt><dd>2</dd></div>
+              <div><dt>Dimension of the exceptional planes</dt><dd>1</dd></div>
+              <div><dt>The bound that was asked for</dt><dd>0</dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>Blue: the square. Ochre: its shadow on the plane. The arrow stands at a right angle to the plane. At 90° the shadow is a segment, whatever the turn of the plane. Drag the picture to turn the view.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>One number too few</h3>
+        <p>A plane through the origin in space is fixed by the direction at a right angle to it. These directions form a surface, so the set of all planes has dimension 2. The shadow of the square is a segment exactly when that direction lies in the plane of the square. Those directions form a circle, of dimension 1. The guess allowed 2 · (3 − 1 − 2) = 0.</p>
+        <p>In general, for a cube of dimension <i>k</i> in a space of dimension <i>d</i> the exceptional <i>k</i>-planes form a set of dimension <i>k</i>(<i>d</i> − <i>k</i>) − 1. That is larger than the guess by <i>k</i> − 1. For <i>k</i> = 1 the two numbers agree, and the case of lines stays open.</p>
+        <h3>What is open</h3>
+        <ol class="frontier not-typeset">
+          <li><span class="status status-open">Open</span><div>Lines in space. Is the set of directions in which a line shadow has Assouad dimension below min {1, dim<sub>A</sub> <i>F</i>} always of Hausdorff dimension at most <i>d</i> − 2?<span class="who">Question 17.8.1 of Fraser's book for <i>k</i> = 1; Selmi's note leaves it open</span></div></li>
+          <li><span class="status status-open">Open</span><div>Planes. What is the sharp bound for the exceptional <i>k</i>-planes when <i>k</i> ≥ 2? The square shows that it is at least <i>k</i>(<i>d</i> − <i>k</i>) − 1.<span class="who">Selmi, arXiv:2610.23295</span></div></li>
+          <li><span class="status status-open">Open</span><div>Which functions occur as “direction ↦ Assouad dimension of the shadow” of a compact set in the plane? Every such function is of Baire class 2, and every upper semicontinuous function occurs.<span class="who">Bonus question 1 in Fraser's list of updates (2025)</span></div></li>
+          <li><span class="status status-open">Open</span><div>The <a href="/zoom/#spectrum">Assouad spectrum</a>. Does the spectrum of the shadow of a bounded planar set have one value for almost every direction? For unbounded sets it does not.<span class="who">Falconer, Fraser and Käenmäki, arXiv:2606.28830 (June 2026)</span></div></li>
+          <li><span class="status status-open">Open</span><div>Take a self-similar set in a space of dimension 3 or more whose maps turn it by rotations that come close to every rotation. Does every shadow on a <i>k</i>-plane have Assouad dimension <i>k</i>? In the plane the answer is yes. In higher dimensions the value is known to be the same for all <i>k</i>-planes.<span class="who">Fraser and Orponen (2017); a partial answer in García, Advances in Mathematics 370 (2020)</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="beyond" data-short="Overlaps beyond the line">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">8</span>Overlaps beyond the line</h2>
+        <p>On the line the main question about overlaps has an answer, if the proof of October 2026 stands. The dimension of a self-similar measure is the smaller of 1 and the entropy of its random walk divided by its average contraction; see <a href="/overlaps/#separation">Overlaps</a>. What remains lies in higher dimensions, in measures of other kinds, and in the finer dimensions of this book.</p>
+        <p>The table collects where the dimension formula stands. The first three rows concern maps that shrink by one factor in all directions. The next three concern affine maps, which shrink by different factors in different directions.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-status">
+        <table class="data-table status-table">
+          <thead><tr><th scope="col">Setting</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Self-similar measures on the line<small>Kittle and Kogler, arXiv:2610.10511; a second manuscript by an AI model</small></th><td><span class="status status-preprint">Preprint</span></td></tr>
+            <tr><th scope="row">The same in the plane, and in higher dimensions when the rotations of the maps generate a virtually solvable group<small>stated by Kittle and Kogler; the write-up was produced by an AI model from their draft</small></th><td><span class="status status-preprint">Preprint</span></td></tr>
+            <tr><th scope="row">The same in dimension 3 and higher, with general rotations<small>the authors: the proof relies on the fact that the order of an addition does not matter</small></th><td><span class="status status-open">Open</span></td></tr>
+            <tr><th scope="row">Self-affine sets in the plane, with conditions on the linear parts and exponential separation<small>Bárány, Hochman and Rapaport (2019); Hochman and Rapaport (2022)</small></th><td><span class="status status-proved">Proved</span></td></tr>
+            <tr><th scope="row">Self-affine sets in the plane with diagonal and anti-diagonal linear parts<small>Käenmäki, Prokaj, Simon and Troscheit, arXiv:2611.09066; one case stays open</small></th><td><span class="status status-preprint">Preprint</span></td></tr>
+            <tr><th scope="row">Self-affine measures in any dimension whose linear parts generate a Zariski dense group: a formula with no separation condition, in terms of an entropy of the system. With the strong open set condition, the set has its affinity dimension<small>Li, Pan and Zhang, arXiv:2610.15485</small></th><td><span class="status status-preprint">Preprint</span></td></tr>
+            <tr><th scope="row">Measures on the line whose choices of map depend on the previous choice<small>asked for in arXiv:2611.09066</small></th><td><span class="status status-open">Open</span></td></tr>
+          </tbody>
+        </table>
+        <figcaption>The formula in each row says that the dimension is as large as the entropy and the contraction of the maps allow. A group is virtually solvable when it is close to commutative in a precise sense; every group of rotations of the plane is.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>What is open</h3>
+        <ol class="frontier not-typeset">
+          <li><span class="status status-open">Open</span><div>The exact overlaps conjecture in dimension 3 and higher. Rotations in space do not commute, and the entropy inequality of the proof on the line adds numbers.<span class="who">Kittle and Kogler: “we do not regard this paper as having made significant progress on the general <i>d</i>-dimensional case”</span></div></li>
+          <li><span class="status status-open">Open</span><div>The same theorem for Markov measures, in which the choice of a map depends on the choice before it. It would remove a separation condition from the theorem on diagonal and anti-diagonal maps.<span class="who">Käenmäki, Prokaj, Simon and Troscheit (2026)</span></div></li>
+          <li><span class="status status-open">Open</span><div>Is the quasi-Assouad dimension of every self-similar set equal to its box dimension? The quasi-Assouad dimension is the limit of the <a href="/zoom/#spectrum">Assouad spectrum</a> as θ tends to 1. With overlaps the Assouad dimension itself can jump to 1; the question is whether the spectrum never follows. It is known for maps with algebraic parameters and no exact overlaps.<span class="who">Question 17.5.3 of Fraser's book; called open in arXiv:2606.28830</span></div></li>
+          <li><span class="status status-open">Open</span><div>In the plane and higher, a self-similar set with overlaps has Assouad dimension equal to the number of independent directions in which pieces come arbitrarily close, plus the Assouad dimension of its shadow at a right angle to them. Can the Assouad dimension of that shadow be replaced by its Hausdorff dimension?<span class="who">García, Advances in Mathematics 370 (2020), who proved the formula and asks the question</span></div></li>
+          <li><span class="status status-open">Open</span><div>Does every self-affine set have a box dimension: do the upper and the lower box dimension agree? A preprint of July 2026 proves it for one class, as a consequence of a theorem on shadows in every direction.<span class="who">Bárány, Käenmäki and Kolossváry, arXiv:2607.14740</span></div></li>
+          <li><span class="status status-open">Open</span><div>Gatzouras–Lalley carpets. The Assouad spectrum of such a carpet can have corners. Is the number of corners bounded in terms of the number of maps? A formula for the lower spectrum is also missing, and so are formulas for the carpets of Barański and for carpets in higher dimensions.<span class="who">Banaji, Fraser, Kolossváry and Rutar, Advances in Mathematics 484 (2026)</span></div></li>
+          <li><span class="status status-open">Open</span><div>Is there a λ between ½ and 1 for which the <a href="/overlaps/#bernoulli">Bernoulli convolution</a> has dimension below 1, and 1/λ is not a Pisot number?<span class="who">A question in Varjú's survey, arXiv:2509.22042</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="machines" data-short="Proofs written by machines">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">9</span>Proofs written by machines</h2>
+        <p>In the autumn of 2026 several questions of this book received proofs that were written by AI models. The company OpenAI released a collection of 721 manuscripts, which it calls raw research data. Two mathematicians published a proof of the exact overlaps conjecture on the line whose first version a model had found. None of these texts has been refereed, as far as this book knows.</p>
+        <p>Some of the manuscripts come with a proof in Lean. Lean is a language in which a computer checks every step of a proof. Such a check shows that the formal statement follows from the axioms. It does not show that the formal statement is the conjecture. That second question is short, and a person can answer it by reading.</p>
+        <p>The figure lists the claims that touch this book. Below it is the formal statement of the largest of them, complete.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-claims">
+        <table class="data-table status-table">
+          <thead><tr><th scope="col">Claim</th><th scope="col">Formal statement</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">The exact overlaps conjecture on the line<small>Kittle and Kogler, arXiv:2610.10511 (7 October); OpenAI manuscript 148 (dated 24 September)</small></th><td>published, both</td></tr>
+            <tr><th scope="row">A Kakeya set in dimension 4 has Hausdorff dimension 4<small>OpenAI manuscript 074 (dated 24 September)</small></th><td>none listed</td></tr>
+            <tr><th scope="row">The local smoothing conjecture, and with it the Kakeya conjecture in every dimension<small>OpenAI manuscript 079 (dated 25 October)</small></th><td>published</td></tr>
+            <tr><th scope="row">A doubling subset of Hilbert space with no bi-Lipschitz embedding into any ℝ<sup><i>N</i></sup><small>OpenAI manuscript 098 (dated 25 September); the question of Lang and Plaut</small></th><td>published</td></tr>
+            <tr><th scope="row">Falconer's distance conjecture in every dimension<small>OpenAI manuscript 073 (dated 23 September)</small></th><td>published</td></tr>
+            <tr><th scope="row">Bernoulli convolutions that are singular although 1/λ is not a Pisot number<small>OpenAI manuscript 153 (dated 3 October)</small></th><td>none listed</td></tr>
+          </tbody>
+        </table>
+        <pre class="formal" id="formal-kakeya">def unitSegment {n : ℕ} (ω x : Space n) : Set (Space n) :=
+  {y | ∃ t ∈ Set.Icc (- (1 / 2 : ℝ)) (1 / 2), y = x + t • ω}
+
+def IsKakeyaSet {n : ℕ} (F : Set (Space n)) : Prop :=
+  ∀ ω : Space n, ‖ω‖ = 1 → ∃ x, unitSegment ω x ⊆ F
+
+theorem kakeya :
+    ∀ n : ℕ, 2 ≤ n → ∀ F : Set (Space n),
+      IsKakeyaSet F → dimH F = n</pre>
+        <figcaption>Three declarations from the file <code>LocalSmoothing.lean</code> in the repository <code>openai/math</code>, as read on 12 November 2026. <code>Space n</code> is ℝ<sup><i>n</i></sup> with the usual distance. The file holds the statements. The proof is kept in other files, and a tool compares the two.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Reading a formal statement</h3>
+        <p>The three declarations say: a unit segment in the direction ω with centre <i>x</i> is the set of points <i>x</i> + <i>t</i>ω with <i>t</i> between −½ and ½. A set is a Kakeya set if it contains a unit segment in every direction of length 1. And every Kakeya set in ℝ<sup><i>n</i></sup>, for every <i>n</i> ≥ 2, has Hausdorff dimension <i>n</i>.</p>
+        <p>This is the <a href="/projections/#kakeya">Kakeya conjecture</a> as analysts state it. The statement makes no assumption that the set is closed or measurable. <code>dimH</code> is the Hausdorff dimension of Lean's mathematical library. So the reading finds no gap between the formal statement and the conjecture.</p>
+        <p>The statement on embeddings is as short. It says that there is a subset of the space of square-summable sequences, in which every ball is covered by at most 76,800 balls of half the radius, that has no bi-Lipschitz map into ℝ<sup><i>k</i></sup> for any <i>k</i>. That is a negative answer to the question of Lang and Plaut, which <a href="/zoom/#embedding">Zooming in</a> lists.</p>
+        <h3>What remains to be done</h3>
+        <ol class="frontier not-typeset">
+          <li><span class="status status-open">Open</span><div>Nobody outside the company is known to have rebuilt these formal proofs. The repository gives the configuration for a tool that compares a proof with its statement and admits only the three standard axioms of Lean. Running it is work for a computer and a patient person, not for a specialist.</div></li>
+          <li><span class="status status-open">Open</span><div>The manuscripts without a formal proof rest on reading alone. The repository says of them that some “could have issues”. On 7 October 2026 three manuscripts on another subject were withdrawn because of a sign error.</div></li>
+          <li><span class="status status-open">Open</span><div>No specialist is known to have published an assessment of the proofs for Kakeya sets, for local smoothing or for the embedding question. Until one does, this book marks them as preprints.</div></li>
+          <li><span class="status status-preprint">Preprint</span><div>A proof by people can carry a formal proof too. The paper on diagonal and anti-diagonal maps states that all its numbered results are formalised in Lean, and that the authors checked that the formal statements say what the paper says.<span class="who">Käenmäki, Prokaj, Simon and Troscheit, arXiv:2611.09066</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>With a loss that grows like a logarithm, every doubling space does embed. A space has an almost bi-Lipschitz embedding into some ℝ<sup><i>N</i></sup> exactly when it is almost homogeneous.<span class="who">Fukano, arXiv:2610.40601 (October 2026)</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="chapter coda coda-grid" id="frontier" data-short="Work to do">
+      <div class="coda-text typeset">
+        <h2>Work to do</h2>
+        <p>The work on these questions needs a computer and care, and no laboratory.</p>
+        <ol class="frontier not-typeset">
+          <li><span class="status status-ours">Ours</span><div><b>Check the theorems of chapters 2 to 4.</b> The proofs are six steps long. A specialist can read them in an hour. If they stand, they answer in part Question 6.3 of the October preprint on graphs, which asks for an upper bound and an exact value in terms of level sets. The formula gives the exact value, but in terms of a count of level sets inside small columns, not the dimension of one level set. Chapter 2 also answers its Question 6.1, for every real <i>b</i>, and the first part of its Question 6.2. They reduce Question 17.11.1 to one number. Lean has checked the formula for the Takagi function with <i>b</i> = 2, in both directions. Other bases, the cosine and the spectrum are not formal yet.</div></li>
+          <li><span class="status status-open">Open</span><div><b>One bound for all local times.</b> Prove that the densities of the heights of all zoomed columns of the Takagi function have integrable squares, with one bound. The preprint on local times proves it for one curve at a time and for special values of <i>a</i>. Chapter 5 now gives what this bound would give, an Assouad dimension below 2 − α/2, for the ratios it covers. It does not give the bound on the densities. A proof without a computer, for every <i>a</i>, is still missing, and so is a bound on the densities themselves, which would give the box dimension exactly.</div></li>
+          <li><span class="status status-ours">Ours</span><div><b>Make the bounds for the cosine formal.</b> Chapter 5 encloses the bent columns of the Weierstrass function and bounds its Assouad dimension. For the Takagi function Lean has checked a bound of this kind. For the cosine the missing parts are a proof in Lean of the rule for the halves, of the bound on the bend, and of the least height of a column.</div></li>
+          <li><span class="status status-open">Open</span><div><b>Decide whether the fattest slice wins.</b> The counts of chapter 1, the densities of chapter 4 and the bounds of chapter 5 suggest that for <i>b</i> = 2 and <i>a</i> from 0.7 on the fattest slice grows at the rate of an average slice. If that is true, the Assouad dimension equals the box dimension there. Chapter 5 shows that the two differ by less than 0.003 for <i>a</i> = 0.8, 0.85 and 0.9. For <i>a</i> near ½ the grid loses too much to say. The author of the August preprint asks the opposite for the Takagi function: whether the Assouad dimension is always larger. As far as this book knows, neither is proved for any pair <i>a</i>, <i>b</i> with <i>b</i> = 2.</div></li>
+          <li><span class="status status-open">Open</span><div><b>Rebuild a formal proof.</b> Take one manuscript of chapter 9, build its Lean proof on your own machine, and compare the statement with the conjecture as chapter 9 does for Kakeya sets. The files of chapters 5 and 6 are a smaller exercise of the same kind.</div></li>
+          <li><span class="status status-open">Open</span><div><b>Search for examples.</b> Two questions above ask for examples that a search could find: a Gatzouras–Lalley carpet with many corners in its spectrum, and a compact set whose shadows have an unusual function of dimensions.</div></li>
+        </ol>
+        <p>More questions stand in the list that Fraser keeps for his book. Among those still open in its version of January 2025: whether a compact set exists on which every doubling measure has a smaller lower dimension than the set; which combinations of lower, Hausdorff, box and Assouad dimension occur for self-affine sets; and several questions on the Assouad dimension of sets of distances.</p>
+        <p class="next-topic not-typeset"><a href="/zoom/">Back to the first research topic: zooming in →</a></p>
+      </div>
+      <div class="coda-side typeset">
+        <h3>Further reading</h3>
+        <ul class="sources">
+          <li>J. M. Fraser, <i>Assouad dimension and fractal geometry: updates on open problems</i>, a list kept on the author's home page (version of 8 January 2025).</li>
+          <li>R. Anttila, B. Bárány and A. Käenmäki, <i>Slices of the Takagi function</i>, Ergodic Theory and Dynamical Systems 44 (2024).</li>
+          <li>E. K. Chrontsios Garitsis, <i>On the Assouad dimension of Weierstrass function graphs</i>, arXiv:2608.11145 (2026).</li>
+          <li>B. Yu, B. Selmi, J. Liu and Y. Liang, <i>The Assouad dimension of graphs: an affirmative answer to Fraser's question</i>, arXiv:2610.37477 (2026).</li>
+          <li>H. Yu, <i>Weak tangents and level sets of Takagi functions</i>, Monatshefte für Mathematik 192 (2020).</li>
+          <li>J. M. Fraser and T. Orponen, <i>The Assouad dimensions of projections of planar sets</i>, Proceedings of the London Mathematical Society 114 (2017).</li>
+          <li>J. M. Fraser and A. Käenmäki, <i>Attainable values for the Assouad dimension of projections</i>, Proceedings of the American Mathematical Society 148 (2020).</li>
+          <li>I. García, <i>Assouad dimension and local structure of self-similar sets with overlaps in</i> ℝ<sup><i>d</i></sup>, Advances in Mathematics 370 (2020).</li>
+          <li>B. Selmi, <i>Orthogonal projections and Assouad dimension: resolving Fraser's questions</i>, arXiv:2610.23295 (2026).</li>
+          <li>S. Kittle and C. Kogler, <i>The exact overlaps conjecture for self-similar measures on the real line</i>, arXiv:2610.10511 (2026).</li>
+          <li>J. Li, W. Pan and Z. Zhang, <i>Dimension of affine iterated function systems on</i> ℝ<sup><i>d</i></sup>, arXiv:2610.15485 (2026).</li>
+          <li>P. P. Varjú, <i>Entropy rates in the dimension theory of self-similar measures</i>, arXiv:2509.22042 (2025).</li>
+          <li>OpenAI, the repository <code>openai/math</code>: manuscripts, a list of contents and a history of changes (read on 12 November 2026).</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer"><a href="/">Self-similarity · overview of the book</a><a href="#top">Back to top ↑</a></footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="noscript">Enable JavaScript to run the exhibits. The explanations remain readable without it.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+[project]
+name = "fractals"
+version = "0.1.0"
+description = "A local observatory and Manim film for iterated function systems with memory"
+readme = "README.md"
+authors = [
+    { name = "minihellboy", email = "minihellboy@proton.me" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "manim>=0.22.1",
+]
+
+[project.scripts]
+fractals = "fractals:main"
+
+[build-system]
+requires = ["uv_build>=0.12.7,<0.13.0"]
+build-backend = "uv_build"

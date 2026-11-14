@@ -1,0 +1,29 @@
+/* When the pieces overlap: what this topic adds to the shared stylesheet. */
+@layer layout {
+  /* Lists inside the running text of an exhibit. */
+  .topic-overlaps .exhibit-more ul:not(.sources) { margin-top: var(--typeset-flow); padding-left: 1.15em; }
+  .topic-overlaps .exhibit-more ul:not(.sources) li + li { margin-top: .45em; }
+  .topic-overlaps .typeset sub, .topic-overlaps .typeset sup { font-size: .72em; line-height: 0; }
+  /* The separation plot is the figure itself, not a side panel. */
+  .topic-overlaps .exhibit-body > svg { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); background: var(--paper); }
+  #bern-canvas, #gasket-canvas, #fat-canvas, #golden-canvas { touch-action: pan-y; }
+  #golden-canvas { cursor: crosshair; }
+  /* While an irrational direction is shown, the slider of fractions is not the current value. */
+  #gasket-slider.is-idle { opacity: .45; }
+  .topic-overlaps .exhibit-figure .tile-switch button sup { font-size: .7em; line-height: 0; }
+  .topic-overlaps .exhibit-figure > .figure-label + input[type=range] { margin: 9px 0 10px; }
+  .topic-overlaps .figure-label > span:last-child:not(.tile-switch):not(.chart-key) { font-weight: 400; text-align: right; }
+  .topic-overlaps .chart-key .entropy-key { background: var(--ochre); margin-left: 8px; }
+  /* When the side panel drops below the figure it becomes wide: the small plot keeps its size. */
+  #golden-plot { max-width: 360px; }
+  .topic-overlaps .exhibit-side .readings dt { max-width: 60%; }
+  .topic-overlaps .exhibit-side .readings dd { font-size: 12.5px; }
+  .topic-overlaps .exhibit-side .readings dd sup { font-size: .75em; line-height: 0; }
+  .topic-overlaps .exhibit-side > .micro { min-height: 3.2em; }
+  .topic-overlaps .coda-text { max-width: 44rem; }
+  .topic-overlaps .frontier li > div { min-width: 0; }
+  @media (max-width: 900px) {
+    .topic-overlaps .frontier li { grid-template-columns: minmax(0, 1fr); row-gap: 5px; }
+    .topic-overlaps .exhibit-side .readings dt { max-width: 56%; }
+  }
+}

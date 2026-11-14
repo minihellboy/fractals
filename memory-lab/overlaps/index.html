@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="An interactive book on self-similarity. When the pieces overlap: Bernoulli convolutions, exact overlaps, projections of a gasket, Hochman's theorem, fat gaskets, and the exact overlaps conjecture.">
+  <title>Self-similarity — When the pieces overlap</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/typeset.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body class="topic-overlaps">
+  <a class="skip-link" href="#bernoulli">Skip to the first exhibit</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity: overview of the book" title="Overview of the book"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <nav class="topics" aria-label="Book topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><span class="topics-part">Research</span><a href="/zoom/">Zooming in</a><a href="/overlaps/" aria-current="page">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></nav>
+    <nav class="progress" aria-label="Exhibits of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+  </header>
+
+  <main class="atlas" id="top">
+    <header class="opening typeset">
+      <h1>When the pieces overlap</h1>
+      <p class="lede">An iterated function system builds a set from shrunken copies of itself. When the copies are separated, <a href="/ifs/#moran">Moran's equation</a> gives the dimension. This topic is about the other case: the copies overlap. The first theorems are from the 1930s. In October 2026 a preprint announced the answer for every system on the line.</p>
+      <p class="status-key not-typeset"><span><span class="status status-proved">Proved</span>published in a refereed journal or book, or accepted by one</span><span><span class="status status-preprint">Preprint</span>a public manuscript, usually on arXiv, not yet refereed as far as this book knows in November 2026</span><span><span class="status status-open">Open</span>no proof is known</span></p>
+      <nav class="contents not-typeset" aria-label="Contents"><ol>
+        <li><a href="#bernoulli"><span class="cell-no">1</span>Two maps, one parameter</a></li>
+        <li><a href="#golden"><span class="cell-no">2</span>Two words, one point</a></li>
+        <li><a href="#gasket"><span class="cell-no">3</span>Shadows of a gasket</a></li>
+        <li><a href="#separation"><span class="cell-no">4</span>How close can two pieces come?</a></li>
+        <li><a href="#plane"><span class="cell-no">5</span>A fat gasket</a></li>
+        <li><a href="#frontier"><span class="cell-no">∞</span>What is proved, what is open</a></li>
+      </ol></nav>
+    </header>
+
+    <section class="chapter exhibit" id="bernoulli" data-short="Two maps, one parameter">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">1</span>Two maps, one parameter</h2>
+        <p>Take two maps of the line, <span class="nowrap"><i>x</i> ↦ λ<i>x</i> − 1</span> and <span class="nowrap"><i>x</i> ↦ λ<i>x</i> + 1</span>, and play the <a href="/ifs/#chaos">chaos game</a> with a fair coin. The points settle into a distribution ν<sub>λ</sub>. It is the distribution of the random sum <span class="nowrap">±1 ± λ ± λ<sup>2</sup> ± …,</span> in which a separate coin toss chooses each sign. It is called a <em>Bernoulli convolution</em>.</p>
+        <p>Each map shrinks the whole picture by the factor λ. For λ &lt; ½ the two copies are disjoint, and the points fill a Cantor set of dimension log 2 / log(1/λ), as Moran's equation says. For λ = ½ the copies meet end to end and the distribution is uniform. For λ &gt; ½ the copies overlap, and Moran's equation gives a number greater than 1. No subset of the line has a dimension greater than 1, so the equation no longer tells the truth. Move λ and watch what the overlap does.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-bernoulli">
+        <div class="figure-label"><label for="bern-lambda">Ratio λ</label><output id="bern-value" for="bern-lambda"></output></div>
+        <input id="bern-lambda" type="range" data-play="14" min="0.5" max="0.95" step="0.001" value="0.618">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Special values of λ"><button data-lambda="half" aria-pressed="false">½</button><button data-lambda="golden" aria-pressed="true">0.618…</button><button data-lambda="root2" aria-pressed="false">2<sup>−1/2</sup></button><button data-lambda="plastic" aria-pressed="false">0.7549…</button><button data-lambda="root3" aria-pressed="false">2<sup>−1/3</sup></button></span><span id="bern-name"></span></div>
+        <div class="exhibit-body">
+          <canvas id="bern-canvas" width="720" height="460" role="img" aria-label="Histogram of the Bernoulli convolution. The part that comes from the first map is blue, the part from the second map is ochre."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><label for="bern-terms">Terms of the sum</label><output id="bern-terms-value" for="bern-terms"></output></div>
+            <input id="bern-terms" type="range" min="1" max="25" value="25">
+            <dl class="readings">
+              <div><dt>Moran's equation would give</dt><dd id="bern-sim"></dd></div>
+              <div><dt>Share of the range covered by both copies</dt><dd id="bern-overlap"></dd></div>
+              <div><dt>Variance, measured and exact</dt><dd id="bern-variance"></dd></div>
+            </dl>
+            <p class="micro" id="bern-known"></p>
+          </div>
+        </div>
+        <figcaption>The horizontal axis is the whole range of the sum, drawn at a fixed width. Blue is the copy made by the first map and ochre the copy made by the second. Where they overlap, their weights add. 512 bars.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>A density, or none</h3>
+        <p>Jessen and Wintner (1935) proved that ν<sub>λ</sub> is of one pure kind. Either it has a density, like the trapezoid at λ = 2<sup>−1/2</sup>. Or it is <em>singular</em>: all of its weight lies on a set of length zero. Which of the two occurs depends on the arithmetic of λ.</p>
+        <ul>
+          <li>For λ = 2<sup>−1/<i>k</i></sup> there is a density (Wintner, 1935). The sum splits into <i>k</i> independent sums of ratio ½, and each of those is uniform.</li>
+          <li>If 1/λ is a <em>Pisot number</em>, the measure is singular (Erdős, 1939). A Pisot number is an algebraic integer greater than 1 whose other conjugates all lie inside the unit circle. The golden ratio 1.618… is one. The smallest is 1.3247…, the real root of <span class="nowrap"><i>x</i><sup>3</sup> = <i>x</i> + 1.</span></li>
+          <li>For almost every λ between ½ and 1 there is a density (Solomyak, 1995). The values of λ without one form a set of Hausdorff dimension zero (Shmerkin, 2014).</li>
+        </ul>
+        <p class="aside not-typeset"><b>What a picture cannot show.</b> At λ = 0.618… the measure is singular, yet its dimension is 0.9957. No histogram can tell that number from 1. In fact the dimension is at least 0.96399 for every λ above ½ (Kleptsyn, Pollicott and Vytnova, 2022, with the help of a computer). The inverses of Pisot numbers are also the only values of λ above ½ for which the measure is known to be singular. The questions of this topic are decided by arithmetic, not by looking.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="golden" data-short="Two words, one point">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">2</span>Two words, one point</h2>
+        <p>Shift and rescale the line, and the two maps of the first exhibit become <span class="nowrap"><i>S</i><sub>0</sub>(<i>x</i>) = λ<i>x</i></span> and <span class="nowrap"><i>S</i><sub>1</sub>(<i>x</i>) = λ<i>x</i> + 1.</span> A word of <i>n</i> zeros and ones names a piece of the attractor, as an <a href="/ifs/#addresses">address</a> does. The piece named <span class="nowrap"><i>b</i><sub>0</sub><i>b</i><sub>1</sub>…<i>b</i><sub><i>n</i>−1</sub></span> starts at the point <span class="nowrap"><i>b</i><sub>0</sub> + <i>b</i><sub>1</sub>λ + … + <i>b</i><sub><i>n</i>−1</sub>λ<sup><i>n</i>−1</sup>.</span> There are 2<sup><i>n</i></sup> words. If two different words give the same point, they give the same map, and the system has an <em>exact overlap</em>. Then 2<sup><i>n</i></sup> words name fewer than 2<sup><i>n</i></sup> pieces, and Moran's equation counts too many.</p>
+        <p>The number λ = 0.618… is the inverse of the golden ratio. It satisfies <span class="nowrap">λ + λ<sup>2</sup> = 1.</span> So the words 100 and 011 give the same point. The figure draws the points level by level. From each point one branch goes straight down and one goes right by λ<sup><i>n</i></sup>. A red dot is a point that more than one word reaches.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-golden">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Ratio λ"><button data-unit="golden" aria-pressed="true">0.618… golden</button><button data-unit="tribonacci" aria-pressed="false">0.5437…</button><button data-unit="free" aria-pressed="false">⅔</button></span><span id="golden-relation"></span></div>
+        <div class="exhibit-body">
+          <canvas id="golden-canvas" width="640" height="540" tabindex="0" role="img" aria-label="The points reached by words of each length, drawn row by row. Red dots are reached by more than one word. Move the pointer over a dot, or use the arrow keys, to read its words."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><label for="golden-level">Levels drawn</label><output id="golden-level-value" for="golden-level"></output></div>
+            <input id="golden-level" type="range" data-play="6" min="3" max="10" value="7">
+            <div class="figure-label"><span>Bits against level</span><span class="chart-key"><i></i>points<i class="entropy-key"></i>entropy</span></div>
+            <svg id="golden-plot" viewBox="0 0 300 190" role="img" aria-label="Logarithm of the number of different points, and the entropy, against the level. The dashed line is the number of words."></svg>
+            <dl class="readings">
+              <div><dt>Words at the last level drawn</dt><dd id="golden-words"></dd></div>
+              <div><dt>Different points</dt><dd id="golden-points"></dd></div>
+              <div><dt>Entropy <i>H</i><sub><i>n</i></sub></dt><dd id="golden-entropy"></dd></div>
+              <div><dt>Dimension, min{1, <i>h</i> / log<sub>2</sub>(1/λ)}</dt><dd id="golden-dim"></dd></div>
+              <div><dt>with <i>h</i> taken from the entropy gained at</dt><dd id="golden-deep"></dd></div>
+            </dl>
+            <p class="micro" id="golden-hit"></p>
+          </div>
+        </div>
+        <figcaption>Points are compared in exact arithmetic. Each one is stored as two or three whole numbers, so two points count as equal only when they are the same number. The dashed line on the plot is the number of words, one bit per level.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Entropy counts what the overlaps leave</h3>
+        <p>Give each of the 2<sup><i>n</i></sup> words the same weight. A point that several words reach collects their weights. Let <i>H</i><sub><i>n</i></sub> be the entropy of this distribution in bits: the sum of −<i>p</i> log<sub>2</sub> <i>p</i> over the points. Without exact overlaps every point has weight 2<sup>−<i>n</i></sup>, and <i>H</i><sub><i>n</i></sub> = <i>n</i>. With exact overlaps <i>H</i><sub><i>n</i></sub> grows more slowly. Its growth per level, <span class="nowrap"><i>h</i> = lim <i>H</i><sub><i>n</i></sub>/<i>n</i>,</span> is the <em>entropy rate</em> of the system. Garsia introduced it in 1963.</p>
+        <div class="theorem not-typeset"><b>Dimension of a Bernoulli convolution.</b> If λ is algebraic, then <span class="nowrap">dim ν<sub>λ</sub> = min{1, <i>h</i> / log<sub>2</sub>(1/λ)}</span> (Hochman, 2014). If λ is transcendental and lies between ½ and 1, then <span class="nowrap">dim ν<sub>λ</sub> = 1</span> (Varjú, 2019).</div>
+        <p>At λ = 0.618… the points at level <i>n</i> number about 1.618<sup><i>n</i></sup>. The weight is spread over them almost evenly, but not quite. Alexander and Zagier (1991) computed the dimension that results: 0.9957. The figure finds the same number from the entropy gained at its deepest level.</p>
+        <p>Exact overlaps are rare. If two words give the same point, λ is a root of a polynomial whose coefficients are all −1, 0 or 1. Then λ and 1/λ are both algebraic integers. No fraction between ½ and 1 is one. So for λ = ⅔ all 2<sup><i>n</i></sup> points are different, <i>h</i> is 1 bit, and the dimension is 1.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="gasket" data-short="Shadows of a gasket">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">3</span>Shadows of a gasket</h2>
+        <p>The same question appears when a fractal in the plane casts a shadow. Take the three maps that send (<i>x</i>, <i>y</i>) to <span class="nowrap">(<i>x</i>, <i>y</i>)/3,</span> <span class="nowrap">(<i>x</i> + 1, <i>y</i>)/3</span> and <span class="nowrap">(<i>x</i>, <i>y</i> + 1)/3.</span> Their attractor is a gasket made of three separated copies of itself, each a third of its size. Moran's equation gives the dimension <span class="nowrap">log 3 / log 3 = 1.</span></p>
+        <p>Project the gasket onto a line: send (<i>x</i>, <i>y</i>) to <span class="nowrap"><i>x</i> + <i>uy</i>.</span> The shadow is the attractor of three maps of the line, <span class="nowrap"><i>x</i>/3,</span> <span class="nowrap">(<i>x</i> + 1)/3</span> and <span class="nowrap">(<i>x</i> + <i>u</i>)/3.</span> Moran's equation still says 1. But the three pieces of the shadow can now overlap. Turn the direction <i>u</i> and count the pieces.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-gasket">
+        <div class="figure-label"><label for="gasket-slider">Direction <i>u</i>, through the fractions with denominator up to 6</label><output id="gasket-u" for="gasket-slider"></output></div>
+        <input id="gasket-slider" type="range" min="0" max="1" value="0">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Irrational directions"><span>Irrational</span><button data-irrational="sqrt2" aria-pressed="false">√2</button><button data-irrational="phi" aria-pressed="false">1.618…</button><button data-irrational="pi" aria-pressed="false">π/2</button></span><span id="gasket-kind"></span></div>
+        <div class="exhibit-body">
+          <canvas id="gasket-canvas" width="640" height="640" role="img" aria-label="The gasket, turned so that the projection falls straight down, and below it the pieces of its shadow at seven levels."></canvas>
+          <div class="exhibit-side">
+            <dl class="readings">
+              <div><dt>Does 3 divide <i>p</i> + <i>q</i>?</dt><dd id="gasket-rule"></dd></div>
+              <div><dt>Different pieces at level 12</dt><dd id="gasket-pieces"></dd></div>
+              <div><dt>Dimension of the shadow</dt><dd id="gasket-dim"></dd></div>
+              <div><dt>Length of the shadow</dt><dd id="gasket-length"></dd></div>
+            </dl>
+            <p class="micro" id="gasket-note"></p>
+          </div>
+        </div>
+        <figcaption>The gasket is turned so that the projection falls straight down. Each row below the line shows the pieces of the shadow one level deeper. Ochre marks a piece that two or more words share.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Fractions and the number 3</h3>
+        <div class="theorem not-typeset"><b>Rational directions</b> (Kenyon, 1997). Write <i>u</i> = <i>p</i>/<i>q</i> in lowest terms. If 3 divides <i>p</i> + <i>q</i>, no two words give the same piece, and the shadow has positive length. If 3 does not divide <i>p</i> + <i>q</i>, there is an exact overlap, and the dimension of the shadow is less than 1.</div>
+        <p>For an irrational <i>u</i> no two words can give the same piece: that would make <i>u</i> a fraction. Furstenberg conjectured that every such shadow has dimension 1. Kenyon proved that it has length zero. In 2014 Hochman proved the conjecture, with the theorem of <a href="#separation">the next exhibit</a>.</p>
+        <p>So the gasket has exceptional directions, and they are exactly the fractions that fail Kenyon's test. For each fraction you select, the figure counts the pieces at level 12 directly. The count is 3<sup>12</sup> = 531,441 when the test passes, and smaller when it fails.</p>
+        <p>When the test passes, how long is the shadow? The pieces of each level cover it, so their total length is an upper bound, and the figure shows that bound at level 12. A preprint of 2025 by Głąb and Kula gives the exact value: the shadow contains an interval and its length is 1/<i>q</i>. <span class="status status-preprint">Preprint</span></p>
+        <p class="aside not-typeset"><b>Shadows in general.</b> A theorem of Marstrand says that a set of dimension 1 in the plane has a shadow of dimension 1 in almost every direction. It does not say which directions are exceptional. The <a href="/projections/">Projections</a> topic starts there.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="separation" data-short="How close can two pieces come?">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">4</span>How close can two pieces come?</h2>
+        <p>Go back to the line, and to maps that all shrink by the same ratio. At level <i>n</i>, let Δ<sub><i>n</i></sub> be the smallest distance between the pieces of two different words. An exact overlap means that Δ<sub><i>n</i></sub> = 0 from some level on. Without one, Δ<sub><i>n</i></sub> is positive. It must still shrink. Two maps have 2<sup><i>n</i></sup> pieces at level <i>n</i>, and they all start in one bounded interval. So two of them start within about 2<sup>−<i>n</i></sup> of each other.</p>
+        <div class="theorem not-typeset"><b>Hochman's theorem</b> (2014). Let <i>X</i> be the attractor of finitely many contracting similarities of the line, and let <i>s</i> solve Moran's equation. If <span class="nowrap">dim <i>X</i> &lt; min{1, <i>s</i>},</span> then Δ<sub><i>n</i></sub> tends to zero faster than every exponential: <span class="nowrap">(log Δ<sub><i>n</i></sub>)/<i>n</i> → −∞.</span> When the ratios of the maps differ, Δ<sub><i>n</i></sub> compares only words whose maps shrink by the same amount.</div>
+        <p>The figure plots −log<sub>2</sub> Δ<sub><i>n</i></sub> for the two maps λ<i>x</i> and <span class="nowrap">λ<i>x</i> + (1 − λ).</span> This is the system of the first two exhibits, scaled so that its attractor is the interval from 0 to 1. A straight line means that Δ<sub><i>n</i></sub> shrinks exponentially, and then the theorem rules out a drop in dimension. Only a curve that climbs faster than every straight line would leave room for one.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-separation">
+        <div class="figure-label"><label for="gap-lambda">Ratio λ, in double precision</label><output id="gap-value" for="gap-lambda"></output></div>
+        <input id="gap-lambda" type="range" data-play="12" min="0.5" max="0.95" step="0.001" value="0.667">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Values of λ computed exactly"><span>Exact</span><button data-gap="twothirds" aria-pressed="true">⅔</button><button data-gap="seventenths" aria-pressed="false">7/10</button><button data-gap="golden" aria-pressed="false">0.618…</button><button data-gap="plastic" aria-pressed="false">0.7549…</button></span><span id="gap-name"></span></div>
+        <div class="exhibit-body">
+          <svg id="gap-plot" viewBox="0 0 420 300" role="img" aria-label="Minus the base-2 logarithm of the smallest distance between two pieces, against the level."></svg>
+          <div class="exhibit-side">
+            <dl class="readings">
+              <div><dt>Deepest level computed</dt><dd id="gap-level"></dd></div>
+              <div><dt>Smallest distance there, Δ<sub><i>n</i></sub></dt><dd id="gap-delta"></dd></div>
+              <div><dt>Bits lost per level, −log<sub>2</sub> Δ<sub><i>n</i></sub> / <i>n</i></dt><dd id="gap-rate"></dd></div>
+              <div><dt>Smallest distance between two different points</dt><dd id="gap-distinct"></dd></div>
+              <div><dt>and its bits per level</dt><dd id="gap-distinct-rate"></dd></div>
+            </dl>
+            <p class="micro" id="gap-note"></p>
+          </div>
+        </div>
+        <figcaption>Blue: Δ<sub><i>n</i></sub>, with the straight line fitted to it. Ochre: the smallest distance between two points that differ, shown when some words meet. Dashed: the blue dots cannot lie below this line, because 2<sup><i>n</i></sup> points in an interval of length 1 cannot all be more than 1/(2<sup><i>n</i></sup> − 1) apart. The ochre dots can, because they leave out the words that meet. Twenty levels show a trend. They cannot show a limit.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>What the theorem settles</h3>
+        <p>For λ = ⅔ the figure shows a straight line, and the reason is simple. Δ<sub><i>n</i></sub> is a whole number divided by 3<sup><i>n</i></sup>, and a whole number that is not zero is at least 1. The same holds, with more work, whenever all the parameters of a system are algebraic: a positive Δ<sub><i>n</i></sub> is at least <i>c</i><sup><i>n</i></sup> for some fixed <i>c</i> &gt; 0. So for algebraic parameters the dimension drops only when there is an exact overlap.</p>
+        <p>The shadows of the gasket follow too. There Δ<sub><i>n</i></sub> has the form <span class="nowrap">|<i>a</i> + <i>ub</i>| / 3<sup><i>n</i></sup></span> with whole numbers <i>a</i> and <i>b</i> smaller than 3<sup><i>n</i></sup>. If Δ<sub><i>n</i></sub> were super-exponentially small, <i>u</i> would lie closer to the fraction −<i>a</i>/<i>b</i> than two different fractions of that size can lie to each other. The fractions of successive levels would have to be equal, and <i>u</i> would be that fraction.</p>
+        <p>At λ = 0.618… the words 100 and 011 meet, so Δ<sub><i>n</i></sub> = 0 from level 3 on. The ochre dots show the points that do differ. They stay at least a fixed multiple of λ<sup><i>n</i></sup> apart, which Garsia proved in 1962 for the inverse of every Pisot number. So the 2<sup><i>n</i></sup> words crowd onto at most a fixed multiple of λ<sup>−<i>n</i></sup> points.</p>
+        <h3>What it leaves</h3>
+        <p>Can pieces come super-exponentially close and never meet? They can. Baker, and independently Bárány and Käenmäki, built such systems; both papers appeared in 2021. A second paper of Baker (2022) shows that such systems exist in many families that depend on parameters. For those systems Hochman's theorem is silent. Varjú (2019) settled every Bernoulli convolution. Rapaport (2022) settled every system without exact overlaps whose ratios are algebraic. The general case on the line stayed open until the preprint in <a href="#frontier">the last chapter</a>.</p>
+        <p class="aside not-typeset"><b>A second view.</b> The topic <a href="/zoom/#overlaps">Zooming in</a> measures the same systems with the Assouad dimension, which looks at the most crowded place of a set at every scale. It reacts to overlaps in its own way.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="plane" data-short="A fat gasket">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">5</span>A fat gasket</h2>
+        <p>In the plane, take three maps of ratio λ that fix the corners of an equilateral triangle. For λ = ½ the attractor is the Sierpiński gasket of <a href="/ifs/">the first topic</a>. For λ ≥ ⅔ the three copies cover the triangle, and the attractor is the whole triangle. Between ½ and ⅔ the copies overlap in pairs, yet holes can survive. Simon and Solomyak introduced this set as the <em>fat Sierpiński gasket</em>.</p>
+        <p>The figure plays the chaos game and counts the visits to each cell of a grid. Darker cells are visited more often. Move λ from ½ to ⅔ and watch the holes close.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-plane">
+        <div class="figure-label"><label for="fat-lambda">Ratio λ</label><output id="fat-value" for="fat-lambda"></output></div>
+        <input id="fat-lambda" type="range" data-play="14" min="0.5" max="0.67" step="0.0005" value="0.618">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Special values of λ"><button data-fat="half" aria-pressed="false">½</button><button data-fat="omega3" aria-pressed="false">0.5437…</button><button data-fat="root3" aria-pressed="false">1/√3</button><button data-fat="golden" aria-pressed="true">0.618…</button><button data-fat="interior" aria-pressed="false">0.6478…</button><button data-fat="twothirds" aria-pressed="false">⅔</button></span><span id="fat-name"></span></div>
+        <div class="exhibit-body">
+          <canvas id="fat-canvas" width="640" height="554" role="img" aria-label="Density of the chaos game on the fat gasket. Darker cells are visited more often."></canvas>
+          <div class="exhibit-side">
+            <dl class="readings">
+              <div><dt>Moran's equation would give</dt><dd id="fat-sim"></dd></div>
+              <div><dt>Area</dt><dd id="fat-area"></dd></div>
+              <div><dt>Dimension</dt><dd id="fat-dim"></dd></div>
+              <div><dt>Different pieces at level 9, of 19,683 words</dt><dd id="fat-pieces"></dd></div>
+              <div><dt>Grid cells reached</dt><dd id="fat-reached"></dd></div>
+            </dl>
+            <p class="micro">“Area” and “Dimension” state only what is proved for the value of λ shown. Pieces are counted in exact arithmetic, and only at the values where that is possible. The last row depends on the grid and on the number of points, two million here.</p>
+          </div>
+        </div>
+        <figcaption>A grid 512 cells wide. A picture has a smallest cell, so it cannot show that a set has area zero: a set of dimension 1.9 reaches most cells of any grid.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>What is proved about its size</h3>
+        <ul>
+          <li>For every λ below 1/√3 = 0.577… the area is zero. Three copies, each with λ<sup>2</sup> times the area of the whole, cannot cover the whole when 3λ<sup>2</sup> &lt; 1.</li>
+          <li>From λ = 0.6478… on, the set contains a disc. The threshold is the root of <span class="nowrap"><i>x</i><sup>3</sup> − <i>x</i><sup>2</sup> + <i>x</i> = ½.</span> Both facts are due to Broomhead, Montaldi and Sidorov (2004).</li>
+          <li>For almost every λ between ½ and 0.529 the dimension is the value from Moran's equation (Jordan, 2005). For almost every λ between 0.585 and 0.649 the area is positive (Jordan and Pollicott, 2006).</li>
+          <li>The dimension is min{2, log 3 / log(1/λ)} for every λ outside a set of Hausdorff dimension zero (Hochman, arXiv:1503.09043, 2015). That is the value from Moran's equation up to 1/√3, and 2 from there on.</li>
+        </ul>
+        <p>The exceptions cannot be removed. Simon and Solomyak found a dense set of λ between ½ and 1/√3 at which the dimension is below the value from Moran's equation. The golden gaskets are examples, and their reason is again exact overlaps.</p>
+        <h3>Golden gaskets</h3>
+        <p>At λ = 0.618… the three maps satisfy <span class="nowrap"><i>f</i><sub>0</sub><i>f</i><sub>1</sub><i>f</i><sub>1</sub> = <i>f</i><sub>1</sub><i>f</i><sub>0</sub><i>f</i><sub>0</sub>,</span> and the same for the other two pairs. These are exact overlaps: the region where two copies overlap is itself a copy of the whole. Broomhead, Montaldi and Sidorov showed that the pattern of holes then repeats exactly at every scale, that the area is zero, and that the dimension is <span class="nowrap">log τ / log λ = 1.9306,</span> where τ = 0.3949… is the smallest positive root of <span class="nowrap">3<i>z</i><sup>3</sup> − 3<i>z</i> + 1.</span></p>
+        <p>The same happens at each <em>multinacci number</em>, the positive root of <span class="nowrap"><i>x</i> + <i>x</i><sup>2</sup> + … + <i>x</i><sup><i>m</i></sup> = 1.</span> The figure counts the pieces at the first two of these values in exact arithmetic. At 0.618… the counts obey <span class="nowrap"><i>N</i><sub><i>n</i>+3</sub> = 3<i>N</i><sub><i>n</i>+2</sub> − 3<i>N</i><sub><i>n</i></sub>,</span> and τ is where that rule comes from.</p>
+        <h3>Maps that are not similarities</h3>
+        <p>A map of the plane can shrink by different amounts in different directions. Such maps are called affine, and their attractors are called self-affine sets. Falconer (1988) defined the <em>affinity dimension</em>, which takes over the part of Moran's equation. The true dimension is never larger. The question is again when the two are equal.</p>
+        <p>Bárány, Hochman and Rapaport (2019) proved that they are equal for self-affine sets in the plane whose pieces are separated, under mild conditions on the linear parts of the maps. Hochman and Rapaport (2022) allowed the pieces to overlap, under a condition of exponential separation like the one in the previous exhibit. A preprint of November 2026 by Käenmäki, Prokaj, Simon and Troscheit treats maps whose linear parts are diagonal or anti-diagonal, a case that the earlier theorems exclude.</p>
+      </div>
+    </section>
+
+    <section class="chapter coda coda-grid" id="frontier" data-short="What is proved, what is open">
+      <div class="coda-text typeset">
+        <h2>What is proved, and what is open</h2>
+        <p>The conjecture behind this topic says that only exact overlaps can lower the dimension. Simon stated a version of it for sets in 1996. For measures it reads as follows.</p>
+        <div class="theorem not-typeset"><b>The exact overlaps conjecture on the line.</b> Take finitely many contracting similarities <span class="nowrap"><i>g</i><sub><i>i</i></sub>(<i>x</i>) = <i>r</i><sub><i>i</i></sub><i>x</i> + <i>b</i><sub><i>i</i></sub></span> with weights <i>p</i><sub><i>i</i></sub>. Let ν be their self-similar measure, <i>h</i> the entropy rate of the random composition of the maps, and <span class="nowrap">χ = Σ <i>p</i><sub><i>i</i></sub> log |<i>r</i><sub><i>i</i></sub>|.</span> Then <span class="nowrap">dim ν = min{1, <i>h</i> / |χ|}.</span> In particular, if no two words give the same map, the attractor has dimension min{1, <i>s</i>}, where <i>s</i> solves Moran's equation. <span class="status status-preprint">Preprint</span> Kittle and Kogler, October 2026.</div>
+        <p>The proof rests on a new inequality about sums of independent random variables. Adding can hide information: two different pairs of numbers can have the same sum. The inequality bounds the hidden information by a quantity that the authors call the variance energy, which adds up how far each summand is spread at every scale. If the dimension were below the conjectured value, a fixed share of the information would stay hidden at every level. The inequality turns that into spread at small scales, and enough spread at small scales forces the dimension to be 1.</p>
+        <p>The preprint also reports how the proof was found. It says that the model GPT-6 Astra had been asked for simpler proofs of results of Hochman and Varjú. It says that the model found the first proof of the theorem on 27 September 2026, after about two and a half hours, including the new inequality, and that the two authors then deduced the theorem from the inequality by their own methods. It says that a proof was also announced independently, as paper number 148 of the public repository openai/math. That repository became public one day before the preprint, and it dates its proof three days before theirs. The preprint says that the model also wrote out its results, and the earlier results they need, in the Lean proof assistant, in about 47,000 lines. The authors take responsibility for the correctness of the paper. It has not been refereed.</p>
+        <ol class="frontier not-typeset">
+          <li><span class="status status-proved">Proved</span><div>If 1/λ is a Pisot number, the Bernoulli convolution ν<sub>λ</sub> is singular.<span class="who">P. Erdős, American Journal of Mathematics, 1939</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>For almost every λ between ½ and 1, ν<sub>λ</sub> has a density, and the density is square-integrable.<span class="who">B. Solomyak, Annals of Mathematics, 1995</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>A dimension below min{1, <i>s</i>} forces pieces to be super-exponentially close. Hence no drop for algebraic parameters without an exact overlap, dimension 1 for every irrational shadow of the gasket, and dim ν<sub>λ</sub> = 1 outside a set of λ of dimension zero.<span class="who">M. Hochman, Annals of Mathematics, 2014</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>The λ between ½ and 1 for which ν<sub>λ</sub> is singular form a set of Hausdorff dimension zero.<span class="who">P. Shmerkin, Geometric and Functional Analysis, 2014</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>dim ν<sub>λ</sub> = 1 for every transcendental λ between ½ and 1.<span class="who">P. P. Varjú, Annals of Mathematics, 2019; with results of E. Breuillard and P. P. Varjú</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>dim ν<sub>λ</sub> is at least 0.96399 for every λ between ½ and 1. The proof uses a computer.<span class="who">V. Kleptsyn, M. Pollicott and P. Vytnova, Advances in Mathematics 395, 2022</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>ν<sub>λ</sub> has a density for every algebraic λ close enough to 1. How close depends on the Mahler measure of λ.<span class="who">P. P. Varjú, Journal of the American Mathematical Society, 2019</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>There are systems with no exact overlap whose pieces are super-exponentially close.<span class="who">S. Baker; B. Bárány and A. Käenmäki; both in Advances in Mathematics, 2021</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>If no two words give the same map, the dimension is min{1, <i>s</i>} for every system on the line whose contraction ratios are algebraic. The translations are arbitrary.<span class="who">A. Rapaport, Annales scientifiques de l'École normale supérieure, 2022</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>For the three maps λ<i>x</i>, λ<i>x</i> + 1 and λ<i>x</i> + τ with equal weights, the conjecture holds for every λ above 2<sup>−2/3</sup>, and the pairs (λ, τ) that could be exceptions form a set of Hausdorff dimension zero.<span class="who">A. Rapaport and P. P. Varjú, Duke Mathematical Journal 173, 2024</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>For maps with one common ratio λ, positive or negative, and algebraic translations, the self-similar measure has dimension min{1, <i>H</i> / log(1/|λ|)} unless two words give the same map. Here <i>H</i> is the entropy of the weights. Rapaport and Varjú had proved this for rational translations and positive λ.<span class="who">D.-J. Feng and Z. Feng, Journal of the London Mathematical Society 112, 2025</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>In a family of systems that depends on one parameter and satisfies a transversality condition, the parameters at which the dimension drops are at most countably many. The same preprint appears in <a href="/zoom/#frontier">Zooming in</a> for its result on shadows.<span class="who">M. Wu, arXiv:2503.21923, 2025</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>The conjecture holds for every finite system of contracting similarities of the line: dim ν = min{1, <i>h</i> / |χ|}.<span class="who">S. Kittle and C. Kogler, arXiv:2610.10511, October 2026. An independent proof: entry 148 of the repository openai/math, October 2026</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>For self-affine sets in the plane the dimension equals the affinity dimension: first for separated pieces, then for overlapping pieces under exponential separation. Both results need conditions on the linear parts.<span class="who">B. Bárány, M. Hochman and A. Rapaport, Inventiones mathematicae, 2019; M. Hochman and A. Rapaport, Journal of the European Mathematical Society, 2022</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>The same formula, min{2, affinity dimension}, for planar systems whose linear parts are diagonal or anti-diagonal, under a projective exponential separation condition.<span class="who">A. Käenmäki, R. D. Prokaj, K. Simon and S. Troscheit, arXiv:2611.09066, November 2026</span></div></li>
+          <li><span class="status status-open">Open</span><div>For which λ does ν<sub>λ</sub> have a density? The inverses of Pisot numbers are the only singular examples known above ½. It is not known whether there are others. <span class="status status-preprint">Preprint</span> A manuscript written by an AI model, dated 3 October 2026, claims that there are: the inverse of every Salem number of degree 4 between 1 and 2. A Salem number is an algebraic integer above 1 whose conjugates, apart from its own inverse, all have modulus 1. The manuscript has no formal proof, and no review of it is known; see <a href="/open/#machines">Open problems</a>.<span class="who">Manuscript 153 in the repository <code>openai/math</code></span></div></li>
+          <li><span class="status status-open">Open</span><div>Is there a λ between ½ and 1 with dim ν<sub>λ</sub> below 1 whose inverse is not a Pisot number? Such a λ must be algebraic. Breuillard and Varjú proved that <i>h</i> is at least 0.44 · min{1, log<sub>2</sub> <i>M</i>}, where <i>M</i> is the Mahler measure of λ. So if Lehmer's conjecture on Mahler measures is true, there is no such λ close to 1.<span class="who">Question 8 in Varjú's survey of 2025; E. Breuillard and P. P. Varjú, Journal d'Analyse Mathématique 140, 2020</span></div></li>
+          <li><span class="status status-open">Open</span><div>The conjecture in higher dimensions. The authors of the 2026 preprint state that their method extends to every dimension when the rotations of the maps generate a virtually solvable group, and that this covers every system in the plane. They do not claim progress on the general case in dimension three and above.</div></li>
+          <li><span class="status status-open">Open</span><div>For which λ does the fat gasket have positive area? It is zero below 0.577… and at 0.618…, and positive from 0.6478… on. Broomhead, Montaldi and Sidorov conjecture that the set contains a disc for every λ above 0.618….</div></li>
+        </ol>
+        <p class="next-topic not-typeset"><a href="/projections/">Next: projections →</a></p>
+      </div>
+      <div class="coda-side typeset">
+        <h3>Further reading</h3>
+        <ul class="sources">
+          <li>Y. Peres, W. Schlag and B. Solomyak, <i>Sixty years of Bernoulli convolutions</i>, in Fractal Geometry and Stochastics II, Birkhäuser (2000).</li>
+          <li>P. P. Varjú, <i>Recent progress on Bernoulli convolutions</i>, arXiv:1608.04210 (2016).</li>
+          <li>P. P. Varjú, <i>Entropy rates in the dimension theory of self-similar measures</i>, arXiv:2509.22042 (2025); to appear in Fractal Geometry and Stochastics VII.</li>
+          <li>M. Hochman, <i>On self-similar sets with overlaps and inverse theorems for entropy</i>, Annals of Mathematics 180 (2014).</li>
+          <li>M. Hochman, <i>Dimension theory of self-similar sets and measures</i>, Proceedings of the International Congress of Mathematicians, Rio de Janeiro (2018).</li>
+          <li>R. Kenyon, <i>Projecting the one-dimensional Sierpinski gasket</i>, Israel Journal of Mathematics 97 (1997).</li>
+          <li>P. Shmerkin, <i>Projections of self-similar and related fractals: a survey of recent developments</i>, arXiv:1501.00875 (2015).</li>
+          <li>D. Broomhead, J. Montaldi and N. Sidorov, <i>Golden gaskets: variations on the Sierpiński sieve</i>, Nonlinearity 17 (2004).</li>
+          <li>S. Kittle and C. Kogler, <i>The exact overlaps conjecture for self-similar measures on the real line</i>, arXiv:2610.10511 (2026).</li>
+          <li>A. Käenmäki, R. D. Prokaj, K. Simon and S. Troscheit, <i>Hausdorff dimension of planar box-like self-affine sets with rotations</i>, arXiv:2611.09066 (2026).</li>
+        <li>L. Streck, <i>On the Fourier decay and the dimension of self-similar measures</i>, PhD thesis, University of Cambridge (2024). When the entropy is as large as it can be: full dimension, a density, and fast Fourier decay.</li>
+          <li>S. Baker, <i>Iterated function systems with super-exponentially close cylinders II</i>, Proceedings of the American Mathematical Society 150 (2022).</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer"><a href="/">Self-similarity · overview of the book</a><a href="#top">Back to top ↑</a></footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="noscript">Enable JavaScript to run the exhibits. The explanations remain readable without it.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

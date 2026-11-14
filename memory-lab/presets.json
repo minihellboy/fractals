@@ -1,0 +1,8 @@
+[
+  {"id":"one-rule","name":"One forbidden word","subtitle":"A single absence, everywhere","forbidden":["41"],"symbol":"↗"},
+  {"id":"no-repeat","name":"Never repeat","subtitle":"Four rules. Three choices.","forbidden":["11","22","33","44"],"symbol":"≠"},
+  {"id":"long-memory","name":"A longer memory","subtitle":"Pairs cannot explain everything","forbidden":["41","144"],"symbol":"…"},
+  {"id":"two-lines","name":"Order from restriction","subtitle":"Alternating vertical bits","forbidden":["11","12","21","22","33","34","43","44"],"symbol":"＝"},
+  {"id":"rome","name":"All roads lead to Rome","subtitle":"Compile memory into eight maps","forbidden":["22","23","33"],"symbol":"⌘"},
+  {"id":"full","name":"Anything goes","subtitle":"The full square, before memory","forbidden":[],"symbol":"□"}
+]

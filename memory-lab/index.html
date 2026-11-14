@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="Self-similarity, an interactive book about fractals in nine topics: iterated function systems, memory, Julia and Mandelbrot sets, fractals in space, applications, and four topics on current research.">
+  <title>Self-similarity — an interactive book</title>
+  <!-- Links made before the overview existed pointed here for the topic "IFS with memory". -->
+  <script>if (/^#(rules=|depth=|mode=|addresses$|forbidden$|transitions$|counting$|memory$|rome$|lab$|film$)/.test(location.hash)) location.replace('/memory/' + location.hash);</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/overview/page.css">
+</head>
+<body class="topic-overview">
+  <a class="skip-link" href="#feed">Skip to the pictures</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-current="page" aria-label="Self-similarity: overview of the book" title="Overview of the book"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <nav class="topics" aria-label="Book topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><span class="topics-part">Research</span><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></nav>
+  </header>
+
+  <main class="overview" id="top">
+    <header class="overview-head">
+      <h1>Self-similarity</h1>
+      <p>An interactive book about fractals, in nine topics. Every picture on this page is drawn while you look at it, by the same code as the chapter it comes from. Choose a picture to open its chapter.</p>
+      <div class="feed-tools">
+        <span class="tile-switch" role="group" aria-label="Which tiles to show"><button data-show="all" aria-pressed="true">All</button><button data-show="theory" aria-pressed="false">The theory</button><button data-show="research" aria-pressed="false">Research</button><button data-show="film" aria-pressed="false">Film</button></span>
+        <button id="motion" class="tool-button" aria-pressed="true">Ⅱ Pause the pictures</button>
+      </div>
+    </header>
+
+    <div class="feed" id="feed">
+      <div class="tile tile-note" data-part="theory research">
+        <span class="tile-topic">Contents</span>
+        <b>Ten topics in two parts</b>
+        <ol class="note-list">
+          <li><a href="/ifs/"><span class="cell-no">1</span>IFS</a></li>
+          <li><a href="/memory/"><span class="cell-no">2</span>IFS with memory</a></li>
+          <li><a href="/julia/"><span class="cell-no">3</span>Julia &amp; Mandelbrot</a></li>
+          <li><a href="/space/"><span class="cell-no">4</span>In space</a></li>
+          <li><a href="/work/"><span class="cell-no">5</span>At work</a></li>
+        </ol>
+        <span class="tile-topic note-gap">Research</span>
+        <ol class="note-list" start="6">
+          <li><a href="/zoom/"><span class="cell-no">6</span>Zooming in</a></li>
+          <li><a href="/overlaps/"><span class="cell-no">7</span>Overlaps</a></li>
+          <li><a href="/projections/"><span class="cell-no">8</span>Projections</a></li>
+          <li><a href="/chance/"><span class="cell-no">9</span>By chance</a></li>
+          <li><a href="/open/"><span class="cell-no">10</span>Open problems</a></li>
+        </ol>
+        <span class="tile-text">The first five topics build the theory. The last five report current research and what it leaves open. Everything runs on your own machine, with no network.</span>
+      </div>
+
+      <a class="tile" href="/memory/#film" data-part="theory film"><video muted loop playsinline preload="none" poster="/assets/film-poster.png" width="640" height="360" data-fallback="rules" aria-hidden="true"><source src="/media/clips/film.mp4" type="video/mp4"></video><span class="tile-body"><span class="tile-topic">IFS with memory · film</span><b>A geometry of forbidden things</b><span class="tile-text">Ninety-nine seconds on rules, holes and dimension. No narration.</span></span></a>
+
+      <a class="tile" href="/ifs/#chaos" data-part="theory"><canvas width="480" height="640" data-anim="fern" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">IFS</span><b>The chaos game</b><span class="tile-text">Move one point again and again by a map chosen at random. The points draw the attractor.</span></span></a>
+
+      <a class="tile" href="/julia/#filled" data-part="theory"><canvas width="480" height="480" data-anim="juliamorph" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Julia &amp; Mandelbrot</span><b>One number, one shape</b><span class="tile-text">The Julia set of <i>z</i>² + <i>c</i> changes as the number <i>c</i> moves.</span></span></a>
+
+      <a class="tile research" href="/zoom/#tangents" data-part="research"><canvas width="480" height="480" data-anim="tangent" class="pixels" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Zooming in</span><b>Zoom until the picture stops changing</b><span class="tile-text">Enlarge a carpet at one point. The limit is a new set: lines at the heights of a Cantor set.</span></span></a>
+
+      <a class="tile" href="/space/#shadow" data-part="theory"><canvas width="480" height="480" data-anim="tetra" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">In space</span><b>A shadow that fills a square</b><span class="tile-text">The Sierpiński tetrahedron has dimension 2. Seen from one direction it has no holes.</span></span></a>
+
+      <a class="tile research" href="/chance/#sle" data-part="research"><canvas width="480" height="600" data-anim="sle" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">By chance</span><b>Schramm's curves</b><span class="tile-text">A curve grown by a map that keeps angles, steered by a random point on a line.</span></span></a>
+
+      <a class="tile" href="/work/#lorenz" data-part="theory"><canvas width="600" height="380" data-anim="lorenz" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">At work</span><b>A strange attractor</b><span class="tile-text">Three equations for a layer of warm fluid. The orbit never settles and never repeats.</span></span></a>
+
+      <a class="tile" href="/memory/#forbidden" data-part="theory film"><video muted loop playsinline preload="none" poster="/media/clips/forbidden.jpg" width="480" height="480" data-fallback="rules" aria-hidden="true"><source src="/media/clips/forbidden.mp4" type="video/mp4"></video><span class="tile-body"><span class="tile-topic">IFS with memory · film</span><b>One forbidden word</b><span class="tile-text">Forbid one succession of two maps. Holes appear at every scale.</span></span></a>
+
+      <a class="tile research" href="/overlaps/#bernoulli" data-part="research"><canvas width="600" height="340" data-anim="bernoulli" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Overlaps</span><b>Two maps, one parameter</b><span class="tile-text">The distribution of the random sum ±1 ± λ ± λ² ± … as λ moves from ½ upward.</span></span></a>
+
+      <a class="tile" href="/ifs/#hutchinson" data-part="theory"><canvas width="480" height="480" data-anim="hutch" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">IFS</span><b>Several maps at once</b><span class="tile-text">Apply three shrinking maps to a square. Apply them to the result. Repeat.</span></span></a>
+
+      <a class="tile research" href="/projections/#kakeya" data-part="research"><canvas width="600" height="340" data-anim="needles" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Projections</span><b>Needles in every direction</b><span class="tile-text">Cut a triangle into thin triangles and slide them together. The area falls, and every direction is kept.</span></span></a>
+
+      <a class="tile" href="/work/#growth" data-part="theory"><canvas width="480" height="480" data-anim="dla" class="pixels" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">At work</span><b>Growth by diffusion</b><span class="tile-text">Particles wander until they stick. A tree with branches of every size grows.</span></span></a>
+
+      <a class="tile" href="/julia/#inside" data-part="theory"><canvas width="480" height="480" data-anim="mandelzoom" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Julia &amp; Mandelbrot</span><b>Inside the map</b><span class="tile-text">The Mandelbrot set holds the values of <i>c</i> whose Julia set is in one piece. Its edge has detail at every scale.</span></span></a>
+
+      <a class="tile research" href="/zoom/#heisenberg" data-part="research"><canvas width="480" height="620" data-anim="helix" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Zooming in</span><b>A space that does not fit</b><span class="tile-text">In the Heisenberg group a path gains height equal to the area that it sweeps.</span></span></a>
+
+      <a class="tile research" href="/chance/#hull" data-part="research"><canvas width="480" height="480" data-anim="frontier" class="pixels" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">By chance</span><b>The outer boundary</b><span class="tile-text">A random walk and the edge of what it has closed off. For Brownian motion that edge has dimension 4/3.</span></span></a>
+
+      <a class="tile" href="/space/#menger" data-part="theory"><canvas width="480" height="480" data-anim="slice" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">In space</span><b>A star inside the sponge</b><span class="tile-text">Cut the Menger sponge with a plane, then move the plane.</span></span></a>
+
+      <a class="tile" href="/memory/#chance" data-part="theory"><canvas width="480" height="480" data-anim="rules" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">IFS with memory</span><b>The same maps, other rules</b><span class="tile-text">Four maps and a rule about which map may follow which. Each rule draws another world.</span></span></a>
+
+      <div class="tile tile-note" data-part="research">
+        <span class="tile-topic">Research topics</span>
+        <b>Proved, preprint or open</b>
+        <span class="tile-text">The research topics say how settled each statement is.</span>
+        <span class="note-marks"><span><span class="status status-proved">Proved</span>refereed and published, or accepted</span><span><span class="status status-preprint">Preprint</span>public, not yet refereed</span><span><span class="status status-open">Open</span>no proof is known</span></span>
+        <span class="tile-text">Each topic ends with the list of its results: <a href="/zoom/#frontier">zooming in</a>, <a href="/overlaps/#frontier">overlaps</a>, <a href="/projections/#frontier">projections</a>, <a href="/chance/#frontier">chance</a>. The last topic collects <a href="/open/">what is still open</a>.</span>
+      </div>
+
+      <a class="tile research" href="/open/#graphs" data-part="research"><canvas width="600" height="400" data-anim="fatslice" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Open problems</span><b>How fat can a slice be?</b><span class="tile-text">A line moves through the Weierstrass graph. How many columns it can meet decides a dimension that is not yet known.</span></span></a>
+
+      <a class="tile research" href="/open/#grid" data-part="research"><canvas width="540" height="420" data-anim="gridcount" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Open problems</span><b>A table that bounds every level</b><span class="tile-text">Tilts across, heights upward. Each step adds a level of columns. The proof checker Lean accepted one bound of this kind.</span></span></a>
+
+      <a class="tile research" href="/projections/#marstrand" data-part="research"><canvas width="480" height="480" data-anim="shadowturn" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Projections</span><b>Shadows in almost every direction</b><span class="tile-text">Turn a Cantor dust under a fixed light and watch its shadow on the line below.</span></span></a>
+
+      <a class="tile" href="/work/#percolation" data-part="theory"><canvas width="480" height="480" data-anim="perc" class="pixels" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">At work</span><b>Percolation at the threshold</b><span class="tile-text">Fill the sites of a grid at random. At one density a cluster first crosses the whole grid.</span></span></a>
+
+      <a class="tile research" href="/zoom/#sequence" data-part="research"><canvas width="600" height="330" data-anim="ladder" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Zooming in</span><b>A sequence that hides a line</b><span class="tile-text">The points 1/<i>n</i><sup><i>p</i></sup> crowd toward 0. Each row enlarges the left quarter of the row above.</span></span></a>
+
+      <a class="tile" href="/ifs/#lab" data-part="theory"><canvas width="480" height="480" data-anim="classics" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">IFS</span><b>Twelve classics, or your own maps</b><span class="tile-text">Dragon, Lévy curve, tree, pentaflake. Change the numbers of a map and the picture follows.</span></span></a>
+
+      <a class="tile research" href="/chance/#loops" data-part="research"><canvas width="480" height="480" data-anim="wilson" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">By chance</span><b>Erasing loops</b><span class="tile-text">A random tree that joins every point of a grid. The marked branch is a walk with its loops erased.</span></span></a>
+
+      <a class="tile" href="/work/#terrain" data-part="theory"><canvas width="600" height="380" data-anim="terrain" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">At work</span><b>Mountains from one number</b><span class="tile-text">One exponent sets the roughness of the land at every scale.</span></span></a>
+
+      <a class="tile research" href="/overlaps/#golden" data-part="research"><canvas width="480" height="430" data-anim="golden" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Overlaps</span><b>Two words, one point</b><span class="tile-text">At the golden ratio different words reach the same point. Red marks the points that are shared.</span></span></a>
+
+      <a class="tile" href="/memory/#rome" data-part="theory film"><video muted loop playsinline preload="none" poster="/media/clips/rome.jpg" width="480" height="480" data-fallback="rules" aria-hidden="true"><source src="/media/clips/rome.mp4" type="video/mp4"></video><span class="tile-body"><span class="tile-topic">IFS with memory · film</span><b>Memory becomes geometry</b><span class="tile-text">Eight maps without memory draw the same set as four maps with a rule.</span></span></a>
+
+      <a class="tile" href="/julia/#inverse" data-part="theory"><canvas width="480" height="480" data-anim="inverse" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Julia &amp; Mandelbrot</span><b>An attractor in disguise</b><span class="tile-text">Run the map backwards and choose one of the two answers by a coin toss. The points draw the Julia set.</span></span></a>
+
+      <a class="tile research" href="/zoom/#overlaps" data-part="research"><canvas width="600" height="300" data-anim="fill" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Zooming in</span><b>A window that fills up</b><span class="tile-text">Top: a set with overlapping pieces. Bottom: its left end, enlarged more and more.</span></span></a>
+
+      <a class="tile research" href="/chance/#interface" data-part="research"><canvas width="600" height="400" data-anim="explore" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">By chance</span><b>A percolation interface</b><span class="tile-text">Colour hexagons by a coin toss. One path runs between dark and light from bottom to top.</span></span></a>
+
+      <a class="tile" href="/work/#hilbert" data-part="theory"><canvas width="480" height="480" data-anim="hilbert" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">At work</span><b>An order for the plane</b><span class="tile-text">A curve that visits every cell of a grid and keeps neighbours close.</span></span></a>
+
+      <a class="tile research" href="/projections/#favard" data-part="research"><canvas width="480" height="480" data-anim="buffon" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Projections</span><b>A shadow that fades</b><span class="tile-text">Throw lines at random across a Cantor dust. The finer the dust, the fewer lines hit it.</span></span></a>
+
+      <a class="tile" href="/ifs/#moran" data-part="theory"><canvas width="600" height="300" data-anim="koch" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">IFS</span><b>Dimension from the ratios</b><span class="tile-text">Four copies, each a third of the size. The dimension is log 4 / log 3 ≈ 1.26.</span></span></a>
+
+      <a class="tile research" href="/overlaps/#plane" data-part="research"><canvas width="480" height="416" data-anim="fat" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Overlaps</span><b>A fat gasket</b><span class="tile-text">Three copies of a triangle that overlap. The holes close as the copies grow.</span></span></a>
+
+      <a class="tile" href="/work/#compression" data-part="theory"><canvas width="480" height="480" data-anim="decode" class="pixels" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">At work</span><b>Pictures stored as maps</b><span class="tile-text">A picture kept as a list of maps of itself, and rebuilt from noise in a few passes.</span></span></a>
+
+      <a class="tile research" href="/chance/#cantor" data-part="research"><canvas width="486" height="486" data-anim="cantor" class="pixels" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">By chance</span><b>Random Cantor sets</b><span class="tile-text">Divide a square into nine, keep each part with probability <i>p</i>, and repeat inside every part.</span></span></a>
+
+      <div class="tile tile-note" data-part="theory research">
+        <span class="tile-topic">Laboratories</span>
+        <b>Build your own</b>
+        <span class="tile-text">Most topics end with a place where the figure is yours to change.</span>
+        <ul class="note-links">
+          <li><a href="/ifs/#lab">Type the numbers of your own maps</a></li>
+          <li><a href="/memory/#lab">Forbid your own words</a></li>
+          <li><a href="/julia/#lab">Choose your own <i>c</i> and exponent</a></li>
+          <li><a href="/space/#lab">Turn and cut a figure in space</a></li>
+          <li><a href="/zoom/#carpets">Design a carpet and read its four dimensions</a></li>
+          <li><a href="/zoom/#heisenberg">Draw a path and watch it lift</a></li>
+        </ul>
+      </div>
+
+      <a class="tile research" href="/zoom/#embedding" data-part="research"><canvas width="600" height="300" data-anim="snowflake" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Zooming in</span><b>The snowflake</b><span class="tile-text">The Koch curve is a faithful picture of a line whose distances have been raised to a power.</span></span></a>
+
+      <a class="tile" href="/work/#measure" data-part="theory"><canvas width="480" height="300" data-anim="boxes" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">At work</span><b>How long is a coast?</b><span class="tile-text">Count the boxes that meet a curve. Shrink the boxes and count again.</span></span></a>
+
+      <a class="tile research" href="/chance/#brownian" data-part="research"><canvas width="600" height="320" data-anim="brown" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">By chance</span><b>Brownian motion</b><span class="tile-text">Enlarge time by 4 and height by 2. The path changes, and its character does not.</span></span></a>
+    </div>
+
+    <footer class="footer"><span>Self-similarity · An interactive book</span><a href="#top">Back to top ↑</a></footer>
+  </main>
+  <noscript><p class="noscript">Enable JavaScript to see the pictures move. Every link on this page works without it.</p></noscript>
+  <script type="module" src="/overview/app.mjs"></script>
+</body>
+</html>

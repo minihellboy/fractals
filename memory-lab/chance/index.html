@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="An interactive book on self-similarity. Fractals made by chance: Brownian motion, the Brownian frontier, loop-erased walks and spanning trees, Schramm–Loewner evolution, percolation interfaces and Mandelbrot percolation, with what is proved and what is open.">
+  <title>Self-similarity — Fractals made by chance</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/typeset.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body class="topic-chance">
+  <a class="skip-link" href="#brownian">Skip to the first exhibit</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity: overview of the book" title="Overview of the book"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <nav class="topics" aria-label="Book topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><span class="topics-part">Research</span><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/" aria-current="page">By chance</a><a href="/open/">Open problems</a></nav>
+    <nav class="progress" aria-label="Exhibits of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+  </header>
+
+  <main class="atlas" id="top">
+    <header class="opening typeset">
+      <h1>Fractals made by chance</h1>
+      <p class="lede">The earlier topics drew sets that contain exact small copies of themselves. Let chance decide each step and the exact copies are gone. A weaker symmetry stays: an enlarged part has the same statistics as the whole. <a href="/work/#growth">Growth by diffusion</a> called this statistical self-similarity. This topic reports what is known about random fractals in the plane.</p>
+      <p>Much is known. Several random curves have exact dimensions, such as 4/3, 5/4 and 7/4, and the proofs are recent. Wendelin Werner (2006) and Stanislav Smirnov (2010) received Fields Medals for results shown here. Hugo Duminil-Copin (2022) received one for work on phase transitions in the same family of models. Each figure runs the random process in your browser and measures it. A measurement at a finite size is evidence, not proof, so each figure prints the proved value beside the measured one.</p>
+      <p class="status-key not-typeset"><span><span class="status status-proved">Proved</span>published in a refereed journal or book, or accepted by one</span><span><span class="status status-preprint">Preprint</span>a public manuscript, usually on arXiv, not yet refereed as far as this book knows in November 2026</span><span><span class="status status-open">Open</span>no proof is known</span></p>
+      <nav class="contents not-typeset" aria-label="Contents"><ol>
+        <li><a href="#brownian"><span class="cell-no">1</span>Brownian motion</a></li>
+        <li><a href="#hull"><span class="cell-no">2</span>The outer boundary</a></li>
+        <li><a href="#loops"><span class="cell-no">3</span>Erasing loops</a></li>
+        <li><a href="#sle"><span class="cell-no">4</span>Schramm's curves</a></li>
+        <li><a href="#interface"><span class="cell-no">5</span>A percolation interface</a></li>
+        <li><a href="#cantor"><span class="cell-no">6</span>Random Cantor sets</a></li>
+        <li><a href="#frontier"><span class="cell-no">∞</span>What is proved, what is open</a></li>
+      </ol></nav>
+    </header>
+
+    <section class="chapter exhibit" id="brownian" data-short="Brownian motion">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">1</span>Brownian motion</h2>
+        <p>Walk on a line. At each tick of a clock, step up or down by the toss of a coin. Make the ticks faster and the steps smaller, in the right proportion, and the walk approaches a limit, <em>Brownian motion</em>. Its change over a time <i>t</i> is a Gaussian random number with variance <i>t</i>, and its changes over separate times are independent.</p>
+        <p>That rule is a symmetry. Cut out a piece of the path that lasts 1/<i>c</i> of the time. Enlarge its time by <i>c</i> and its height by √<i>c</i>. The result is not the path you started with, but it is a Brownian motion again:</p>
+        <p class="display-math not-typeset"><i>B</i>(<i>ct</i>) and √<i>c</i> · <i>B</i>(<i>t</i>) have the same statistics</p>
+        <p>Move the window along the path and compare the enlarged piece with the whole. Then enlarge the height by <i>c</i>, as you would enlarge a photograph, and see what changes.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-brownian">
+        <div class="figure-label"><span>A Brownian path, time 0 to 1</span><span class="exhibit-actions"><span class="tile-switch" role="group" aria-label="Length of the window"><span>Window</span><button data-window="4" aria-pressed="false">1/4</button><button data-window="16" aria-pressed="true">1/16</button><button data-window="64" aria-pressed="false">1/64</button></span><button id="bm-new" class="subtle-button">New path ↻</button></span></div>
+        <canvas id="bm-whole" class="wide-canvas" width="1100" height="290" tabindex="0" role="img" aria-label="The whole path with the window marked. Drag, or use the arrow keys, to move the window."></canvas>
+        <div class="figure-label second-label"><span>The window, enlarged</span><span id="bm-factors"></span></div>
+        <canvas id="bm-zoom" class="wide-canvas" width="1100" height="290" role="img" aria-label="The piece of the path inside the window, enlarged."></canvas>
+        <div class="exhibit-controls">
+          <div>
+            <div class="figure-label"><label for="bm-start">Start of the window</label><output id="bm-start-value" for="bm-start"></output></div>
+            <input id="bm-start" type="range" data-play="14" min="0" max="1000" value="380">
+            <div class="stage-options"><span class="tile-switch" role="group" aria-label="How the height is enlarged"><span>Enlarge the height by</span><button data-height="root" aria-pressed="true">√c</button><button data-height="equal" aria-pressed="false">c</button></span></div>
+          </div>
+          <dl class="readings">
+            <div><dt>Height of the whole path</dt><dd id="bm-range"></dd></div>
+            <div><dt>Height of the enlarged piece</dt><dd id="bm-piece"></dd></div>
+            <div><dt>Box dimension of the graph</dt><dd><span id="bm-graph-d"></span> measured · 3/2 proved</dd></div>
+            <div><dt>Dimension of a level set</dt><dd><span id="bm-level-d"></span> measured · 1/2 proved</dd></div>
+          </dl>
+        </div>
+        <figcaption>The path has 131,072 steps. Both panels are drawn to the same scale. The marks under each panel are the times at which that path is back at its starting height. The measured values use boxes from 1/16 to 1/4096 of the width; the level-set value is an average over 17 heights.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Why the graph has dimension 3/2</h3>
+        <p>Over a time δ the path moves by about √δ. A column of width δ therefore needs about √δ / δ boxes of side δ to cover the graph inside it. There are 1/δ columns, so the graph needs about δ<sup>−3/2</sup> boxes, and its <a href="/work/#measure">box-counting dimension</a> is 3/2. Taylor (1955) proved that its Hausdorff dimension is 3/2 as well. The Hausdorff dimension is a stricter definition, which lets the covering sets have unequal sizes.</p>
+        <p>Two more facts follow the same pattern. A horizontal line meets the graph in the times at which the path is at one height. That set of times has dimension 1/2, one less than the graph (Taylor 1955). The marks under the panels show such a set. A Brownian motion in the plane has one independent Brownian motion for each coordinate. Its path has dimension 2 (Taylor 1953). The path has zero area, yet it has the dimension of the plane.</p>
+        <p class="aside not-typeset"><b>Self-affine, not self-similar.</b> Time and height need different factors. With equal factors the enlarged piece is √<i>c</i> times too tall and leaves the frame. A set that repeats under unequal factors is called self-affine.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="hull" data-short="The outer boundary">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">2</span>The outer boundary</h2>
+        <p>Let a Brownian motion run in the plane for a while. Then fill in every region that the path has closed off. The edge of the filled shape is the <em>frontier</em> of the path: the points of the path that can still be reached from far away without crossing it.</p>
+        <p>The path has dimension 2. Mandelbrot looked at simulations of the frontier and conjectured in <i>The Fractal Geometry of Nature</i> (1982) that its dimension is 4/3. The figure repeats the experiment with a random walk on a square grid. The walk is grey, the regions it has closed off are shaded, and the frontier is blue.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-hull">
+        <div class="figure-label"><span>A random walk and its frontier</span><span class="exhibit-actions"><button id="hull-run" class="primary-button">▷ Replay</button><button id="hull-new" class="subtle-button">New walk ↻</button></span></div>
+        <div class="exhibit-body">
+          <canvas id="hull-canvas" width="640" height="640" role="img" aria-label="The trace of a random walk in grey with its outer boundary in blue."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><span>Boxes that meet the frontier</span><span>log–log</span></div>
+            <svg id="hull-plot" viewBox="0 0 300 210" role="img" aria-label="log N against log 1/ε for the frontier, with the fitted line"></svg>
+            <dl class="readings">
+              <div><dt>Steps of the walk</dt><dd id="hull-steps"></dd></div>
+              <div><dt>Box dimension of the frontier</dt><dd id="hull-d"></dd></div>
+              <div><dt>Proved for Brownian motion</dt><dd>4/3 ≈ 1.333</dd></div>
+              <div><dt>Box dimension of the whole walk</dt><dd id="hull-trace-d"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>The walk starts at the centre and stops when it first reaches distance 250. The line is fitted to boxes of 2 to 32 steps of the grid, shown as filled dots. A walk of this size gives a value near 4/3, not equal to it, and the value changes from walk to walk.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Proved through another curve</h3>
+        <div class="theorem not-typeset"><b>The Brownian frontier.</b> With probability one, the frontier of a planar Brownian path has Hausdorff dimension 4/3 (Lawler, Schramm and Werner, 2001). <span class="status status-proved">Proved</span></div>
+        <p>The same theorem gives two more dimensions. A <em>cut point</em> is a point whose removal splits the path in two; the cut points have dimension 3/4. A <em>pioneer point</em> is a point that was on the frontier at the moment the path arrived there; the pioneer points have dimension 7/4.</p>
+        <p>The proof does not attack Brownian motion directly. The three numbers come from exponents that can be computed for another random curve, the Schramm–Loewner evolution of <a href="#sle">the fourth exhibit</a>. A universality argument then shows that Brownian motion must have the same exponents.</p>
+        <p class="aside not-typeset"><b>Why 4/3 was the guess.</b> The frontier never crosses itself. Physicists predict the dimension 4/3 for the self-avoiding walk, a random walk that is not allowed to visit a point twice. That prediction is still not proved: see <a href="#frontier">the last chapter</a>.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="loops" data-short="Erasing loops">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">3</span>Erasing loops</h2>
+        <p>A random walk crosses its own track all the time. Erase each loop at the moment the walk closes it. What is left is a path that visits no point twice: the <em>loop-erased random walk</em>.</p>
+        <p>Wilson (1996) built something larger from these paths. Choose one point of a grid as the root. From any point that is not yet connected, run a loop-erased walk until it meets what is already there, and add it. When no point is left over, the paths form a <em>spanning tree</em>: a network that joins every point of the grid and contains no closed circuit. Every spanning tree of the grid is equally likely to come out. Such a random tree is called a <em>uniform spanning tree</em>. The figure shows one. The marked branch joins two opposite corners, and it is a loop-erased walk.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-loops">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Size of the grid"><span>Grid</span><button data-grid="16" aria-pressed="false">16</button><button data-grid="32" aria-pressed="false">32</button><button data-grid="64" aria-pressed="true">64</button><button data-grid="128" aria-pressed="false">128</button></span><span class="exhibit-actions"><button id="loops-new" class="subtle-button">New tree ↻</button></span></div>
+        <div class="exhibit-body">
+          <canvas id="loops-canvas" width="640" height="640" role="img" aria-label="A uniform spanning tree of a square grid. The branch between two opposite corners is marked."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><span>Branch length against grid size</span><span>log–log</span></div>
+            <svg id="loops-plot" viewBox="0 0 300 210" role="img" aria-label="log of the average branch length against log of the grid size, with the fitted line"></svg>
+            <dl class="readings">
+              <div><dt>Steps on this branch</dt><dd id="loops-length"></dd></div>
+              <div><dt>Shortest path between the corners</dt><dd id="loops-shortest"></dd></div>
+              <div><dt>Growth exponent, measured</dt><dd id="loops-d"></dd></div>
+              <div><dt>Proved</dt><dd>5/4 = 1.25</dd></div>
+              <div><dt>Trees sampled for each size</dt><dd id="loops-samples"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>Each dot is the average length of the corner-to-corner branch over the trees sampled so far, for grids of side 8 to 128. The slope of the fitted line is the measured growth exponent.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>A dimension between a line and a plane</h3>
+        <p>A straight path across a grid of side <i>n</i> has about <i>n</i> steps. A path that visits every point has <i>n</i><sup>2</sup>. The loop-erased walk has about <i>n</i><sup>5/4</sup>. Kenyon (2000) proved this exponent for the square grid by counting spanning trees with determinants. His theorem is about the mean number of points of the walk within distance <i>n</i> of its start. Lawler, Schramm and Werner (2004) proved that the walk has a limit as the grid becomes finer, and that the limit does not depend on the grid: it is the Schramm–Loewner evolution with κ = 2 of <a href="#sle">the next exhibit</a>, a curve of dimension 5/4. Lawler and Viklund (2021) proved that the number of steps, divided by <i>n</i><sup>5/4</sup>, has a limit too. It is a natural length of the limit curve.</p>
+        <p>The tree carries a second curve. Walk around the tree with one hand on it, as you would follow the wall of a maze. Your track passes between all the points of the grid. In the limit it becomes a curve that fills the plane, the Schramm–Loewner evolution with κ = 8 (Lawler, Schramm and Werner 2004).</p>
+        <p class="aside not-typeset"><b>Why every tree is equally likely.</b> Give each point a stack of random arrows to its neighbours. Wilson showed that removing closed circuits of arrows, in any order, always leaves the same tree. The loop-erased walks are one way of doing the removal.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="sle" data-short="Schramm's curves">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">4</span>Schramm's curves</h2>
+        <p>Loewner (1923) found a way to describe a growing curve by one real function. Let the curve grow in the upper half-plane. At each time <i>t</i>, a conformal map <i>g</i><sub><i>t</i></sub> (a map that keeps angles) flattens the half-plane with the curve removed back onto the half-plane. It sends the tip of the curve to a point <i>W</i>(<i>t</i>) on the real line, and it satisfies</p>
+        <p class="display-math not-typeset">∂<i>g</i><sub><i>t</i></sub>(<i>z</i>) / ∂<i>t</i> = 2 / (<i>g</i><sub><i>t</i></sub>(<i>z</i>) − <i>W</i>(<i>t</i>))</p>
+        <p>The <em>driving function</em> <i>W</i> determines the curve. Schramm (2000) asked what <i>W</i> must be for a random curve with two properties. Conformal maps carry the curve in one region to the curve in another: the curve is <em>conformally invariant</em>. And when a part of the curve is known, the rest is a curve of the same kind in the region that is left. Only one family of driving functions is possible: √κ times a Brownian motion. The curve is the <em>Schramm–Loewner evolution</em>, SLE<sub>κ</sub>, and the number κ is its only parameter.</p>
+        <p>Move κ. The Brownian motion stays the same, so you watch one curve change.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-sle">
+        <div class="figure-label"><span>SLE<sub>κ</sub> in the upper half-plane</span><span class="exhibit-actions"><button id="sle-new" class="subtle-button">New sample ↻</button></span></div>
+        <canvas id="sle-canvas" class="wide-canvas" width="1100" height="560" role="img" aria-label="A simulated SLE curve growing from the real line into the upper half-plane. The colour runs from blue to ochre along the curve."></canvas>
+        <div class="exhibit-controls">
+          <div>
+            <div class="figure-label"><label for="sle-kappa">κ</label><output id="sle-kappa-value" for="sle-kappa"></output></div>
+            <input id="sle-kappa" type="range" min="0.2" max="10" step="0.1" value="2">
+            <div class="stage-options"><span class="tile-switch" role="group" aria-label="Values of κ that come from lattice models"><button data-kappa="2">2</button><button data-kappa="2.6667">8/3</button><button data-kappa="3">3</button><button data-kappa="4">4</button><button data-kappa="6">6</button><button data-kappa="8">8</button></span></div>
+          </div>
+          <dl class="readings">
+            <div><dt>Kind of curve</dt><dd id="sle-phase"></dd></div>
+            <div><dt>Dimension, min(2, 1 + κ/8)</dt><dd id="sle-d"></dd></div>
+            <div><dt>Time steps</dt><dd id="sle-steps"></dd></div>
+          </dl>
+        </div>
+        <figcaption>The colour runs from blue to ochre along the curve. The figure adds time steps where the curve moves fast. A pale straight stroke marks a place where it still moves too fast to follow. A few thousand steps cannot show the fine structure of the curve for large κ, so the figure does not measure a dimension. The values it prints are theorems about the true curve.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Three kinds of curve, one formula</h3>
+        <div class="theorem not-typeset"><b>Phases.</b> For κ ≤ 4 the curve is simple: it never touches itself or the real line again. For 4 &lt; κ &lt; 8 it touches itself and the real line, and it closes off regions that it never enters. For κ ≥ 8 it passes through every point of the half-plane (Rohde and Schramm, 2005; the case κ = 8 uses Lawler, Schramm and Werner, 2004). <span class="status status-proved">Proved</span></div>
+        <div class="theorem not-typeset"><b>Dimension.</b> With probability one, SLE<sub>κ</sub> has Hausdorff dimension min(2, 1 + κ/8) (Beffara, 2008). <span class="status status-proved">Proved</span></div>
+        <p>A lattice model is a random process on a grid, such as the walks and colourings on this page. Each model in the table has a curve in it, and each curve should converge to an SLE as the grid becomes finer. Two of the models are new here. The Ising model is a model of a magnet: each site has a spin, up or down, and neighbours tend to agree. At its critical temperature the magnet is on the point of losing its order. The Gaussian free field is a random height at each site, with neighbouring heights close together, and a level line is a line of constant height. Choose a row to see its curve.</p>
+        <table class="data-table not-typeset" id="sle-table">
+          <thead><tr><th scope="col">κ</th><th scope="col">Curve in a lattice model, and whether its convergence is proved</th><th scope="col">Dimension</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><button data-kappa="2">2</button></th><td>Loop-erased random walk <span class="status status-proved">Proved</span><small>Lawler, Schramm and Werner 2004</small></td><td>5/4</td></tr>
+            <tr><th scope="row"><button data-kappa="2.6667">8/3</button></th><td>Self-avoiding walk <span class="status status-open">Open</span><small>conjectured by Lawler, Schramm and Werner</small></td><td>4/3</td></tr>
+            <tr><th scope="row"><button data-kappa="3">3</button></th><td>Boundary between up and down spins in the Ising model at its critical temperature <span class="status status-proved">Proved</span><small>Chelkak, Duminil-Copin, Hongler, Kemppainen and Smirnov 2014</small></td><td>11/8</td></tr>
+            <tr><th scope="row"><button data-kappa="4">4</button></th><td>Level line of the discrete Gaussian free field <span class="status status-proved">Proved</span><small>Schramm and Sheffield 2009</small></td><td>3/2</td></tr>
+            <tr><th scope="row"><button data-kappa="6">6</button></th><td>Percolation interface on the triangular lattice <span class="status status-proved">Proved</span><small>Smirnov 2001; Camia and Newman 2007</small></td><td>7/4</td></tr>
+            <tr><th scope="row"><button data-kappa="8">8</button></th><td>Curve around a uniform spanning tree <span class="status status-proved">Proved</span><small>Lawler, Schramm and Werner 2004</small></td><td>2</td></tr>
+          </tbody>
+        </table>
+        <p>The formula ties the exhibits together. The value 5/4 at κ = 2 is the loop-erased walk. The value 7/4 at κ = 6 is the percolation interface of <a href="#interface">the next exhibit</a>. The value 4/3 at κ = 8/3 is the Brownian frontier: Lawler, Schramm and Werner (2003) showed that SLE<sub>8/3</sub> is the only simple curve of the family with a certain restriction property, and they related it to the outer boundary of planar Brownian motion.</p>
+        <p class="aside not-typeset"><b>How the figure is computed.</b> Over one short time step the driving point stands still, and the curve grows a short vertical slit. The map that removes one slit is a square root. The tip of the curve after <i>m</i> steps is the driving point carried back through <i>m</i> such square roots.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="interface" data-short="A percolation interface">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">5</span>A percolation interface</h2>
+        <p>Colour each hexagon of a honeycomb dark or light by the toss of a fair coin. The centres of the hexagons form a triangular lattice, so this is percolation on the sites of the triangular lattice. It is exactly at its threshold: for this lattice the threshold is ½. <a href="/work/#percolation">Percolation at the threshold</a> showed the same model on the square lattice, where the threshold is known only numerically.</p>
+        <p>Make the boundary dark on the left and light on the right. Then exactly one path runs from the bottom to the top with dark hexagons on its left and light hexagons on its right. It is the <em>interface</em> between the two colours. It is also called the <em>exploration path</em>, because it can be found one hexagon at a time. At each corner the path meets one new hexagon. It turns right if the hexagon is dark and left if it is light.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-interface">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Hexagons across the region"><span>Hexagons across</span><button data-hex="16" aria-pressed="false">16</button><button data-hex="32" aria-pressed="true">32</button><button data-hex="64" aria-pressed="false">64</button><button data-hex="128" aria-pressed="false">128</button></span><span class="exhibit-actions"><button id="hex-new" class="subtle-button">New colouring ↻</button></span></div>
+        <div class="exhibit-body">
+          <canvas id="hex-canvas" width="680" height="610" role="img" aria-label="Hexagons coloured dark or light at random, with the exploration path between the dark and the light side."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><span>Steps of the path against size</span><span>log–log</span></div>
+            <svg id="hex-plot" viewBox="0 0 300 210" role="img" aria-label="log of the average number of steps against log of the size, with the fitted line"></svg>
+            <dl class="readings">
+              <div><dt>Steps of this path</dt><dd id="hex-steps"></dd></div>
+              <div><dt>Growth exponent, sizes 8 to 128</dt><dd id="hex-d"></dd></div>
+              <div><dt>Between the two largest sizes</dt><dd id="hex-local"></dd></div>
+              <div><dt>Proved for the limit curve</dt><dd>7/4 = 1.75</dd></div>
+              <div><dt>Colourings sampled for each size</dt><dd id="hex-samples"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>Each dot is the average number of steps over the colourings sampled so far. Small regions give a slope below 7/4. The slope between the two largest sizes is closer.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Conformal invariance</h3>
+        <p>Smirnov (2001) proved that, as the hexagons shrink, the probabilities of crossings in this model converge to limits that are conformally invariant: a map that keeps angles carries the limits for one region to the limits for another. It follows that the exploration path converges to SLE<sub>6</sub>; Camia and Newman (2007) gave a detailed proof of the convergence. The limit curve has dimension 1 + 6/8 = 7/4.</p>
+        <p>On the lattice the same number is a count. A side of a hexagon lies on a long interface when a dark path and a light path both lead far away from it. In a region of size <i>n</i> the probability of that is about <i>n</i><sup>−1/4</sup> (Smirnov and Werner, 2001). The region has about <i>n</i><sup>2</sup> sides, so the path has about <i>n</i><sup>2 − 1/4</sup> = <i>n</i><sup>7/4</sup> steps.</p>
+        <p>The proof uses a special property of this lattice. For percolation on other lattices the same limit is expected, but it is not proved for any other lattice <span class="status status-open">Open</span>. <a href="#frontier">The last chapter</a> reports recent preprints on the square lattice.</p>
+        <p class="aside not-typeset"><b>Two clusters, one boundary.</b> The path separates the dark hexagons joined to the left boundary from the light hexagons joined to the right boundary. It is the outer boundary of both. <a href="/work/#percolation">The largest cluster</a> itself has dimension 91/48.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="cantor" data-short="Random Cantor sets">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">6</span>Random Cantor sets</h2>
+        <p><a href="/ifs/#moran">The first topic</a> built dusts and carpets by a fixed rule: divide a square into parts and keep the same parts every time. Mandelbrot (1974) let chance choose, as a model of turbulence. Divide the square into <i>M</i> × <i>M</i> parts. Keep each part with probability <i>p</i>, independently of the others. Repeat inside every part that was kept, without end. The points that are never removed form the <em>limit set</em>. The process is called <em>Mandelbrot percolation</em>.</p>
+        <p>Each part has <i>pM</i><sup>2</sup> children on average, and each child is 1/<i>M</i> of its size. Moran's equation with that average number of pieces suggests the dimension</p>
+        <p class="display-math not-typeset"><i>D</i> = log(<i>pM</i><sup>2</sup>) / log <i>M</i> = 2 + log <i>p</i> / log <i>M</i></p>
+        <p>Move <i>p</i>. Every part keeps its own random number, so raising <i>p</i> only ever adds parts. The parts joined to the left side are drawn darker.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-cantor">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="How the square is divided"><span>Divide into</span><button data-divide="2" aria-pressed="true">2 × 2</button><button data-divide="3" aria-pressed="false">3 × 3</button></span><span class="exhibit-actions"><button id="cantor-new" class="subtle-button">New sample ↻</button></span></div>
+        <div class="exhibit-body">
+          <canvas id="cantor-canvas" width="768" height="768" role="img" aria-label="The parts of the square that are kept at the chosen depth. Parts joined to the left side are darker."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><label for="cantor-p">Probability <i>p</i></label><output id="cantor-p-value" for="cantor-p"></output></div>
+            <input id="cantor-p" type="range" data-play="12" min="0.05" max="1" step="0.005" value="0.7">
+            <div class="figure-label"><label for="cantor-depth">Depth</label><output id="cantor-depth-value" for="cantor-depth"></output></div>
+            <input id="cantor-depth" type="range" data-play="6" min="1" max="8" value="7">
+            <dl class="readings">
+              <div><dt>Parts kept at this depth</dt><dd id="cantor-count"></dd></div>
+              <div><dt>Dimension, measured on this sample</dt><dd id="cantor-measured"></dd></div>
+              <div><dt>Dimension if the set survives</dt><dd id="cantor-d"></dd></div>
+              <div><dt>Chance that nothing survives</dt><dd id="cantor-dead"></dd></div>
+              <div><dt>Joined from left to right at this depth</dt><dd id="cantor-cross"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>The measured dimension is the growth of the count over the last three levels. A chain of parts from left to right at one depth can break at the next depth.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Two thresholds</h3>
+        <p>The number of parts at each level is a branching process: a population in which every member has a random number of children. If <i>pM</i><sup>2</sup> ≤ 1 it dies out with probability one, and the limit set is empty. If <i>pM</i><sup>2</sup> &gt; 1 the limit set survives with positive probability, and when it survives its dimension is 2 + log <i>p</i> / log <i>M</i> with probability one. Chayes, Chayes and Durrett (1988) proved this with a theorem of Kahane and Peyrière (1976); Mauldin and Williams (1986) proved a more general result independently. A set made by chance has an exact dimension.</p>
+        <p>The second threshold separates dust from connected pieces. Chayes, Chayes and Durrett (1988) proved that there is a critical value <i>p</i><sub>c</sub>(<i>M</i>) below 1. For <i>p</i> below it, the largest connected piece of the limit set is a single point. For <i>p</i> at or above it, the limit set joins opposite sides of the square with positive probability. A connected piece that crosses the square has dimension at least 1, so <i>p</i><sub>c</sub> is at least 1/<i>M</i>. The same paper proves more with a second branching process: <i>p</i><sub>c</sub> is at least 1/√<i>M</i>.</p>
+        <p>The exact value of <i>p</i><sub>c</sub> is not known for any <i>M</i> <span class="status status-open">Open</span>. Computer-assisted proofs give 0.881 &lt; <i>p</i><sub>c</sub>(2) &lt; 0.993 and 0.784 &lt; <i>p</i><sub>c</sub>(3) &lt; 0.940 (Don, 2015).</p>
+        <p class="aside not-typeset"><b>Shadows of a random set.</b> For a fixed set, the projection theorem of Marstrand holds for almost every direction and can fail for some (<a href="/projections/">Projections</a>). Here chance removes the exceptions. With probability one, if the limit set has dimension above 1, then its shadow on every line contains an interval (Rams and Simon, 2015).</p>
+      </div>
+    </section>
+
+    <section class="chapter coda coda-grid" id="frontier" data-short="What is proved, what is open">
+      <div class="coda-text typeset">
+        <h2>What is proved, and what is open</h2>
+        <p>The statements below are in three groups. Each line names who proved or claimed it. The marks have the meaning given at the top of the page, as of November 2026.</p>
+        <ol class="frontier not-typeset">
+          <li><span class="status status-proved">Proved</span><div>The frontier of a planar Brownian path has dimension 4/3. Its cut points have dimension 3/4 and its pioneer points 7/4.<span class="who">Lawler, Schramm and Werner, Mathematical Research Letters 8 (2001). Conjectured by Mandelbrot (1982).</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>The loop-erased random walk on the square grid has about <i>n</i><sup>5/4</sup> points within distance <i>n</i> of its start, in the mean. Its limit is SLE<sub>2</sub>, also when its steps are counted, and the curve around the uniform spanning tree has the limit SLE<sub>8</sub>.<span class="who">Kenyon, Acta Mathematica 185 (2000). Lawler, Schramm and Werner, Annals of Probability 32 (2004). Lawler and Viklund, Duke Mathematical Journal 170 (2021).</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>SLE<sub>κ</sub> is a simple curve for κ ≤ 4 and fills its region for κ ≥ 8. Its dimension is min(2, 1 + κ/8).<span class="who">Rohde and Schramm, Annals of Mathematics 161 (2005). Beffara, Annals of Probability 36 (2008).</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>Percolation at the threshold on the sites of the triangular lattice has a conformally invariant limit. The boundaries between its dark and light clusters converge to SLE<sub>6</sub>, and its exponents are known: the probability that a cluster has diameter larger than <i>n</i> decays like <i>n</i><sup>−5/48</sup>.<span class="who">Smirnov (2001). Smirnov and Werner, Mathematical Research Letters 8 (2001). Lawler, Schramm and Werner, Electronic Journal of Probability 7 (2002). Camia and Newman (2007).</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>The boundaries between up and down spins in the Ising model at its critical temperature converge to SLE<sub>3</sub>.<span class="who">Chelkak, Duminil-Copin, Hongler, Kemppainen and Smirnov, Comptes Rendus Mathématique 352 (2014).</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>On the honeycomb lattice the number of self-avoiding walks with <i>n</i> steps grows like μ<sup><i>n</i></sup> with μ = √(2 + √2).<span class="who">Duminil-Copin and Smirnov, Annals of Mathematics 175 (2012). Predicted by Nienhuis (1982).</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>Mandelbrot percolation with <i>pM</i><sup>2</sup> &gt; 1 has dimension 2 + log <i>p</i> / log <i>M</i> when it survives. It joins opposite sides of the square with positive probability exactly when <i>p</i> ≥ <i>p</i><sub>c</sub>(<i>M</i>).<span class="who">Chayes, Chayes and Durrett, Probability Theory and Related Fields 77 (1988), with a theorem of Kahane and Peyrière (1976). The dimension also: Mauldin and Williams (1986).</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>Liouville quantum gravity is a random geometry of the plane built from the Gaussian free field. It has a random area measure. The KPZ formula, named after Knizhnik, Polyakov and Zamolodchikov, relates the dimension of a set measured with ordinary area to its dimension measured with the random area. It also has a random distance, which exists and is unique for each value of its parameter γ between 0 and 2.<span class="who">Duplantier and Sheffield, Inventiones Mathematicae 185 (2011). Gwynne and Miller, Inventiones Mathematicae (2021), after Ding, Dubédat, Dunlap and Falconet.</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>The backbone exponent of percolation at the threshold. On the triangular lattice, the probability that two disjoint paths of the same colour join a point to distance <i>n</i> decays like <i>n</i><sup>−ξ</sup>, where ξ = 0.35666… is the solution between 1/4 and 2/3 of <span class="nowrap">√(36ξ + 3)/4 + sin(2π√(12ξ + 1)/3) = 0.</span> Every exponent of this kind known before is a rational number. This one is transcendental: it is not the root of any polynomial with whole-number coefficients. Lawler, Schramm and Werner (2002) had described the exponent as an eigenvalue of a differential equation, and simulations had given 0.35661 ± 0.00005.<span class="who">Nolin, Qian, Sun and Zhuang, arXiv:2309.05050 (2023, revised 2024). The arXiv page lists no journal. A short account by the same authors, arXiv:2410.06419, was accepted by Physical Review Letters.</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>A claimed proof that the exploration path of percolation at the threshold on the bonds of the square lattice also converges to SLE<sub>6</sub>. A manuscript of 2011 with the same claim was marked as preliminary by its authors after criticism at a workshop. A preprint of October 2026 by other authors still calls this limit conjectural.<span class="who">Wang Zhou, arXiv:2409.03235 (2024; seventh version of 145 pages, November 2026). Earlier: Tsai, Yam and Zhou, arXiv:1112.2017. The remark of 2026: Hansen and Manolescu, below.</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>For percolation on the bonds of a lattice, the large-scale picture is the same on the square, the triangular and the hexagonal lattice: the boundaries of the clusters on one lattice can be matched closely with those on another. Every limit of these pictures is unchanged by rotations. The same holds for a family of models that contains the Ising model. What the limit is, and whether it is conformally invariant, stays open.<span class="who">Rotations on the square lattice: Duminil-Copin, Kozlowski, Krachun, Manolescu and Oulamara, arXiv:2012.11672 (2020, revised 2026). All three lattices: Hansen and Manolescu, arXiv:2611.00425 (October 2026).</span></div></li>
+          <li><span class="status status-open">Open</span><div>The self-avoiding walk. If its limit exists and is conformally invariant, then the limit is SLE<sub>8/3</sub> and the walk has dimension 4/3. Neither the existence of the limit nor its conformal invariance is proved. On random planar maps, which take the place of the grid, the limit is proved.<span class="who">Lawler, Schramm and Werner, in <i>Fractal Geometry and Applications: A Jubilee of Benoît Mandelbrot</i>, American Mathematical Society (2004), arXiv:math/0204277. Random maps: Gwynne and Miller, arXiv:1608.00956 (2016).</span></div></li>
+          <li><span class="status status-open">Open</span><div>Universality of percolation. Every planar lattice should have the same limit and the same exponents as the sites of the triangular lattice. No refereed proof gives the limit or an exponent for any other lattice. The two preprints above are steps toward it.</div></li>
+          <li><span class="status status-open">Open</span><div>The dimension of <a href="/work/#growth">diffusion-limited aggregation</a>. Simulations give about 1.71. The only rigorous result is a bound: a cluster of <i>n</i> particles has radius at most a constant times <i>n</i><sup>2/3</sup>, so its dimension is at least 3/2.<span class="who">Kesten, Journal of Physics A 20 (1987), and Stochastic Processes and their Applications 25 (1987).</span></div></li>
+          <li><span class="status status-open">Open</span><div>The dimension of Liouville quantum gravity as a function of γ. It is known for one value only: at γ = √(8/3) it is 4. It is proved that the dimension grows with γ.<span class="who">Bounds: Ding and Gwynne, Communications in Mathematical Physics (2020), arXiv:1807.01072.</span></div></li>
+          <li><span class="status status-open">Open</span><div>Three dimensions. No exact dimension is known for any of these curves. The loop-erased walk has a limit, and its mean number of steps grows like a power of the size, with an exponent above 1 and at most 5/3. Simulations give the exponent 1.62400 ± 0.00005. The one exact value that was conjectured, 13/8 = 1.625, does not fit this estimate.<span class="who">Kozma, Acta Mathematica 199 (2007). Shiraishi, arXiv:1310.1682. Wilson, Physical Review E 82 (2010).</span></div></li>
+        </ol>
+        <p class="next-topic not-typeset"><a href="/open/">Next: what is still open →</a></p>
+      </div>
+      <div class="coda-side typeset">
+        <h3>Further reading</h3>
+        <ul class="sources">
+          <li>P. Mörters and Y. Peres, <i>Brownian Motion</i>, Cambridge University Press (2010).</li>
+          <li>G. F. Lawler, <i>Conformally Invariant Processes in the Plane</i>, American Mathematical Society (2005).</li>
+          <li>W. Werner, <i>Lectures on two-dimensional critical percolation</i>, arXiv:0710.0856.</li>
+          <li>O. Schramm, <i>Scaling limits of loop-erased random walks and uniform spanning trees</i>, Israel Journal of Mathematics 118 (2000).</li>
+          <li>S. Rohde and O. Schramm, <i>Basic properties of SLE</i>, Annals of Mathematics 161 (2005).</li>
+          <li>G. F. Lawler, O. Schramm and W. Werner, <i>The dimension of the planar Brownian frontier is 4/3</i>, Mathematical Research Letters 8 (2001).</li>
+          <li>S. Smirnov, <i>Critical percolation in the plane: conformal invariance, Cardy's formula, scaling limits</i>, Comptes Rendus de l'Académie des Sciences 333 (2001).</li>
+          <li>D. B. Wilson, <i>Generating random spanning trees more quickly than the cover time</i>, Symposium on Theory of Computing (1996).</li>
+          <li>J. T. Chayes, L. Chayes and R. Durrett, <i>Connectivity properties of Mandelbrot's percolation process</i>, Probability Theory and Related Fields 77 (1988).</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer"><a href="/">Self-similarity · overview of the book</a><a href="#top">Back to top ↑</a></footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="noscript">Enable JavaScript to run the exhibits. The explanations remain readable without it.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

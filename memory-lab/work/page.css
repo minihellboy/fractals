@@ -1,0 +1,7 @@
+/* Fractals at work: what this topic adds to the shared stylesheet. */
+@layer layout {
+  /* The line about the followed walker keeps its room, so that the figure does not change height. */
+  #growth-walker { min-height: 3.2em; }
+  /* Three actions in one row: they wrap as a group on a narrow figure. */
+  .topic-work .exhibit-actions { flex-wrap: wrap; justify-content: flex-end; row-gap: 4px; }
+}

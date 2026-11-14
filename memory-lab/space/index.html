@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="An interactive book on self-similarity. Fractals in space: the Sierpiński tetrahedron and its shadows, the Menger sponge and its slices, dimension, the projection theorem, distance estimates and the Mandelbulb.">
+  <title>Self-similarity — Fractals in space</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/typeset.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body class="topic-space">
+  <a class="skip-link" href="#plate">Skip to the live figure</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity: overview of the book" title="Overview of the book"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <nav class="topics" aria-label="Book topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/" aria-current="page">In space</a><a href="/work/">At work</a><span class="topics-part">Research</span><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></nav>
+    <nav class="progress" aria-label="Chapters of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+  </header>
+
+  <main class="book" id="top">
+    <article class="reading">
+
+      <header class="opening step typeset" data-scene='{"preset":"menger","mode":"solid","levels":4}'>
+        <h1>Fractals in space</h1>
+        <p class="lede">The theory of iterated function systems, IFS for short, does not depend on the plane. Contractions of space have attractors for the same reason. Addresses name the pieces in the same way. Moran's equation gives the dimension. Space adds three things that this book has not shown so far: <em>shadows</em>, <em>slices</em>, and a way to draw a set without plotting any of its points.</p>
+        <p>The figure beside this text is a cloud of points or a solid. Drag it to turn it. An address printed like <button class="addr" data-addr="2">2</button> names a piece of the attractor. Point at an address to mark its piece in the figure.</p>
+        <nav class="contents not-typeset" aria-label="Contents"><ol>
+          <li><a href="#theorem"><span class="cell-no">1</span>The same theorem, one dimension up</a></li>
+          <li><a href="#shadow"><span class="cell-no">2</span>A shadow that fills a square</a></li>
+          <li><a href="#menger"><span class="cell-no">3</span>The Menger sponge</a></li>
+          <li><a href="#moran"><span class="cell-no">4</span>Dimension in space</a></li>
+          <li><a href="#marstrand"><span class="cell-no">5</span>Shadows and slices</a></li>
+          <li><a href="#solid"><span class="cell-no">6</span>Drawing without points</a></li>
+          <li><a href="#bulb"><span class="cell-no">7</span>Beyond affine maps</a></li>
+          <li><a href="#lab"><span class="cell-no">8</span>Your own view</a></li>
+        </ol></nav>
+      </header>
+
+      <section class="chapter" id="theorem" data-short="The same theorem, one dimension up">
+        <div class="step typeset" data-scene='{"preset":"tetra","points":200000,"colour":true,"spin":true}'>
+          <h2><span class="cell-no">1</span>The same theorem, one dimension up</h2>
+          <p>An affine map of space is a 3 × 3 matrix followed by a translation: <i>T</i>(<i>x</i>) = <i>Ax</i> + <i>t</i>. Its ratio <i>r</i> is the largest singular value of <i>A</i>. The map is a contraction when <i>r</i> is below 1. All of this is the same as in the plane.</p>
+          <p>Banach's theorem and the Hausdorff distance do not mention the dimension of the space. So <a href="/ifs/#attractor">Hutchinson's theorem</a> holds word for word. Finitely many contractions of space have exactly one non-empty compact set <i>A</i> with <span class="nowrap"><i>A</i> = <i>T</i><sub>1</sub>(<i>A</i>) ∪ ⋯ ∪ <i>T</i><sub><i>N</i></sub>(<i>A</i>).</span> Every seed converges to it.</p>
+          <p>Take a regular tetrahedron with corners <i>v</i><sub>1</sub>, …, <i>v</i><sub>4</sub>. Take four maps. Each map pulls space halfway toward one corner:</p>
+          <p class="display-math not-typeset"><i>T</i><sub><i>i</i></sub>(<i>x</i>) = ½(<i>x</i> + <i>v</i><sub><i>i</i></sub>),&emsp;<i>i</i> = 1, …, 4</p>
+          <p>The attractor is the <em>Sierpiński tetrahedron</em>. Its first-level pieces <button class="addr" data-addr="1">1</button> <button class="addr" data-addr="2">2</button> <button class="addr" data-addr="3">3</button> <button class="addr" data-addr="4">4</button> are half-size copies of the whole, one in each corner. Two pieces meet in one point only: the midpoint of the edge between their corners. Each piece splits again: <button class="addr" data-addr="13">13</button> is the copy of piece 3 inside piece 1. The first step removes a regular octahedron from the solid tetrahedron.</p>
+          <p><a href="/ifs/#moran">Moran's equation</a> reads 4 · (½)<sup><i>s</i></sup> = 1, so <i>s</i> = 2. The copies satisfy the open set condition, so the Hausdorff dimension is exactly 2. That is the dimension of a surface, but the set is not a surface. Start from the solid tetrahedron and apply the four maps again and again. Each step halves the volume, because four copies remain and each has one eighth of the volume. Each step leaves the total surface area unchanged, because each of the four copies has one quarter of the area.</p>
+          <figure class="figure not-typeset">
+            <div class="figure-label"><span>The system in the figure</span><span id="r-kind"></span></div>
+            <dl class="readings">
+              <div><dt>Maps <i>N</i></dt><dd id="r-maps"></dd></div>
+              <div><dt>Contraction ratio <i>r</i></dt><dd id="r-ratio"></dd></div>
+              <div><dt>Volume kept at each step, Σ |det <i>A</i><sub><i>i</i></sub>|</dt><dd id="r-volume"></dd></div>
+              <div><dt>Similarity dimension <i>s</i></dt><dd id="r-dimension"></dd></div>
+            </dl>
+          </figure>
+          <p class="aside not-typeset"><b>Drawn by the chaos game.</b> Choose a map at random. Apply it to the current point. Plot the result. Repeat. The colour of a point records the map that was applied last. That map is the first digit of the address of the point, as in the topic <a href="/ifs/#chaos">IFS</a>. Points far from the eye are printed in lighter ink.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="shadow" data-short="A shadow that fills a square">
+        <div class="step typeset" data-scene='{"preset":"tetra","points":400000,"colour":true,"view":"top","ortho":true,"zoom":1.5}'>
+          <h2><span class="cell-no">2</span>A shadow that fills a square</h2>
+          <p>Place the tetrahedron inside a cube so that its six edges are diagonals of the six faces. Take two opposite edges. The line through their midpoints is an axis of the cube. <button class="act" data-do='{"view":"top","ortho":true,"zoom":1.5}'>Look along that axis</button> with parallel rays. The set has dimension 2 and is full of holes. Its shadow is a filled square.</p>
+          <p>The reason takes one line. Let π be the projection that drops the third coordinate. Each <i>T</i><sub><i>i</i></sub> is a scaling by ½ toward <i>v</i><sub><i>i</i></sub>, so</p>
+          <p class="display-math not-typeset">π(<i>T</i><sub><i>i</i></sub>(<i>x</i>)) = ½(π(<i>x</i>) + π(<i>v</i><sub><i>i</i></sub>))</p>
+          <p>So the shadow of a piece is a half-size copy of the whole shadow, pulled toward the point π(<i>v</i><sub><i>i</i></sub>). Those four points are the corners of the unit square. The shadow <i>S</i> = π(<i>A</i>) is therefore a compact set with <span class="nowrap"><i>S</i> = <i>t</i><sub>1</sub>(<i>S</i>) ∪ ⋯ ∪ <i>t</i><sub>4</sub>(<i>S</i>),</span> where <i>t</i><sub>1</sub>, …, <i>t</i><sub>4</sub> are the four corner maps of the square. An attractor is unique, so <i>S</i> is the attractor of those four maps. That attractor is the whole square. It is the system from which the topic <a href="/memory/">IFS with memory</a> starts.</p>
+          <p>Colour shows the four pieces. Each one lands on one quarter of the square. <button class="act" data-do='{"yaw":-82,"pitch":80,"ortho":true,"zoom":1.5}'>Tilt the view a few degrees</button> and the quarters slide over one another. Overlaps appear, and so do gaps. <button class="act" data-do='{"view":"home","ortho":false,"zoom":1.15}'>Step back</button> to see the tetrahedron from the side again.</p>
+          <figure class="figure not-typeset">
+            <div class="figure-label"><label for="tilt">Tilt away from the axis</label><output id="tilt-value" for="tilt">0.0°</output></div>
+            <input id="tilt" type="range" min="0" max="20" step="0.25" value="0" data-play="9">
+            <figcaption>At 0° the view runs along the axis and the shadow is the full square. Move the slider, or press ▷ to tilt slowly, and watch the gaps open.</figcaption>
+          </figure>
+          <div class="theorem not-typeset"><b>What the shadow says, and what it does not say.</b> A projection never increases a distance, so it never increases the Hausdorff dimension. A shadow of dimension 2 therefore forces dim <i>A</i> ≥ 2. This agrees with Moran's value. The shadow does not say that <i>A</i> is a surface. It also does not say that <i>A</i> blocks the light in other directions. A cube has three axes of this kind. Chapter 5 looks at all the other directions.</div>
+        </div>
+      </section>
+
+      <section class="chapter" id="menger" data-short="The Menger sponge">
+        <div class="step typeset" data-scene='{"preset":"menger","mode":"solid","levels":3}'>
+          <h2><span class="cell-no">3</span>The Menger sponge</h2>
+          <p>Divide a cube into 27 cubes of one third the size. Remove the cube in the centre and the six cubes in the centres of the faces. Twenty cubes remain: eight at the corners and twelve along the edges. Do the same to each of the twenty, and repeat without end. What is left is the <em>Menger sponge</em>. Karl Menger described it in 1926. In the language of this book it is the attractor of twenty maps of ratio ⅓, one for each cube that is kept.</p>
+          <p>Moran's equation gives 20 · 3<sup>−<i>s</i></sup> = 1, so <i>s</i> = log 20 / log 3 ≈ 2.7268. That is more than a surface and less than a solid. Both statements can be made exact. Stage <i>n</i> is what remains of the unit cube after <i>n</i> steps, and the table gives its numbers.</p>
+          <figure class="figure not-typeset">
+            <div class="figure-label"><span>Stage <i>n</i> of the unit cube</span><span>volume → 0, area → ∞</span></div>
+            <div class="typeset-scroll"><table class="data-table" id="sponge-table"><thead><tr><th scope="col"><i>n</i></th><th scope="col">cubes 20<sup><i>n</i></sup></th><th scope="col">volume (20/27)<sup><i>n</i></sup></th><th scope="col">surface area</th></tr></thead><tbody></tbody></table></div>
+            <figcaption>The surface area of stage <i>n</i> is 2 (20/9)<sup><i>n</i></sup> + 4 (8/9)<sup><i>n</i></sup>. The six outer faces contribute 6 (8/9)<sup><i>n</i></sup>, which tends to 0. The walls of the tunnels contribute the rest, and that part grows without bound.</figcaption>
+          </figure>
+          <p>The figure draws the sponge as a solid, stage by stage: <button class="act" data-do='{"preset":"menger","mode":"solid","levels":1}'>n = 1</button> <button class="act" data-do='{"preset":"menger","mode":"solid","levels":2}'>n = 2</button> <button class="act" data-do='{"preset":"menger","mode":"solid","levels":3}'>n = 3</button> <button class="act" data-do='{"preset":"menger","mode":"solid","levels":5}'>n = 5</button>. That picture does not plot any point of the sponge. Chapter 6 explains how it is made. <button class="act" data-do='{"preset":"menger","mode":"points","points":600000}'>The chaos game</button> draws the limit itself, as a cloud of points.</p>
+          <p>Membership can be tested with digits. Write the three coordinates of a point of the cube in base 3. The point lies in the sponge exactly when this can be done so that no position has the digit 1 in two of the coordinates. Two 1s in one position put the point in a removed face centre. Three 1s put it in a removed centre.</p>
+          <p class="aside not-typeset"><b>A curve, for a topologist.</b> Menger built the sponge for the theory of dimension. Its topological dimension is 1, the value for a line. Menger proved that the sponge contains a faithful copy of every curve, where a curve means a compact set of topological dimension 1.</p>
+        </div>
+        <div class="step typeset" data-scene='{"preset":"menger","mode":"solid","levels":4,"cut":true,"cutAt":0,"view":"diagonal","ortho":true,"zoom":1.2}'>
+          <h3>A star inside</h3>
+          <p>Cut the sponge by a plane through its centre, at a right angle to a space diagonal. The same cut through a solid cube is a regular hexagon. The cut through the sponge is a hexagon with holes in the shape of six-pointed stars. One star is in the middle. Smaller stars surround it, at every scale.</p>
+          <p><button class="act" data-do='{"mode":"solid","cut":true,"cutAt":0,"view":"diagonal","ortho":true,"zoom":1.2}'>Cut through the centre</button> and look straight at the cut face. Then drag <b>Position of the cut</b> under the figure, or press ▷ beside it, to move the plane along the diagonal. <button class="act" data-do='{"cut":false,"view":"home","ortho":false,"zoom":1.15}'>Put the sponge back together</button> when you are done.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="moran" data-short="Dimension in space">
+        <div class="step typeset" data-scene='{"preset":"octa","points":300000,"colour":true}'>
+          <h2><span class="cell-no">4</span>Dimension in space</h2>
+          <p>Moran's equation does not change. Suppose that every map is a similarity, with ratio <i>r</i><sub><i>i</i></sub>, and that the copies satisfy the open set condition. Then the Hausdorff dimension is the one number <i>s</i> with</p>
+          <p class="display-math not-typeset"><i>r</i><sub>1</sub><sup><i>s</i></sup> + <i>r</i><sub>2</sub><sup><i>s</i></sup> + ⋯ + <i>r</i><sub><i>N</i></sub><sup><i>s</i></sup> = 1</p>
+          <p>For <i>N</i> maps with the same ratio <i>r</i> this gives <i>s</i> = log <i>N</i> / log(1/<i>r</i>). One thing changes: the largest possible value is 3, not 2.</p>
+          <figure class="figure not-typeset">
+            <div class="figure-label"><span>Seven systems, one equation</span><span>click a row to load it</span></div>
+            <div class="typeset-scroll"><table class="data-table" id="dimension-table"><thead><tr><th scope="col">System</th><th scope="col"><i>N</i></th><th scope="col"><i>r</i></th><th scope="col">Σ <i>r</i><sup>3</sup></th><th scope="col"><i>s</i></th></tr></thead><tbody></tbody></table></div>
+            <figcaption>Σ <i>r</i><sub><i>i</i></sub><sup>3</sup> is the share of the volume that the copies keep at each step. It is below 1 exactly when <i>s</i> is below 3.</figcaption>
+          </figure>
+          <h3>A dust with the dimension of a surface</h3>
+          <p>Take eight maps. Each map fixes one corner of the cube, and all eight have the same ratio <i>r</i>. Move the ratio, or press ▷ to run it from thin to full:</p>
+          <figure class="figure not-typeset">
+            <div class="figure-label"><label for="corner-ratio">Ratio of the eight corner maps</label><output id="corner-r" for="corner-ratio">r = 0.333</output></div>
+            <input id="corner-ratio" type="range" min="0.2" max="0.5" step="0.002" value="0.334" data-play="10">
+            <p class="dust-readout"><span><i>s</i> = log 8 / log(1/<i>r</i>) =</span> <b id="corner-s">1.8928</b><span id="corner-verdict"></span></p>
+          </figure>
+          <p>At <button class="act" data-do='{"ratio":0.3333333333}'>r = ⅓</button> the attractor is the Cantor dust in space. At <button class="act" data-do='{"ratio":0.5}'>r = ½</button> the eight copies fill the cube, and <i>s</i> = 3. In between, at <button class="act" data-do='{"ratio":0.3535533906}'>r = 1/(2√2)</button>, the dimension is exactly 2. Yet the eight copies do not touch. The set contains no curve, and certainly no piece of a surface. A dimension measures how a set fills space as you zoom in. It does not say what the set is made of.</p>
+          <p class="aside not-typeset">Maps that are affine but not similarities have no single ratio, and Moran's equation does not apply to them. The tree in chapter 8 is such a system. The figure shows no dimension for it.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="marstrand" data-short="Shadows and slices">
+        <div class="step typeset" data-scene='{"preset":"tetra","points":400000,"yaw":-71,"pitch":57,"ortho":true,"zoom":1}'>
+          <h2><span class="cell-no">5</span>Shadows and slices</h2>
+          <p>Chapter 2 found a direction in which a set of dimension 2 casts a solid shadow. How special is such a direction?</p>
+          <div class="theorem not-typeset"><b>Projection theorem</b> (Marstrand 1954 in the plane, Mattila 1975 in general). Let <i>A</i> be a Borel set in space with Hausdorff dimension <i>s</i>. For almost every direction, the shadow of <i>A</i> on the plane at a right angle to that direction has dimension min(<i>s</i>, 2). If <i>s</i> &gt; 2, the shadow has positive area for almost every direction.</div>
+          <p>“Almost every” allows exceptions: a set of directions of measure zero. Sets that are built on a grid are the place to look for them. Here are three examples. The topic <a href="/projections/#marstrand">Projections</a> treats the same theorem in the plane.</p>
+          <p><b>The sponge</b>, <i>s</i> ≈ 2.73. The shadow has positive area for almost every direction. But <button class="act" data-do='{"preset":"menger","mode":"solid","levels":4,"view":"face","ortho":true,"zoom":1.5}'>look along a face axis</button>. A point (<i>x</i>, <i>y</i>) is in this shadow exactly when its two coordinates, written in base 3, never have the digit 1 in the same position. The third coordinate is free. This shadow is the Sierpiński carpet. It has dimension log 8 / log 3 ≈ 1.89 and area zero. Daylight passes through the sponge.</p>
+          <p><b>The dust</b>, <i>s</i> ≈ 1.89. Almost every shadow has that same dimension. <button class="act" data-do='{"preset":"dust","points":300000,"view":"face","ortho":true,"zoom":1.5}'>Along an axis</button> the eight corner copies fall onto four. The shadow is the Cantor dust of the plane, with dimension log 4 / log 3 ≈ 1.26.</p>
+          <p><b>The tetrahedron</b>, <i>s</i> = 2. This is the borderline case. Almost every shadow has dimension 2, and the theorem promises no area. In fact almost every shadow has area zero. This follows from a theorem of Besicovitch and Federer. Their theorem is about sets of positive and finite area that meet every smooth surface in area zero. Mattila (1982) proved that a self-similar set of dimension 2 with the open set condition is such a set, unless it lies in a plane. <button class="act" data-do='{"preset":"tetra","points":400000,"colour":false,"yaw":-71,"pitch":57,"ortho":true,"zoom":1}'>A direction chosen without care</button> shows a shadow full of holes.</p>
+          <p>The tetrahedron has exceptions of two kinds. <button class="act" data-do='{"preset":"tetra","points":400000,"colour":false,"yaw":45,"pitch":0,"ortho":true,"zoom":1.2}'>Along an edge</button> two corners fall onto one point. The shadow is then a Sierpiński gasket, the triangle of the topic <a href="/ifs/">IFS</a>, with dimension log 3 / log 2 ≈ 1.58. <button class="act" data-do='{"preset":"tetra","points":400000,"colour":false,"view":"top","ortho":true,"zoom":1.5}'>Along a cube axis</button> the shadow is the filled square of chapter 2. The square is not the only solid shadow. <button class="act" data-do='{"preset":"tetra","points":400000,"colour":false,"view":"diagonal","ortho":true,"zoom":1.2}'>Look from one corner</button> toward the centre of the opposite face, or <button class="act" data-do='{"preset":"tetra","points":400000,"colour":false,"yaw":26.565,"pitch":0,"ortho":true,"zoom":1.2}'>along the direction (2, 1, 0)</button>: these shadows have triangular holes of many sizes, but their area is positive. There are infinitely many such directions. Together they still have measure zero.</p>
+          <p class="aside not-typeset"><b>Why those shadows are solid.</b> The shadow is the attractor of four maps of the plane, one toward the shadow of each corner. In these directions the four corner shadows can be written with whole-number coordinates that leave four different pairs of remainders on division by 2. Every point of the whole-number grid is then one of the four plus twice a grid point. It follows that copies of the shadow, shifted along the grid, cover the plane. A set of area zero cannot do that. Sets of this kind are self-similar tiles (Bandt, 1991).</p>
+          <p>None of this contradicts the theorem. In the special directions many pieces line up exactly behind one another, as in the dust and the sponge, or fit together without gaps, as in the square shadow. Turn the set a little in almost any way, and the coincidence is gone.</p>
+          <h3>Slices</h3>
+          <p>Slices follow a matching rule (Marstrand 1954 in the plane, Mattila 1975 in general). Let <i>A</i> have positive and finite <i>s</i>-dimensional measure, with <i>s</i> &gt; 1. Choose a direction and cut <i>A</i> by the planes at a right angle to it. Almost every one of these planes cuts <i>A</i> in a set of dimension at most <i>s</i> − 1. For almost every direction more is true: the planes that cut <i>A</i> in a set of dimension exactly <i>s</i> − 1 form a set of positive measure. For the sponge that value is log 20 / log 3 − 1 ≈ 1.73. The hexagon with stars of chapter 3 is one particular slice in one particular direction. The rule makes no promise about it. The topic <a href="/projections/#slices">Projections</a> treats slices of sets in the plane.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="solid" data-short="Drawing without points">
+        <div class="step typeset" data-scene='{"preset":"menger","mode":"solid","levels":4}'>
+          <h2><span class="cell-no">6</span>Drawing without points</h2>
+          <p>A cloud of points shows where a set is. It does not show its faces or its holes. The solid pictures in this topic do not plot any point of the set. They use one observation.</p>
+          <div class="theorem not-typeset"><b>Sphere tracing</b> (Hart, 1996). Suppose that <i>d</i>(<i>p</i>) is never larger than the distance from <i>p</i> to the set. Then the ball of radius <i>d</i>(<i>p</i>) around <i>p</i> contains no point of the set. So a ray through <i>p</i> can advance by <i>d</i>(<i>p</i>) and cannot pass through the set. Repeat this step until <i>d</i> is smaller than a pixel. Then the ray has arrived.</div>
+          <p>The method needs a function <i>d</i> that is cheap to compute. Such a function is called a <em>distance estimate</em>. For an attractor of similarities, a distance estimate comes from the inverse maps. The piece with address <i>w</i> is <i>T</i><sub><i>w</i></sub>(<i>A</i>). The map <i>T</i><sub><i>w</i></sub> scales distances by <i>r</i><sub><i>w</i></sub>. So the distance from <i>p</i> to that piece is <i>r</i><sub><i>w</i></sub> times the distance from <i>T</i><sub><i>w</i></sub><sup>−1</sup>(<i>p</i>) to <i>A</i>. The inverse maps expand. Apply the right inverse maps <i>n</i> times. Then measure the distance to a simple shape that contains <i>A</i>, such as the cube, and divide by the expansion.</p>
+          <p>The difficulty lies in the words “the right inverse maps”: there are 20<sup><i>n</i></sup> addresses to choose from. Symmetry removes the difficulty. The 48 symmetries of the cube leave the sponge unchanged. They carry its twenty pieces onto two: a corner piece and an edge piece. Take the absolute values of the coordinates and sort them. This <em>folds</em> every point into the region <i>x</i> ≥ <i>y</i> ≥ <i>z</i> ≥ 0. In that region one comparison decides between the corner piece and the edge piece. So one expansion serves all twenty pieces.</p>
+          <figure class="figure not-typeset">
+            <div class="figure-label"><span>The distance estimate that the figure runs</span><span>GLSL</span></div>
+<pre class="code">float sponge(vec3 p) {            // p in the cube [−1, 1]³
+  float s = 1.0;
+  for (int i = 0; i &lt; n; i++) {
+    p = abs(p);                   // fold onto the positive octant
+    if (p.x &lt; p.y) p.xy = p.yx;   // sort: x ≥ y ≥ z
+    if (p.x &lt; p.z) p.xz = p.zx;
+    if (p.y &lt; p.z) p.yz = p.zy;
+    p = 3.0 * p − 2.0;            // undo the corner map …
+    if (p.z &lt; −1.0) p.z += 2.0;   // … or the edge map
+    s *= 3.0;
+  }
+  return box(p) / s;              // distance to the cube, scaled back
+}</pre>
+            <figcaption>Each round of the loop is one level of the construction. <button class="act" data-do='{"preset":"menger","mode":"solid","levels":1}'>n = 1</button> <button class="act" data-do='{"preset":"menger","mode":"solid","levels":2}'>n = 2</button> <button class="act" data-do='{"preset":"menger","mode":"solid","levels":3}'>n = 3</button> <button class="act" data-do='{"preset":"menger","mode":"solid","levels":5}'>n = 5</button></figcaption>
+          </figure>
+          <p><b>Why the result is a true lower bound.</b> A fold never moves two points further apart. The line that undoes the edge map shifts a part of space, which looks like a jump. But everything that follows uses only the absolute values of the coordinates: the next round starts with them, and so does the distance to the cube. After absolute values the two cases agree. So this line acts as a fold too. The expansion multiplies distances by 3. So <i>n</i> rounds move two points apart by a factor of at most 3<sup><i>n</i></sup>, and they send the sponge into the cube. Let <i>q</i> be the point of the sponge nearest to <i>p</i>. The image of <i>q</i> lies in the cube. It is at most 3<sup><i>n</i></sup>|<i>p</i> − <i>q</i>| away from the image of <i>p</i>. So the value returned is at most |<i>p</i> − <i>q</i>|.</p>
+          <p>The tetrahedron folds in the same way. Reflections in the three planes <i>x</i> + <i>y</i> = 0, <i>x</i> + <i>z</i> = 0 and <i>y</i> + <i>z</i> = 0 carry its four pieces onto one. <button class="act" data-do='{"preset":"tetra","mode":"solid","levels":7,"view":"home","ortho":false,"zoom":1.15,"cut":false}'>Draw the tetrahedron as a solid</button>.</p>
+          <p class="aside not-typeset"><b>Escape time, again.</b> The topic <a href="/julia/">Julia &amp; Mandelbrot</a> draws a set by iterating an expanding map and asking how fast points leave. This is the same method. Here the expanding map is the folded inverse of the iterated function system. Hart, Sandin and Kauffman (1989) used a distance estimate to trace rays through fractals. Systems drawn by folding are called kaleidoscopic IFS. The name comes from a thread that the contributor Knighty started on the Fractal Forums in 2010.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="bulb" data-short="Beyond affine maps">
+        <div class="step typeset" data-scene='{"preset":"bulb","mode":"solid","power":8,"yaw":-58,"pitch":18}'>
+          <h2><span class="cell-no">7</span>Beyond affine maps: the Mandelbulb</h2>
+          <p>Now run the idea the other way. Start from an expanding rule and let the rule define the set. In the plane, squaring a complex number squares its length and doubles its angle. In 2007 Daniel White proposed to carry that recipe into space with spherical coordinates. Others had tried rules of this kind before him. Write a point with radius <i>r</i>, polar angle θ and azimuth φ, and define its <i>n</i>-th power by</p>
+          <p class="display-math not-typeset"><i>x</i><sup><i>n</i></sup> = <i>r</i><sup><i>n</i></sup> (sin <i>n</i>θ cos <i>n</i>φ, sin <i>n</i>θ sin <i>n</i>φ, cos <i>n</i>θ)</p>
+          <p>The <em>Mandelbulb</em> of power <i>n</i> is the set of points <i>c</i> for which the orbit of 0 under <i>x</i> ↦ <i>x</i><sup><i>n</i></sup> + <i>c</i> stays bounded. In 2009 Paul Nylander raised the power to 8, and that is the shape usually shown: <button class="act" data-do='{"power":2}'>n = 2</button> <button class="act" data-do='{"power":4}'>n = 4</button> <button class="act" data-do='{"power":8}'>n = 8</button>. You can also drag <b>Power</b> under the figure, or press ▷ beside it.</p>
+          <p>The figure draws the Mandelbulb by sphere tracing. The estimate is borrowed from the complex plane. Iterate until the orbit leaves the ball of radius 2. Along the way keep a running bound <i>r</i>′ on how fast nearby orbits separate: <i>r</i>′ ← <i>n</i> <i>r</i><sup><i>n</i>−1</sup> <i>r</i>′ + 1. Then return ½ <i>r</i> ln <i>r</i> / <i>r</i>′. For Julia sets of polynomials in the plane, estimates of this form come with proved bounds. In space the estimate is only a rule of thumb: the map does not preserve angles, and <i>r</i>′ is not the size of a derivative. So the ray takes shortened steps to stay on the safe side.</p>
+          <div class="theorem not-typeset"><b>What it is not.</b> The Mandelbulb is not the Mandelbrot set of a three-dimensional number system, because no such system exists. A division algebra is a number system in which one can add, multiply, and divide by everything except 0. Frobenius proved in 1877, in a paper printed in 1878, that the only finite-dimensional associative division algebras over the real numbers are the real numbers, the complex numbers and the quaternions. Their dimensions are 1, 2 and 4. The power rule above does not come from such an algebra. The set that it draws is also not the attractor of an iterated function system.</div>
+          <p>The Mandelbulb belongs in this chapter as a second use of the method of chapter 6: an expanding rule, an escape test and a distance estimate.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="lab" data-short="Your own view">
+        <div class="step typeset" data-scene='{"keep":true}'>
+          <h2><span class="cell-no">8</span>Your own view</h2>
+          <p>From here the figure is yours, and it no longer follows the text. Load a system. Turn it. Look along an axis or a diagonal. Cut it. Change the number of points. Where a distance estimate is built in, switch between points and solid.</p>
+          <div class="figure not-typeset">
+            <div class="figure-label"><span>Choose a system</span><span>01—09</span></div>
+            <div id="presets" class="presets"></div>
+            <div class="lab-actions"><button class="subtle-button" id="reset">↺ Reset this view</button></div>
+          </div>
+          <p>The tree is the one system here that is affine and not self-similar. One of its five maps flattens the whole tree into its trunk. No single ratio describes that map, so the tree has no similarity dimension. The chaos game draws it all the same.</p>
+          <p class="aside not-typeset">Drag the figure to turn it. When the figure has focus, the arrow keys turn it, and + and − zoom. Ctrl with the mouse wheel zooms, and so does a pinch with two fingers. The address bar records the system and the view, so you can bookmark a picture. <b>Save PNG</b> saves the figure with a caption.</p>
+        </div>
+      </section>
+
+      <section class="chapter coda" id="next" data-short="Next and further reading">
+        <div class="step typeset" data-scene='{"keep":true}'>
+          <h2>Where this goes next</h2>
+          <p>Sets like these are not only drawn. The next topic measures the dimension of real data and follows fractals into physics and computing. The research topic <a href="/projections/">Projections</a> continues the story of shadows and slices.</p>
+          <p class="next-topic not-typeset"><a href="/work/">Continue to At work →</a></p>
+          <h3>Further reading</h3>
+          <ul class="sources">
+            <li>J. E. Hutchinson, <i>Fractals and self-similarity</i>, Indiana University Mathematics Journal 30 (1981).</li>
+            <li>K. Falconer, <i>Fractal Geometry: Mathematical Foundations and Applications</i>, Wiley. See the chapters on projections and on intersections.</li>
+            <li>P. Mattila, <i>Geometry of Sets and Measures in Euclidean Spaces</i>, Cambridge University Press (1995).</li>
+            <li>J. M. Marstrand, <i>Some fundamental geometrical properties of plane sets of fractional dimensions</i>, Proceedings of the London Mathematical Society 4 (1954).</li>
+            <li>P. Mattila, <i>Hausdorff dimension, orthogonal projections and intersections with planes</i>, Annales Academiae Scientiarum Fennicae, Series A I 1 (1975).</li>
+            <li>P. Mattila, <i>On the structure of self-similar fractals</i>, Annales Academiae Scientiarum Fennicae, Series A I 7 (1982).</li>
+            <li>C. Bandt, <i>Self-similar sets 5: Integer matrices and fractal tilings of</i> ℝ<sup><i>n</i></sup>, Proceedings of the American Mathematical Society 112 (1991).</li>
+            <li>J. C. Hart, <i>Sphere tracing: a geometric method for the antialiased ray tracing of implicit surfaces</i>, The Visual Computer 12 (1996).</li>
+            <li>J. C. Hart, D. J. Sandin and L. H. Kauffman, <i>Ray tracing deterministic 3-D fractals</i>, Computer Graphics 23 (SIGGRAPH 1989).</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="footer"><a href="/">Self-similarity · overview of the book</a><a href="#top">Back to top ↑</a></footer>
+    </article>
+
+    <aside class="plate" id="plate" aria-label="Live figure">
+      <div class="plate-inner">
+        <div class="plate-head">
+          <div class="mode-tabs" role="tablist" aria-label="How the figure is drawn"><button role="tab" aria-selected="true" data-mode="points">Points</button><button role="tab" aria-selected="false" data-mode="solid">Solid</button></div>
+          <div class="plate-tools">
+            <button id="follow" class="tool-button" aria-pressed="true" title="When this is on, the figure changes with the passage that you read">Follows the text</button>
+            <button id="export" class="tool-button" title="Save a PNG of the current view">↓ Save PNG</button>
+          </div>
+          <button id="plate-more" class="tool-button plate-more" aria-expanded="false" aria-controls="plate-side">Controls</button>
+        </div>
+        <div class="canvas-wrap" id="canvas-wrap">
+          <div class="canvas-frame">
+            <canvas id="fractal" width="900" height="900" tabindex="0" aria-label="The current system in space. Drag to turn it. The arrow keys turn it when it has focus."></canvas>
+          </div>
+        </div>
+        <div class="plate-side" id="plate-side">
+          <p class="plate-caption"><b id="stage-title"></b><span id="observation"></span><span id="stage-detail" class="plate-scale"></span></p>
+          <div class="inspector" aria-live="polite"><div><span class="status-dot" id="address-dot"></span><span id="address-label"></span></div><p id="address-reason"></p></div>
+          <div id="mode-controls" class="mode-controls">
+            <div class="view-row">
+              <span class="tile-switch" role="group" aria-label="Camera"><span>View</span><button data-view="home">Home</button><button data-view="top">Along z</button><button data-view="face">Along y</button><button data-view="diagonal">Diagonal</button></span>
+              <label><input type="checkbox" id="show-ortho"> Parallel rays</label>
+              <span class="tile-switch zoom" role="group" aria-label="Zoom"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button></span>
+            </div>
+            <div id="cut-row" hidden><div class="control-heading"><label for="cut-at">Position of the cut</label><output id="cut-value" for="cut-at"></output></div><input id="cut-at" type="range" min="-0.8" max="0.8" step="0.005" value="0" data-play="9"></div>
+            <div id="power-row" hidden><div class="control-heading"><label for="power">Power</label><output id="power-value" for="power"></output></div><input id="power" type="range" min="2" max="12" step="0.1" value="8" data-play="12"></div>
+          </div>
+          <div class="legend">
+            <div class="legend-block legend-rules">
+              <div class="legend-label"><span>The system</span><span id="maps-kind"></span></div>
+              <p id="maps-line" class="maps-line"></p>
+              <div id="maps-chips" class="map-chips"></div>
+              <p id="maps-note" class="micro"></p>
+            </div>
+            <div class="legend-block legend-depth">
+              <div class="legend-label"><label for="amount" id="amount-label">Points</label><output id="amount-value" for="amount"></output></div>
+              <input id="amount" type="range" min="0" max="7" value="4">
+              <div class="stage-options"><label><input type="checkbox" id="show-colour"> Colour by map</label><label><input type="checkbox" id="show-frame"> Cube</label><label><input type="checkbox" id="show-cut"> Cut</label><label><input type="checkbox" id="show-spin"> Turn</label></div>
+            </div>
+            <div class="legend-block legend-dimension">
+              <div class="legend-label">Similarity dimension</div>
+              <div class="dimension-number"><span id="dimension"></span><span class="dimension-note" id="dimension-note"></span></div>
+              <p class="stats"><span><strong id="stat-maps"></strong></span><span><i>r</i> = <strong id="stat-ratio"></strong></span><span>volume × <strong id="stat-volume"></strong> a step</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="noscript">Enable JavaScript to turn the figures. The explanations remain readable without it.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+# Sources and where the code uses them
+
+This file lists the sources that the book relies on. For each one it says what the pages
+or the code take from it, where that lives in the code, how far the source was read,
+and what the comparison found. It was written on 12 November 2026.
+
+"Full text" means that the relevant theorems, definitions and examples were read in the
+paper itself. "Abstract" means that only the abstract page was read. "Secondary" means
+that the statement was checked only in a later paper or survey that quotes it.
+
+No proof was checked. A row that says "agrees" means that the page and the code say
+what the source says, not that the source is right.
+
+## Zooming in (`/zoom/`)
+
+| Source | What the page or code takes from it | Where in the code | How far read | Result |
+|---|---|---|---|---|
+| Fraser and Yu, *New dimension spectra*, Adv. Math. 329 (2018), arXiv:1610.02334 | Definition of the Assouad spectrum; the bounds box ≤ spectrum ≤ min{box/(1−θ), Assouad}; the spectrum of the sequence 1/nᵖ (Corollary 6.4) | `zoom/engine.mjs`: `sequenceSpectrum`, `sequenceTransition`, `measuredSequenceSpectrum`; `tests/zoom.test.mjs` compares the formula with a covering count on the set | Full text (Sections 3 and 6) | Agrees |
+| Fraser and Yu, *Assouad type spectra for some fractal families*, Indiana Univ. Math. J. 67 (2018), arXiv:1611.08857 | The four dimensions of a Bedford–McMullen carpet (Theorem 3.1) and its spectrum (Theorem 3.3), for m columns and n rows with m < n | `carpetDimensions`, `carpetSpectrum`; the tests count approximate squares one by one (`countApproximateSquares`) and recover the spectrum from the count | Full text (Section 3) | Agrees. The summary that the user pasted had rows and columns mixed up; the code follows the paper |
+| Mackay, Conform. Geom. Dyn. 15 (2011); Fraser, Trans. AMS 366 (2014); Bedford 1984; McMullen 1984 | Assouad, lower, box and Hausdorff dimension of carpets | `carpetDimensions` | Secondary (as collected in Fraser and Yu, Theorem 3.1) | Agrees |
+| Fraser, *Assouad type dimensions and homogeneity of fractals*, Trans. AMS 366 (2014), arXiv:1301.2934 | The example x ↦ αx, βx, γx + 1 − γ with Assouad dimension 1 (Section 3.1); equal dimensions under the open set condition | `rasterOverlap`, `overlapShare`, `nearCoincidences`, `similarityDimension` | Parts (Section 3.1, Section 2) | Agrees |
+| Fraser, Henderson, Olson and Robinson, Adv. Math. 273 (2015), arXiv:1404.1016 | The rule with two cases on the line (Theorem 1.3); the definition of weak separation; failure of the rule in the plane | Text only; the figure of chapter 6 shows the mechanism | Full text (Sections 1 and 4) | Agrees |
+| Käenmäki, Ojala and Rossi, IMRN 2018, arXiv:1607.02244; Furstenberg 2008; Fraser, arXiv:1703.06900 (Theorem 1.3) | The Assouad dimension is the largest Hausdorff dimension of a weak tangent, for closed sets | Text; `rasterCarpet` and `rasterProduct` draw the tangents of a carpet | Parts (the statement and its attribution) | Agrees |
+| Banaji, Fraser, Kolossváry and Rutar, Adv. Math. 484 (2026), arXiv:2401.07168 | Spectra of Gatzouras–Lalley carpets can be smooth, strictly concave, or have many corners | Text only | Parts (definitions, main theorem, corollaries) | Corrected: the page now describes these carpets correctly (columns and cells of unequal size) |
+| Fraser and Stuart, Math. Z. 312 (2026), arXiv:2203.04943 | Parabolic Julia sets: Assouad dimension max{1, h}, lower dimension min{1, h}; Cremer points | Text; one test pins that their sequence formula is `sequenceSpectrum` with p = 1/q | Parts (definition, Theorem 3.2) | Corrected: the page now gives the definition of a parabolic rational map and the lower dimension |
+| Anttila and Fraser, arXiv:2610.26119 (October 2026) | Assouad dimension 1 for sums of self-similar sets; shadows of carpets | Text only | Full text (Section 2) | Corrected. The page said the carpet result covers the carpets of chapter 4. It needs three conditions, and the 2 × 4 grid fails one of them. The page now states the conditions |
+| Falconer, Fraser and Käenmäki, arXiv:2606.28830 (June 2026) | No Marstrand theorem for the Assouad spectrum; almost sure bounds | Text only | Parts (Section 2) | Corrected. The counterexamples are unbounded sets, and the bounded case is open. The page now says so and gives the upper bound |
+| Feng and Fraser, arXiv:2601.05439 (January 2026) | Typical graphs: spectrum min{2, 2 − (α−θ)/(1−θ)}; a space where the spectrum is 1 and the Assouad dimension is 2 | Text only | Full text (statements) | Agrees |
+| Yu, Selmi, Liu and Liang, arXiv:2610.37477 (October 2026) | Lower bound for graphs through level sets | Text only | Parts (first 100,000 characters) | Softened: the bounds for Weierstrass and Takagi functions depend on level sets that the paper does not compute |
+| Anttila, Bárány and Käenmäki, Ergodic Theory Dynam. Systems 44 (2024), arXiv:2305.08181 | The classical Takagi function has Assouad dimension below 2 | Text only | Parts (statements) | Was missing. The page quoted a conjecture of Han Yu that this result disproves for base 2 |
+| Han Yu, Monatsh. Math. 192 (2020), arXiv:1611.04172 | Takagi functions with base above 2 whose Assouad dimension exceeds the box dimension; Conjecture 2.2 | Text only | Parts (Theorem 1.1, Conjecture 2.2) | Agrees |
+| Selmi, arXiv:2610.23295 (October 2026) | A square in space has a one-parameter family of exceptional planes | Text only | Full text (statements) | Agrees |
+| Wu, arXiv:2503.21923 (2025); Orponen, Proc. London Math. Soc. (2021), arXiv:1902.04993 | Lower bound for shadows, with countably many or a dimension-zero set of exceptions | Text only | Abstract | Agrees |
+| Assouad, Bull. Soc. Math. France 111 (1983); Naor and Neiman, Rev. Mat. Iberoam. 28 (2012), arXiv:1012.2307; Pansu 1989; Semmes 1996; Lang and Plaut 2001 | The embedding theorem; the Heisenberg group does not embed; the open question | `kochPoint`, `snowflakeRatio` (the snowflake), `heisenbergProduct`, `lift`, `verticalDistance`, `heisenbergBalls`; the tests check the bounds 0.48 and 1.02, and the fourth-power growth of balls | Secondary (the introduction of Naor and Neiman) | Agrees |
+| García, Hare and Mendivil (as Theorem 6.1 in Fraser and Yu) | A decreasing sequence with decreasing gaps has Assouad dimension 0 or 1 | Text only | Secondary | Was missing; added |
+| Gupta, Krauthgamer and Lee 2003; Krauthgamer and Lee 2004 | The doubling dimension in computer science | Text only | Secondary | Agrees |
+| Fraser, *Assouad Dimension and Fractal Geometry*, Cambridge University Press (2020) | Background; Questions 17.8.1 and 17.11.1 | — | Not read (the file is too large to fetch). The questions are quoted as later papers quote them | Could not check directly |
+
+## Projections (`/projections/`)
+
+| Source | What the page or code takes from it | Where in the code | How far read | Result |
+|---|---|---|---|---|
+| Marstrand 1954 | Projection theorem; slices on almost every line | `projections/engine.mjs`: `shadowCounts`; test "Marstrand" | Secondary (Mattila's survey, Shmerkin's introduction) | Agrees |
+| Besicovitch (projections of sets of finite length) | Zero length in two directions gives zero length in almost every direction | Text only | Secondary (Nazarov, Peres and Volberg) | Agrees |
+| Nazarov, Peres and Volberg, arXiv:0801.2942 | Favard length of stage n is at most C·n^(δ−1/6); the Buffon needle reading; the rate is an open problem | `favardLengths`, `randomLine`, `lineHits`; guide slope −1/6 in `app.mjs` | Full text | Agrees |
+| Bateman and Volberg, arXiv:0807.2953 | Lower bound c·log n / n | Guide slope −1 | Abstract | Agrees |
+| Peres and Solomyak 2002 | Earlier upper bound; the random version has order 1/n | Text only | Secondary | Agrees |
+| Marshall, arXiv:2509.02882 (2025, second version August 2026) | An exponent 1/5 for the four-corner set | Text and results list | Abstract and first part | Was missing; added as Preprint |
+| Kenyon; Lagarias and Wang | An irrational slope gives a shadow of length zero | New test on the slopes 1/8, 2/3 and 1 | Secondary | Was missing; added |
+| Peres and Shmerkin, Ergodic Theory Dynam. Systems 29 (2009), arXiv:0705.2628 | Dimension of sums of self-similar sets | `shadowCounts`; test "sums" | Full text | Corrected. The page gave a condition that the paper does not state |
+| Hochman and Shmerkin, Ann. of Math. 175 (2012), arXiv:0910.1956 | Sums of sets invariant under multiplication by m and by n | Theorem box; test "sums" | First 100,000 characters | Agrees |
+| Shmerkin, Ann. of Math. (2019), arXiv:1609.07802; Wu, Ann. of Math. (2019), arXiv:1609.08053 | The slice bound for every line | `sliceCounts`, `crowdedLine`; test "slices" | Parts; abstract | Agrees |
+| Anttila and Fraser, arXiv:2610.26119 | Assouad dimension of sums and of shadows of carpets | Text only | Full text | Agrees; sharpened |
+| Falconer, Fraser and Käenmäki, arXiv:2606.28830 | No almost sure value for the Assouad spectrum | Results list | First 100,000 characters | Softened: the examples are unbounded sets |
+| Keich 1999 | Area of thickened Kakeya sets of order 1/log(1/δ) | Text only | Abstract | Agrees |
+| Wang and Zahl, arXiv:2502.17655; Guth, Wang and Zahl, arXiv:2601.14411 | The Kakeya conjecture in three dimensions | Text only | Abstract pages | Agrees. The first is still a preprint; the second is to appear in Mathematika |
+| Manuscripts released by OpenAI in the autumn of 2026 | Claims for four dimensions and for local smoothing | Text and results list | News reports and the front page of the repository | Corrected: the page gave a wrong date and one article for two separate announcements |
+| Ren and Wang, arXiv:2308.08819 | Furstenberg sets and exceptional directions in the plane | `furstenbergBound`, `elementaryFurstenbergBound`, `exceptionalBounds`; test "bounds" | First 100,000 characters | Agrees; still a preprint |
+| Orponen and Shmerkin (two papers) | Earlier bounds | Text only | Abstract pages | Agrees |
+| Kaufman 1968, Falconer 1982, Peres and Schlag 2000, Bourgain 2010 | Earlier bounds for exceptional directions | `exceptionalBounds` | Secondary (Ren and Wang, Mattila's survey) | Agrees |
+| Davies 1971, Wolff 1995, Katz, Łaba and Tao 2000, Katz and Zahl 2019, Fefferman 1971, Dvir | History of the Kakeya problem | Text only | Secondary | Agrees; one sentence reworded |
+| The bound α^(2k) + 2(1 − α) for the Perron tree | Area bound | `treeBound`; test "Perron tree" | No source opened | Could not check against a source; the test confirms it on a grid of values |
+
+One more correction came from the code, not from a source. The page said that four directions keep the full shadow of the four-corner set. The count was wrong: other rational slopes keep part of the shadow. A new test pins the values for the slopes 1/8, 2/3 and 1.
+
+## By chance (`/chance/`)
+
+| Source | What the page or code takes from it | Where in the code | How far read | Result |
+|---|---|---|---|---|
+| Taylor 1953 and 1955 | Path dimension 2, graph 3/2, zero set 1/2 | `chance/engine.mjs`: `graphBoxCounts`, `levelBoxCounts`; tests | Secondary | Agrees |
+| Lawler, Schramm and Werner, Math. Res. Lett. 8 (2001) | Frontier 4/3, cut points 3/4, pioneer points 7/4 | `frontierOf`; frontier test | Full text | Agrees |
+| Wilson 1996 | The algorithm for uniform spanning trees | `wilson`; tests on small grids against the exact number of trees | Not opened | The algorithm is tested, the source was not read |
+| Kenyon, Acta Math. (2000) | The exponent 5/4 | `meanBranchLength`; test | Parts (Theorem 3) | Corrected: the page now says what the theorem measures |
+| Lawler, Schramm and Werner, Ann. Probab. 32 (2004) | Limits for loop-erased walks and spanning trees | `slePhase`; text | Abstract | Agrees |
+| Lawler and Viklund, Duke Math. J. 170 (2021) | The number of steps of the loop-erased walk converges as well | Text only | Abstract | Was missing; added |
+| Kager, Nienhuis and Kadanoff, arXiv:math-ph/0309006 | The Loewner equation with the factor 2, the slit map, exact slit solutions | `loewnerTraceAt`; three tests against exact solutions | Parts | Agrees |
+| Rohde and Schramm, Ann. of Math. 161 (2005); Beffara, Ann. Probab. 36 (2008) | Phases of the curve; dimension min(2, 1 + κ/8) | `slePhase`, `sleDimension`; tests | Abstracts | Agrees |
+| The law of the time at which a boundary point is cut off | Used as an exact value in a test | `swallowTime`; test | Derived by us; no source opened | Agrees with simulation; not checked against a text |
+| Chelkak and co-authors (arXiv:1312.0533); Schramm and Sheffield; Lawler, Schramm and Werner (restriction) | Rows of the table of lattice models | Table in the text | Abstracts | Agrees |
+| Smirnov 2001; Camia and Newman | Conformal invariance of percolation on the triangular lattice | `explorationPath`; tests | Abstract; Smirnov's paper not opened | Agrees |
+| Smirnov and Werner, Math. Res. Lett. 8 (2001); Lawler, Schramm and Werner (one arm) | Exponents 1/4 and 5/48 | Text only | Full text; parts | Agrees |
+| Chayes, Chayes and Durrett, Probab. Theory Related Fields 77 (1988) | Mandelbrot percolation: extinction, dimension, threshold | `extinctionProbability`, `percolationDimension`, `leftCluster`; tests | Full text of Section 1 | Corrected twice: the credit for the dimension, and a sharper proved bound for the threshold |
+| Don, Random Structures Algorithms 47 (2015) | Bounds for the critical value | Text; `leftCluster` | Parts | Agrees |
+| Rams and Simon, Ergodic Theory Dynam. Systems 35 (2015) | Every shadow holds an interval | Text only | Abstract | Year and wording corrected |
+| Nolin, Qian, Sun and Zhuang, arXiv:2309.05050 | The backbone exponent 0.35666683671288… and its equation | New: `backboneEquation`, `backboneExponent`; new test | Parts (Theorems 1.1 and 1.2) | Agrees; the engine now solves the equation and a test pins the digits |
+| Wang Zhou, arXiv:2409.03235 | A claimed limit for bond percolation on the square lattice | Text only | Abstract and version history | Context added: an earlier manuscript with the same claim was marked preliminary, and a paper of October 2026 still calls the limit conjectural |
+| Duminil-Copin and co-authors, arXiv:2012.11672; Hansen and Manolescu, arXiv:2611.00425 | Steps toward the same limit on other lattices | Text only | Abstracts | Was missing; added as Preprint |
+| Kozma; Wilson, Phys. Rev. E 82 (2010); Shiraishi | The loop-erased walk in three dimensions | Text only | Abstract; parts | Corrected. The page said that no exact value has been conjectured. The value 13/8 was conjectured in 2001; it does not fit the estimate 1.62400 ± 0.00005 |
+| Duplantier and Sheffield; Gwynne and Miller; Ding and Gwynne; Kesten 1987; Duminil-Copin and Smirnov | Items of the results list | Text only | Abstracts or secondary | Agrees |
+
+## Overlaps (`/overlaps/`)
+
+| Source | What the page or code takes from it | Where in the code | How far read | Result |
+|---|---|---|---|---|
+| Kittle and Kogler, arXiv:2610.10511 (October 2026) | The theorem on the line, the sketch of its proof, how the proof was found, the Lean formalization, the independent proof | Text only | First 100,000 characters and the bibliography | Corrected twice. The preprint says only that an independent proof was announced in the repository `openai/math` as paper 148; the page had attributed it to "a model of OpenAI". The condition for higher dimensions is now the preprint's own |
+| Varjú, survey arXiv:1608.04210 | Jessen–Wintner, Wintner, Erdős, Garsia, Solomyak, Shmerkin, Hochman's formula for algebraic λ | `overlaps/engine.mjs`: `bernoulliHistogram`, `overlapTable`, `minGapsExact`; tests "Wintner" and "Garsia" | Full text | Agrees |
+| Varjú, survey arXiv:2509.22042 | Statement of the conjecture; Rapaport's hypothesis | Text only | Full text | Corrected: Rapaport's theorem assumes that there are no exact overlaps, and the page now says so |
+| Hochman, Ann. of Math. 180 (2014), arXiv:1212.1873 | The smallest distance Δₙ; the theorem; the algebraic case; shadows of the gasket | `minGaps`, `minGapsRational`, `minGapsExact`; gap tests | First 100,000 of 161,000 characters | Agrees |
+| Hochman, arXiv:1503.09043 | The fat gasket has dimension min{2, log 3 / log(1/λ)} outside a set of λ of dimension 0 | Text only | First 100,000 characters | Was missing; added |
+| Shmerkin, survey arXiv:1501.00875; Kenyon 1997 | The test for rational directions of the gasket | `kenyonSeparated`, `shadowLevels`; test "Kenyon" | Section 5.2 of the survey; Kenyon's paper could not be opened | Agrees with the survey |
+| Głąb and Kula, arXiv:2508.19454 | A shadow that passes the test has length 1/q | New: `shadowCover`; new test | Abstract and main statements | Was missing; added as Preprint |
+| Broomhead, Montaldi and Sidorov, Nonlinearity 17 (2004), arXiv:math/0309304 | Thresholds and golden gaskets of the fat gasket | `ZERO_AREA_BELOW`, `INTERIOR_FROM`, `goldenGasketDimension`, `gasketPieceCounts`; test "fat gasket" | Full text | Agrees; their conjecture added to the open items |
+| Jordan 2005; Jordan and Pollicott 2006 | Results for almost every λ | Text only | Full text; theorems | Agrees; one rounded number corrected |
+| Rapaport and Varjú, Duke Math. J. 173 (2024); Shmerkin 2014; Varjú 2019 (two papers); Breuillard and Varjú 2019; Baker 2021; Bárány and Käenmäki 2021; Rapaport 2022 | Items of the results list | Text only | Introduction or abstracts | Agree |
+| Bárány, Hochman and Rapaport 2019; Hochman and Rapaport 2022; Käenmäki, Prokaj, Simon and Troscheit, arXiv:2611.09066 | Self-affine sets in the plane | Text only | Abstracts | Agree |
+| Alexander and Zagier 1991 | Dimension 0.9957 at the golden ratio | `overlapTable`; test "0.9957" | Secondary only | Agrees. One secondary source prints 0.995570; the exact arithmetic of the engine converges to 0.995713 |
+| Kleptsyn, Pollicott and Vytnova, Adv. Math. 395 (2022) | The dimension of every Bernoulli convolution is at least 0.96399 | New test assertion | Abstract | Was missing; added |
+| Feng and Feng, J. London Math. Soc. 112 (2025); Wu, arXiv:2503.21923 | Further cases of the conjecture | Text only | Abstracts | Were missing; added |
+
+## Open problems (`/open/`)
+
+Written on 12 November 2026. For this topic the papers were read from their arXiv source
+files, so "Full text" and "Parts" refer to the TeX source and not to a shortened web
+page.
+
+| Source | What the page or code takes from it | Where in the code | How far read | Result |
+|---|---|---|---|---|
+| Fraser, *Assouad dimension and fractal geometry: updates on open problems*, version of 8 January 2025, on the author's home page | Which questions of Chapter 17 of his book are solved, partly solved or open; the wording of Questions 17.2.1, 17.5.2, 17.5.3, 17.8.1, 17.8.2, 17.9.1 to 17.9.4 and 17.11.1, and of the two bonus questions | Text only | Full text | Agrees. This is the first time the book's questions were read in Fraser's own words. The book itself is still not read |
+| Chrontsios Garitsis, arXiv:2608.11145 (August 2026) | The Assouad dimension of the Weierstrass and Takagi graphs is below 2 for every whole number b; the level sets have Assouad dimension below 1; the final remarks with their questions; the explicit bounds for the cosine when ab ≥ π + 1 and for the Takagi function when ab ≥ 3 | Text only. The value 1.9990 for b = 5, a = 0.9 on the page was computed from the formula of the theorem on the cosine | Parts (introduction, final remarks, the two theorems with explicit bounds) | Was missing from the book. `/zoom/` listed the question as open without this result; it is added there too. A draft of chapter 5 said that the preprint gives no number. That was wrong: it gives explicit bounds, but only for ab ≥ π + 1, which excludes b = 2. The page now says this |
+| Yu, Selmi, Liu and Liang, arXiv:2610.37477 (October 2026) | Theorems 1.5 and 1.7, the proof of Theorem 1.5 (2), the three open questions | Text only | Parts (Section 1, the proof of Theorem 1.5 (2), the last section) | Agrees. The proof was read because a first count of ours did not reproduce the bound. The paper is right: it uses the fact that the Assouad spectrum of a set is at least its upper box dimension |
+| Anttila, Bárány and Käenmäki, Ergodic Theory Dynam. Systems 44 (2024), arXiv:2305.08181 | The formula for the Takagi function with b = 2 and the explicit bound | `scripts/takagi_bound.mjs` prints their explicit bound beside ours | Parts (introduction, statements) | Agrees. The page says only that their explicit bound is above 1.99 for the listed values, because the formula for the level n can be read in two ways that differ by one |
+| Han Yu, Monatsh. Math. 192 (2020), arXiv:1611.04172 | Theorem 1.1 with the example a = (√5 + 1)/16, b = 8; the conjecture; how the proof finds the large level sets | `tests/open.test.mjs` ("Yu's example"), the preset of the first figure | Parts (statements, the section on large level sets) | Agrees. The explanation by tilts on the page matches the proof: the partial sum is flat on some columns |
+| Barański, Bárány and Romanowska, Adv. Math. 265 (2014), arXiv:1309.3759 | A function of this type is piecewise smooth or its graph has box dimension D (Hu and Lau; Kaplan, Mallet-Paret and Yorke) | Text only | Introduction | Agrees |
+| Fraser and Orponen, Proc. Lond. Math. Soc. 114 (2017), arXiv:1509.01128 | The lower bound for almost every direction; the self-similar set whose shadows take two values; the result and the question for dense rotations | Text only | Parts (Section 2) | Agrees |
+| Fraser and Käenmäki, Proc. Amer. Math. Soc. 148 (2020), arXiv:1811.00951 | Every upper semicontinuous function of the direction occurs | Text only | Abstract | Agrees |
+| García, Adv. Math. 370 (2020), arXiv:1909.03148 | The formula for self-similar sets with overlaps in higher dimensions, and the question on the shadow | Text only | Parts (introduction, statements) | Agrees |
+| Selmi, arXiv:2610.23295 (October 2026) | The cube of dimension k has exceptional planes of dimension k(d − k) − 1; the case of lines is left open | The figure of chapter 3 (`#fig-square` in `open/app.mjs`) | Full text | Agrees |
+| Wu, arXiv:2503.21923; Orponen (2021) | At most countably many exceptional directions in the plane | Text only | Abstract; Orponen as quoted by Selmi | Agrees. Wu's paper had no journal reference on arXiv on 12 November 2026 |
+| Falconer, Fraser and Käenmäki, arXiv:2606.28830; Fraser, arXiv:2502.03926 | The question on bounded sets; the remark that Question 17.5.3 is open and known for algebraic parameters | Text only | Parts | Agrees |
+| Kittle and Kogler, arXiv:2610.10511 | What the authors say about higher dimensions; the statement on the contribution of a model; the Lean formalisation | Text only | Introduction, in full | Agrees |
+| Käenmäki, Prokaj, Simon and Troscheit, arXiv:2611.09066 | The abstract, the open questions, the statement on formalisation | Text only | Parts | Corrects an earlier note of ours: the paper does state that its results are formalised in Lean. The statement stands at the end of the introduction and not in the abstract |
+| Li, Pan and Zhang, arXiv:2610.15485 | The dimension of self-affine measures with Zariski dense linear parts, without a separation condition | Text only | Abstract and introduction | New. A draft of our table called self-affine sets with overlaps in dimension 3 and higher open. This paper gives a formula there, so the row was removed |
+| Bárány, Käenmäki and Kolossváry, arXiv:2607.14740; Banaji, Fraser, Kolossváry and Rutar, Adv. Math. 484 (2026); Varjú, arXiv:2509.22042; Fukano, arXiv:2610.40601 | One open question or one result each | Text only | Abstract; the section of questions; the questions; abstract and introduction | Agree |
+| The repository `openai/math` | The number of manuscripts and the words "raw research data"; the entries 073, 074, 079, 098, 148 and 153 of the list of contents; the history of changes; the notes on the formal proofs 079 and 098; the formal statements `LocalSmoothing.lean` and `DoublingHilbert.lean`; the first pages of manuscripts 098 and 153 | The quoted Lean lines in chapter 5 | As listed, on 12 November 2026 | The statements were read. No proof was read, and no formal proof was built |
+| Chrontsios Garitsis and Tyson, Math. Proc. Cambridge Philos. Soc. 180 (2026), arXiv:2309.07783 | The bound (2 − α − θ)/(1 − θ) for the spectrum of every α-Hölder graph, its sharpness, and their question whether a Weierstrass or Takagi graph reaches it; the lower bound on the oscillation of the Takagi function, which they take from Barański's survey | `open/engine.mjs`: `holderSpectrumBound`; the test of the spectrum checks that our formula with A = 2 is this bound | Parts (Section 1, the statements, the remarks after Theorem 1.2) | Agrees |
+| Imkeller, Menoukeu Pamen and Proske, arXiv:2107.07185 (fourth version, September 2026) | Square-integrable local times for the Takagi function with a = 2^(−1/m), m ≥ 7, and for drifted curves for almost every a; Buczolich's result for a = 1/2; the remark on the first and second Rademacher chaos | Text only | Abstract, introduction, the two theorems | Agrees. Their curve H is a sum over all whole numbers n; the page says only that it is built like our zoomed columns, because the two definitions were not compared term by term |
+| Imkeller, Menoukeu Pamen, dos Reis and Réveillac, arXiv:2009.03628 | The conjecture that their method reaches local times of the Weierstrass function | Text only | Abstract and the sentence that states the conjecture | Agrees |
+| Feng and Fraser, arXiv:2601.05439 | The spectrum 2 − (α − θ)/(1 − θ) of a typical Hölder graph | The same test: our formula with A = 2 gives this value | Statements, read earlier | Agrees |
+| The theorems of chapters 3 and 4 | The spectrum with one corner, the equality of the quasi-Assouad and the Assouad dimension, and the form 2 − αδ: statements and proofs of our own | `open/engine.mjs`: `graphSpectrum`, `heightDensity`, `largestShare`; tests "step 3 of the proof", "the spectrum", "the two counts agree" | No source | Not refereed. Step 3 was checked on 59 pairs of window and mesh; the two counts of chapter 4 agree within a factor 1.5 over seven levels |
+| The densities of chapter 4 | Measurements of our own | `scripts/height_density.mjs` | No source | Samples at a finite depth. The finest bins hold 256 points each, which biases the largest density upward by a few per cent |
+| The formula of chapter 2 | A statement and a proof of our own | `open/engine.mjs`: `fattestWindow`, `squaresInWindow`, `allTaller`; test "step 2 of the proof" | No source | Not refereed. The test checks the two-sided count of step 2 on every pair of window and mesh with tall columns, for four functions |
+| The upper bounds for the Takagi function | A computation of our own | `scripts/takagi_bound.mjs` | No source | Floating-point arithmetic with stated margins; not checked by a second party |
+| The theorem on tables of chapter 5, and the bound 1.58 for a = 7/10 | A statement and a proof of our own, written in Lean 4 with Mathlib | `lean/Fractals/` (six files); `compute/lean_cert.mjs` makes the table | No source | Lean 4.35.0 accepted all files on 12 November 2026. The general statement depends on the three standard axioms only. The bound 1.58 depends in addition on one run of the checker as compiled code (`native_decide`). No person has refereed the files |
+| The bounds from fine grids (Takagi and Weierstrass) | Computations of our own | `compute/slicecert.c`; `open/engine.mjs`: `sliceGrid` is a second program for the same step | No source | Floating-point arithmetic. Every image of a cell is made larger by a margin far above the rounding error, and every stored number is rounded up. Checks: the script and the C program give the same numbers; the counts of single levels lie above the counts found by a direct search (tests "a count on a grid"); in Yu's example the bound stays above 2, the rate that his lower bound 4/3 for the dimension demands. Not checked by a second party. The bounds for the Weierstrass function also need the formula of chapter 2, which is not refereed |
+| The bound for every a from 0.52 to 0.98 | A computation of our own: 1,840 runs, one for each interval of width 0.00025 | `compute/sweep.sh`, `compute/sweep_json.mjs`, `memory-lab/open/takagi-sweep.json` | No source | As the row above. Each run takes every image of a cell over its whole interval of a. What had to be repeated: the first runs stopped when the largest ratio had not changed for 25 steps. For a above 0.91 and for a below 0.545 the ratio rests on a plateau for longer than that, and those runs gave valid but weaker bounds. The stopping rule was changed (it now also waits until the largest entry grows at the same rate), and the pieces from 0.914 to 0.98 and from 0.52 to 0.545 were run again, the low ones with at least 1,500 steps. Below 0.545 many runs still end at the limit of 3,000 steps before the ratio has settled; a longer run would lower those bounds a little. Result: on every piece the bound is at least 0.0101 below 2 − α/2 |
+
+The summary that the user pasted on 12 November was compared with these sources. Seven
+of its statements needed a correction, and the page follows the sources.
+
+- It lists as an open conjecture that the Assouad dimension of the shadow of a
+  self-similar set is the same for almost every direction. Fraser and Orponen disproved
+  this in 2017, with a self-similar set.
+- It calls the Assouad dimension of overlapping self-similar sets in higher dimensions
+  unclassified. García gave a formula in 2020. A finer question of his is open.
+- It does not mention the preprint of August 2026 on Weierstrass graphs.
+- It says that the October preprint on graphs answers Fraser's question and has one
+  author. The paper has four authors and calls its answer partial.
+- It gives arXiv:2505.10525 for the paper on Gatzouras–Lalley carpets. That number is
+  another paper. The right number is arXiv:2401.07168.
+- It calls the Kakeya conjecture in dimension 4 and higher open, and the embedding
+  question open. For both there are manuscripts by AI models that claim an answer and
+  have not been reviewed.
+- Its dates for the formal verification of one paper are not in that paper.
+
+Two of its statements were checked and stand: the Fields Medal of 2026 for Hong Wang
+(awarded on 23 July 2026 in Philadelphia), and the statements of the three October
+papers on sums, on the exact overlaps conjecture and on projections of a square.
+
+## IFS (`/ifs/`)
+
+| Source | What the page or code takes from it | Where in the code | How far read | Result |
+|---|---|---|---|---|
+| Hutchinson, Indiana Univ. Math. J. 30 (1981), 713–747 | The attractor theorem, the Hausdorff metric, the open set condition, the invariant measure | `ifs/engine.mjs`: `frame`, `fixedPoint`, `similarityDimension`; `tests/ifs.test.mjs` | Full text | Agrees. Two facts added: the theorem holds in every complete metric space, and the attractor is the closure of the fixed points of all composite maps (now also a test) |
+| Moran 1946; Banach 1922 | The open set condition; the fixed-point theorem | `fixedPoint`, the orbit bound | Secondary; bibliographic record | Agrees |
+| Barnsley, Ervin, Hardin and Lancaster, PNAS 83 (1986) | The collage theorem with the bound ε / (1 − r) | `perturbationBound` | Record only; the paper could not be opened | Not checked in the original. The page proves the bound in one line |
+| Barnsley, *Fractals Everywhere* | The coefficients of the fern | `ifs/presets.mjs`: `fern` | Secondary (two write-ups that quote the table) | Agrees; the coefficients are now pinned by a test |
+| Barnsley and Vince, Ergodic Theory Dynam. Systems 31 (2011), arXiv:1005.0322 | The chaos game works without contraction | Reading list | Full text | Agrees |
+| Elton 1987; Barnsley and Demko 1985 | The orbit follows the invariant measure; the name "iterated function system" | Text only | Abstract; secondary | Agrees; the second was not checked again |
+
+## IFS with memory (`/memory/`)
+
+| Source | What the page or code takes from it | Where in the code | How far read | Result |
+|---|---|---|---|---|
+| Mauldin and Williams, Trans. AMS 309 (1988) | Dimension from the spectral radius; the largest strongly connected part decides | `memory-lab/engine.mjs`: `spectralRadius` | Full text | Agrees with Theorems 3 and 4, including the rule that a single node counts only if it has a loop |
+| Bedient, Frame, Gross, Lanski and Sullivan, Fractals 18 (2010) | The Rome construction, the reduction of longer memory, the numbering of the maps | `compileRome`, `automaton`, `chronologicalMatrix` | Full text | Agrees: the paper uses the same four maps and the same order of addresses. Its worked example (dimension 1.6566) is now a test, and the engine reproduces it |
+| Frame and Lanski, Fractals 7 (1999) | When a list of maps without memory exists | `compileRome` | Secondary (restated in the 2010 paper) | Agrees; the page now says "exactly when" |
+| Barnsley, Elton and Hardin 1989; Lind and Marcus 1995 | Maps driven by a Markov chain; shifts of finite type | `chaosPoints`, `createWalk` | Record; secondary | Not checked again |
+| Barnsley and Vince 2011 | Reading list | — | Full text | Corrected: its theorem does not cover forbidden steps, and the reading list now says so |
+
+## Julia & Mandelbrot (`/julia/`)
+
+| Source | What the page or code takes from it | Where in the code | How far read | Result |
+|---|---|---|---|---|
+| Tan Lei, Comm. Math. Phys. 134 (1990) | The two sets look alike at Misiurewicz points; the case c = i | `tests/julia.test.mjs` | Full text | Agrees. Added: the ratio at c = i is 4 + 4i, and these points are dense in the boundary. A test pins the ratio |
+| Shishikura, Ann. of Math. 147 (1998), arXiv:math/9201282 | The boundary of the Mandelbrot set has dimension 2 | Table in the text | Full text | Agrees; one row added |
+| McMullen 2000 | Small copies are dense in the boundary | Text only | Full text | Agrees |
+| Klebanoff 2001; Brockmoeller, Scherz and Srkalovic, arXiv:2505.07138 | The number π in the escape counts near the cusp and near −3/4 | `escapeStep`; tests, with a new one at c = −5/4 | Full text | Agrees |
+| Hubbard 1993 (Yoccoz); Dudko's 2025 survey; Dudko and Lyubich 2023; Kahn, Kapiamba and Lyubich 2026 | What is known about local connectivity | Text only | Parts; abstracts | Agrees: local connectivity is still a conjecture |
+| Graczyk and Świątek 2000; Buff and Chéritat 2012; Avila and Lyubich 2022 | Rows of the dimension table | Table in the text | Abstract or record | Agree |
+| Ruelle 1982 | Dimension 1 + \|c\|² / (4 log 2) for small c | `julia/engine.mjs`: `ruelle` | Secondary | Agrees |
+| Libchaber, Laroche and Fauve 1982 | The measured ratio in a convection experiment | Text only | Secondary (two papers) | Sharpened to 4.4 ± 0.1 |
+| Brolin 1965; Kœnigs 1884; Fatou; Julia; Douady and Hubbard; Lanford; Coullet and Tresser | As cited on the page | — | Secondary only; the publishers refused the request | Not checked again |
+
+## In space (`/space/`)
+
+| Source | What the page or code takes from it | Where in the code | How far read | Result |
+|---|---|---|---|---|
+| Menger 1926 | Counts, volume, area, dimension and the hexagonal section of the sponge | `space/engine.mjs`: `mengerVolume`, `mengerArea`, `inMenger`; tests on the stages and on the section | Secondary only | Agrees |
+| Marstrand 1954; Mattila 1975 | The projection theorem and the rule for slices | Text only | Mattila's survey arXiv:1712.09199, relevant parts | Agrees |
+| Besicovitch and Federer; Mattila 1982 | Shadows of area zero in almost every direction for the tetrahedron | Text only | Secondary; Mattila 1982 in full text | Agrees |
+| Bandt 1991 | Shadows of the tetrahedron with positive area | `tetraShadow`, `planeAcross`; tests that count the shadows | Abstract only | Not checked against the paper; the tests check the shadows by counting |
+| Hart, The Visual Computer 12 (1996) | Sphere tracing: the distance bound, the marching rule, intersection by maximum | `space/shaders.mjs`: the march and `scene` | Full text | Agrees |
+| Hart, Sandin and Kauffman 1989 | First use of a distance estimate for fractals | Text only | Abstract | Agrees |
+| Knighty 2010 (forum thread) | Folding estimates for the sponge and the tetrahedron | `mengerDE`, `tetraDE`; the shader | Secondary only; the thread could not be opened | Not checked against the thread; the tests show numerically that the estimates are lower bounds |
+| White 2007; Nylander 2009 | The Mandelbulb rule and the power 8 | `bulbPower`, `bulbDE`; the shader | Secondary only | The formula agrees; the history is softened |
+| Frobenius | Only the real numbers, the complex numbers and the quaternions | Text only | Secondary only | Corrected: the paper was printed in 1878 |
+
+## At work (`/work/`)
+
+| Source | What the page or code takes from it | Where in the code | How far read | Result |
+|---|---|---|---|---|
+| Richardson 1961; Mandelbrot 1967 | Length grows like ε^(1−D); 1.25 for the west coast of Britain | `work/engine.mjs`: `boxCounts`, `boxDimension`, `coastline` | Secondary only | Agrees |
+| Witten and Sander 1981; Meakin, Ball, Ramanlal and Sander 1987 | The growth rule; D ≈ 1.71 without a grid; the change of outline on a grid | `createDLA` | Secondary; abstract | 1.71 agrees. The launch and kill radii of the code could not be checked against the paper |
+| Newman and Ziff 2000 | Site threshold 0.59274621(13) | `SITE_THRESHOLD` | Abstract | Agrees to six digits |
+| Smirnov 2001; Lawler, Schramm and Werner 2002 | The exponent 5/48, hence 91/48 | Test "the critical cluster" | Abstract | Agrees |
+| Lorenz, J. Atmos. Sci. 20 (1963) | The parameters 10, 28 and 8/3; the critical value 470/19; the steady states; the time step 0.01 | `lorenz`, `lorenzStep`; new test on the steady states | Section 7 of the paper | Agrees. Our integrator is of fourth order; Lorenz used a two-stage scheme with the same step |
+| Sprott (table of exponents); Grassberger and Procaccia 1983; Tucker 2002; Immler 2018 | Exponents 0.906, 0, −14.57; dimensions 2.06 and 2.05 ± 0.01; existence of the attractor | Test "the Lorenz flow" | Table; secondary; abstracts | Agree |
+| Jacquin 1990 and 1992; Fisher 1995; Wohlberg and de Jager 1999 | Fractal image coding | `prepareDomains`, `encodeRange`, `decodeStep`; the constants `S_LEVELS`, `O_LEVELS`, `S_MAX` | The 1999 review in parts; the first two not opened | Corrected: the page now says how the figure differs from Jacquin's scheme (one block size, a full search on a coarse grid) |
+| Niedermeier, Reinhardt and Sanders 2002; Gotsman and Lindenbaum 1996; Bauman 2006 | The locality of the Hilbert curve | `hilbertPoint`; tests on the constant 6 and, new, on the exact bound for the Manhattan distance | Full text of the first | Corrected. The exact constant 6 is Bauman's. Niedermeier, Reinhardt and Sanders proved 6.01. The page had credited them with 6 |
+| Moon, Jagadish, Faloutsos and Saltz 2001 | Runs along the Hilbert curve tend to a quarter of the perimeter; the count for Z-order | `runs`, `averageOver`; new test | Full text | Agrees; the Z-order result was missing and is added |
+| Fournier, Fussell and Carpenter 1982; the law of fractional Brownian motion | Midpoint displacement with the factor 2^(−H) for each level | `diamondSquare`; new tests | The paper could not be opened | Code corrected. Inside one level the offsets at edge midpoints used the factor 1/√2 for every H. The law of the model asks for 2^(−H/2) |
+| Lüroth and Netto 1878–79; Miller 1986; Mandelbrot and Van Ness 1968; Puente 1998; West, Brown and Enquist 1997 | As cited on the page | Text only | Secondary or abstract | Agree |
+| The 23 generations of airways; Google S2; Geohash | Remarks in the text | — | Not checked against a source | Could not check |
+
+## Added on request after the audit
+
+| Source | What the page or code takes from it | Where in the code | How far read | Result |
+|---|---|---|---|---|
+| Baker, Proc. Amer. Math. Soc. 150 (2022), arXiv:2007.11291 | Systems with pieces that are super-exponentially close exist in many parametrised families | Text of `/overlaps/` | Abstract | Added |
+| Streck, PhD thesis, University of Cambridge (2024) | The case of maximal entropy: full dimension, a density, fast Fourier decay | Reading list of `/overlaps/` | Abstract (repository record) | Added. A result on a four-map family that a set of slides attributes to Streck is not on the page, because the record does not state it |
+| Kittle and Kogler, arXiv:2610.10511 | The model had been asked for simpler proofs of results of Hochman and Varjú, and found the proof after about two and a half hours | Text of `/overlaps/` | The statement on the use of the model | Added |
+| Ruelle, Ergodic Theory Dynam. Systems 2 (1982) | Dimension 1 + \|c\|² / (4 log d) of the Julia set of z^d + c for small c | `julia/engine.mjs`: `ruelle(c, d)`; the note under the parameter; a test | The statement after Corollary 6, a footnote and Appendix 2 | Agrees; now used for every exponent |
+| Tan Lei 1990 | At c = i the two sets repeat under the ratio 4 + 4i | `julia/engine.mjs`: `landing`; `julia/app.mjs`: `magnifyByRatio`; tests | As in the audit | The button of chapter 7 now takes the true step: it magnifies by 4√2 and turns by an eighth of a turn |
+| Klebanoff, Fractals 9 (2001); Brockmoeller, Scherz and Srkalovic, arXiv:2505.07138 | History of the count near the cusp; a sharper proof in a thesis of 2023 | Text of `/julia/` | Page 1; abstract and introduction | Added. The thesis itself was not read |
+| Mauldin and Williams 1988 | The measure in the critical dimension is always positive; it is finite exactly when no path joins two strongly connected parts of largest growth | `memory-lab/engine.mjs`: `measureClass`; a readout beside the dimension; an example in chapter 4 of `/memory/`; tests of both cases | Theorems 3 to 5 and the example | Added |
+| Bates, Whitworth and Lomax, MNRAS (2020), arXiv:2002.05506; Peitgen and Saupe (eds.), *The Science of Fractal Images* (1988) | A fractional Brownian surface has a power spectrum with exponent 2H + 2; spectral synthesis; the field is periodic | `work/engine.mjs`: `fft`, `spectralField`, `spectralSurface`, `measuredHurst`; a second method in the terrain exhibit; tests | Section 2 of the first; the book was not opened | Added. Measured over eight landscapes: spectral synthesis is closer to the chosen H at 0.6 and 0.9, midpoint displacement is closer at 0.3. The page says so |
+| Wohlberg and de Jager, IEEE Trans. Image Processing 8 (1999); Fisher 1995 | Quadtree partition: a block is cut in four when no match is good enough | `quadtreeStart`, `quadtreeAdvance`, `encodeQuadtree`, `decodeQuadtreeStep`, `quadtreeBits`; a third choice in the compression exhibit; tests | Sections of the review; Fisher's book was not opened | Added. On the test picture: 690 bytes at 28.9 dB, against 736 bytes at 28.2 dB for fixed 8 × 8 blocks |
+| Bedford, Dekking and Keane 1992 | The review names this paper for an error in an early criterion of Jacquin | One sentence on the page | Not opened | The page says only that the review notes the error |
+| Loh, arXiv:1407.2586; Klimenkova, Menshutin and Shchur, Comput. Phys. Commun. (2019), arXiv:1811.03788 | Standard rules for growing clusters; the exact law for the return of a far walker | `createDLA`, `returnAngle`; tests | The algorithm sections | Corrected. The code removed a far walker and started a new one, which is known to bias the cluster. A far walker now returns to the launch circle by the exact law |

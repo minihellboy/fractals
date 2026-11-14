@@ -1,0 +1,35 @@
+/* Fractals made by chance: what this topic adds to the shared stylesheet. */
+@layer layout {
+  /* A figure whose picture takes the full width, with its controls underneath. */
+  .wide-canvas { display: block; width: 100%; height: auto; margin-top: 10px; border: 1px solid var(--line-strong); background: var(--paper); }
+  .second-label { margin-top: 12px; }
+  .topic-chance .exhibit-controls { align-items: start; }
+  .topic-chance .exhibit-controls .readings { margin-top: 0; }
+  .topic-chance .exhibit-controls .readings > div:first-child { border-top: 0; padding-top: 2px; }
+  .topic-chance .exhibit-controls .readings > div:last-child dd { color: var(--ink); }
+  .topic-chance .exhibit-controls .readings dd { font-size: 13px; }
+  .topic-chance .exhibit-controls .stage-options { padding-bottom: 0; }
+  .topic-chance .readings dd span { font: inherit; color: var(--blue); }
+  .topic-chance .exhibit-actions .tile-switch { color: var(--muted); font-weight: 400; }
+  /* The window is moved by a sideways drag: a vertical drag still scrolls the page. */
+  #bm-whole { cursor: ew-resize; touch-action: pan-y; }
+  #cantor-canvas { image-rendering: pixelated; }
+  /* The table of lattice models sits in the text and sets the figure. */
+  #sle-table { margin-top: 1.1em; }
+  #sle-table th:nth-child(2), #sle-table td:nth-child(2) { text-align: left; white-space: normal; }
+  #sle-table tbody td:nth-child(2) { font: 14px/1.45 var(--sans); }
+  #sle-table tbody th button { font: 14px var(--mono); padding: 0 2px; }
+  #sle-table tbody td:nth-child(3) { font: 15px var(--serif); }
+  #sle-table .status { margin-left: 3px; }
+  .topic-chance .theorem .status, .topic-chance .typeset p .status { margin-left: 4px; }
+  /* A status mark keeps its own width inside the list. */
+  .topic-chance .frontier .status { justify-self: start; }
+  .topic-chance .frontier .nowrap { white-space: nowrap; }
+  @media (max-width: 900px) {
+    .topic-chance .frontier .nowrap { white-space: normal; }
+  }
+  /* On a phone the status mark sits above its statement, which then has the full width. */
+  @media (max-width: 560px) {
+    .topic-chance .frontier li { grid-template-columns: minmax(0, 1fr); row-gap: 5px; }
+  }
+}

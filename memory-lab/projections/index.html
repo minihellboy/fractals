@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="An interactive book on self-similarity. Shadows, slices and needles: Marstrand's projection theorem, the Favard length of the four-corner Cantor set, sums and slices of Cantor sets, Kakeya sets, and the sharp bound for exceptional directions.">
+  <title>Self-similarity — Shadows, slices and needles</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/typeset.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body class="topic-projections">
+  <a class="skip-link" href="#marstrand">Skip to the first exhibit</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity: overview of the book" title="Overview of the book"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <nav class="topics" aria-label="Book topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><span class="topics-part">Research</span><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/" aria-current="page">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></nav>
+    <nav class="progress" aria-label="Exhibits of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+  </header>
+
+  <main class="atlas" id="top">
+    <header class="opening typeset">
+      <h1>Shadows, slices and needles</h1>
+      <p class="lede">Light from one direction turns a set in the plane into a shadow on a line. A straight cut leaves a slice. This topic asks how large the shadows and slices of a fractal are, and which directions are special. It ends with the reverse question, which was settled in three dimensions in 2025: how small can a set be if it holds a needle in every direction?</p>
+      <p class="status-key not-typeset"><span><span class="status status-proved">Proved</span>published in a refereed journal or book, or accepted by one</span><span><span class="status status-preprint">Preprint</span>a public manuscript, usually on arXiv, not yet refereed as far as this book knows in November 2026</span><span><span class="status status-open">Open</span>no proof is known</span></p>
+      <nav class="contents not-typeset" aria-label="Contents"><ol>
+        <li><a href="#marstrand"><span class="cell-no">1</span>Shadows in almost every direction</a></li>
+        <li><a href="#favard"><span class="cell-no">2</span>A shadow that fades</a></li>
+        <li><a href="#sums"><span class="cell-no">3</span>Sums of Cantor sets</a></li>
+        <li><a href="#slices"><span class="cell-no">4</span>Slices by every line</a></li>
+        <li><a href="#kakeya"><span class="cell-no">5</span>Needles in every direction</a></li>
+        <li><a href="#furstenberg"><span class="cell-no">6</span>How many directions can be special?</a></li>
+      </ol></nav>
+    </header>
+
+    <section class="chapter exhibit" id="marstrand" data-short="Shadows in almost every direction">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">1</span>Shadows in almost every direction</h2>
+        <p>Project a set in the plane onto a line: move every point straight to the line, at a right angle. The image is the <em>shadow</em> of the set in that direction. Projection never moves two points further apart, so a shadow cannot have a larger dimension than the set. A shadow also lies on a line, so its dimension is at most 1.</p>
+        <div class="theorem not-typeset"><b>Marstrand's projection theorem (1954).</b> Let a Borel set in the plane have Hausdorff dimension <i>s</i>. If <i>s</i> ≤ 1, its shadow has dimension <i>s</i> in almost every direction. If <i>s</i> &gt; 1, its shadow has positive length in almost every direction.</div>
+        <p>The figure tests the theorem on the <em>four-corner Cantor set</em>. Keep the four corner squares of side <i>r</i> of the unit square, and repeat inside each of them. Four maps of ratio <i>r</i> give the dimension <span class="nowrap"><i>s</i> = log 4 / log(1/<i>r</i>)</span> by <a href="/ifs/#moran">Moran's equation</a>. Turn the direction, change <i>r</i>, and compare the measured exponent with min(<i>s</i>, 1).</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-marstrand">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Direction of the shadow"><span>Direction</span><button data-dir="typical" aria-pressed="true">A typical one</button><button data-dir="side" aria-pressed="false">Along a side</button><button data-dir="diagonal" aria-pressed="false">Along the diagonal</button></span><span id="mar-name"></span></div>
+        <div class="exhibit-body">
+          <canvas id="mar-canvas" width="640" height="700" tabindex="0" role="img" aria-label="The four-corner Cantor set, turned so that the line it is projected onto lies flat at the bottom, with its shadow on that line. Arrow keys turn the direction."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><label for="mar-ratio">Ratio <i>r</i></label><output id="mar-ratio-value" for="mar-ratio"></output></div>
+            <input id="mar-ratio" type="range" min="0.12" max="0.48" step="0.01" value="0.2">
+            <div class="figure-label"><label for="mar-angle">Direction</label><output id="mar-angle-value" for="mar-angle"></output></div>
+            <input id="mar-angle" type="range" data-play="16" min="0" max="180" step="0.25" value="27">
+            <div class="figure-label"><span>Measured exponent in every direction</span><span>0° to 180°</span></div>
+            <svg id="mar-scan" viewBox="0 0 300 180" role="img" aria-label="The measured exponent of the shadow against the direction, with the value that Marstrand's theorem gives for almost every direction"></svg>
+            <dl class="readings">
+              <div><dt>Dimension of the set, <i>s</i></dt><dd id="mar-dim"></dd></div>
+              <div><dt>Almost every direction, min(<i>s</i>, 1)</dt><dd id="mar-typical"></dd></div>
+              <div><dt>Measured in this direction</dt><dd id="mar-measured"></dd></div>
+              <div><dt>Shadow of the stage drawn</dt><dd id="mar-shadow"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>The figure turns the set and lets the light fall straight down. The engine counts the intervals of length ρ that meet the shadow, for the four scales ρ = <i>r</i><sup>2</sup> … <i>r</i><sup>5</sup>, and fits the exponent. The dashed line is min(<i>s</i>, 1). A count at finite depth can suggest a dimension. It cannot prove one.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Almost every is not every</h3>
+        <p>Along a side of the square the four squares fall onto two intervals. The shadow is a Cantor set with two pieces of ratio <i>r</i>, and its dimension is <i>s</i>/2. Along the diagonal two of the four squares share a shadow and three pieces are left: the dimension is log 3 / log(1/<i>r</i>) when <i>r</i> &lt; 1/3. The scan shows these directions as dips. Smaller dips mark directions in which two pieces of the second level share a shadow. Two pieces with one shadow are an exact overlap, the subject of the topic <a href="/overlaps/#gasket">Overlaps</a>.</p>
+        <p>The theorem allows such exceptions. It says only that the exceptional directions fill no angle at all. <a href="#furstenberg">The last chapter</a> says how few they must be.</p>
+        <p class="aside not-typeset"><b>In space.</b> The theorem has the same form in every dimension: a set of dimension <i>s</i> in space casts a shadow of dimension min(<i>s</i>, 2) on almost every plane. The topic <a href="/space/#marstrand">In space</a> turns a tetrahedron of dimension 2 until its <a href="/space/#shadow">shadow is a filled square</a>.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="favard" data-short="A shadow that fades">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">2</span>A shadow that fades</h2>
+        <p>Set <i>r</i> = 1/4. The four-corner set <i>K</i> then has dimension exactly 1, and its length, measured as one-dimensional Hausdorff measure, is positive and finite. Marstrand's theorem gives its shadow dimension 1 in almost every direction. It does not promise the shadow any length. In fact the shadow of <i>K</i> has length zero in almost every direction. This follows from a theorem of Besicovitch: if the shadow of a set of finite length has length zero in two directions, then it has length zero in almost every direction. Here the two directions are the sides of the square.</p>
+        <p>The set <i>K</i> is the limit of its stages. Stage <i>K<sub>n</sub></i> is made of 4<sup><i>n</i></sup> squares of side 4<sup>−<i>n</i></sup>, and its shadow has positive length in every direction. The average length of the shadow over all directions is called the <em>Favard length</em>. The Favard length of <i>K<sub>n</sub></i> tends to zero. The question is how fast.</p>
+        <p>Buffon's needle gives the Favard length a meaning. Throw a long needle, that is a line, at random across the unit square. The chance that it also crosses <i>K<sub>n</sub></i> is the Favard length of <i>K<sub>n</sub></i> divided by that of the square, which is 4/π. Choose a stage and throw.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-favard">
+        <div class="figure-label"><span>Lines thrown at stage <i>n</i> of the four-corner set</span><span class="exhibit-actions"><button id="fav-throw" class="primary-button">Throw 500 lines</button><button id="fav-clear" class="subtle-button">Clear</button></span></div>
+        <div class="exhibit-body">
+          <canvas id="fav-canvas" width="640" height="640" role="img" aria-label="Stage n of the four-corner Cantor set with the lines thrown so far. Lines that cross the stage are blue, the others are grey."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><label for="fav-stage">Stage <i>n</i></label><output id="fav-stage-value" for="fav-stage"></output></div>
+            <input id="fav-stage" type="range" data-play="8" min="0" max="8" value="3">
+            <div class="figure-label"><span>Length of the shadow in each direction</span><span>0° to 180°</span></div>
+            <svg id="fav-profile" viewBox="0 0 300 150" role="img" aria-label="Length of the shadow of this stage against the direction"></svg>
+            <div class="figure-label"><span>Favard length against the stage</span><span>log–log</span></div>
+            <svg id="fav-decay" viewBox="0 0 300 160" role="img" aria-label="Logarithm of the Favard length against the logarithm of the stage, between guide lines of slope minus one sixth and minus one"></svg>
+            <dl class="readings">
+              <div><dt>Favard length of <i>K<sub>n</sub></i></dt><dd id="fav-length"></dd></div>
+              <div><dt>Chance that a line crosses <i>K<sub>n</sub></i></dt><dd id="fav-chance"></dd></div>
+              <div><dt>Lines thrown</dt><dd id="fav-thrown"></dd></div>
+              <div><dt>Share that crossed</dt><dd id="fav-hit"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>The Favard length is an average over 2,000 directions in an eighth of a turn; the symmetries of the square give the rest. The dashed lines have the slopes −1/6 and −1 of the two proved bounds. Stages beyond 5 are drawn like stage 5, because their squares are smaller than a pixel.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>What is known about the rate</h3>
+        <p>Two bounds are proved, with constants <i>c</i> and <i>C</i> that do not depend on <i>n</i>:</p>
+        <p class="display-math not-typeset"><i>c</i> · log <i>n</i> / <i>n</i> ≤ Fav(<i>K<sub>n</sub></i>) ≤ <i>C</i> · <i>n</i><sup>δ − 1/6</sup>&emsp;for every δ &gt; 0</p>
+        <p>The lower bound is due to Bateman and Volberg (2010). It improved the bound <i>c</i>/<i>n</i>, which follows from work of Mattila. The upper bound is due to Nazarov, Peres and Volberg (2011). Before it the only explicit upper bound, by Peres and Solomyak (2002), was far weaker. The authors remark that 1/6 can be improved a little, and that a bound better than <i>n</i><sup>−1/4</sup> would need new ideas. <span class="status status-preprint">Preprint</span> Marshall (2025, revised in August 2026) announces the exponent 1/5 in place of 1/6, as one case of a bound for product Cantor sets in every dimension. <span class="status status-open">Open</span> The true rate is not known. Peres and Solomyak showed that a random version of the construction has a Favard length of order 1/<i>n</i>.</p>
+        <h3>Directions that never fade</h3>
+        <p>In the direction of slope 1/2 the four squares of stage 1 cast four intervals that lie end to end. Together they fill the shadow of the unit square, and the same happens inside each square at every stage. So in that direction the shadow of every stage is one interval of length 3/√5 ≈ 1.342. The slopes 2, −1/2 and −2 behave in the same way. The profile in the figure keeps these four spikes at full height while its average sinks.</p>
+        <p>Other directions keep a part of the shadow. At slope 1/8 the shadow of every stage from the first on has exactly two thirds of the length of the shadow of the unit square. At the slopes 2/3 and 6 the length falls from stage to stage and settles at a positive value. All such directions have a rational slope: when the slope is irrational, the shadow of <i>K</i> has length zero (Kenyon; Lagarias and Wang). The directions that never fade are therefore countable, and they do not stop the average from sinking.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="sums" data-short="Sums of Cantor sets">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">3</span>Sums of Cantor sets</h2>
+        <p>The four-corner set is a product. Its points are the pairs (<i>x</i>, <i>y</i>) with <i>x</i> and <i>y</i> in one Cantor set on the line. In the direction of slope <i>t</i> the shadow of a product <i>A</i> × <i>B</i> is a scaled copy of the set of sums</p>
+        <p class="display-math not-typeset"><i>A</i> + <i>tB</i> = { <i>a</i> + <i>t</i>·<i>b</i> : <i>a</i> in <i>A</i>, <i>b</i> in <i>B</i> }</p>
+        <p>So a statement about shadows of products is a statement about sums. Let <i>C<sub>r</sub></i> be the Cantor set that keeps the two end pieces of [0, 1], each of length <i>r</i>, and repeats. For <i>A</i> = <i>B</i> = <i>C</i><sub>1/5</sub> the sums <i>a</i> + <i>b</i> collide. In base 5 every digit of <i>a</i> and of <i>b</i> is 0 or 4, so every digit of the sum is 0, 4 or 8: three values where four were possible. The sum has dimension log 3 / log 5 ≈ 0.68, less than dim <i>A</i> + dim <i>B</i> ≈ 0.86.</p>
+        <p>Furstenberg conjectured in the 1960s that such collisions need a common base. Choose <i>B</i>, turn the direction, and read the scan.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-sums">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="The second Cantor set"><span><i>A</i> = <i>C</i><sub>1/5</sub> and</span><button data-pair="resonant" aria-pressed="true"><i>B</i> = <i>C</i><sub>1/5</sub></button><button data-pair="independent" aria-pressed="false"><i>B</i> = <i>C</i><sub>1/8</sub></button></span><span id="sum-name"></span></div>
+        <div class="exhibit-body">
+          <canvas id="sum-canvas" width="640" height="700" tabindex="0" role="img" aria-label="The product of the two Cantor sets, turned so that the line it is projected onto lies flat at the bottom, with its shadow on that line. Arrow keys turn the direction."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><label for="sum-angle">Direction</label><output id="sum-angle-value" for="sum-angle"></output></div>
+            <input id="sum-angle" type="range" data-play="16" min="0" max="180" step="0.25" value="45">
+            <div class="figure-label"><span>Measured exponent in every direction</span><span>0° to 180°</span></div>
+            <svg id="sum-scan" viewBox="0 0 300 180" role="img" aria-label="The measured exponent of the sum against the direction, with the value dim A plus dim B"></svg>
+            <dl class="readings">
+              <div><dt>dim <i>A</i> and dim <i>B</i></dt><dd id="sum-dims"></dd></div>
+              <div><dt>dim <i>A</i> + dim <i>B</i></dt><dd id="sum-predicted"></dd></div>
+              <div><dt>Slope <i>t</i> of this direction</dt><dd id="sum-slope"></dd></div>
+              <div><dt>Measured for <i>A</i> + <i>tB</i></dt><dd id="sum-measured"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>The exponent is fitted to the number of intervals of length ρ that meet the shadow, for ρ from 2<sup>−5</sup> to 2<sup>−16</sup>. The dashed line is dim <i>A</i> + dim <i>B</i>. At 0° the shadow is <i>A</i> itself and at 90° it is <i>B</i>. A fit over a finite range of scales is evidence, not proof.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Resonance</h3>
+        <div class="theorem not-typeset"><b>Theorem (Hochman and Shmerkin, 2012).</b> Let <i>A</i> and <i>B</i> be closed subsets of [0, 1]. Let <i>A</i> be invariant under multiplication by <i>m</i> modulo 1 and <i>B</i> under multiplication by <i>n</i> modulo 1, where <i>m</i> and <i>n</i> are not powers of one integer. Then <span class="nowrap">dim(<i>A</i> + <i>tB</i>) = min(1, dim <i>A</i> + dim <i>B</i>)</span> for every <i>t</i> ≠ 0.</div>
+        <p>A set of numbers whose digits in base <i>m</i> are restricted is invariant in this sense: multiplying by <i>m</i> and dropping the whole part shifts the digits by one place. <i>C</i><sub>1/5</sub> uses the digits 0 and 4 in base 5, and <i>C</i><sub>1/8</sub> the digits 0 and 7 in base 8. Peres and Shmerkin (2009) had proved the formula for the sum <i>C<sub>a</sub></i> + <i>C<sub>b</sub></i> of two such Cantor sets when log <i>b</i> / log <i>a</i> is irrational. Their proof works for <i>C<sub>a</sub></i> + <i>t</i>·<i>C<sub>b</sub></i> with every <i>t</i> ≠ 0, and for all self-similar sets on the line in which one ratio of each set gives an irrational quotient of logarithms. They also record the converse for two central Cantor sets whose dimensions add up to at most 1: if log <i>b</i> / log <i>a</i> is rational, then <i>C<sub>a</sub></i> + <i>C<sub>b</sub></i> has a smaller dimension than dim <i>C<sub>a</sub></i> + dim <i>C<sub>b</sub></i>.</p>
+        <p>They call a loss of dimension a <em>resonance</em>. With <i>B</i> = <i>C</i><sub>1/5</sub> the scan dips at 45°, where <i>t</i> = 1, and at the slopes 1/5 and 5, where the pieces of one set line up with the next smaller pieces of the other. With <i>B</i> = <i>C</i><sub>1/8</sub> no power of 5 is a power of 8. The pieces of the two sets never have the same size, and no alignment survives from one scale to the next. Between the two coordinate directions the scan stays close to dim <i>A</i> + dim <i>B</i> ≈ 0.76.</p>
+        <p>Dimension here is Hausdorff dimension, which averages over the whole set. The <a href="/zoom/">Assouad dimension</a> asks instead for the most crowded part of a set at any pair of scales. <span class="status status-preprint">Preprint</span> In October 2026 Anttila and Fraser announced that if <i>X</i> and <i>Y</i> are self-similar sets on the line whose contraction ratios are multiplicatively independent, as 1/5 and 1/8 are, then <i>X</i> + <i>tY</i> has Assouad dimension 1 for every <i>t</i> ≠ 0. One pair of ratios with an irrational quotient of logarithms is enough, and the pieces of the sets may overlap. A sum can be thin on average, like the one in the figure, and still hold places that are almost as crowded as an interval. <a href="/zoom/#frontier">Zooming in</a> has more.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="slices" data-short="Slices by every line">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">4</span>Slices by every line</h2>
+        <p>A <em>slice</em> is the part of a set that lies on one line. Shadows and slices pull against each other: where many points share one point of the shadow, the line through them carries a large slice. Marstrand's paper of 1954 also treats slices. For a set of dimension <i>s</i> &gt; 1, almost every line meets the set in a slice of dimension at most <i>s</i> − 1.</p>
+        <p>Again, almost every line is not every line. Let <i>C</i> be the middle-thirds Cantor set, of dimension log 2 / log 3 ≈ 0.63. The product <i>C</i> × <i>C</i> has dimension 1.26, so a typical slice has dimension at most 0.26. But the diagonal <i>y</i> = <i>x</i> meets <i>C</i> × <i>C</i> in a copy of <i>C</i>, of dimension 0.63.</p>
+        <p>A line that is not parallel to an axis has an equation <span class="nowrap"><i>x</i> = <i>u</i>·<i>y</i> + <i>v</i></span> with <i>u</i> ≠ 0. Its slice of <i>A</i> × <i>B</i> is a copy of <span class="nowrap"><i>A</i> ∩ (<i>uB</i> + <i>v</i>)</span>: the part of <i>A</i> that also lies in a scaled and shifted copy of <i>B</i>. Furstenberg conjectured in 1969 that no line is special when the two sets are built in bases without a common power.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-slices">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Bases of the two sets"><button data-bases="33" aria-pressed="true">Bases 3 and 3</button><button data-bases="34" aria-pressed="false">Bases 3 and 4</button></span><span class="exhibit-actions"><button id="slice-find" class="primary-button">Find a crowded line</button></span></div>
+        <div class="exhibit-body">
+          <canvas id="slice-canvas" width="640" height="640" tabindex="0" role="img" aria-label="The product of the two sets and a line. Marks show the pieces of the set on the line. Drag to move the line; arrow keys turn and move it."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><label for="slice-angle">Angle of the line</label><output id="slice-angle-value" for="slice-angle"></output></div>
+            <input id="slice-angle" type="range" min="10" max="170" step="0.5" value="45">
+            <div class="figure-label"><label for="slice-offset">Position</label><output id="slice-offset-value" for="slice-offset"></output></div>
+            <input id="slice-offset" type="range" data-play="12" min="-0.6" max="0.6" step="0.002" value="0.05">
+            <div class="figure-label"><span>Intervals of length ρ that hold a piece</span><span>log–log</span></div>
+            <svg id="slice-plot" viewBox="0 0 300 180" role="img" aria-label="Logarithm of the number of intervals along the line that hold a piece of the set, against the logarithm of one over their length"></svg>
+            <dl class="readings">
+              <div><dt>Pieces on this line at depth 3<sup>−16</sup></dt><dd id="slice-pieces"></dd></div>
+              <div><dt>Measured exponent of the slice</dt><dd id="slice-measured"></dd></div>
+              <div><dt>dim <i>A</i> + dim <i>B</i> − 1</dt><dd id="slice-bound"></dd></div>
+              <div><dt>Lines tried by the search</dt><dd id="slice-note">not run yet</dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>The slice is approximated by the pieces of side about 3<sup>−16</sup> that the line crosses. A piece that the line crosses can still miss the set inside it, so the count can overestimate the slice. It cannot underestimate it. The exponent is fitted from ρ = 3<sup>−6</sup> to 3<sup>−14</sup>; the dashed line has slope dim <i>A</i> + dim <i>B</i> − 1.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>No line stands out</h3>
+        <div class="theorem not-typeset"><b>Theorem (Shmerkin, 2019; Wu, 2019).</b> Let <i>A</i> and <i>B</i> be closed subsets of [0, 1], invariant under multiplication by <i>p</i> and by <i>q</i> modulo 1, with log <i>p</i> / log <i>q</i> irrational. Then for all real <i>u</i> ≠ 0 and <i>v</i>,<br><span class="nowrap">dim( <i>A</i> ∩ (<i>uB</i> + <i>v</i>) ) ≤ max(0, dim <i>A</i> + dim <i>B</i> − 1).</span></div>
+        <p>The two proofs appeared at the same time and use different methods. Shmerkin's proof also bounds the box-counting dimension of the slice, which is the quantity that the figure estimates.</p>
+        <p>In the figure <i>A</i> is the middle-thirds Cantor set, with digits 0 and 2 in base 3. <i>B</i> is either the same set or the set of numbers with digits 0, 1 and 3 in base 4. With bases 3 and 3, press <b>Find a crowded line</b>. The search tries about 42,000 lines and returns a diagonal, whose exponent 0.63 is far above the 0.26 of its neighbours. With bases 3 and 4 the theorem gives every line the bound dim <i>A</i> + dim <i>B</i> − 1 ≈ 0.42. The search still finds lines with more pieces than others, but their exponents stay near 0.42. No line stands out.</p>
+        <p class="aside not-typeset"><b>What the theorem leaves alone.</b> Most lines miss the set, and many slices are smaller than the bound. Lines parallel to an axis are excluded: a horizontal line through a point of <i>B</i> meets the product in a full copy of <i>A</i>. The bound itself cannot be lowered much: Shmerkin's paper reports examples by Feng, for bases without a common power, whose slices come within any given ε of it.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="kakeya" data-short="Needles in every direction">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">5</span>Needles in every direction</h2>
+        <p>In 1917 Kakeya asked for the smallest area in which a needle of length 1 can be turned through a full turn. The answer needs a stranger object: a set that contains a segment of length 1 in every direction. Such a set is called a <em>Kakeya set</em>, or a Besicovitch set. Besicovitch built one of area zero in 1919. In 1928 he used the construction to show that the needle can be turned in a region of area as small as you like.</p>
+        <p>Perron (1928) simplified the construction. Cut a triangle through its apex into 2<sup><i>k</i></sup> thin triangles. Slide the thin triangles along the base line until they overlap. Sliding does not turn anything. The pile still contains a segment of length at least 1 in every direction that the first triangle contained, here a quarter of a turn. Its area is much smaller. Move <i>k</i>, the overlap and the needle.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-kakeya">
+        <div class="figure-label"><span>A triangle cut into 2<sup><i>k</i></sup> thin triangles that are slid together</span><span class="stage-options"><label><input type="checkbox" id="kak-best" checked> Best overlap for each <i>k</i></label></span></div>
+        <div class="exhibit-body">
+          <canvas id="kak-canvas" width="720" height="390" role="img" aria-label="The pile of thin triangles in blue, the first triangle as a dashed outline, and one needle."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><label for="kak-k">Cuts <i>k</i></label><output id="kak-k-value" for="kak-k"></output></div>
+            <input id="kak-k" type="range" data-play="9" min="0" max="10" value="5">
+            <div class="figure-label"><label for="kak-alpha">Overlap α</label><output id="kak-alpha-value" for="kak-alpha"></output></div>
+            <input id="kak-alpha" type="range" min="0.5" max="0.98" step="0.005" value="0.8">
+            <div class="figure-label"><label for="kak-needle">Direction of the needle</label><output id="kak-needle-value" for="kak-needle"></output></div>
+            <input id="kak-needle" type="range" data-play="8" min="45" max="135" step="0.5" value="70">
+            <div class="figure-label"><span>Area against <i>k</i></span><span>share of the first triangle</span></div>
+            <svg id="kak-plot" viewBox="0 0 300 170" role="img" aria-label="Area of the pile against the number of cuts, for this overlap and for the best overlap"></svg>
+            <dl class="readings">
+              <div><dt>Thin triangles</dt><dd id="kak-count"></dd></div>
+              <div><dt>Area, as a share of the first triangle</dt><dd id="kak-area"></dd></div>
+              <div><dt>The bound α<sup>2<i>k</i></sup> + 2(1 − α)</dt><dd id="kak-bound"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>Each round overlaps neighbours in pairs: first the thin triangles, then the pairs, then the pairs of pairs. The overlap α is the ratio by which the common core of a pair shrinks in a round. Blue dots: the best overlap for each <i>k</i>. Ochre line: this overlap. The area is computed from 400 horizontal cuts.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>How fast the area can fall</h3>
+        <p>One round turns a pair of neighbours into a core, which is a copy of the pair shrunk by α, and two thin ears. After <i>k</i> rounds the area is at most α<sup>2<i>k</i></sup> + 2(1 − α) times the area of the first triangle. Take α close to 1 and <i>k</i> large, and the bound is as small as you like. Two piles at a right angle hold a needle in every direction. Besicovitch's set of area zero is a limit of constructions of this kind.</p>
+        <p>The fall is slow: each doubling of the number of triangles removes less than the one before. This cannot be avoided. Thicken a Kakeya set in the plane by a small distance δ. Keich (1999) showed, with a construction of Schoenberg, that the smallest possible area of the thickened set is of order 1/log(1/δ). Bounds of this logarithmic kind go back to Córdoba's work on the Kakeya maximal function (1977).</p>
+        <h3>The Kakeya conjecture</h3>
+        <p>Area zero does not make a Kakeya set small in every sense. The <em>Kakeya conjecture</em> says that a Kakeya set in <i>n</i>-dimensional space has Hausdorff dimension <i>n</i>, and the same <a href="/work/#measure">box-counting dimension</a>. Even a Kakeya set of volume zero would then be as large as a set without volume can be.</p>
+        <p>Davies proved the conjecture in the plane in 1971. In space Wolff (1995) proved that the dimension is at least 5/2. Katz, Łaba and Tao (2000) raised the box-counting dimension above 5/2, and Katz and Zahl (2019) the Hausdorff dimension. <span class="status status-proved">Proved</span> In February 2025 Hong Wang and Joshua Zahl posted a proof of the full conjecture in three dimensions. Wang received a Fields Medal in July 2026, in part for this work. A shorter proof, written with Larry Guth, has been accepted by the journal <i>Mathematika</i>.</p>
+        <p>In four dimensions and higher no refereed proof exists. <span class="status status-preprint">Preprint</span> In the autumn of 2026 OpenAI released manuscripts written by its AI models. One, released on 6 October, claims that a Kakeya set in four dimensions has Hausdorff dimension 4. Another, announced on 26 October, claims a proof of a stronger conjecture on waves, the local smoothing conjecture, in every dimension. That would settle the Kakeya conjecture in every dimension. OpenAI says that the second proof is also written in the proof language Lean, which a computer can check. A computer check shows that the steps follow from the formal statement. It does not show that the formal statement is the conjecture. As far as this book knows, no expert review of these claims has been published.</p>
+        <p class="aside not-typeset"><b>Why analysts care.</b> Kakeya sets are the worst case for several questions about waves. Fefferman (1971) used Besicovitch's construction to settle a question about Fourier integrals in dimensions above 1. Cut the Fourier transform of a function off outside a ball. The result need not stay bounded in the L<sup><i>p</i></sup> norm, unless <i>p</i> = 2. Over finite fields, Dvir (2008, published 2009) proved the analogue of the conjecture with a short argument about polynomials.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="furstenberg" data-short="How many directions can be special?">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">6</span>How many directions can be special?</h2>
+        <p>Marstrand's theorem leaves out a set of directions that fills no angle. Such a set can still be large or small, and its Hausdorff dimension, a number between 0 and 1, tells which. Fix a set <i>K</i> of dimension <i>s</i> in the plane and a number <i>u</i> ≤ min(<i>s</i>, 1). Call a direction <em>exceptional</em> if the shadow of <i>K</i> in it has dimension less than <i>u</i>.</p>
+        <p>Kaufman (1968) proved that the exceptional directions have dimension at most <i>u</i>. For sets of dimension above 1, Peres and Schlag (2000) proved the bound 1 + <i>u</i> − <i>s</i>; Falconer (1982) had proved the case <i>u</i> = 1. Bourgain (2010) proved that the directions whose shadow has dimension at most <i>s</i>/2 form a set of dimension 0. Oberlin conjectured the formula that joins these facts.</p>
+        <div class="theorem not-typeset"><b>Theorem (Ren and Wang, 2023).</b> <span class="status status-preprint">Preprint</span> Let <i>K</i> be a Borel set in the plane and let 0 ≤ <i>u</i> ≤ min(dim <i>K</i>, 1). The directions in which the shadow of <i>K</i> has dimension less than <i>u</i> form a set of dimension at most <span class="nowrap">max(0, 2<i>u</i> − dim <i>K</i>).</span></div>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-furstenberg">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Which bound to plot"><button data-view="directions" aria-pressed="true">Exceptional directions</button><button data-view="sets" aria-pressed="false">Furstenberg sets</button></span><span id="fur-name"></span></div>
+        <div class="bound-body">
+          <svg id="fur-plot" viewBox="0 0 440 280" role="img" aria-label="The bounds as functions of their parameter"></svg>
+          <div class="exhibit-side">
+            <div class="figure-label"><label for="fur-s" id="fur-s-label"></label><output id="fur-s-value" for="fur-s"></output></div>
+            <input id="fur-s" type="range" min="0.1" max="2" step="0.05" value="1.4">
+            <div class="figure-label"><label for="fur-u" id="fur-u-label"></label><output id="fur-u-value" for="fur-u"></output></div>
+            <input id="fur-u" type="range" min="0" max="1" step="0.01" value="0.9">
+            <table class="data-table" id="fur-table"><thead><tr><th scope="col">Bound</th><th scope="col">Formula</th><th scope="col">Here</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+        <figcaption id="fur-caption"></figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Furstenberg sets</h3>
+        <p>The proof passes through sets of another kind. A set <i>F</i> in the plane is an (<i>s</i>, <i>t</i>)-<em>Furstenberg set</em> if there is a family of lines of dimension at least <i>t</i>, each of which meets <i>F</i> in a set of dimension at least <i>s</i>. A Kakeya set in the plane is the case <i>s</i> = <i>t</i> = 1: it holds a full segment of a line in every direction.</p>
+        <div class="theorem not-typeset"><b>Theorem (Ren and Wang, 2023).</b> <span class="status status-preprint">Preprint</span> For 0 &lt; <i>s</i> ≤ 1 and 0 &lt; <i>t</i> ≤ 2, every (<i>s</i>, <i>t</i>)-Furstenberg set in the plane has Hausdorff dimension at least <span class="nowrap">min( <i>s</i> + <i>t</i>, (3<i>s</i> + <i>t</i>)/2, <i>s</i> + 1 ).</span></div>
+        <p>For <i>t</i> = 1 the theorem gives (3<i>s</i> + 1)/2. Wolff stated this value as a conjecture in 1999, for a problem of Furstenberg, and proved the bound max(2<i>s</i>, <i>s</i> + 1/2). Each of the three terms is the dimension of an example, so the bound cannot be improved. For <i>s</i> = <i>t</i> = 1 it gives 2, which is the theorem of Davies on Kakeya sets. The ranges <i>t</i> ≤ <i>s</i> and <i>s</i> + <i>t</i> ≥ 2 had been settled before (Lutz and Stull; Héra, Shmerkin and Yavicoli; Fu and Ren). The middle range was the hard one. Orponen and Shmerkin (2023) passed the elementary bound 2<i>s</i> by a small amount, and in a second paper they proved the full bound for families of lines whose Hausdorff and packing dimensions agree. The theorem on exceptional directions is a consequence of the theorem on Furstenberg sets.</p>
+      </div>
+    </section>
+
+    <section class="chapter coda coda-grid" id="frontier" data-short="What is proved, and what is open">
+      <div class="coda-text typeset">
+        <h2>What is proved, and what is open</h2>
+        <p>The results of this topic in one list, with the state of each in November 2026.</p>
+        <ol class="frontier not-typeset">
+          <li><span class="status status-proved">Proved</span><div>In almost every direction the shadow of a planar set of dimension <i>s</i> has dimension min(<i>s</i>, 1), and positive length when <i>s</i> &gt; 1.<span class="who">Marstrand, Proceedings of the London Mathematical Society, 1954</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>The Favard length of stage <i>n</i> of the four-corner Cantor set lies between <i>c</i>·log <i>n</i>/<i>n</i> and <i>C</i>·<i>n</i><sup>δ − 1/6</sup>, for every δ &gt; 0.<span class="who">Bateman and Volberg, Mathematical Research Letters, 2010 · Nazarov, Peres and Volberg, St. Petersburg Mathematical Journal, 2011</span></div></li>
+          <li><span class="status status-open">Open</span><div>The true rate at which that Favard length tends to zero.<span class="who">Stated as open by Nazarov, Peres and Volberg. A random version of the set gives order 1/<i>n</i> (Peres and Solomyak, Pacific Journal of Mathematics, 2002).</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>The upper bound for that Favard length with the exponent 1/5 in place of 1/6.<span class="who">Marshall, arXiv:2509.02882, September 2025, revised August 2026</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>For closed sets <i>A</i> and <i>B</i> invariant under multiplication by <i>m</i> and by <i>n</i>, which are not powers of one integer: dim(<i>A</i> + <i>tB</i>) = min(1, dim <i>A</i> + dim <i>B</i>) for every <i>t</i> ≠ 0.<span class="who">Hochman and Shmerkin, Annals of Mathematics, 2012 · for self-similar sets: Peres and Shmerkin, Ergodic Theory and Dynamical Systems, 2009</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>For the same sets every line that is not parallel to an axis meets <i>A</i> × <i>B</i> in a slice of dimension at most max(0, dim <i>A</i> + dim <i>B</i> − 1).<span class="who">Shmerkin, Annals of Mathematics, 2019 · Wu, Annals of Mathematics, 2019</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>For two self-similar sets <i>X</i> and <i>Y</i> on the line with multiplicatively independent contraction ratios, <i>X</i> + <i>tY</i> has <a href="/zoom/">Assouad dimension</a> 1 for every <i>t</i> ≠ 0. For a large class of <a href="/zoom/#carpets">self-affine carpets</a>, every projection that is not along an axis has Assouad dimension 1.<span class="who">Anttila and Fraser, arXiv:2610.26119, October 2026</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>For the Assouad spectrum and the quasi-Assouad dimension, two finer notions that the topic <a href="/zoom/">Zooming in</a> defines, the dimension of the shadow need not be the same in almost every direction. The examples are sets that are not bounded; for bounded sets in the plane the paper leaves the question open. The dimension is the same in almost every direction for the Hausdorff, box-counting and packing dimensions, and this was already known to fail for the Assouad dimension.<span class="who">Falconer, Fraser and Käenmäki, arXiv:2606.28830, June 2026</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>A Kakeya set in the plane has Hausdorff dimension 2.<span class="who">Davies, Proceedings of the Cambridge Philosophical Society, 1971</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>A Kakeya set in three-dimensional space has Hausdorff dimension 3 and box-counting dimension 3.<span class="who">Wang and Zahl, arXiv:2502.17655, February 2025 · a shorter proof by Guth, Wang and Zahl, arXiv:2601.14411, is to appear in Mathematika · earlier steps: Journal of the American Mathematical Society, 2026, and Inventiones Mathematicae, 2025</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>The Kakeya conjecture in dimension four and higher. No refereed proof exists. Two manuscripts claim more: that a Kakeya set in four-dimensional space has Hausdorff dimension 4, and that the local smoothing conjecture holds, which would give the Kakeya conjecture in every dimension.<span class="who">Manuscripts written by AI models of OpenAI and released by the company on 6 and 26 October 2026. No expert review has been published, as far as this book knows.</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>An (<i>s</i>, <i>t</i>)-Furstenberg set in the plane has dimension at least min(<i>s</i> + <i>t</i>, (3<i>s</i> + <i>t</i>)/2, <i>s</i> + 1). The directions in which the shadow of a planar set <i>K</i> has dimension below <i>u</i> have dimension at most max(0, 2<i>u</i> − dim <i>K</i>).<span class="who">Ren and Wang, arXiv:2308.08819, 2023, revised 2025</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>The same bound for Furstenberg sets whose family of lines has equal Hausdorff and packing dimension; and, earlier, an improvement of Kaufman's bound by a small ε.<span class="who">Orponen and Shmerkin, accepted by the Journal of the American Mathematical Society · Duke Mathematical Journal, 2023</span></div></li>
+        </ol>
+        <p class="next-topic not-typeset"><a href="/chance/">Next: fractals made by chance →</a></p>
+      </div>
+      <div class="coda-side typeset">
+        <h3>Further reading</h3>
+        <ul class="sources">
+          <li>K. Falconer, J. Fraser and X. Jin, <i>Sixty years of fractal projections</i>, arXiv:1411.3156 (2014). A survey from Marstrand to self-similar sets.</li>
+          <li>P. Mattila, <i>Hausdorff dimension, projections, intersections, and Besicovitch sets</i>, arXiv:1712.09199 (2017).</li>
+          <li>F. Nazarov, Y. Peres and A. Volberg, <i>The power law for the Buffon needle probability of the four-corner Cantor set</i>, St. Petersburg Mathematical Journal (2011), arXiv:0801.2942.</li>
+          <li>Y. Peres and P. Shmerkin, <i>Resonance between Cantor sets</i>, Ergodic Theory and Dynamical Systems 29 (2009).</li>
+          <li>M. Hochman and P. Shmerkin, <i>Local entropy averages and projections of fractal measures</i>, Annals of Mathematics 175 (2012).</li>
+          <li>P. Shmerkin, <i>On Furstenberg's intersection conjecture, self-similar measures, and the L<sup>q</sup> norms of convolutions</i>, Annals of Mathematics 189 (2019).</li>
+          <li>M. Wu, <i>A proof of Furstenberg's conjecture on the intersections of ×p- and ×q-invariant sets</i>, Annals of Mathematics 189 (2019).</li>
+          <li>N. Katz and T. Tao, <i>Recent progress on the Kakeya conjecture</i>, arXiv:math/0010069 (2000).</li>
+          <li>H. Wang and J. Zahl, <i>Volume estimates for unions of convex sets, and the Kakeya set conjecture in three dimensions</i>, arXiv:2502.17655 (2025).</li>
+          <li>L. Guth, <i>The Kakeya conjecture, after Wang and Zahl</i>, a survey for the Séminaire Bourbaki, arXiv:2604.03416 (2026).</li>
+          <li>K. Ren and H. Wang, <i>Furstenberg sets estimate in the plane</i>, arXiv:2308.08819 (2023).</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer"><a href="/">Self-similarity · overview of the book</a><a href="#top">Back to top ↑</a></footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="noscript">Enable JavaScript to run the exhibits. The explanations remain readable without it.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

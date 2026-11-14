@@ -1,0 +1,18 @@
+/* IFS with memory: what this topic adds to the shared stylesheet. */
+@layer layout {
+  /* One run of the chaos game, step by step: the graph beside the address of the newest point. */
+  .walk-body { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); column-gap: 24px; align-items: center; margin-top: 8px; }
+  #walk-graph { display: block; width: 100%; height: auto; overflow: visible; }
+  .walk-side { min-width: 0; }
+  .walk-tape { margin-top: 2px; min-height: 1.35em; font: 24px/1.35 var(--mono); letter-spacing: 5px; color: var(--blue); overflow-wrap: anywhere; }
+  .walk-tape b { font-weight: 400; color: var(--ochre); }
+  .walk-side .micro { min-height: 4.6em; }
+  .walk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 8px; }
+  .walk-actions .primary-button { padding: 5px 16px; }
+  #walk-run[aria-pressed=true] { text-decoration: underline; }
+  @media (max-width: 900px) {
+    .walk-body { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+    #walk-graph { max-width: 250px; margin-inline: auto; }
+    .walk-side .micro { min-height: 0; }
+  }
+}

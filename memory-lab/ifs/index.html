@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="An interactive book on self-similarity. Iterated function systems: contractions, the Hutchinson operator, attractors, addresses, the chaos game, dimension, and the collage theorem.">
+  <title>Self-similarity — Iterated function systems</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../typeset.css">
+</head>
+<body class="topic-ifs">
+  <a class="skip-link" href="#plate">Skip to the live figure</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity: overview of the book" title="Overview of the book"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <nav class="topics" aria-label="Book topics"><a href="/ifs/" aria-current="page">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><span class="topics-part">Research</span><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></nav>
+    <nav class="progress" aria-label="Chapters of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+  </header>
+
+  <main class="book" id="top">
+    <article class="reading">
+
+      <header class="opening step typeset" data-scene='{"preset":"gasket","mode":"chaos","points":60000}'>
+        <h1>Iterated function systems</h1>
+        <p class="lede">An iterated function system is a short list of maps of the plane. Each map shrinks distances. Apply every map to a shape and join the results. Do the same to the new shape, and repeat. The shapes approach one limit set, the <em>attractor</em>. The limit is the same for every starting shape, and it is made of smaller copies of itself.</p>
+        <p>This topic proves that statement step by step. You can test each step on the square beside the text. An address printed like <button class="addr" data-addr="13">13</button> is a place on the attractor. Point at one to find it.</p>
+        <nav class="contents not-typeset" aria-label="Contents"><ol>
+          <li><a href="#contraction"><span class="cell-no">1</span>A map that shrinks</a></li>
+          <li><a href="#hutchinson"><span class="cell-no">2</span>Several maps at once</a></li>
+          <li><a href="#attractor"><span class="cell-no">3</span>One limit, any start</a></li>
+          <li><a href="#addresses"><span class="cell-no">4</span>Every point has an address</a></li>
+          <li><a href="#chaos"><span class="cell-no">5</span>The chaos game</a></li>
+          <li><a href="#moran"><span class="cell-no">6</span>Dimension from the ratios</a></li>
+          <li><a href="#collage"><span class="cell-no">7</span>Design by collage</a></li>
+          <li><a href="#lab"><span class="cell-no">8</span>Your own system</a></li>
+        </ol></nav>
+      </header>
+
+      <section class="chapter" id="contraction" data-short="A map that shrinks">
+        <div class="step typeset" data-scene='{"preset":"contraction","mode":"chaos","points":24,"fixed":true}'>
+          <h2><span class="cell-no">1</span>A map that shrinks</h2>
+          <p>An <em>affine map</em> of the plane multiplies a point by a matrix <i>A</i> and then shifts it by a vector <i>t</i>: <i>T</i>(<i>x</i>) = <i>Ax</i> + <i>t</i>. Such a map can turn, stretch, squeeze and move the plane. It sends straight lines to straight lines. It is a <em>contraction</em> if it brings every two points closer together by at least a fixed factor <i>r</i> below 1:</p>
+          <p class="display-math not-typeset">|<i>T</i>(<i>x</i>) − <i>T</i>(<i>y</i>)| ≤ <i>r</i> |<i>x</i> − <i>y</i>|,&emsp;<i>r</i> &lt; 1</p>
+          <p>The smallest <i>r</i> that works is the <em>contraction ratio</em> of the map. It is the largest singular value of <i>A</i>: the largest factor by which <i>A</i> stretches any direction.</p>
+          <p>The map now on the square turns the plane by 40° and scales it by 0.8 about the centre. Click anywhere on the square to drop a point <i>x</i><sub>0</sub>. The figure draws its <em>orbit</em>: <i>x</i><sub>0</sub>, <i>T</i>(<i>x</i><sub>0</sub>), <i>T</i>(<i>T</i>(<i>x</i><sub>0</sub>)), and so on. Every orbit ends at the same place. <button class="act" data-act="orbit">Follow the orbit step by step</button> to watch it arrive there.</p>
+          <figure class="figure not-typeset">
+            <div class="figure-label"><span>The first map of the current system</span><span id="map-kind"></span></div>
+            <dl class="readings">
+              <div><dt>Matrix <i>A</i></dt><dd id="map-matrix"></dd></div>
+              <div><dt>Translation <i>t</i></dt><dd id="map-shift"></dd></div>
+              <div><dt>Contraction ratio <i>r</i></dt><dd id="map-ratio"></dd></div>
+              <div><dt>Fixed point <i>x</i>* = (<i>I</i> − <i>A</i>)<sup>−1</sup><i>t</i></dt><dd id="map-fixed"></dd></div>
+            </dl>
+          </figure>
+          <div class="theorem not-typeset"><b>Banach's fixed-point theorem (1922).</b> Let <i>T</i> be a contraction of a complete metric space, with ratio <i>r</i>. Then <i>T</i> has exactly one <em>fixed point</em> <i>x</i>*, a point with <i>T</i>(<i>x</i>*) = <i>x</i>*. Every orbit converges to it, at least as fast as <i>r</i><sup><i>n</i></sup>: <span class="nowrap">|<i>T</i><sup><i>n</i></sup>(<i>x</i>) − <i>x</i>*| ≤ <i>r</i><sup><i>n</i></sup> |<i>x</i> − <i>x</i>*|.</span></div>
+          <p>A <em>metric space</em> is a set of points with a distance between any two of them. It is <em>complete</em> if every sequence of points that come closer and closer to each other has a limit in the space. The plane is complete.</p>
+          <p>The rest of this topic uses the theorem twice. The first time, the points are points of the plane. The second time, the points are sets.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="hutchinson" data-short="Several maps at once">
+        <div class="step typeset" data-scene='{"preset":"gasket","mode":"iterate","depth":1,"seed":"square","colour":true}'>
+          <h2><span class="cell-no">2</span>Several maps at once</h2>
+          <p>Now take <i>N</i> contractions <i>T</i><sub>1</sub>, …, <i>T</i><sub><i>N</i></sub>. One map moves a set. The whole system does more: it replaces a set <i>B</i> by the union of all its images. The union of several sets is everything that belongs to at least one of them. This rule is the <em>Hutchinson operator</em>:</p>
+          <p class="display-math not-typeset"><i>T</i>(<i>B</i>) = <i>T</i><sub>1</sub>(<i>B</i>) ∪ <i>T</i><sub>2</sub>(<i>B</i>) ∪ ⋯ ∪ <i>T</i><sub><i>N</i></sub>(<i>B</i>)</p>
+          <p>Here <i>N</i> = 3. Each map shrinks the square to half its size and puts the copy in one corner of a triangle. Map <button class="addr" data-addr="1">1</button> puts it at the lower left, map <button class="addr" data-addr="2">2</button> at the lower right, and map <button class="addr" data-addr="3">3</button> on top. One application turns the square <i>B</i><sub>0</sub> into three squares of half the size.</p>
+          <p><button class="act" data-act="deeper">Apply T once more</button> and each of the three squares becomes three smaller ones: nine squares of a quarter of the size. After <i>n</i> applications there are 3<sup><i>n</i></sup> pieces of side 2<sup>−<i>n</i></sup>. <button class="act" data-act="restart">Start again from the square</button> at any time, or drag <b>Depth</b> under the square. The small button beside <b>Depth</b> runs through all the steps.</p>
+          <p>The colour of a piece shows which map was applied <em>last</em>. So each colour is one of the three pieces <i>T</i><sub><i>i</i></sub>(<i>T</i><sup><i>n</i>−1</sup>(<i>B</i><sub>0</sub>)).</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="attractor" data-short="One limit, any start">
+        <div class="step typeset" data-scene='{"preset":"gasket","mode":"iterate","depth":2,"seed":"letter"}'>
+          <h2><span class="cell-no">3</span>One limit, any start</h2>
+          <p>The set you start from is the <em>seed</em>. The square was only one possible seed. Start instead from <button class="act" data-seed="disc">a disc</button>, <button class="act" data-seed="letter">a letter</button>, <button class="act" data-seed="point">a single point</button> or <button class="act" data-seed="square">the square</button>. The first few steps look different for each seed. <button class="act" data-depth="7">Go to n = 7</button> and you can no longer tell which seed you chose.</p>
+          <div class="theorem not-typeset"><b>Theorem (Hutchinson, 1981).</b> Let <i>T</i><sub>1</sub>, …, <i>T</i><sub><i>N</i></sub> be contractions of the plane with ratios <i>r</i><sub><i>i</i></sub>, and let <i>r</i> be the largest ratio. Then exactly one non-empty compact set <i>A</i> satisfies <span class="nowrap"><i>A</i> = <i>T</i>(<i>A</i>).</span> For every non-empty compact set <i>B</i>, the sets <i>T</i><sup><i>n</i></sup>(<i>B</i>) converge to <i>A</i>, and <span class="nowrap"><i>d</i><sub>H</sub>(<i>T</i><sup><i>n</i></sup>(<i>B</i>), <i>A</i>) ≤ <i>r</i><sup><i>n</i></sup> <i>d</i><sub>H</sub>(<i>B</i>, <i>A</i>).</span></div>
+          <p>A set in the plane is <em>compact</em> if it is closed and bounded: it contains its own boundary, and it fits inside some disc. The set <i>A</i> is the <em>attractor</em> of the system.</p>
+          <p>The distance in the theorem is the <em>Hausdorff distance</em> between two sets. <i>d</i><sub>H</sub>(<i>B</i>, <i>C</i>) is the smallest ε with two properties. Every point of <i>B</i> is within ε of some point of <i>C</i>. Every point of <i>C</i> is within ε of some point of <i>B</i>. With this distance, the non-empty compact sets of the plane form a complete metric space. The Hutchinson operator is a contraction of that space, with a ratio of at most <i>r</i>.</p>
+          <p>So this is chapter 1 again, with sets in place of points. The map is the Hutchinson operator, and its one fixed point is the attractor. The figure reports the bound of the theorem for the system on the square: <output id="bound-line"></output>.</p>
+          <p class="aside not-typeset"><b>Why the union contracts.</b> Suppose that every point of <i>B</i> is within ε of <i>C</i>. Then every point of <i>T</i><sub><i>i</i></sub>(<i>B</i>) is within <i>r</i><sub><i>i</i></sub>ε of <i>T</i><sub><i>i</i></sub>(<i>C</i>). Taking unions cannot increase the distance. So <i>d</i><sub>H</sub>(<i>T</i>(<i>B</i>), <i>T</i>(<i>C</i>)) ≤ <i>r</i> <i>d</i><sub>H</sub>(<i>B</i>, <i>C</i>).</p>
+          <p class="aside not-typeset"><b>Names.</b> Hutchinson proved the theorem in 1981, for contractions of any complete metric space. He also showed that the attractor is the closure of the fixed points of all composite maps <i>T</i><sub><i>i</i><sub>1</sub></sub> ∘ ⋯ ∘ <i>T</i><sub><i>i</i><sub><i>n</i></sub></sub>. Barnsley and Demko gave such a list of maps the name <em>iterated function system</em> in 1985.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="addresses" data-short="Every point has an address">
+        <div class="step typeset" data-scene='{"preset":"gasket","mode":"iterate","depth":3,"seed":"square","colour":true}'>
+          <h2><span class="cell-no">4</span>Every point has an address</h2>
+          <p>The attractor satisfies <i>A</i> = <i>T</i><sub>1</sub>(<i>A</i>) ∪ ⋯ ∪ <i>T</i><sub><i>N</i></sub>(<i>A</i>). So it splits into <i>N</i> pieces of the first level, and each piece splits again in the same way. A finite word of digits names a piece:</p>
+          <p class="display-math not-typeset"><i>A</i><sub><i>i</i><sub>1</sub><i>i</i><sub>2</sub>…<i>i</i><sub><i>n</i></sub></sub> = <i>T</i><sub><i>i</i><sub>1</sub></sub> ∘ <i>T</i><sub><i>i</i><sub>2</sub></sub> ∘ ⋯ ∘ <i>T</i><sub><i>i</i><sub><i>n</i></sub></sub>(<i>A</i>)</p>
+          <p>The sign ∘ joins maps into one map, and the map on the right acts first. To find <button class="addr" data-addr="132">132</button>, go to piece <button class="addr" data-addr="1">1</button>, then to the piece <button class="addr" data-addr="13">13</button> inside it, then to piece 2 inside that. To build it, apply <i>T</i><sub>2</sub> first, then <i>T</i><sub>3</sub>, then <i>T</i><sub>1</sub>. The first digit of an address is the map applied last. <button class="act" data-act="build" data-word="132">Build 132 step by step</button> to watch the outline of the whole picture pass through the three maps. Move the pointer over the square to read addresses.</p>
+          <p>A piece of level <i>n</i> has a diameter of at most <i>r</i><sup><i>n</i></sup> diam <i>A</i>. So the pieces along an infinite address shrink to exactly one point:</p>
+          <p class="display-math not-typeset">π(<i>i</i><sub>1</sub><i>i</i><sub>2</sub><i>i</i><sub>3</sub>…) = lim <i>T</i><sub><i>i</i><sub>1</sub></sub> ∘ ⋯ ∘ <i>T</i><sub><i>i</i><sub><i>n</i></sub></sub>(<i>x</i>)</p>
+          <p>The limit does not depend on the point <i>x</i>. The <em>address map</em> π sends every infinite sequence of digits to a point of <i>A</i>. It is continuous, and it reaches every point of <i>A</i>. It need not be one-to-one. Where two pieces touch, a point has two addresses. On this gasket the midpoint of the bottom edge is both 1222… and 2111…</p>
+          <p class="aside not-typeset"><b>The dictionary for the next topic.</b> <a href="/memory/">IFS with memory</a> keeps the four maps of the square and forbids some sequences of digits. Its attractor is the set of points π(<i>i</i><sub>1</sub><i>i</i><sub>2</sub>…) whose addresses contain no forbidden word.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="chaos" data-short="The chaos game">
+        <div class="step typeset" data-scene='{"preset":"gasket","mode":"chaos","points":12,"colour":true}'>
+          <h2><span class="cell-no">5</span>The chaos game</h2>
+          <p>There is a second way to draw <i>A</i>, and it uses no sets. Pick a point <i>x</i><sub>0</sub>. Choose one of the maps at random, apply it, and plot the result. Repeat from the new point. Barnsley called this procedure the <em>chaos game</em>. Watch the picture arrive: <button class="act" data-points="3">3 points</button> <button class="act" data-points="12">12</button> <button class="act" data-points="100">100</button> <button class="act" data-points="3000">3,000</button> <button class="act" data-points="100000">100,000</button></p>
+          <p><button class="act" data-act="game">Play the game from the first point</button> to see the points arrive a few at a time. Click the square to move <i>x</i><sub>0</sub>. The first few points depend on where you started. After that the orbit lies on the attractor to within a pixel.</p>
+          <p><b>Why it works.</b> After <i>n</i> steps the point is <i>x</i><sub><i>n</i></sub> = <i>T</i><sub><i>i</i><sub><i>n</i></sub></sub> ∘ ⋯ ∘ <i>T</i><sub><i>i</i><sub>1</sub></sub>(<i>x</i><sub>0</sub>). Its distance to the piece with the address <i>i</i><sub><i>n</i></sub> … <i>i</i><sub>1</sub> is at most <i>r</i><sup><i>n</i></sup> times the distance from <i>x</i><sub>0</sub> to <i>A</i>. The most recent choices are the first digits of that address. That is why colouring each point by the last map colours the three pieces of the first level. With probability 1, a random sequence contains every finite word. So the orbit comes close to every piece of every level.</p>
+          <p><b>Probabilities.</b> If every map has the same chance, every piece of a given level receives the same share of the points, whatever its size. Small pieces then fill faster than large ones. For maps of very different sizes it is better to choose <i>T</i><sub><i>i</i></sub> with a probability <i>p</i><sub><i>i</i></sub> in proportion to |det <i>A</i><sub><i>i</i></sub>|, the factor by which <i>T</i><sub><i>i</i></sub> scales areas. The square does this for you. A map that flattens the plane onto a line has the factor 0, and the square still gives it a small share.</p>
+          <p>In the long run the points spread according to the <em>invariant measure</em>. It is the one probability measure μ with μ = Σ <i>p</i><sub><i>i</i></sub> μ ∘ <i>T</i><sub><i>i</i></sub><sup>−1</sup> (Hutchinson, 1981). With probability 1 the orbit follows it (Elton, 1987).</p>
+          <p class="aside not-typeset"><b>Density is not geometry.</b> The probabilities decide how fast each region fills. They do not change the attractor, as long as every <i>p</i><sub><i>i</i></sub> is positive.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="moran" data-short="Dimension from the ratios">
+        <div class="step typeset" data-scene='{"preset":"dust","mode":"iterate","depth":4,"seed":"square","blueprint":true}'>
+          <h2><span class="cell-no">6</span>Dimension from the ratios</h2>
+          <p>Suppose that each <i>T</i><sub><i>i</i></sub> is a <em>similarity</em>: it multiplies every distance by exactly <i>r</i><sub><i>i</i></sub>. Scaling a shape by <i>r</i> multiplies its length by <i>r</i>, its area by <i>r</i><sup>2</sup>, and its size in dimension <i>s</i> by <i>r</i><sup><i>s</i></sup>. The attractor is the union of its copies <i>T</i><sub><i>i</i></sub>(<i>A</i>). If the copies do not overlap, the size of <i>A</i> is the sum of their sizes:</p>
+          <p class="display-math not-typeset"><i>r</i><sub>1</sub><sup><i>s</i></sup> + <i>r</i><sub>2</sub><sup><i>s</i></sup> + ⋯ + <i>r</i><sub><i>N</i></sub><sup><i>s</i></sup> = 1</p>
+          <p>This is <em>Moran's equation</em>. Its left side falls as <i>s</i> grows, so exactly one <i>s</i> solves it. That number is the <em>similarity dimension</em> of the system, a name that Mandelbrot gave it. If all ratios are equal to <i>r</i>, the solution is <i>s</i> = log <i>N</i> / log(1/<i>r</i>).</p>
+          <figure class="figure not-typeset">
+            <div class="figure-label"><span>Six systems, one equation</span><span>click a row to load it</span></div>
+            <table class="data-table" id="dimension-table"><thead><tr><th scope="col">System</th><th scope="col"><i>N</i></th><th scope="col"><i>r</i></th><th scope="col"><i>s</i></th></tr></thead><tbody></tbody></table>
+          </figure>
+          <h3>When the equation gives a wrong answer</h3>
+          <p>Take four maps with the same ratio <i>r</i>. Each map keeps one corner of the square fixed. Move <i>r</i>, or let the small button run it:</p>
+          <figure class="figure not-typeset">
+            <div class="figure-label"><label for="dust-ratio">Ratio of the four corner maps</label><output id="dust-r" for="dust-ratio">r = 0.333</output></div>
+            <input id="dust-ratio" type="range" min="0.2" max="0.62" step="0.005" value="0.335" data-play="9">
+            <p class="dust-readout"><span><i>s</i> = log 4 / log(1/<i>r</i>) =</span> <b id="dust-s">1.2619</b><span id="dust-verdict"></span></p>
+          </figure>
+          <p>Below ½ the four copies are apart, and the attractor is a dust of separate points. At exactly ½ the copies tile the square, and <i>s</i> = 2. Above ½ the equation gives a dimension above 2. No set in the plane has a dimension above 2. The copies now overlap, and the sum counts the overlap twice.</p>
+          <div class="theorem not-typeset"><b>Open set condition (Moran, 1946; Hutchinson, 1981).</b> Let the maps be similarities. Suppose that there is a non-empty open set <i>U</i> whose images <i>T</i><sub><i>i</i></sub>(<i>U</i>) lie inside <i>U</i> and do not meet each other. Then the Hausdorff dimension of <i>A</i> is equal to the similarity dimension. Without the condition, the similarity dimension is only an upper bound.</div>
+          <p>The <em>Hausdorff dimension</em> is the standard exact definition of dimension for an arbitrary set. Under the open set condition it agrees with the box-counting dimension, which the topic At work <a href="/work/#measure">measures on a picture</a>.</p>
+          <p class="aside not-typeset"><b>Maps that are not similarities.</b> An affine map that is not a similarity has no single ratio, and Moran's equation does not apply. The fern of the next chapter is an example. The square then shows no dimension. The research topics go further. <a href="/zoom/#carpets">Zooming in</a> treats one family of such maps, the carpets. <a href="/overlaps/">Overlaps</a> asks for the true dimension when the copies overlap.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="collage" data-short="Design by collage">
+        <div class="step typeset" data-scene='{"preset":"fern","mode":"chaos","points":100000,"colour":true}'>
+          <h2><span class="cell-no">7</span>Design by collage</h2>
+          <p>Now turn the question round. So far the maps were given and the attractor was the answer. Suppose instead that a shape is given. Which maps draw it?</p>
+          <div class="theorem not-typeset"><b>Collage theorem (Barnsley, Ervin, Hardin and Lancaster, 1986).</b> Let <i>L</i> be a non-empty compact set with <i>d</i><sub>H</sub>(<i>L</i>, <i>T</i>(<i>L</i>)) ≤ ε. Then <span class="nowrap"><i>d</i><sub>H</sub>(<i>L</i>, <i>A</i>) ≤ ε / (1 − <i>r</i>).</span></div>
+          <p>In words: cover the target <i>L</i> with shrunken copies of itself as well as you can. Such a cover is a <em>collage</em>. The attractor of the maps that you used is then close to the target. The error of the collage grows by a factor of at most 1/(1 − <i>r</i>). The proof takes one line: <i>d</i>(<i>L</i>, <i>A</i>) ≤ <i>d</i>(<i>L</i>, <i>T</i>(<i>L</i>)) + <i>d</i>(<i>T</i>(<i>L</i>), <i>T</i>(<i>A</i>)) ≤ ε + <i>r</i> <i>d</i>(<i>L</i>, <i>A</i>).</p>
+          <p>Barnsley's fern is the best-known example. It has four affine maps. Map <button class="addr" data-addr="1">1</button> flattens the fern onto its stem. Map <button class="addr" data-addr="2">2</button> sends the whole fern onto itself without its lowest pair of leaflets. Maps <button class="addr" data-addr="3">3</button> and <button class="addr" data-addr="4">4</button> send it onto those two leaflets. <button class="act" data-act="blueprint">Show the collage</button> to outline the image of the frame under each map. The frame is the dashed square around the picture.</p>
+          <p>The picture is the numbers in this table and nothing else. Change one number and the square draws the new attractor.</p>
+          <figure class="figure not-typeset">
+            <div class="figure-label"><span>The maps: (<i>x</i>, <i>y</i>) ↦ (<i>ax</i> + <i>by</i> + <i>e</i>, <i>cx</i> + <i>dy</i> + <i>f</i>)</span><span id="map-count"></span></div>
+            <div class="typeset-scroll"><table class="data-table map-table" id="map-table"><thead><tr><th scope="col"></th><th scope="col"><i>a</i></th><th scope="col"><i>b</i></th><th scope="col"><i>c</i></th><th scope="col"><i>d</i></th><th scope="col"><i>e</i></th><th scope="col"><i>f</i></th><th scope="col"><i>r</i></th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead><tbody></tbody></table></div>
+            <div class="lab-actions"><button class="subtle-button" id="add-map">+ Add a map</button><span id="map-error" class="error" role="alert"></span></div>
+            <figcaption><i>r</i> is the contraction ratio of each map, its largest singular value. Every <i>r</i> must stay below 1.</figcaption>
+          </figure>
+          <p class="aside not-typeset">For the system on the square <output id="collage-factor"></output>.</p>
+          <h3>The fern in the wind</h3>
+          <p>A small change in the maps moves the attractor only a little. Take two systems with the same number of maps, both with a ratio of at most <i>r</i>. Suppose that matching maps send every point of the first attractor to places at most δ apart. Then the two attractors are at most δ / (1 − <i>r</i>) apart in Hausdorff distance. This follows from the collage theorem, with the first attractor as the target. Barnsley's book calls it “blowing in the wind”.</p>
+          <p>Map 2 of the fern turns the plane by a small angle at each step, and that angle makes the fern lean. Change the angle, or let the small button run it.</p>
+          <figure class="figure not-typeset">
+            <div class="figure-label"><label for="fern-turn">Turn of map 2 at each step</label><output id="fern-angle" for="fern-turn">−2.7°</output></div>
+            <input id="fern-turn" type="range" min="-12" max="12" step="0.1" value="-2.7" data-play="10">
+            <p class="dust-readout"><span>The fern has moved by at most</span> <b id="fern-bound">0</b><span id="fern-verdict">this is Barnsley's fern</span></p>
+            <figcaption>The bound is δ / (1 − <i>r</i>), measured against Barnsley's fern, which is 10 units high. It is safe, not sharp: the fern moves less than the bound allows. The frame stays fixed while the fern moves.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter" id="lab" data-short="Your own system">
+        <div class="step typeset" data-scene='{"keep":true}'>
+          <h2><span class="cell-no">8</span>Your own system</h2>
+          <p>From here on the square is yours. It no longer follows the text. Load a classic system and take it apart. Edit its numbers in the table of chapter 7. Add maps or remove them. Switch between iterating a set and playing the chaos game. Turn on the collage to see where each map sends the frame.</p>
+          <div class="figure not-typeset">
+            <div class="figure-label"><span>Choose a system</span><span>01—12</span></div>
+            <div id="presets" class="presets"></div>
+            <div class="lab-actions"><button class="subtle-button" id="reset">↺ Reset this system</button></div>
+          </div>
+          <p>Two pieces of advice. Keep every map a contraction. If one map does not contract, there may be no attractor to draw. And if the pieces of your design overlap, expect the similarity dimension to be larger than the true dimension.</p>
+          <p class="aside not-typeset">The address bar records the maps and the view, so you can bookmark a system. <b>Save PNG</b> saves the square as an image, with its maps and its dimension.</p>
+        </div>
+      </section>
+
+      <section class="chapter coda" id="next" data-short="Next and further reading">
+        <div class="step typeset" data-scene='{"keep":true}'>
+          <h2>Where this goes next</h2>
+          <p>Every system so far applied all of its maps at every step. The next topic keeps the four maps of the square and restricts which map may follow which. The maps do not change. The set of allowed addresses changes, and the geometry changes with it.</p>
+          <p class="next-topic not-typeset"><a href="/memory/">Continue to IFS with memory →</a></p>
+          <h3>Further reading</h3>
+          <ul class="sources">
+            <li>J. E. Hutchinson, <i>Fractals and self-similarity</i>, Indiana University Mathematics Journal 30 (1981), 713–747. The attractor theorem, the open set condition and the invariant measure.</li>
+            <li>S. Banach, <i>Sur les opérations dans les ensembles abstraits et leur application aux équations intégrales</i>, Fundamenta Mathematicae 3 (1922). The fixed-point theorem.</li>
+            <li>P. A. P. Moran, <i>Additive functions of intervals and Hausdorff measure</i>, Proceedings of the Cambridge Philosophical Society 42 (1946).</li>
+            <li>M. F. Barnsley and S. Demko, <i>Iterated function systems and the global construction of fractals</i>, Proceedings of the Royal Society of London A 399 (1985).</li>
+            <li>M. F. Barnsley, V. Ervin, D. Hardin and J. Lancaster, <i>Solution of an inverse problem for fractals and other sets</i>, Proceedings of the National Academy of Sciences 83 (1986). The collage theorem.</li>
+            <li>J. H. Elton, <i>An ergodic theorem for iterated maps</i>, Ergodic Theory and Dynamical Systems 7 (1987).</li>
+            <li>M. F. Barnsley, <i>Fractals Everywhere</i>, Academic Press (1988). The chaos game, the fern, and how an attractor depends on its maps.</li>
+            <li>K. Falconer, <i>Fractal Geometry: Mathematical Foundations and Applications</i>, third edition, Wiley (2014), chapter 9.</li>
+            <li><a href="https://arxiv.org/abs/1005.0322" target="_blank" rel="noreferrer">M. Barnsley &amp; A. Vince · The chaos game on a general iterated function system ↗</a> Ergodic Theory and Dynamical Systems 31 (2011). The chaos game draws the attractor with probability 1 under much weaker conditions, also for maps that do not contract.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="footer"><a href="/">Self-similarity · overview of the book</a><a href="#top">Back to top ↑</a></footer>
+    </article>
+
+    <aside class="plate" id="plate" aria-label="Live figure">
+      <div class="plate-inner">
+        <div class="plate-head">
+          <div class="mode-tabs" role="tablist" aria-label="How the square is drawn"><button role="tab" aria-selected="true" data-mode="iterate">Iterate a set</button><button role="tab" aria-selected="false" data-mode="chaos">Chaos game</button></div>
+          <div class="plate-tools">
+            <button id="follow" class="tool-button" aria-pressed="true" title="When on, the square changes with the passage you are reading">Follows the text</button>
+            <button id="export" class="tool-button" title="Save a PNG of the current view">↓ Save PNG</button>
+          </div>
+          <button id="plate-more" class="tool-button plate-more" aria-expanded="false" aria-controls="plate-side">Controls</button>
+        </div>
+        <div class="canvas-wrap" id="canvas-wrap">
+          <div class="canvas-frame">
+            <canvas id="fractal" width="1200" height="1200" tabindex="0" aria-label="The current iterated function system. Move the pointer to read addresses. In the chaos game, click to move the starting point."></canvas>
+            <span class="corner corner-bl" id="corner-bl" aria-hidden="true"></span><span class="corner corner-tr" id="corner-tr" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="plate-side" id="plate-side">
+          <p class="plate-caption"><b id="stage-title"></b><span id="observation"></span><span id="stage-detail" class="plate-scale"></span></p>
+          <div class="inspector" aria-live="polite"><div><span class="status-dot" id="address-dot"></span><span id="address-label"></span></div><p id="address-reason"></p></div>
+          <div id="mode-controls" class="mode-controls"></div>
+          <div class="legend">
+            <div class="legend-block legend-rules">
+              <div class="legend-label"><span>The maps</span><span id="maps-kind"></span></div>
+              <div id="maps-chips" class="map-chips"></div>
+              <p id="maps-note" class="micro"></p>
+            </div>
+            <div class="legend-block legend-depth">
+              <div class="legend-label"><label for="amount" id="amount-label">Depth</label><output id="amount-value" for="amount"></output></div>
+              <input id="amount" type="range" min="0" max="9" value="6" data-play="7">
+              <div class="stage-options"><label><input type="checkbox" id="show-colour"> Colour by map</label><label><input type="checkbox" id="show-blueprint"> Collage</label><label><input type="checkbox" id="show-fixed"> Fixed points</label></div>
+            </div>
+            <div class="legend-block legend-dimension">
+              <div class="legend-label">Similarity dimension</div>
+              <div class="dimension-number"><span id="dimension"></span><span class="dimension-note" id="dimension-note"></span></div>
+              <p class="stats"><span><strong id="stat-maps"></strong></span><span><i>r</i> = <strong id="stat-ratio"></strong></span><span id="stat-bound"></span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="noscript">Enable JavaScript to explore the systems. The explanations remain readable without it.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

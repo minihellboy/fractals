@@ -1,0 +1,27 @@
+/* Shadows, slices and needles: what this topic adds to the shared stylesheet. */
+@layer layout {
+  /* Dragging across these figures turns the direction or moves the line. A vertical swipe still scrolls the page. */
+  #mar-canvas, #sum-canvas { cursor: ew-resize; touch-action: pan-y; }
+  #slice-canvas { cursor: move; touch-action: pan-y; }
+  #mar-canvas, #sum-canvas, #fav-canvas, #slice-canvas, #kak-canvas { image-rendering: auto; }
+  .topic-projections .exhibit-side svg + .figure-label, .topic-projections .exhibit-side input + .figure-label { margin-top: 2px; }
+  .topic-projections .exhibit-figure .tile-switch button i, .topic-projections .exhibit-figure .tile-switch > span i { font-family: var(--serif); font-size: 13.5px; }
+  .topic-projections .exhibit-figure .tile-switch sub { font-size: .7em; line-height: 0; }
+  .topic-projections .readings dd sup, .topic-projections .readings dt sup, .topic-projections figcaption sup { font-size: .72em; line-height: 0; }
+  .topic-projections .stage-options label i { font-family: var(--serif); }
+  /* The last exhibit has a plot where the others have a canvas. */
+  .bound-body { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 12px; }
+  .bound-body > svg { display: block; width: 100%; height: auto; }
+  #fur-table td:nth-child(2) { font-family: var(--serif); font-size: 14px; white-space: normal; text-align: left; }
+  #fur-table th:first-child { white-space: normal; }
+  #fur-table tr.active td:last-child { color: var(--blue); }
+  @container exhibit (max-width: 540px) { .bound-body { grid-template-columns: minmax(0, 1fr); } }
+  .status-key > span { display: inline-block; }
+  .theorem .status { margin-right: 4px; }
+  .typeset p > .status { margin-right: 5px; }
+  @media (max-width: 900px) {
+    .frontier li { grid-template-columns: minmax(0, 1fr); row-gap: 5px; }
+  }
+  /* On a phone a long formula may break across lines; it must not widen the page. */
+  @media (max-width: 480px) { .topic-projections .nowrap { white-space: normal; } }
+}

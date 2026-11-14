@@ -1,0 +1,50 @@
+/* Open problems: what this topic adds to the shared stylesheet. */
+@layer layout {
+  /* A fourth mark: work made for this book that nobody else has checked. */
+  .status-ours { color: var(--ink); border-style: dashed; }
+  .topic-open .exhibit-side canvas { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); background: var(--paper); }
+  .topic-open .exhibit-side .figure-label { margin-top: 10px; }
+  #tilt-canvas { display: block; width: 100%; height: auto; margin-top: 10px; border: 1px solid var(--line-strong); background: var(--paper); }
+  #square-canvas { cursor: grab; touch-action: pan-y; }
+  #square-canvas:active { cursor: grabbing; }
+  .preset-button { padding: 2px 10px; border: 1px solid var(--line-strong); border-radius: 0; background: transparent; font: 12px/1.4 var(--sans); color: var(--muted); }
+  .preset-button:hover { border-color: var(--blue); color: var(--blue); }
+  .preset-button[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: white; }
+  .topic-open .tile-switch > span i, .topic-open .figure-label label i { font-family: var(--serif); }
+  /* Lists of results inside the running text of an exhibit. */
+  .exhibit-lead .frontier, .exhibit-more .frontier { margin-bottom: 1.2em; }
+  .exhibit-lead .frontier li, .exhibit-more .frontier li { font-size: 15.5px; }
+  .theorem .display-math { display: block; margin: .7em 0 .5em; text-align: center; font-size: 17px; }
+  #fig-tilts > input + .figure-label { margin-top: 14px; }
+  .status-table tbody td { font: 12.5px/1.6 var(--sans); }
+  .theorem .who .status { margin-right: 6px; }
+  /* Tables that are the figure of an exhibit. */
+  .status-table th[scope=row] { white-space: normal; font: 14.5px/1.45 var(--serif); padding-right: 14px; }
+  .status-table th[scope=row] small { display: block; margin-top: 3px; font: 12px/1.45 var(--sans); color: var(--muted); }
+  .status-table td { vertical-align: top; font: 12.5px/1.6 var(--sans); white-space: nowrap; }
+  .status-table sup { font-size: .72em; line-height: 0; }
+  .formal { margin: 16px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-left: 3px solid var(--ink); background: var(--paper); font: 12.5px/1.65 var(--mono); white-space: pre; overflow-x: auto; }
+  .exhibit-more .data-table { margin: .8em 0 1.2em; }
+  /* Long column heads break into lines, so that five columns fit a phone. */
+  .exhibit-more .data-table thead th { white-space: normal; vertical-align: bottom; }
+  .exhibit-more .data-table th, .exhibit-more .data-table td { padding-inline: 6px; }
+  .exhibit-more .data-table th:first-child { padding-left: 0; }
+  #density-table td, #density-table th[scope=row] { white-space: normal; }
+  #density-table th[scope=row] { font-family: var(--sans); }
+  #spec-canvas, #dens-canvas { image-rendering: auto; }
+  #fig-spectrum > input + .figure-label, #fig-density > input + .figure-label { margin-top: 12px; }
+  .exhibit-more .data-table th[scope=row] { font-family: var(--mono); font-size: 13px; }
+  .exhibit-more code, .exhibit-figure code { font: .86em var(--mono); }
+}
+@layer layout {
+  /* A fifth mark: an argument of this book that a proof checker accepted. */
+  .status-formal { color: var(--ink); border-width: 2px; }
+  #grid-canvas { image-rendering: pixelated; }
+  /* A figure inside the text below an exhibit. */
+  .inset-figure { margin: 1em 0 1.4em; padding: 12px 14px 4px; border: 1px solid var(--line); background: var(--paper); }
+  .inset-figure canvas { display: block; width: 100%; height: auto; margin: 10px 0 6px; }
+  .inset-figure input[type=range] { width: 100%; }
+  .inset-figure .readings { margin-top: 6px; }
+  .inset-caption { margin: 8px 0 8px; font: 12.5px/1.55 var(--sans); color: var(--muted); }
+  #grid-table th[scope=row], #grid-takagi th[scope=row], #grid-weier th[scope=row] { font-family: var(--mono); }
+}

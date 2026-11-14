@@ -1,0 +1,17 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Local renders, browser checks, and JavaScript development dependencies
+node_modules/
+artifacts/
+/media/
+/memory-lab/media/
+/memory-lab/assets/film-poster.png

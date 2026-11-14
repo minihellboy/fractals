@@ -1,0 +1,15 @@
+1 4 4 0.6667 ambiguous so far 0
+2 8 8 0.5 ambiguous so far 0
+3 20 13 0.4802 ambiguous so far 0
+4 48 20 0.4654 ambiguous so far 0
+5 90 34 0.4328 ambiguous so far 0
+6 216 69 0.4308 ambiguous so far 0
+7 474 110 0.4233 ambiguous so far 0
+8 852 166 0.4056 ambiguous so far 0
+9 1962 303 0.4051 ambiguous so far 0
+10 4220 538 0.4014 ambiguous so far 0
+11 7514 864 0.3902 ambiguous so far 0
+12 16820 1427 0.3899 ambiguous so far 0
+13 35502 2280 0.3876 ambiguous so far 0
+14 62948 3700 0.3796 ambiguous so far 0
+15 139028 5895 0.3797 ambiguous so far 0

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="An interactive book on self-similarity. IFS with memory: four maps, forbidden sequences, the graph and the machine behind them, dimension from counting, and the chaos game.">
+  <title>Self-similarity — IFS with memory</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/typeset.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+  <a class="skip-link" href="#plate">Skip to the live figure</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity: overview of the book" title="Overview of the book"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <nav class="topics" aria-label="Book topics"><a href="/ifs/">IFS</a><a href="/memory/" aria-current="page">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><span class="topics-part">Research</span><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></nav>
+    <nav class="progress" aria-label="Chapters of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+  </header>
+
+  <main class="book" id="top">
+    <article class="reading">
+
+      <header class="opening step typeset" data-scene='{"preset":"one-rule","depth":8}'>
+        <h1>IFS with memory</h1>
+        <p class="lede">An iterated function system builds a set by applying a few shrinking maps again and again. Four maps that halve the unit square fill the whole square, as long as they may follow each other in any order. Now forbid some orders. The maps stay the same, but fewer compositions are allowed, and the set that remains changes. Such a system is called an <em>IFS with memory</em>: what may come next depends on what came before.</p>
+        <p>The square beside the text follows your reading. Every address printed like <button class="addr" data-addr="41">41</button> is a place in the square. Point at an address to find it. Click it to pin it. The previous topic, <a href="/ifs/">IFS</a>, introduces the maps, their attractors and their addresses.</p>
+        <nav class="contents not-typeset" aria-label="Contents"><ol>
+          <li><a href="#addresses"><span class="cell-no">1</span>Every place has a name</a></li>
+          <li><a href="#forbidden"><span class="cell-no">2</span>One forbidden word</a></li>
+          <li><a href="#transitions"><span class="cell-no">3</span>The rule is a graph</a></li>
+          <li><a href="#counting"><span class="cell-no">4</span>From counting to dimension</a></li>
+          <li><a href="#memory"><span class="cell-no">5</span>A longer memory</a></li>
+          <li><a href="#rome"><span class="cell-no">6</span>All roads lead to Rome</a></li>
+          <li><a href="#chance"><span class="cell-no">7</span>Rare or impossible?</a></li>
+          <li><a href="#lab"><span class="cell-no">8</span>Your own rules</a></li>
+        </ol></nav>
+      </header>
+
+      <section class="chapter" id="addresses" data-short="Every place has a name">
+        <div class="step typeset" data-scene='{"preset":"full","depth":2}'>
+          <h2><span class="cell-no">1</span>Every place has a name</h2>
+          <p>Start with four maps. Each map shrinks the unit square to half its size and moves the copy into one corner. The four copies together make the square again. Each copy is a <em>quadrant</em> of the square.</p>
+          <figure class="figure maps-figure not-typeset">
+            <div class="maps-formula">
+              <p class="display-math"><i>T<sub>i</sub></i>(<i>x</i>, <i>y</i>) = ½(<i>x</i>, <i>y</i>) + corner<sub><i>i</i></sub></p>
+              <p class="figure-note">Each symbol gives one binary digit of <i>x</i> and one of <i>y</i>.</p>
+            </div>
+            <div class="symbol-key" role="group" aria-label="The four symbols and their binary digits">
+              <button class="addr key-cell" data-addr="3"><b>3</b><small>(0, 1)</small></button>
+              <button class="addr key-cell" data-addr="4"><b>4</b><small>(1, 1)</small></button>
+              <button class="addr key-cell" data-addr="1"><b>1</b><small>(0, 0)</small></button>
+              <button class="addr key-cell" data-addr="2"><b>2</b><small>(1, 0)</small></button>
+            </div>
+            <figcaption>Each symbol with its (<i>x</i> digit, <i>y</i> digit).</figcaption>
+          </figure>
+          <p>Apply the maps again, and each quadrant splits into four smaller squares. Call every such square a <em>cell</em>. An <em>address</em> records the choices. The address <button class="addr" data-addr="14">14</button> means: go to quadrant 1, then to quadrant 4 inside it. A longer address names a smaller cell, for example <button class="addr" data-addr="231">231</button> or <button class="addr" data-addr="4412">4412</button>.</p>
+          <p>With every order allowed, every cell stays, and the dimension is 2. Drag <b>Depth</b> under the square. Or move the pointer across the square and watch the address change. The addresses are the words of a language, and the square shows where each word lives.</p>
+        </div>
+        <div class="step typeset" data-scene='{"preset":"full","depth":3,"mode":"address","grid":true}'>
+          <h3>Two readings, one place</h3>
+          <p>An address can be read in two ways, and the order matters. To <em>find</em> the cell <button class="addr" data-addr="123">123</button>, go into quadrant 1, then into its quadrant 2, then into its quadrant 3. To <em>build</em> the cell with the maps, apply T<sub>3</sub> first, then T<sub>2</sub>, then T<sub>1</sub>. Each new map puts its symbol at the front of the address.</p>
+          <p>This page calls an address read from the outside in a <em>spatial</em> address. The order in which the maps are applied is the reverse. Press <b>Apply T<sub>3</sub></b> under the square and watch the address grow: 3, then 23, then 123. The same reversal sets the direction of every arrow in the next chapters. You can also follow an address of your own:</p>
+          <div class="figure address-workbench not-typeset">
+            <label class="figure-label" for="address-input">Look up a spatial address</label>
+            <div class="address-entry"><input id="address-input" value="123" maxlength="9" pattern="[1-4]{1,9}" inputmode="numeric" autocomplete="off" aria-describedby="address-feedback"><button id="inspect-address" class="primary-button">Locate</button></div>
+            <p id="address-feedback" class="micro">Use 1 to 9 digits, each from 1 to 4.</p>
+            <dl class="readings">
+              <div><dt>To find it, go into</dt><dd id="spatial-reading">1 → 2 → 3</dd></div>
+              <div><dt>To build it, apply</dt><dd id="temporal-reading">T₃ → T₂ → T₁</dd></div>
+              <div><dt>Lower-left corner</dt><dd id="coordinate-reading">(0.25000, 0.12500)</dd></div>
+            </dl>
+          </div>
+          <p class="aside not-typeset"><b>Edges.</b> A point on the edge between two cells has more than one address. The figure then uses the cell above and to the right.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="forbidden" data-short="One forbidden word">
+        <div class="step typeset" data-scene='{"preset":"one-rule","depth":2}'>
+          <h2><span class="cell-no">2</span>One forbidden word</h2>
+          <p>Keep the four maps. Forbid one spatial word, <button class="addr" data-addr="41">41</button>. In the order of the maps this means: map 4 must not come directly after map 1. At depth 2, one of the sixteen cells disappears.</p>
+          <p>The rule is about sequences, not about places. Every address that contains 41 at any position is forbidden too: <button class="addr" data-addr="141">141</button>, <button class="addr" data-addr="341">341</button>, <button class="addr" data-addr="412">412</button>, <button class="addr" data-addr="2413">2413</button>. <button class="act" data-act="grow">Grow the fractal</button> and watch cells disappear at every depth: the cells inside 41, and a copy of that hole inside every cell that remains.</p>
+        </div>
+        <div class="step typeset" data-scene='{"preset":"one-rule","depth":8}'>
+          <h3>The same hole at every scale</h3>
+          <p>At depth 8 the square has 65,536 cells, and 40,545 of them remain. Each hole is the same forbidden word at a different position in the address. That is why the same hole appears at every scale.</p>
+          <p><button class="act" data-act="holes">Trace the holes</button> to outline each hole at the place where the forbidden word first occurs. Or click a white patch and read why it is empty.</p>
+          <p class="aside not-typeset"><b>A finite picture of an infinite set.</b> The square shows the cells that remain at the chosen depth. The limit set is what remains at every depth. A point on the edge of a removed cell can still belong to the limit set, because it also lies in a neighbouring cell.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="transitions" data-short="The rule is a graph">
+        <div class="step typeset" data-scene='{"preset":"one-rule","depth":8}'>
+          <h2><span class="cell-no">3</span>The rule is a graph</h2>
+          <p>Draw one node for each map. Draw an arrow from node <i>i</i> to node <i>j</i> if map <i>j</i> may come directly after map <i>i</i>. An arrow <b>i → j</b> means: apply T<sub>i</sub>, then T<sub>j</sub>. The spatial address of the result is <b>ji</b>. So the forbidden spatial word 41 removes the arrow 1 → 4, not the arrow 4 → 1.</p>
+          <figure class="figure graph-figure not-typeset">
+            <div class="graph-pane">
+              <div class="figure-label"><span>The transition graph</span><span id="graph-type">in the order of the maps</span></div>
+              <svg id="graph" viewBox="0 0 230 196" role="img" aria-label="The transition graph. An arrow points from one map to a map that may come directly after it."></svg>
+            </div>
+            <div class="matrix-pane">
+              <div class="figure-label"><span>Change the arrows</span></div>
+              <div id="matrix" class="matrix"></div>
+              <p class="micro">Rows: the map before. Columns: the map after. Click a cell to allow or forbid that pair.</p>
+            </div>
+            <figcaption class="graph-caption">An arrow <b>i → j</b> means: apply <b>Tᵢ</b>, then <b>Tⱼ</b>. The spatial address is <b>ji</b>.</figcaption>
+          </figure>
+          <p>Click a cell of the table, and the square changes at once. The graph, the list of forbidden words and the picture describe the same system in three ways.</p>
+          <h3>Same past, same future</h3>
+          <p>What must the system remember when it enters a cell? Only one thing: which next symbols would complete a forbidden word. <button class="act" data-act="tiles">Colour the square by memory</button>. Cells of one colour remember the same thing. They allow the same continuations, so they contain the same picture.</p>
+          <p>With 41 forbidden, quadrants 1, 2 and 3 are half-size copies of the whole set. Quadrant 4 is different. Its address starts with 4, so a 1 must not follow. It is a half-size copy of the whole set with quadrant 1 removed. <button class="act" data-act="tiles-deeper">Go one level deeper</button>, and the same two kinds of cell appear again inside each quadrant. This repetition is the self-similarity of the set.</p>
+          <p class="aside not-typeset"><b>Names.</b> A rule that forbids pairs gives the system a <em>memory of one step</em>: what is allowed next depends only on the last map. Other names for such systems are graph-directed, recurrent and Markov iterated function systems (Mauldin and Williams, 1988; Barnsley, Elton and Hardin, 1989).</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="counting" data-short="From counting to dimension">
+        <div class="step typeset" data-scene='{"preset":"one-rule","depth":8}'>
+          <h2><span class="cell-no">4</span>From counting to dimension</h2>
+          <p>Each further digit halves the size of a cell. How fast does the number of remaining cells grow? For the rules now on the square, the counts start like this:</p>
+          <div id="count-strip" class="count-strip not-typeset"></div>
+          <p>With nothing forbidden, each new digit multiplies the count by 4. With 41 forbidden the counts are 4, 15, 56, 209, 780. The factor from one count to the next approaches 2 + √3 ≈ 3.732. Call this limit factor λ. Each digit multiplies the count by about λ and halves the size of a cell. The dimension compares the two:</p>
+          <figure class="figure chart-figure not-typeset">
+            <div class="formula"><span><i>D</i> =</span><span class="fraction"><span>log λ</span><span>log 2</span></span><span class="formula-equals">= <b id="formula-dimension">1.9000</b></span></div>
+            <div class="figure-label"><span>How the count grows</span><span class="chart-key"><i></i>allowed <i class="muted-key"></i>full square</span></div>
+            <svg id="growth-chart" viewBox="0 0 580 290" role="img" aria-label="Graph of the logarithm of the number of remaining cells against the length of the address"></svg>
+            <figcaption>Across: the length <i>n</i> of the address. Up: log₂ of the count <i>N<sub>n</sub></i>. The slope of the curve approaches the dimension.</figcaption>
+          </figure>
+          <p class="area-insight" id="area-insight"></p>
+          <p class="aside not-typeset"><b>Where the formula comes from.</b> Write the allowed steps as a table of zeros and ones, like the table of chapter 3. The number λ is the largest eigenvalue of that table, also called its spectral radius. Mauldin and Williams (1988) proved the dimension formula for sets that are built along a graph from pieces that do not overlap. Here the pieces are cells of a grid, so they do not overlap. If the graph has several parts, and paths lead from one part to another but not back, then the part with the largest λ decides. Symbolic dynamics calls the set of allowed addresses a <em>shift of finite type</em>, and log λ its entropy (Lind and Marcus, 1995). An empty set has no dimension, and the figure then shows ∅.</p>
+          <p class="aside not-typeset"><b>How much of the set there is.</b> A curve is measured by its length and a region by its area. In the same way a set of dimension <i>D</i> can be measured in the dimension <i>D</i>. This is its <em>Hausdorff measure</em>. Mauldin and Williams proved that for these sets the measure is never zero. It is finite exactly when no path leads from one part of the graph with the largest λ to another part with the same λ. With 41 forbidden the graph has one such part, so the measure is finite. <button class="act" data-act="chain">Forbid 31, 32, 41 and 42</button> to see the other case. The set is then a row of horizontal lines at the heights 1, ½, ¼, … and 0. Each line has length 1. So the dimension is 1 and the total length is infinite. The counts show it as well: they grow like <i>n</i> · 2<sup><i>n</i></sup>, not like 2<sup><i>n</i></sup>. The line under the dimension says “finite measure” or “infinite measure” for the rules on the square. Then <button class="act" data-act="unchain">forbid only 41 again</button>.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="memory" data-short="A longer memory">
+        <div class="step typeset" data-scene='{"preset":"long-memory","depth":8}'>
+          <h2><span class="cell-no">5</span>A longer memory</h2>
+          <p>Now forbid the spatial word <button class="addr" data-addr="144">144</button> as well. After <button class="addr" data-addr="14">14</button>, the symbol 4 is forbidden. After <button class="addr" data-addr="24">24</button>, it is allowed. Both histories end with the same symbol, so the last symbol alone cannot decide.</p>
+          <div class="figure memory-visual not-typeset">
+            <div class="history-row"><span class="history-digit">1</span><span class="history-digit">4</span><span class="history-arrow">→</span><span class="history-digit forbidden-digit">4</span><span class="history-result"><b>Forbidden</b>144 is the forbidden word</span></div>
+            <div class="history-row"><span class="history-digit">2</span><span class="history-digit">4</span><span class="history-arrow">→</span><span class="history-digit allowed-digit">4</span><span class="history-result"><b>Allowed</b>244 does not contain 144</span></div>
+          </div>
+          <p><b>A state is the part of the past that still matters.</b> Remember the longest end of the address that could still grow into a forbidden word. Call it the <em>state</em>. The symbols that are allowed next then depend only on the state. So a rule with a finite memory is a machine with finitely many states. The graph of chapter 3 has four nodes and can show forbidden pairs only. Longer rules need this machine.</p>
+          <figure class="figure machine-figure not-typeset">
+            <div class="figure-label"><span>The machine for the current rules</span><span id="state-count"></span></div>
+            <div id="automaton-table" class="automaton-table"></div>
+            <figcaption>The machine reads a spatial address from left to right. Each row is a state: the longest end of the address so far that is also the start of a forbidden word. The sign ∅ means that there is no such end. The sign × means that the step is forbidden, or that no infinite address can follow it.</figcaption>
+          </figure>
+          <p><button class="act" data-act="tiles">Colour the square by state</button>. There are more kinds of cell now, one for each state. Each cell is still made of smaller cells, in the way the table says.</p>
+          <p class="aside not-typeset"><b>One step is enough.</b> The machine turns a long memory into a memory of one step: its rule is about pairs of states. Symbolic dynamics has the same idea under the name higher block shift (Lind and Marcus, 1995). Bedient, Frame, Gross, Lanski and Sullivan (2010) used it to show that an IFS with a memory of any finite length has the same attractor as an IFS with a memory of one step and more maps. Their example forbids the words 14, 23, 32 and 441, and they compute the dimension 1.6566. The machine of this page gives the same number for these four words.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="rome" data-short="All roads lead to Rome">
+        <div class="step typeset" data-scene='{"preset":"rome","depth":8,"mode":"rome"}'>
+          <h2><span class="cell-no">6</span>All roads lead to Rome</h2>
+          <p>Go back to forbidden pairs and the graph of chapter 3. A node is called a <em>Rome</em> if an arrow leads to it from every node, and also from itself. The map of a Rome may follow every map. Its quadrant therefore contains a half-size copy of the whole set. Start at the Romes and follow the arrows through the other nodes. Sometimes these paths give a finite list of composite maps that builds the same set without any memory.</p>
+          <p>Here the spatial words <button class="addr" data-addr="22">22</button>, <button class="addr" data-addr="23">23</button> and <button class="addr" data-addr="33">33</button> are forbidden. Maps 1 and 4 may follow every map, so nodes 1 and 4 are Romes. Each outlined piece on the square is a smaller copy of the whole set. The address of a piece names the composite map that makes it.</p>
+          <figure class="figure rome-workbench not-typeset">
+            <div class="figure-label"><span>The whole set in eight pieces</span><span>8 composite maps</span></div>
+            <div id="rome-copies" class="rome-copies"></div>
+            <p class="rome-equation">K = T₁(K) ∪ T₄(K) ∪ T₂₁(K) ∪ T₂₄(K) ∪ T₃₁(K) ∪ T₃₄(K) ∪ T₃₂₁(K) ∪ T₃₂₄(K)</p>
+            <figcaption>Here T₂₁ means T₂ after T₁. Two copies have half the size of the whole set, four have a quarter, and two have an eighth. Together they make the whole set.</figcaption>
+          </figure>
+          <p>These eight composite maps build the same set, and none of them needs a memory. The memory is now inside the maps.</p>
+          <p>The dimension gives a check. The eight pieces do not overlap, so <a href="/ifs/#moran">Moran's equation</a> applies to their ratios: 2·(½)<sup><i>D</i></sup> + 4·(¼)<sup><i>D</i></sup> + 2·(⅛)<sup><i>D</i></sup> = 1. Its solution is <i>D</i> = <output id="rome-moran">1.7507</output>. The growth of the counts in chapter 4 gives the same number, shown under the square.</p>
+          <p class="aside not-typeset"><b>The rule behind it.</b> Frame and Lanski (1999) proved when this works. Composite maps without memory build the same set exactly when two conditions hold. The graph has at least one Rome. And a path leads from a Rome to every other node. The list of maps is then finite exactly when no loop runs through the other nodes alone. With only 41 forbidden, nodes 1, 2 and 3 are Romes, but the arrow 4 → 4 is such a loop. The list then never ends: T₁, T₂, T₃, T₄₂, T₄₃, T₄₄₂, T₄₄₃, and so on. Moran's equation, summed over this endless list, has the solution log₂(2 + √3), the dimension found in chapter 4. If one of the two conditions fails, no such list exists. Frame and Lanski called a Rome a full state. The name Rome is used in their later paper with Bedient, Gross and Sullivan (2010), which credits Douglas Lind for it.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="chance" data-short="Rare or impossible?">
+        <div class="step typeset" data-scene='{"preset":"one-rule","depth":8,"mode":"chance"}'>
+          <h2><span class="cell-no">7</span>Rare or impossible?</h2>
+          <p>Until now the figure drew the set exactly. The <a href="/ifs/#chaos">chaos game</a> draws it by chance. Start at any point. Choose at random one of the maps that the rule allows next. Apply it and mark the new point. Repeat. On the square, the pale shape is the allowed set, and the dots are one random run.</p>
+          <figure class="figure walk-figure not-typeset" id="walk">
+            <div class="figure-label"><span>One run, step by step</span><span id="walk-count">no step yet</span></div>
+            <div class="walk-body">
+              <svg id="walk-graph" viewBox="0 0 230 196" role="img" aria-label="The transition graph. The node of the last map and the arrow of the last step are marked."></svg>
+              <div class="walk-side">
+                <div class="figure-label"><span>Address of the point, newest map first</span></div>
+                <div id="walk-tape" class="walk-tape">∅</div>
+                <p id="walk-text" class="micro" aria-live="polite">Press Step. The run chooses one allowed map, and the point jumps into the quadrant of that map.</p>
+                <div class="walk-actions"><button id="walk-step" class="primary-button">Step</button><button id="walk-run" class="subtle-button" aria-pressed="false">▷ Walk 40 steps</button><button id="walk-reset" class="subtle-button">Start again ↻</button></div>
+              </div>
+            </div>
+            <figcaption>Each step follows one allowed arrow of the graph. On the square the point jumps into the quadrant of the map just applied. The ochre squares show the first three digits of its address, and thin lines join the last eight points. The address lists the maps of the run, newest first. With 41 forbidden, the arrow 1 → 4 is missing, so the word 41 never appears in the address.</figcaption>
+          </figure>
+          <p>Move <b>Favour map 4</b> under the square, or press the play button beside it. The chances change where the points fall most often. They do not change the set of places that a point can reach. Add points to fill in the rare places. A finite number of points cannot prove that an empty place is forbidden.</p>
+          <p class="aside not-typeset"><b>Chance changes density, not shape.</b> Suppose that every allowed arrow has a fixed positive chance, and that every node can be reached from every other node. Then, with probability one, a run produces every allowed finite word sooner or later. No fixed number of steps guarantees it. If some node cannot be reached from another, one run can miss a whole part of the set. A random process of this kind, in which the chances of the next step depend only on the last step, is a Markov chain. Barnsley, Elton and Hardin (1989) studied maps driven by a Markov chain and called such systems recurrent.</p>
+          <h3 id="detective">The hole detective</h3>
+          <p>A hidden process chooses the maps, and the figure marks the points. Study the spatial word <b>41</b>. If its cell stays empty, is 41 forbidden? Or have you not waited long enough?</p>
+          <div class="figure detective-workbench not-typeset">
+            <div class="detective-streams" role="group" aria-label="Choose a hidden process"><button data-stream="0" aria-pressed="true">Stream A</button><button data-stream="1" aria-pressed="false">Stream B</button><button data-stream="2" aria-pressed="false">Stream C</button></div>
+            <div class="detective-evidence">
+              <canvas id="detective-canvas" width="384" height="384" role="img" aria-label="Points from the hidden process. Cell 41 is outlined."></canvas>
+              <div class="evidence-stats"><span class="figure-label">Points</span><strong id="evidence-samples">400</strong><span class="figure-label">Times that 41 occurred</span><strong id="evidence-pair">0</strong><p id="evidence-caption">An empty cell is not yet a forbidden word.</p><button id="more-evidence" class="primary-button">10× more points →</button></div>
+            </div>
+            <div class="detective-question"><p>What do these points show about 41?</p><div class="detective-answers" role="group" aria-label="What do the points show?"><button data-answer="impossible">It is impossible</button><button data-answer="possible">It is possible</button><button data-answer="uncertain">Not enough evidence</button></div><p id="detective-feedback" aria-live="polite">Choose an answer. Then add points and see if your answer still holds.</p></div>
+            <p class="micro">Each stream is a computed experiment that gives the same points every time. The hidden process does not change when you add points.</p>
+            <button id="reveal-generator" class="text-button">Show the hidden process</button>
+            <p id="generator-reveal" class="generator-reveal" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="lab" data-short="Your own rules">
+        <div class="step typeset" data-scene='{"keep":true,"mode":"geometry"}'>
+          <h2><span class="cell-no">8</span>Your own rules</h2>
+          <p>From here on the square is yours, and it does not follow the text any more. Choose a system. Then change it. Add or remove forbidden words under the square. Allow or forbid pairs in the table of chapter 3. Switch the view between geometry, addresses, chance and Rome.</p>
+          <div class="figure not-typeset">
+            <div class="figure-label"><span>Choose a system</span><span>01—06</span></div>
+            <div id="presets" class="presets"></div>
+            <div class="lab-actions"><button class="subtle-button" id="reset">↺ Reset this system</button></div>
+          </div>
+          <p>Try “Order from restriction”. The same four maps now make two horizontal lines. The shape, the language of addresses and the dimension describe one system in three ways.</p>
+          <p class="aside not-typeset"><b>Keep it.</b> The address bar of the browser records the forbidden words, the depth and the view, so you can bookmark a system. <b>Save PNG</b> saves the square as an image, with its rules and its dimension written below. <b>On the keyboard</b>, put the focus on the square and use the arrow keys to move from cell to cell.</p>
+        </div>
+      </section>
+
+      <section class="chapter coda" id="film" data-short="The film">
+        <div class="step typeset" data-scene='{"keep":true}'>
+          <h2>A short film</h2>
+          <p>The film shows the same ideas in motion. Addresses become places. One missing arrow shapes the whole picture. Counting leads to the dimension.</p>
+          <figure class="figure film-frame not-typeset">
+            <video controls preload="metadata" poster="/assets/film-poster.png" aria-label="Film made with Manim that explains IFS with memory"><source src="/media/memory.mp4" type="video/mp4">Your browser cannot play this video. Use the download link.</video>
+            <figcaption><i>Memory: a geometry of forbidden things.</i> Made on this computer with Manim, 1080p, no narration. <a href="/media/memory.mp4" download>Download the film ↓</a></figcaption>
+          </figure>
+          <p class="aside not-typeset"><b>The same mathematics.</b> The film and this page read the same file of preset rules. Both count addresses by stepping through the machine of chapter 5. Both take the dimension from the largest growth factor λ among the parts of the machine that can repeat for ever.</p>
+          <h3>Further reading</h3>
+          <ul class="sources">
+            <li><a href="https://www.ams.org/tran/1988-309-02/S0002-9947-1988-0961615-4/" target="_blank" rel="noreferrer">R. D. Mauldin and S. C. Williams, Hausdorff dimension in graph directed constructions, Transactions of the American Mathematical Society 309 (1988) ↗</a></li>
+            <li><a href="https://doi.org/10.1007/BF01889596" target="_blank" rel="noreferrer">M. F. Barnsley, J. H. Elton and D. P. Hardin, Recurrent iterated function systems, Constructive Approximation 5 (1989) ↗</a></li>
+            <li><a href="https://doi.org/10.1142/S0218348X99000268" target="_blank" rel="noreferrer">M. Frame and J. Lanski, When is a recurrent IFS attractor a standard IFS attractor?, Fractals 7 (1999) ↗</a></li>
+            <li><a href="https://doi.org/10.1142/S0218348X10004804" target="_blank" rel="noreferrer">R. Bedient, M. Frame, K. Gross, J. Lanski and B. Sullivan, Higher block IFS 1: memory reduction and dimension computations, Fractals 18 (2010) ↗</a></li>
+            <li><a href="https://arxiv.org/abs/1005.0322" target="_blank" rel="noreferrer">M. F. Barnsley and A. Vince, The chaos game on a general iterated function system, Ergodic Theory and Dynamical Systems 31 (2011) ↗</a> For maps without a rule. Their theorem needs every map to keep a positive chance at every step, so it does not cover forbidden steps.</li>
+            <li><a href="https://sites.math.washington.edu/SymbolicDynamics/" target="_blank" rel="noreferrer">D. Lind and B. Marcus, An Introduction to Symbolic Dynamics and Coding, Cambridge University Press (1995; second edition 2021) ↗</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="footer"><a href="/">Self-similarity · overview of the book</a><a href="#top">Back to top ↑</a></footer>
+    </article>
+
+    <aside class="plate" id="plate" aria-label="Live figure">
+      <div class="plate-inner">
+        <div class="plate-head">
+          <div class="mode-tabs" role="tablist" aria-label="View of the square"><button role="tab" aria-selected="true" data-mode="geometry">Geometry</button><button role="tab" aria-selected="false" data-mode="address">Addresses</button><button role="tab" aria-selected="false" data-mode="chance">Chance</button><button role="tab" aria-selected="false" data-mode="rome">Rome</button></div>
+          <div class="plate-tools">
+            <button id="grow" class="tool-button">▷ Grow the fractal</button>
+            <button id="follow" class="tool-button" aria-pressed="true" title="When on, the square changes with the passage you are reading">Follows the text</button>
+            <button id="export" class="tool-button" title="Save a PNG of the current view">↓ Save PNG</button>
+          </div>
+          <button id="plate-more" class="tool-button plate-more" aria-expanded="false" aria-controls="plate-side">Controls</button>
+        </div>
+        <div class="canvas-wrap" id="canvas-wrap">
+          <div class="canvas-frame">
+            <canvas id="fractal" width="1024" height="1024" tabindex="0" aria-label="The square. Click a cell to read its address. On the keyboard, the arrow keys move from cell to cell, Shift moves eight cells at a time, and Escape removes the mark."></canvas>
+            <span class="corner corner-bl" aria-hidden="true">(0, 0)</span><span class="corner corner-tr" aria-hidden="true">(1, 1)</span>
+          </div>
+        </div>
+        <div class="plate-side" id="plate-side">
+          <p class="plate-caption"><b id="stage-title">One forbidden word</b><span id="observation">One missing arrow leaves the same hole at every scale.</span><span id="stage-detail" class="plate-scale">depth 8 · 1 : 256</span></p>
+          <div class="inspector" aria-live="polite"><div><span class="status-dot" id="address-dot"></span><span id="address-label">Every blue cell is an allowed address.</span></div><p id="address-reason"></p></div>
+          <div id="tile-key" class="tile-key" hidden></div>
+          <div id="mode-controls" class="mode-controls"></div>
+          <div class="legend">
+            <div class="legend-block legend-rules">
+              <label class="legend-label" for="rule-input">Forbidden spatial words</label>
+              <div class="rule-line"><div id="rule-chips" class="rule-chips"></div><form id="rule-form"><input id="rule-input" placeholder="e.g. 144" inputmode="numeric" maxlength="6" pattern="[1-4]{1,6}" autocomplete="off" aria-describedby="rule-help"><button type="submit" aria-label="Add forbidden word">+</button></form></div>
+              <p id="rule-help" class="micro">Digits 1 to 4. Read from the outside in.</p><p id="rule-error" class="error" role="alert"></p>
+            </div>
+            <div class="legend-block legend-depth">
+              <div class="legend-label"><label for="depth">Depth</label><output id="depth-value" for="depth">8 digits</output></div>
+              <input id="depth" type="range" min="1" max="9" value="8">
+              <div class="stage-options"><label><input type="checkbox" id="show-grid"> Grid</label><label><input type="checkbox" id="show-holes"> Trace holes</label><span class="tile-switch" role="group" aria-label="Colour the cells by memory after this many digits"><span>Memory</span><button data-tiles="0" aria-pressed="true">off</button><button data-tiles="1" aria-pressed="false">1</button><button data-tiles="2" aria-pressed="false">2</button><button data-tiles="3" aria-pressed="false">3</button></span></div>
+            </div>
+            <div class="legend-block legend-dimension">
+              <div class="legend-label">Dimension of the limit set</div>
+              <div class="dimension-number"><span id="dimension">1.9000</span><span class="dimension-note" id="dimension-note">between a line and a plane</span></div>
+              <p class="stats"><span><strong id="surviving">40,545</strong> cells</span><span><strong id="area">61.87%</strong> area</span><span><strong id="growth">× 3.7321</strong> per digit</span><span id="measure-stat"><strong id="measure">finite</strong> measure</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="noscript">Turn on JavaScript to use the figures. The text and the film work without it.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

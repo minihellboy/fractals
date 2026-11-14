@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="An interactive book on self-similarity. Zooming in: the Assouad dimension, weak tangents, self-affine carpets, the Assouad spectrum, overlaps, Assouad's embedding theorem and the Heisenberg group, with results up to 2026.">
+  <title>Self-similarity — Zooming in</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/typeset.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body class="topic-zoom">
+  <a class="skip-link" href="#two-scales">Skip to the first exhibit</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity: overview of the book" title="Overview of the book"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <nav class="topics" aria-label="Book topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><span class="topics-part">Research</span><a href="/zoom/" aria-current="page">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></nav>
+    <nav class="progress" aria-label="Exhibits of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+  </header>
+
+  <main class="atlas" id="top">
+    <header class="opening typeset">
+      <h1>Zooming in</h1>
+      <p class="lede">Box counting looks at a whole set, one scale at a time. This topic asks a sharper question. Take any small piece of a set and enlarge it. How crowded can the picture be? The answer is a number called the Assouad dimension. Patrice Assouad introduced it around 1980 to decide when a space of points and distances fits into ordinary space. It is now a working tool of fractal geometry, and several of its questions were answered only in 2025 and 2026.</p>
+      <p class="status-key not-typeset"><span><span class="status status-proved">Proved</span>published in a refereed journal or book, or accepted by one</span><span><span class="status status-preprint">Preprint</span>a public manuscript, usually on arXiv, not yet refereed as far as this book knows in November 2026</span><span><span class="status status-open">Open</span>no proof is known</span></p>
+      <nav class="contents not-typeset" aria-label="Contents"><ol>
+        <li><a href="#two-scales"><span class="cell-no">1</span>Two scales</a></li>
+        <li><a href="#sequence"><span class="cell-no">2</span>A sequence that hides a line</a></li>
+        <li><a href="#tangents"><span class="cell-no">3</span>Tangents</a></li>
+        <li><a href="#carpets"><span class="cell-no">4</span>Carpets</a></li>
+        <li><a href="#spectrum"><span class="cell-no">5</span>The spectrum</a></li>
+        <li><a href="#overlaps"><span class="cell-no">6</span>Overlaps</a></li>
+        <li><a href="#embedding"><span class="cell-no">7</span>Why Assouad asked</a></li>
+        <li><a href="#heisenberg"><span class="cell-no">8</span>A space that does not fit</a></li>
+      </ol></nav>
+    </header>
+
+    <section class="chapter exhibit" id="two-scales" data-short="Two scales">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">1</span>Two scales</h2>
+        <p>Fix a set <i>F</i>. Choose a point <i>x</i> of the set and two sizes: a window of side <i>R</i> around <i>x</i>, and a finer mesh of side <i>r</i>. Count the mesh squares inside the window that meet the set. Call the count <i>N</i>. A line gives about <i>R</i>/<i>r</i>. A filled square gives about (<i>R</i>/<i>r</i>)<sup>2</sup>.</p>
+        <p>The <em>Assouad dimension</em> of <i>F</i>, written dim<sub>A</sub> <i>F</i>, is the infimum of the exponents <i>s</i> for which one constant <i>C</i> gives</p>
+        <p class="display-math not-typeset"><i>N</i> ≤ <i>C</i> (<i>R</i>/<i>r</i>)<sup><i>s</i></sup>&emsp;for every <i>x</i> in <i>F</i> and all 0 &lt; <i>r</i> &lt; <i>R</i></p>
+        <p><a href="/work/#measure">Box counting</a> is the special case in which the window is the whole set. The new freedom is that the window may shrink together with the mesh, and may sit anywhere. Move the window on the small map, change its size, and read the count.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-scales">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Set under the microscope"><button data-set="gasket" aria-pressed="true">Gasket</button><button data-set="carpet" aria-pressed="false">Sierpiński carpet</button><button data-set="dust" aria-pressed="false">Cantor dust</button></span><span id="scale-name"></span></div>
+        <div class="exhibit-body">
+          <canvas id="scale-canvas" width="512" height="512" role="img" aria-label="The window, enlarged, under a mesh. Mesh squares that meet the set are shaded."></canvas>
+          <div class="exhibit-side">
+            <div class="side-pair">
+              <canvas id="scale-map" width="256" height="256" tabindex="0" role="img" aria-label="Map of the whole set with the window marked. Click, drag or use the arrow keys to move the window."></canvas>
+              <div>
+                <div class="figure-label"><label for="scale-window"><i>R</i></label><output id="scale-window-value" for="scale-window"></output></div>
+                <input id="scale-window" type="range" data-play="6" min="0" max="6" value="2">
+                <div class="figure-label"><label for="scale-mesh"><i>r</i></label><output id="scale-mesh-value" for="scale-mesh"></output></div>
+                <input id="scale-mesh" type="range" min="1" max="6" value="4">
+              </div>
+            </div>
+            <svg id="scale-plot" viewBox="0 0 300 170" role="img" aria-label="log N against log R/r for this window, with the fitted line"></svg>
+            <dl class="readings">
+              <div><dt>Mesh squares that meet the set, <i>N</i></dt><dd id="scale-n"></dd></div>
+              <div><dt>Exponent fitted in this window</dt><dd id="scale-fit"></dd></div>
+              <div><dt>Dimension of the set</dt><dd id="scale-exact"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>The large picture is the window, enlarged. The map shows where the window lies; click or drag on the map to move it. The window is always centred on a point of the set, unless that would push it over the edge. The exponent is the slope of log <i>N</i> against log(<i>R</i>/<i>r</i>) for meshes from <i>R</i>/4 to <i>R</i>/64. The usual definition uses balls; squares change the constant <i>C</i>, not the exponent.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Equally crowded everywhere</h3>
+        <p>For these three sets the fitted exponent stays near one value wherever the window holds a piece of the set. The reason is self-similarity. Every window contains a copy of the whole set of about its own size, and a bounded number of such copies cover it. So every window behaves like the whole set.</p>
+        <div class="theorem not-typeset"><b>Self-similar sets.</b> If the pieces of a self-similar set satisfy the <a href="/ifs/#moran">open set condition</a>, then its Hausdorff, box and Assouad dimensions are equal. All three are the solution of Moran's equation.</div>
+        <p>The sets worth a new dimension are those where the count depends on the place. There is a twin number for the emptiest windows: the <em>lower dimension</em> dim<sub>L</sub> <i>F</i> is the supremum of the exponents <i>t</i> with <i>N</i> ≥ <i>c</i> (<i>R</i>/<i>r</i>)<sup><i>t</i></sup> for every window. For a closed set the four numbers are ordered:</p>
+        <p class="display-math not-typeset">dim<sub>L</sub> <i>F</i> ≤ dim<sub>H</sub> <i>F</i> ≤ dim<sub>B</sub> <i>F</i> ≤ dim<sub>A</sub> <i>F</i></p>
+        <p class="aside not-typeset"><b>Doubling.</b> A space has finite Assouad dimension exactly when every ball can be covered by a fixed number of balls of half the radius. Such a space is called <em>doubling</em>. Computer science uses the same idea under the name doubling dimension.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="sequence" data-short="A sequence that hides a line">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">2</span>A sequence that hides a line</h2>
+        <p>Take the points 1, 1/2<sup><i>p</i></sup>, 1/3<sup><i>p</i></sup>, … and their limit 0, for a fixed power <i>p</i> &gt; 0. Three dimensions give three answers for this set.</p>
+        <p>The set is countable, so its Hausdorff dimension is 0: each point can have its own interval, as short as you like. Box counting insists on one mesh for all points and finds 1/(1 + <i>p</i>). The Assouad dimension is 1, the value for a solid line, whatever <i>p</i> is.</p>
+        <p>The figure shows why. Each row enlarges the left quarter of the row above. Near 0 the points crowd together, and the enlarged window fills up.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-sequence">
+        <div class="figure-label"><label for="seq-p">Power <i>p</i></label><output id="seq-p-value" for="seq-p"></output></div>
+        <input id="seq-p" type="range" data-play="8" min="0.5" max="3" step="0.25" value="1">
+        <div class="exhibit-body">
+          <canvas id="seq-canvas" width="640" height="420" role="img" aria-label="Six rows. Each row shows the left quarter of the row above, enlarged four times."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><label for="seq-row">Window</label><output id="seq-row-value" for="seq-row"></output></div>
+            <input id="seq-row" type="range" min="0" max="5" value="3">
+            <svg id="seq-plot" viewBox="0 0 300 170" role="img" aria-label="Covering counts for the whole set and for shrinking windows"></svg>
+            <dl class="readings">
+              <div><dt>Largest gap in the window</dt><dd id="seq-gap"></dd></div>
+              <div><dt>Intervals of that length needed</dt><dd id="seq-n"></dd></div>
+              <div><dt>A solid segment would need</dt><dd id="seq-full"></dd></div>
+              <div><dt>Slope, whole set (box dimension)</dt><dd id="seq-box"></dd></div>
+              <div><dt>Slope, shrinking windows</dt><dd id="seq-local"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>On the plot, blue is the whole set covered by ever finer meshes. Ochre is a window [0, <i>R</i>] that shrinks, covered by intervals as long as its largest gap. Both axes are logarithmic.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>The same count, done twice</h3>
+        <p><em>The whole set, one mesh.</em> Near 1/<i>n</i><sup><i>p</i></sup> neighbouring points are about <i>p</i>/<i>n</i><sup><i>p</i>+1</sup> apart. Points whose gap is larger than <i>r</i> need one interval each, and there are about <i>r</i><sup>−1/(1+<i>p</i>)</sup> of them. All other points lie in a short stretch next to 0, which needs about as many intervals again. So the count grows like <i>r</i><sup>−1/(1+<i>p</i>)</sup>.</p>
+        <p><em>A window and a mesh together.</em> Now cover only the window [0, <i>R</i>], with intervals as long as the largest gap inside it. No point of the window is further than that from its neighbour, so nothing can be skipped: the window needs at least half of what a solid segment needs. As the window shrinks, the ratio <i>R</i>/<i>r</i> grows without bound. The exponent is 1.</p>
+        <p class="aside not-typeset"><b>How far apart the answers can be.</b> With <i>p</i> = 1000 the box dimension is 1/1001. The Assouad dimension is still 1. This is a general rule. Take any sequence that decreases to 0 with gaps that also decrease. Its Assouad dimension is 0 or 1, and it is 0 exactly when the sequence falls off exponentially fast (García, Hare and Mendivil).</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="tangents" data-short="Tangents">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">3</span>Tangents</h2>
+        <p>The last figure suggests a definition. Enlarge a small window of a set to a fixed size. Let the window shrink, and move it if you like. If the enlarged pictures approach a limit picture, the limit is a <em>weak tangent</em> of the set. Two pictures are close when every point of each is close to some point of the other. This is the Hausdorff distance.</p>
+        <p>A smooth curve has only straight segments as weak tangents. The sequence of the last chapter has a solid segment. A self-similar set has enlarged pieces of itself. A carpet whose cells are not square has something new.</p>
+        <p>The figure shows the best-known carpet of this kind: two columns, three rows, three cells kept. Zoom in at its thickest place, then at its thinnest.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-tangent">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Where to zoom in"><span>Zoom in at</span><button data-place="thick" aria-pressed="true">the thickest place</button><button data-place="thin" aria-pressed="false">the thinnest place</button></span><span id="tangent-where"></span></div>
+        <div class="figure-label"><label for="tangent-zoom">Magnification</label><output id="tangent-zoom-value" for="tangent-zoom"></output></div>
+        <input id="tangent-zoom" type="range" data-play="10" min="0" max="9" step="0.25" value="0">
+        <div class="exhibit-body">
+          <canvas id="tangent-canvas" width="512" height="512" role="img" aria-label="The carpet inside a square window at the chosen place and magnification."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><span>The weak tangent at this place</span></div>
+            <canvas id="tangent-limit" width="243" height="243" role="img" aria-label="The limit picture: horizontal lines at the heights of a Cantor set, or a single line."></canvas>
+            <dl class="readings">
+              <div><dt>Exponent fitted in the window</dt><dd id="tangent-fit"></dd></div>
+              <div><dt>Hausdorff dimension of the tangent</dt><dd id="tangent-dim"></dd></div>
+              <div><dt>Box dimension of the carpet</dt><dd id="tangent-box"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>The window is a square with one corner at (0, 0) for the thickest place, and a square around the point (1, ½) for the thinnest. The exponent is fitted as in chapter 1, at a finite resolution.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>The limit is a different set</h3>
+        <p>A cell of level <i>k</i> is 2<sup>−<i>k</i></sup> wide but only 3<sup>−<i>k</i></sup> high. A square window as high as the cell is much narrower than the cell. Inside the window the finer levels appear as bands that run from side to side, and each step of magnification makes the bands thinner. In the limit they are lines.</p>
+        <p>The heights of the lines form a Cantor set. At the corner (0, 0) every level keeps the bottom and the top cell of the left column, so the heights are the middle-third Cantor set. The weak tangent is the product of a segment and that Cantor set, with dimension 1 + log 2 / log 3 ≈ 1.631. At (1, ½) every level keeps one cell, and the weak tangent is one segment, with dimension 1.</p>
+        <div class="theorem not-typeset"><b>Tangents decide the dimension.</b> Let <i>F</i> be a closed set in the plane or in any ℝ<sup><i>d</i></sup>. Then dim<sub>A</sub> <i>F</i> is the largest Hausdorff dimension of a weak tangent of <i>F</i>. <span class="who">Furstenberg (2008); Käenmäki, Ojala and Rossi (2018)</span></div>
+        <p>One half is the easy one: a weak tangent cannot be more crowded than the set it comes from (Mackay and Tyson, 2010). The other half says that the worst crowding of a set can always be seen in one limit picture. For this carpet the box dimension, 1.369, lies between the two tangents. It averages over places that the microscope tells apart.</p>
+        <p class="aside not-typeset"><b>Names.</b> Furstenberg studied the same limits under the name <em>microsets</em>, and called the largest dimension among them the star dimension. It is the Assouad dimension.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="carpets" data-short="Carpets">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">4</span>Carpets</h2>
+        <p>Bedford and McMullen studied the whole family in 1984, independently. Cut the unit square into <i>m</i> columns and <i>n</i> rows, with <i>m</i> &lt; <i>n</i>. Keep some of the cells. Replace each kept cell by a squeezed copy of the whole pattern, and repeat for ever. The maps are affine, not similarities, so <a href="/ifs/#moran">Moran's equation</a> does not apply.</p>
+        <p>Click cells in the grid to build a carpet. Four dimensions describe it. They agree only when every column in use holds the same number of cells.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-carpets">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Grid"><span>Grid</span><button data-grid="2x3" aria-pressed="true">2 × 3</button><button data-grid="2x4" aria-pressed="false">2 × 4</button><button data-grid="3x4" aria-pressed="false">3 × 4</button><button data-grid="3x5" aria-pressed="false">3 × 5</button></span><span class="exhibit-actions"><button id="carpet-reset" class="subtle-button">Reset this grid ↻</button></span></div>
+        <div class="carpet-top">
+          <div>
+            <div class="figure-label"><span>Pattern</span><span id="carpet-count"></span></div>
+            <div id="carpet-editor" class="carpet-editor" role="group" aria-label="Cells of the pattern"></div>
+          </div>
+          <table class="data-table" id="carpet-table"><thead><tr><th scope="col">Dimension</th><th scope="col" class="bar-cell"><span class="sr-only">Bar</span></th><th scope="col">Value</th></tr></thead><tbody></tbody></table>
+        </div>
+        <div class="triptych">
+          <figure><canvas id="carpet-whole" width="256" height="256" role="img" aria-label="The carpet"></canvas><figcaption>The carpet</figcaption></figure>
+          <figure><canvas id="carpet-thick" width="256" height="256" role="img" aria-label="Its thickest weak tangent"></canvas><figcaption id="carpet-thick-caption">Thickest tangent</figcaption></figure>
+          <figure><canvas id="carpet-thin" width="256" height="256" role="img" aria-label="Its thinnest weak tangent"></canvas><figcaption id="carpet-thin-caption">Thinnest tangent</figcaption></figure>
+        </div>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Where the formulas come from</h3>
+        <p>Write <i>M</i> for the number of columns in use, <i>N</i> for the number of cells, and <i>N<sub>i</sub></i> for the number of cells in column <i>i</i>.</p>
+        <table class="data-table formula-table not-typeset">
+          <tbody>
+            <tr><th scope="row">Assouad</th><td>log <i>M</i> / log <i>m</i> + log(max <i>N<sub>i</sub></i>) / log <i>n</i></td><td>Mackay, 2011</td></tr>
+            <tr><th scope="row">Box</th><td>log <i>M</i> / log <i>m</i> + log(<i>N</i>/<i>M</i>) / log <i>n</i></td><td>Bedford; McMullen, 1984</td></tr>
+            <tr><th scope="row">Hausdorff</th><td>log (Σ <i>N<sub>i</sub></i><sup>log <i>m</i> / log <i>n</i></sup>) / log <i>m</i></td><td>Bedford; McMullen, 1984</td></tr>
+            <tr><th scope="row">Lower</th><td>log <i>M</i> / log <i>m</i> + log(min <i>N<sub>i</sub></i>) / log <i>n</i></td><td>Fraser, 2014</td></tr>
+          </tbody>
+        </table>
+        <p>Three of the four count <em>approximate squares</em>. A cell of level <i>K</i> is <i>m</i><sup>−<i>K</i></sup> wide and <i>n</i><sup>−<i>K</i></sup> high, too wide to be a square. Fix the columns of the following levels until the width is also about <i>n</i><sup>−<i>K</i></sup>. That happens at level <i>L</i> = <i>K</i> log <i>n</i> / log <i>m</i>.</p>
+        <p>Inside such a square, the levels between <i>K</i> and <i>L</i> can choose only cells in the columns already fixed. If those are the fullest columns, each level offers max <i>N<sub>i</sub></i> cells. If they are the emptiest, it offers min <i>N<sub>i</sub></i>. On average it offers <i>N</i>/<i>M</i>. That is the second term of the Assouad, lower and box formulas.</p>
+        <p>The first term is the dimension of the carpet's shadow on the horizontal axis. The second is the dimension of a vertical slice: the densest slice, the sparsest, or an average one. The thickest tangent is exactly that product, the shadow times the densest slice.</p>
+        <p>The Hausdorff dimension may cover the set with squares of many sizes at once. Here that pays. It gives a value strictly below the box dimension unless every column in use holds the same number of cells.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="spectrum" data-short="The spectrum">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">5</span>The spectrum</h2>
+        <p>The Assouad dimension lets the window <i>R</i> and the mesh <i>r</i> vary freely. That makes it severe: one bad pair of scales decides the value. Fraser and Yu (2018) tied the two scales together. Fix a number θ between 0 and 1 and allow only windows of size <i>R</i> = <i>r</i><sup>θ</sup>. The exponent that results is written dim<sub>A</sub><sup>θ</sup> <i>F</i>. As a function of θ it is the <em>Assouad spectrum</em>.</p>
+        <p>For small θ the window is far larger than the mesh, and the spectrum starts at the box dimension. For larger θ the window is closer in size to the mesh, and the spectrum can rise. It always stays between two bounds:</p>
+        <p class="display-math not-typeset">dim<sub>B</sub> <i>F</i> ≤ dim<sub>A</sub><sup>θ</sup> <i>F</i> ≤ min { dim<sub>B</sub> <i>F</i> / (1 − θ), dim<sub>A</sub> <i>F</i> }</p>
+        <p>The graph shows at which pair of scales a set is most crowded.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-spectrum">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Set"><button data-spectrum="sequence" aria-pressed="true">Sequence 1/<i>n</i><sup><i>p</i></sup></button><button data-spectrum="mcmullen" aria-pressed="false">The carpet of chapter 3</button><button data-spectrum="own" aria-pressed="false">Your carpet of chapter 4</button></span><span id="spectrum-name"></span></div>
+        <svg id="spectrum-plot" viewBox="0 0 560 280" role="img" aria-label="The Assouad spectrum as a function of θ, between its lower and upper bounds"></svg>
+        <div class="exhibit-controls">
+          <div><div class="figure-label"><label for="spectrum-theta">θ</label><output id="spectrum-theta-value" for="spectrum-theta"></output></div><input id="spectrum-theta" type="range" data-play="8" min="0.02" max="0.98" step="0.02" value="0.4"></div>
+          <div id="spectrum-p-row"><div class="figure-label"><label for="spectrum-p">Power <i>p</i></label><output id="spectrum-p-value" for="spectrum-p"></output></div><input id="spectrum-p" type="range" min="0.5" max="3" step="0.25" value="1"></div>
+        </div>
+        <dl class="readings readings-wide">
+          <div><dt>Spectrum at this θ</dt><dd id="spectrum-value"></dd></div>
+          <div><dt>Box dimension · Assouad dimension</dt><dd id="spectrum-ends"></dd></div>
+          <div><dt>Corner of the graph</dt><dd id="spectrum-corner"></dd></div>
+          <div><dt>With a mesh of one millionth</dt><dd id="spectrum-scales"></dd></div>
+        </dl>
+        <figcaption>Blue: the spectrum. Dashed: the general upper bound dim<sub>B</sub> / (1 − θ). Grey lines: the box and Assouad dimensions. Dots, for the sequence only: the exponent measured on the set between two mesh sizes.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>A corner in the graph</h3>
+        <p>For the sequence 1/<i>n</i><sup><i>p</i></sup> the spectrum is min { 1 / ((1 + <i>p</i>)(1 − θ)), 1 }. It follows the general upper bound up to θ = <i>p</i>/(1 + <i>p</i>) and equals 1 from there on. The corner marks the pair of scales at which the set is most crowded. A window [0, <i>R</i>] looks solid at mesh <i>r</i> once <i>r</i> is at least the largest gap in it, which is about <i>R</i><sup>1+1/<i>p</i></sup>. That is the relation <i>R</i> = <i>r</i><sup><i>p</i>/(1+<i>p</i>)</sup>.</p>
+        <p>For a Bedford–McMullen carpet the spectrum rises from the box dimension and reaches the Assouad dimension at θ = log <i>m</i> / log <i>n</i>. That is its only corner (Fraser and Yu, 2018). The count of approximate squares in chapter 4 gives the whole curve.</p>
+        <p>Carpets whose columns differ in width and whose cells differ in height behave differently. In a paper published in 2026, Banaji, Fraser, Kolossváry and Rutar showed that the spectrum of such a carpet can be a smooth curve with no corner at all, and can be strictly concave on an interval.</p>
+        <p class="aside not-typeset"><b>The spectrum need not reach the top.</b> As θ tends to 1 the spectrum tends to a number called the quasi-Assouad dimension, which is at most the Assouad dimension. For some sets it is smaller. Feng and Fraser (preprint, January 2026) describe graphs of functions whose Assouad dimension is 2 while the spectrum is 1 throughout.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="overlaps" data-short="Overlaps">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">6</span>Overlaps</h2>
+        <p><a href="/ifs/#moran">Moran's equation</a> counts the pieces of a self-similar set, and the count is honest only if the pieces do not overlap. With overlaps the Hausdorff dimension can be hard to find; the topic <a href="/overlaps/">Overlaps</a> is about that. On the line the Assouad dimension obeys a simple rule.</p>
+        <p>Fraser (2014) gave this example. Take three maps of the interval [0, 1]:</p>
+        <p class="display-math not-typeset"><i>x</i> ↦ α<i>x</i>,&emsp;<i>x</i> ↦ β<i>x</i>,&emsp;<i>x</i> ↦ γ<i>x</i> + 1 − γ</p>
+        <p>The first two both fix the point 0, so their images overlap. Apply the first map <i>a</i> times and the second <i>b</i> times, in any order. The result is always <i>x</i> ↦ α<sup><i>a</i></sup>β<sup><i>b</i></sup><i>x</i>. Zoom in on 0 and watch what the window holds.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-overlaps">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Contraction ratios"><button data-ratios="free" aria-pressed="true">α = ⅓, β = ¼</button><button data-ratios="tied" aria-pressed="false">α = ¼, β = ⅛</button></span><span>γ = ¼</span></div>
+        <div class="figure-label"><label for="overlap-zoom">Magnification</label><output id="overlap-zoom-value" for="overlap-zoom"></output></div>
+        <input id="overlap-zoom" type="range" data-play="10" min="0" max="60" value="0">
+        <div class="exhibit-body">
+          <canvas id="overlap-canvas" width="640" height="300" role="img" aria-label="Top: the whole set as a row of marks. Bottom: the window next to 0, enlarged."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><span>Share of the window that is covered</span></div>
+            <svg id="overlap-plot" viewBox="0 0 300 170" role="img" aria-label="Covered share of the window against magnification, for both pairs of ratios"></svg>
+            <dl class="readings">
+              <div><dt>Covered, in the outer half of the window</dt><dd id="overlap-share"></dd></div>
+              <div><dt>Bound on the box dimension</dt><dd id="overlap-moran"></dd></div>
+            </dl>
+            <table class="data-table" id="overlap-table"><thead><tr><th scope="col">Two compositions</th><th scope="col">Ratio of their sizes</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+        <figcaption>Top: the set in [0, 1]. Bottom: the window [0, <i>t</i>] enlarged to full width, drawn at a resolution of 1/512 of the window. On the plot, blue is α = ⅓, β = ¼ and grey is α = ¼, β = ⅛.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Weak separation</h3>
+        <p>Compare two different compositions of the maps by the map that carries one piece onto the other. If that map is the identity, the two pieces coincide: an <em>exact overlap</em>. The system has the <em>weak separation property</em> (Lau and Ngai; Zerner) if these comparison maps cannot come arbitrarily close to the identity without being equal to it.</p>
+        <div class="theorem not-typeset"><b>A rule with two cases.</b> Let <i>F</i> be a self-similar set on the line that is more than one point. If its maps have the weak separation property, then dim<sub>A</sub> <i>F</i> = dim<sub>H</sub> <i>F</i>. If they do not, then dim<sub>A</sub> <i>F</i> = 1. <span class="who">Fraser, Henderson, Olson and Robinson (2015)</span></div>
+        <p>In the example, <i>a</i> steps of the first map and <i>b</i> steps of the second differ in size by the factor α<sup><i>a</i></sup>/β<sup><i>b</i></sup>. For α = ⅓ and β = ¼ these factors come as close to 1 as you like and never equal 1, because no power of 3 is a power of 4. The table lists the record holders. Weak separation fails, so the Assouad dimension is 1. The box dimension is at most 0.857, the solution of Moran's equation for the three ratios.</p>
+        <p>The figure shows the mechanism. Every product α<sup><i>a</i></sup>β<sup><i>b</i></sup> places a copy of the right-hand part of the set in the window. Deeper windows receive copies at more and more positions, until they are full.</p>
+        <p>For α = ¼ and β = ⅛ every factor is a power of 2. Three steps of the first map equal two steps of the second exactly, and no other pair comes closer than a factor 2. The window shows the same picture at every magnification by 2. Weak separation holds, and the Assouad and Hausdorff dimensions agree.</p>
+        <p class="aside not-typeset"><b>Slow.</b> The number of copies in the window grows only like the logarithm of the magnification. A box count at any scale a computer can reach would miss it. The Assouad dimension has no limit on how far it may zoom. <b>In the plane</b> the rule fails: the same authors give self-similar sets whose Assouad dimension is neither the Hausdorff dimension nor 2.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="embedding" data-short="Why Assouad asked">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">7</span>Why Assouad asked</h2>
+        <p>Assouad was not studying fractals. His question came from geometry. A <em>metric space</em> is a set of points with a distance between any two of them. When can such a space be placed in ordinary space ℝ<sup><i>N</i></sup> so that every distance changes by at most a fixed factor? A placement of this kind is called a <em>bi-Lipschitz embedding</em>.</p>
+        <p>One condition is necessary. The space ℝ<sup><i>N</i></sup> has Assouad dimension <i>N</i>, and a bounded change of distances does not change the Assouad dimension. So the space must have finite Assouad dimension. Assouad proved that this is almost enough. The price is a change of the distance: replace every distance <i>d</i> by <i>d</i><sup>ε</sup> with a power ε below 1. The result is called a <em>snowflake</em> of the space.</p>
+        <div class="theorem not-typeset"><b>Assouad's embedding theorem.</b> A metric space has finite Assouad dimension if and only if, for every ε between 0 and 1, its snowflake with power ε has a bi-Lipschitz embedding into some ℝ<sup><i>N</i></sup>. <span class="who">Assouad (1983)</span></div>
+        <p>The name comes from the oldest example. Take the interval [0, 1] and the power ε = log 3 / log 4. The Koch curve is an embedding of that snowflake into the plane. Move the two points.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-snowflake">
+        <div class="figure-label"><span>The Koch curve as a picture of the interval with distance |<i>s</i> − <i>t</i>|<sup>0.792</sup></span></div>
+        <div class="exhibit-body">
+          <div class="koch-stack">
+            <canvas id="koch-canvas" width="640" height="306" role="img" aria-label="The Koch curve with two marked points and the straight line between them."></canvas>
+            <div class="figure-label"><label for="koch-s">Point <i>s</i></label><output id="koch-s-value" for="koch-s"></output></div>
+            <input id="koch-s" type="range" min="0" max="4096" value="900">
+            <div class="figure-label"><label for="koch-t">Point <i>t</i></label><output id="koch-t-value" for="koch-t"></output></div>
+            <input id="koch-t" type="range" data-play="9" min="0" max="4096" value="2500">
+          </div>
+          <div class="exhibit-side">
+            <svg id="koch-plot" viewBox="0 0 300 200" role="img" aria-label="Distance in the plane against distance along the interval, for many pairs of points, on logarithmic axes"></svg>
+            <dl class="readings">
+              <div><dt>Along the interval, |<i>s</i> − <i>t</i>|</dt><dd id="koch-flat"></dd></div>
+              <div><dt>Snowflake distance, |<i>s</i> − <i>t</i>|<sup>0.792</sup></dt><dd id="koch-snow"></dd></div>
+              <div><dt>Distance in the plane</dt><dd id="koch-plane"></dd></div>
+              <div><dt>Plane ÷ snowflake</dt><dd id="koch-ratio"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>Each dot on the plot is a pair of points of the curve. All dots lie between two parallel lines of slope 0.792. The dashed line has slope 1, the slope for a curve of finite length. The ochre dot is your pair.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>What a snowflake does</h3>
+        <p>Two points whose positions on the interval differ by 4<sup>−<i>k</i></sup> are about 3<sup>−<i>k</i></sup> apart in the plane. So the distance in the plane is comparable to |<i>s</i> − <i>t</i>|<sup>log 3 / log 4</sup>. The quotient of the two stays between 0.48 and 1.02 at every scale, as the last row of the readings shows. The curve is a faithful picture of the snowflaked interval.</p>
+        <p>A snowflake with power ε multiplies every dimension by 1/ε. The interval has dimension 1 and the Koch curve has dimension log 4 / log 3 ≈ 1.26. A snowflake also contains no curve of finite length, so there is no direction left in which a map could be differentiated. The next chapter shows why that matters.</p>
+        <p class="aside not-typeset"><b>In use.</b> Computer science measures the same property of a data set and calls it the doubling dimension (see Gupta, Krauthgamer and Lee, 2003). Search structures such as navigating nets (Krauthgamer and Lee, 2004) answer nearest-neighbour queries in a time that is governed by this dimension, and not by the number of coordinates in which the data happen to be written.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="heisenberg" data-short="A space that does not fit">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">8</span>A space that does not fit</h2>
+        <p>Is the snowflake step necessary? Yes. The standard example is the <em>Heisenberg group</em>. It is ordinary three-dimensional space with a rule about which way a path may move. A path may go freely in the <i>x</i> and <i>y</i> directions, but it cannot choose its height. Its height must change at the rate</p>
+        <p class="display-math not-typeset"><i>z</i>′ = ½ (<i>x</i> <i>y</i>′ − <i>y</i> <i>x</i>′)</p>
+        <p>In words: the height gained is the area that the path's shadow sweeps out in the plane, counted around the starting point. The distance between two points is the length of the shortest path that obeys the rule. Draw a path on the pad and watch it lift.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-heisenberg">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Path"><button data-path="circle" aria-pressed="true">Circle</button><button data-path="turns" aria-pressed="false">Three turns</button><button data-path="eight" aria-pressed="false">Figure eight</button><button data-path="square" aria-pressed="false">Square</button></span><span id="heis-name"></span></div>
+        <div class="exhibit-body">
+          <canvas id="heis-canvas" width="640" height="560" tabindex="0" role="img" aria-label="The lifted path in three dimensions above its shadow. Drag to rotate; arrow keys rotate too."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><span>Draw a path here</span></div>
+            <canvas id="heis-pad" width="260" height="260" role="img" aria-label="A drawing pad for the shadow of the path in the plane."></canvas>
+            <dl class="readings">
+              <div><dt>Length of the path</dt><dd id="heis-length"></dd></div>
+              <div><dt>Height gained = area swept</dt><dd id="heis-height"></dd></div>
+              <div><dt>Shortest path to that height</dt><dd id="heis-short"></dd></div>
+            </dl>
+            <table class="data-table" id="heis-table"><thead><tr><th scope="col">Steps <i>n</i></th><th scope="col">Points reached</th><th scope="col">÷ at <i>n</i>/2</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+        <figcaption>Blue: the path. Grey: its shadow in the plane. A loop that runs counter-clockwise climbs, a clockwise loop descends. The table counts the points with whole-number steps that can be reached in <i>n</i> steps of length 1 in the <i>x</i> or <i>y</i> direction.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Four dimensions in a space of three</h3>
+        <p>To climb a height <i>h</i> and return to the same point of the plane, a path must enclose the area <i>h</i>. The shortest closed curve around a given area is a circle. So the distance from (0, 0, 0) to (0, 0, <i>h</i>) is 2√(π<i>h</i>). Along the vertical axis the distance behaves like the square root of the height: the axis is a snowflake of the line with power ½.</p>
+        <p>A ball of radius ρ therefore reaches about ρ in <i>x</i>, ρ in <i>y</i> and ρ<sup>2</sup> in <i>z</i>. Its volume is about ρ<sup>4</sup>. Halving the radius divides the volume by 16, so the space is doubling. Its Hausdorff and Assouad dimensions are both 4, although it is a three-dimensional space. The table shows the same growth: doubling the number of steps multiplies the count by nearly 16.</p>
+        <div class="theorem not-typeset"><b>No embedding.</b> The Heisenberg group has no bi-Lipschitz embedding into any ℝ<sup><i>N</i></sup>. <span class="who">Semmes (1996), from a theorem of Pansu (1989)</span></div>
+        <p>Pansu's theorem says that a map from the Heisenberg group into ℝ<sup><i>N</i></sup> which stretches distances by at most a fixed factor has a derivative at almost every point, and that the derivative respects the way steps combine. In ℝ<sup><i>N</i></sup> the order of two steps does not matter. In the Heisenberg group it does: going round a small square gains height. A derivative into ℝ<sup><i>N</i></sup> must therefore send the vertical direction to zero, and distances along it collapse.</p>
+        <p>A snowflake escapes the argument. A map that keeps snowflake distances need not have a derivative anywhere, as the Koch curve shows. Pansu's theorem then has nothing to say.</p>
+      </div>
+    </section>
+
+    <section class="chapter coda coda-grid" id="frontier" data-short="The frontier">
+      <div class="coda-text typeset">
+        <h2>The frontier</h2>
+        <p>What is known and what is not, as of November 2026. A preprint has been made public by its authors but has not yet passed peer review, so its claims may still change.</p>
+        <ol class="frontier not-typeset">
+          <li><span class="status status-proved">Proved</span><div>On the line, a self-similar set has Assouad dimension equal to its Hausdorff dimension if its maps have the weak separation property, and equal to 1 if they do not.<span class="who">Fraser, Henderson, Olson and Robinson, Advances in Mathematics 273 (2015)</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>The Julia set of a parabolic rational map has Assouad dimension max {1, <i>h</i>} and lower dimension min {1, <i>h</i>}, where <i>h</i> is its Hausdorff dimension. Such a Julia set contains no critical point of the map, and it contains a parabolic point: a periodic point at which the map is neutral, neither attracting nor repelling at first order, like the cusp of the <a href="/julia/">cauliflower</a> at <i>c</i> = ¼. Backward orbits approach the cusp as slowly as the sequence 1/<i>n</i> of chapter 2 approaches 0. If a Julia set has a Cremer point, its Assouad dimension is 2.<span class="who">Fraser and Stuart, Mathematische Zeitschrift 312 (2026)</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>For Gatzouras–Lalley carpets, whose columns may differ in width and whose cells may differ in height, the Assouad spectrum can be differentiable at every θ and strictly concave on an interval. It can also have any number of corners.<span class="who">Banaji, Fraser, Kolossváry and Rutar, Advances in Mathematics 484 (2026)</span></div></li>
+          <li><span class="status status-proved">Proved</span><div>The shadow of a planar set <i>F</i> on a line has Assouad dimension at least min {dim<sub>A</sub> <i>F</i>, 1}, for every direction outside a set of directions of Hausdorff dimension zero. Unlike a Hausdorff dimension, an Assouad dimension can grow under projection, so this is a lower bound only.<span class="who">Orponen, Proceedings of the London Mathematical Society (2021)</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>The same bound holds for every direction with at most countably many exceptions.<span class="who">Wu, arXiv:2503.21923 (March 2025)</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>Let <i>X</i> and <i>Y</i> be self-similar sets on the line, each more than one point. Suppose that one contraction ratio of <i>X</i> and one of <i>Y</i> have logarithms with an irrational quotient. Then the set of sums <i>X</i> + <i>tY</i> has Assouad dimension 1 for every <i>t</i> ≠ 0, however small the dimensions of <i>X</i> and <i>Y</i> are. No separation of the pieces is needed. The Hausdorff dimension of the same set is min {1, dim<sub>H</sub> <i>X</i> + dim<sub>H</sub> <i>Y</i>}; see <a href="/projections/#sums">Projections</a>. A consequence for carpets: every shadow in a direction other than the two axes has Assouad dimension 1. This needs three conditions. The carpet does not lie in a line parallel to an axis. One of its maps has width and height ratios whose logarithms have an irrational quotient; for the carpets of chapter 4 that means log <i>m</i> / log <i>n</i> is irrational, which fails for the 2 × 4 grid. And two of its maps differ in one coordinate only. The paper shows by examples that none of the three can be dropped.<span class="who">Anttila and Fraser, arXiv:2610.26119 (October 2026)</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>Marstrand's theorem says that the Hausdorff dimension of a shadow is the same for almost every direction. This fails for the Assouad dimension. The preprint shows that it also fails for the Assouad spectrum, with examples that are unbounded sets. Whether it holds for bounded sets in the plane is left open. For a bounded set <i>X</i> in the plane it proves that, for almost every direction, the spectrum of the shadow is at most ½ (dim<sub>B</sub> <i>X</i> / (1 − θ) + dim<sub>A</sub><sup>θ</sup> <i>X</i>). It also proves a lower bound.<span class="who">Falconer, Fraser and Käenmäki, arXiv:2606.28830 (June 2026)</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>For a typical function that is Hölder continuous with exponent α, in the sense of Baire category in the little Hölder space, the graph has Assouad dimension 2 and Assouad spectrum min {2, 2 − (α − θ)/(1 − θ)}.<span class="who">Feng and Fraser, arXiv:2601.05439 (January 2026)</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>Take a continuous function whose oscillation on every interval of length δ is at least a constant times δ<sup>α</sup>. Then the Assouad dimension of its graph is at least 1 plus the supremum of the upper box dimensions of its level sets. The upper box dimension cannot be replaced by the Assouad dimension here. For the Weierstrass and Takagi functions this gives lower bounds in terms of their level sets, which the paper does not compute. It is a partial answer to Question 17.11.1 of Fraser's book.<span class="who">Yu, Selmi, Liu and Liang, arXiv:2610.37477 (October 2026)</span></div></li>
+          <li><span class="status status-preprint">Preprint</span><div>For shadows on planes of dimension 2 or more, a flat square in space already has a one-parameter family of exceptional planes. A bound on exceptional planes that Fraser's book asked about therefore cannot hold in that form.<span class="who">Selmi, arXiv:2610.23295 (October 2026)</span></div></li>
+          <li><span class="status status-open">Open</span><div>The Assouad dimension of the graph of the Weierstrass function Σ λ<sup><i>k</i></sup> cos(2π <i>b</i><sup><i>k</i></sup><i>x</i>), for a whole number <i>b</i> ≥ 2 and 1/<i>b</i> &lt; λ &lt; 1. Its Hausdorff dimension is 2 + log λ / log <i>b</i> (Shen, 2018). The same question stands for the Takagi functions Σ <i>a</i><sup><i>k</i></sup> <i>T</i>(<i>b</i><sup><i>k</i></sup><i>x</i>), with <i>T</i> the distance to the nearest whole number. For some of them with a whole number <i>b</i> &gt; 2 the Assouad dimension is larger than the box dimension (Han Yu, 2020), and Yu conjectured that it is always 2. That is false. For <i>b</i> = 2 the Assouad dimension is below 2 for every 1/2 &lt; <i>a</i> &lt; 1 (Anttila, Bárány and Käenmäki, 2024). <span class="status status-preprint">Preprint</span> It is below 2 for the Weierstrass and the Takagi functions with every whole number <i>b</i> (Chrontsios Garitsis, August 2026). The exact value stays open. <a href="/open/#graphs">Open problems</a> works on it: for <i>b</i> = 2 it <a href="/open/#grid">computes upper bounds</a> that lie close to the box dimension, and the proof checker Lean accepted one of them.<span class="who">Question 17.11.1 of Fraser's book asks for the exact value. Han Yu, Monatshefte für Mathematik 192 (2020). Anttila, Bárány and Käenmäki, Ergodic Theory and Dynamical Systems 44 (2024). Chrontsios Garitsis, arXiv:2608.11145 (2026)</span></div></li>
+          <li><span class="status status-open">Open</span><div>Which spaces of finite Assouad dimension embed without the snowflake step? One question of this kind: does every such subset of Hilbert space have a bi-Lipschitz embedding into some ℝ<sup><i>N</i></sup>? <span class="status status-preprint">Preprint</span> A manuscript written by an AI model, dated 25 September 2026, claims that the answer is no. It comes with a formal statement that a computer can check. No review of it is known; see <a href="/open/#machines">Open problems</a>.<span class="who">The question: Lang and Plaut (2001). The claim: manuscript 098 in the repository <code>openai/math</code></span></div></li>
+        </ol>
+        <p class="next-topic not-typeset"><a href="/overlaps/">Next: when the pieces overlap →</a></p>
+      </div>
+      <div class="coda-side typeset">
+        <h3>Further reading</h3>
+        <ul class="sources">
+          <li>J. M. Fraser, <i>Assouad Dimension and Fractal Geometry</i>, Cambridge Tracts in Mathematics 222, Cambridge University Press (2020). The standard reference; its last chapter lists open problems.</li>
+          <li>P. Assouad, <i>Plongements lipschitziens dans</i> ℝ<sup><i>n</i></sup>, Bulletin de la Société Mathématique de France 111 (1983).</li>
+          <li>J. M. Mackay and J. T. Tyson, <i>Conformal Dimension: Theory and Application</i>, American Mathematical Society (2010). Weak tangents.</li>
+          <li>J. M. Fraser, <i>Assouad type dimensions and homogeneity of fractals</i>, Transactions of the American Mathematical Society 366 (2014).</li>
+          <li>J. M. Fraser and H. Yu, <i>New dimension spectra: finer information on scaling and homogeneity</i>, Advances in Mathematics 329 (2018), and <i>Assouad type spectra for some fractal families</i>, Indiana University Mathematics Journal 67 (2018).</li>
+          <li>A. Käenmäki, T. Ojala and E. Rossi, <i>Rigidity of quasisymmetric mappings on self-affine carpets</i>, International Mathematics Research Notices (2018).</li>
+          <li>J. M. Mackay, <i>Assouad dimension of self-affine carpets</i>, Conformal Geometry and Dynamics 15 (2011).</li>
+          <li>C. McMullen, <i>The Hausdorff dimension of general Sierpiński carpets</i>, Nagoya Mathematical Journal 96 (1984).</li>
+          <li>A. Naor and O. Neiman, <i>Assouad's theorem with dimension independent of the snowflaking</i>, Revista Matemática Iberoamericana 28 (2012).</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer"><a href="/">Self-similarity · overview of the book</a><a href="#top">Back to top ↑</a></footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="noscript">Enable JavaScript to run the exhibits. The explanations remain readable without it.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

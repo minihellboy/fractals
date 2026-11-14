@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="An interactive book on self-similarity. Fractals at work: measuring dimension, growth and percolation in physics, strange attractors, image compression, space-filling orders, and terrain.">
+  <title>Self-similarity — Fractals at work</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/typeset.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body class="topic-work">
+  <a class="skip-link" href="#measure">Skip to the first exhibit</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity: overview of the book" title="Overview of the book"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <nav class="topics" aria-label="Book topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/" aria-current="page">At work</a><span class="topics-part">Research</span><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></nav>
+    <nav class="progress" aria-label="Exhibits of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+  </header>
+
+  <main class="atlas" id="top">
+    <header class="opening typeset">
+      <h1>Fractals at work</h1>
+      <p class="lede">The earlier topics built fractals from maps. This topic goes the other way. Each exhibit starts from a measurement, a physical process or an engineering problem, and finds the same geometry in it. Each exhibit has its own figure. The figure runs the real method in your browser.</p>
+      <nav class="contents not-typeset" aria-label="Contents"><ol>
+        <li><a href="#measure"><span class="cell-no">1</span>How long is a coast?</a></li>
+        <li><a href="#growth"><span class="cell-no">2</span>Growth by diffusion</a></li>
+        <li><a href="#percolation"><span class="cell-no">3</span>Percolation at the threshold</a></li>
+        <li><a href="#lorenz"><span class="cell-no">4</span>A strange attractor</a></li>
+        <li><a href="#compression"><span class="cell-no">5</span>Pictures stored as maps</a></li>
+        <li><a href="#hilbert"><span class="cell-no">6</span>An order for the plane</a></li>
+        <li><a href="#terrain"><span class="cell-no">7</span>Mountains from one number</a></li>
+      </ol></nav>
+    </header>
+
+    <section class="chapter exhibit" id="measure" data-short="How long is a coast?">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">1</span>How long is a coast?</h2>
+        <p>You can measure a dimension without knowing how a set was made. Lay a grid of boxes of side ε over the set. Count the boxes that meet the set, and call the count <i>N</i>(ε). For a smooth curve, halving ε doubles the count. For a filled region, halving ε multiplies the count by four. For many sets the count grows like ε<sup>−<i>D</i></sup>. The exponent <i>D</i> is the <em>box-counting dimension</em>:</p>
+        <p class="display-math not-typeset"><i>D</i> = lim log <i>N</i>(ε) / log(1/ε)</p>
+        <p>Choose a set and make the boxes smaller, or press play. The figure reads <i>D</i> as the slope of a plot of log <i>N</i> against log(1/ε). For the Koch curve, the gasket and the Cantor dust you can check the measured slope against <a href="/ifs/#moran">Moran's equation</a>.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-measure">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Set to measure"><button data-shape="koch" aria-pressed="true">Koch curve</button><button data-shape="coast" aria-pressed="false">Random coast</button><button data-shape="gasket" aria-pressed="false">Gasket</button><button data-shape="dust" aria-pressed="false">Cantor dust</button></span><span id="measure-name"></span></div>
+        <div class="exhibit-body">
+          <canvas id="measure-canvas" width="512" height="512" role="img" aria-label="The chosen set under a grid of boxes. The boxes that meet the set are shaded."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><label for="measure-size">Box size ε</label><output id="measure-eps" for="measure-size"></output></div>
+            <input id="measure-size" type="range" min="0" max="7" value="3" data-play="6">
+            <svg id="measure-plot" viewBox="0 0 300 210" role="img" aria-label="Plot of log N against log 1/ε, with the fitted line"></svg>
+            <dl class="readings">
+              <div><dt>Boxes that meet the set, <i>N</i>(ε)</dt><dd id="measure-n"></dd></div>
+              <div><dt>Length measured at this scale, <i>N</i>·ε</dt><dd id="measure-length"></dd></div>
+              <div><dt>Fitted slope <i>D</i></dt><dd id="measure-d"></dd></div>
+              <div><dt>Exact value</dt><dd id="measure-exact"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>The image has 512 × 512 pixels. The slider makes the boxes smaller from left to right. The line is fitted to boxes of 2 to 64 pixels, which are the filled dots on the plot. The ochre dot is the box size that the picture shows.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>The coastline paradox</h3>
+        <p>Watch the row “Length measured at this scale” while the boxes shrink. The length keeps growing. Lewis Fry Richardson found the same effect when he measured coasts and frontiers on maps. He stepped a pair of dividers along each line, with a smaller step each time. The measured length behaved like ε<sup>1−<i>D</i></sup>. His study appeared in 1961, after his death.</p>
+        <p>Mandelbrot (1967) read Richardson's exponent as a dimension. For the west coast of Britain it is about 1.25. A fractal coast has no length to report. It has a dimension.</p>
+        <p class="aside not-typeset"><b>Finite data.</b> A picture has a smallest pixel and a largest extent. So a power law can hold only over a limited range of scales. A straight line across a factor of ten or a hundred in ε is evidence of fractal scaling. A shorter line is not.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="growth" data-short="Growth by diffusion">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">2</span>Growth by diffusion</h2>
+        <p>Release a particle far from a seed. Let it wander at random until it touches the seed. There it sticks. Release another particle, and repeat. Witten and Sander (1981) named this process <em>diffusion-limited aggregation</em>. No rule mentions branches. Yet the cluster that grows is a tree with arms of every size.</p>
+        <p>The reason is called screening. A particle that arrives from outside almost always meets a tip before it can find its way into a bay. So the tips grow and the bays stay empty. The chance that a particle lands at a given point of the boundary is called the harmonic measure. It comes from the solution of Laplace's equation outside the cluster.</p>
+        <p>Press <b>Follow one walker</b> to watch a single particle on its way.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-growth">
+        <div class="figure-label"><span>A cluster grown one random walk at a time</span><span class="exhibit-actions"><button id="growth-run" class="primary-button">▷ Grow</button><button id="growth-one" class="subtle-button">Follow one walker</button><button id="growth-new" class="subtle-button">New seed ↻</button></span></div>
+        <div class="exhibit-body">
+          <canvas id="growth-canvas" width="602" height="602" role="img" aria-label="The growing cluster. Older particles are darker. The path of a followed walker is ochre."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><span>Particles within radius <i>r</i></span><span>log–log</span></div>
+            <svg id="growth-plot" viewBox="0 0 300 210" role="img" aria-label="Plot of log N(r) against log r, with the fitted line"></svg>
+            <dl class="readings">
+              <div><dt>Particles</dt><dd id="growth-count"></dd></div>
+              <div><dt>Radius of the cluster</dt><dd id="growth-radius"></dd></div>
+              <div><dt>Fitted exponent <i>D</i></dt><dd id="growth-d"></dd></div>
+              <div><dt>From large simulations</dt><dd>≈ 1.71</dd></div>
+            </dl>
+            <p class="micro" id="growth-walker" role="status">No walker has been followed yet.</p>
+          </div>
+        </div>
+        <figcaption>Older particles are darker. The view widens as the cluster grows. The ochre line is the path of a followed walker. The dashed circle is where the walkers start.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>A dimension that is measured, not derived</h3>
+        <p>Count the particles within distance <i>r</i> of the seed. For a solid disc the count grows like <i>r</i><sup>2</sup>. Here it grows like <i>r</i><sup><i>D</i></sup>. Large simulations in the plane, with no grid, give <i>D</i> ≈ 1.71. No exact formula for <i>D</i> is known, and no proof. The only rigorous result is a bound: see <a href="/chance/#frontier">the open problems of the topic By chance</a>.</p>
+        <p>The figure grows its cluster on a square grid and stops at 12,000 particles. At this size the grid matters little. Much larger clusters on a square grid grow fastest along the axes of the grid. Their outline changes from round to a diamond and then to a cross (Meakin, Ball, Ramanlal and Sander, 1987).</p>
+        <p>The same mathematics appears wherever a boundary advances at a rate set by a field that obeys Laplace's equation. Three examples are metal that is deposited from a solution, the branching path of an electrical breakdown, and a thin fluid that is forced into a thick one. Experiments of these kinds give dimensions between about 1.6 and 1.7.</p>
+        <p class="aside not-typeset"><b>Shortcuts in the figure.</b> A walker from far away first meets a circle around the seed at a random point, with no direction preferred. So each walker starts on such a circle, just outside the cluster. Far from the cluster the walker jumps in one step to the rim of an empty disc around it. A random path leaves a disc at a random point of its rim, so the jump does not change where the walker lands. A walker that strays far is not thrown away. It is put back on the starting circle, at a point drawn from the exact law by which a random path returns from that distance (Klimenkova, Menshutin and Shchur, 2019). Early programs replaced such a walker by a new one at a random point of the circle. That favours no side, but a returning path does favour the near side, so the replacement changes the cluster a little (Loh, 2014). One small error remains in the figure: a jump ends between two grid points and is moved to the nearest one.</p>
+        <p class="aside not-typeset"><b>Statistical self-similarity.</b> No part of this cluster is an exact copy of the whole. So no iterated function system draws it. An enlarged part looks like the whole only in its statistics. That weaker symmetry is enough for a dimension. The topic <a href="/chance/">By chance</a> is about sets of this kind.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="percolation" data-short="Percolation at the threshold">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">3</span>Percolation at the threshold</h2>
+        <p>Take a square lattice. Occupy each site with probability <i>p</i>, independently of the others. Occupied sites that are neighbours form clusters. For small <i>p</i> there are only islands. Above a threshold <i>p</i><sub>c</sub> a large lattice is almost certain to have a cluster that crosses it from side to side. For the sites of the square lattice <i>p</i><sub>c</sub> ≈ 0.5927. This number is known only from computation.</p>
+        <p>Move the slider for <i>p</i>, or press play. The largest cluster is blue. Each site keeps its own random number, so a larger <i>p</i> only adds sites.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-percolation">
+        <div class="figure-label"><label for="perc-p">Occupation probability <i>p</i></label><output id="perc-value" for="perc-p"></output></div>
+        <input id="perc-p" type="range" min="0.3" max="0.8" step="0.0025" value="0.5925" data-play="9">
+        <div class="exhibit-body">
+          <canvas id="perc-canvas" width="512" height="512" role="img" aria-label="The lattice. The largest cluster is blue. The other occupied sites are grey."></canvas>
+          <div class="exhibit-side">
+            <div class="exhibit-actions"><button id="perc-critical" class="primary-button">Go to p<sub>c</sub></button><button id="perc-new" class="subtle-button">New sample ↻</button></div>
+            <dl class="readings">
+              <div><dt>Largest cluster, share of the occupied sites</dt><dd id="perc-mass"></dd></div>
+              <div><dt>Crosses from top to bottom</dt><dd id="perc-spans"></dd></div>
+              <div><dt>Box dimension of the largest cluster</dt><dd id="perc-d"></dd></div>
+              <div><dt>Exact value at the threshold</dt><dd>91/48 ≈ 1.896</dd></div>
+            </dl>
+            <p class="micro">The lattice has 128 × 128 sites. At the threshold the measured value changes from sample to sample. It is typically between 1.8 and 1.9. Far above the threshold it comes close to 2.</p>
+          </div>
+        </div>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>The critical cluster is a fractal</h3>
+        <p>Exactly at the threshold the crossing cluster has holes of every size. Its mass inside a box of side <i>L</i> grows like <i>L</i><sup><i>D</i></sup> with <i>D</i> = 91/48. Physicists found this value first, with methods that are not rigorous.</p>
+        <p>For the sites of the triangular lattice the value is now proved. The proof rests on two results. Smirnov (2001) proved that this model has a limit that conformal maps leave unchanged. Lawler, Schramm and Werner (2002) then computed the chance that a site is joined to a point at distance <i>L</i>: it falls like <i>L</i><sup>−5/48</sup>. A box of side <i>L</i> has about <i>L</i><sup>2</sup> sites, and 2 − 5/48 = 91/48.</p>
+        <p>The threshold depends on the lattice. The dimension should not: every lattice in the plane is expected to give 91/48. This is called universality. It is not proved. It is the reason why one simple model says something about water in porous rock, about the electrical conduction of a mixture of metal and insulator, and about a fire or an infection that tries to cross a population.</p>
+        <p class="aside not-typeset"><b>The edge of a cluster.</b> At the threshold the outline of a large cluster is a random curve of dimension 7/4. This is proved for one lattice. The topic By chance <a href="/chance/#interface">draws that case</a>.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="lorenz" data-short="A strange attractor">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">4</span>A strange attractor</h2>
+        <p>Lorenz (1963) reduced the convection of a layer of fluid to three equations:</p>
+        <p class="display-math not-typeset"><i>x</i>′ = σ(<i>y</i> − <i>x</i>),&emsp;<i>y</i>′ = <i>x</i>(ρ − <i>z</i>) − <i>y</i>,&emsp;<i>z</i>′ = <i>xy</i> − β<i>z</i></p>
+        <p>Take σ = 10, ρ = 28 and β = 8/3, as Lorenz did. He chose ρ a little above 470/19 ≈ 24.74. Below that value the fluid can turn steadily. Above it steady turning is unstable. An orbit then never settles and never repeats. It circles one lobe, crosses to the other lobe, and comes back. The order of these visits cannot be predicted for long. The figure draws two orbits that start 10<sup>−6</sup> apart. Press <b>Run</b> to continue them. Drag the figure to turn it.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-lorenz">
+        <div class="figure-label"><span>Two orbits of the Lorenz system</span><span class="exhibit-actions"><button id="lorenz-run" class="primary-button">▷ Run</button><button id="lorenz-turn" class="subtle-button" aria-pressed="false">↻ Turn slowly</button><button id="lorenz-reset" class="subtle-button">Restart ↻</button></span></div>
+        <div class="exhibit-body">
+          <canvas id="lorenz-canvas" width="640" height="640" tabindex="0" role="img" aria-label="The Lorenz attractor. Drag to turn it. The arrow keys turn it too."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><span>Distance between the two orbits</span><span>log scale</span></div>
+            <svg id="lorenz-plot" viewBox="0 0 300 210" role="img" aria-label="Plot of the logarithm of the distance between the two orbits against time"></svg>
+            <dl class="readings">
+              <div><dt>Time</dt><dd id="lorenz-time"></dd></div>
+              <div><dt>Distance now</dt><dd id="lorenz-gap"></dd></div>
+              <div><dt>Growth rate while the distance is small</dt><dd id="lorenz-rate"></dd></div>
+              <div><dt>Largest Lyapunov exponent</dt><dd>≈ 0.906</dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>Blue and ochre are the two orbits. The dashed line on the plot has the slope 0.906.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Why it must be a fractal</h3>
+        <p>The distance between the two orbits grows like e<sup>λ<i>t</i></sup> with λ ≈ 0.906. The number λ is the largest <em>Lyapunov exponent</em> of the system: the average rate at which nearby orbits move apart. The growth stops when the distance is as large as the attractor. After that the two orbits have nothing to do with each other. But both stay on the same set.</p>
+        <p>The flow shrinks every volume at the constant rate σ + 1 + β ≈ 13.67. So the set that the orbits approach has volume zero. It cannot be a smooth surface either. Orbits never cross, yet the two lobes merge. That is possible only if the “surface” is a stack of infinitely many sheets. A line through the stack meets it in a Cantor set.</p>
+        <p>The dimension of the set is a little above 2. Grassberger and Procaccia (1983) measured 2.05 ± 0.01 with a method that counts pairs of nearby points on an orbit. A second estimate is named after Kaplan and Yorke. It uses the three Lyapunov exponents 0.906, 0 and −14.57, and it gives 2 + 0.906/14.57 ≈ 2.06.</p>
+        <p>Lorenz saw this structure in computed orbits. A proof came much later. Tucker (2002) proved that the equations have a strange attractor of this kind. His proof uses computer calculations with guaranteed error bounds. Immler (2018) checked the computing part of the proof with a proof assistant.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="compression" data-short="Pictures stored as maps">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">5</span>Pictures stored as maps</h2>
+        <p>The <a href="/ifs/#collage">collage theorem</a> says that a shape is fixed by maps that cover it with smaller copies of itself. Barnsley proposed to store the maps of a picture in place of its pixels. At first a person had to help to find the maps. Jacquin made the search automatic. He presented his method in 1990, and the full paper appeared in 1992. In his method the parts of an image imitate other parts of the same image.</p>
+        <p>Cut the image into small blocks, called <em>range</em> blocks. For each range block, search the image for a block of twice the size that looks like it. This larger block is called a <em>domain</em> block. Before the comparison the domain block is shrunk to half its size. It may also be turned or mirrored in one of the eight ways that map a square onto itself, and changed in contrast <i>s</i> and in brightness <i>o</i>. Store only four things for each range block: which domain block, which of the eight ways, <i>s</i> and <i>o</i>.</p>
+        <p>Press <b>Encode</b>. Then decode from a starting image that has nothing to do with the picture. Then choose <b>Quadtree</b> and encode again.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-compression">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Range block size"><span>Range blocks</span><button data-block="8" aria-pressed="true">8 × 8</button><button data-block="4" aria-pressed="false">4 × 4</button><button data-block="quad" aria-pressed="false">Quadtree</button></span><span class="exhibit-actions"><button id="pifs-encode" class="primary-button">Encode</button></span></div>
+        <div class="triptych">
+          <figure><canvas id="pifs-original" width="128" height="128" role="img" aria-label="The original image"></canvas><figcaption>Original, 128 × 128</figcaption></figure>
+          <figure><canvas id="pifs-start" width="128" height="128" role="img" aria-label="The image that decoding starts from"></canvas><figcaption>Decoding starts from this image</figcaption></figure>
+          <figure><canvas id="pifs-decoded" width="256" height="256" role="img" aria-label="The decoded image after the chosen number of passes"></canvas><figcaption id="pifs-caption">Not encoded yet</figcaption></figure>
+        </div>
+        <div class="exhibit-controls">
+          <div><div class="figure-label"><label for="pifs-pass">Decoding passes</label><output id="pifs-pass-value" for="pifs-pass">0</output></div><input id="pifs-pass" type="range" min="0" max="16" value="0" disabled></div>
+          <div id="pifs-tolerance-row" hidden><div class="figure-label"><label for="pifs-tolerance">Tolerance of the quadtree</label><output id="pifs-tolerance-value" for="pifs-tolerance"></output></div><input id="pifs-tolerance" type="range" min="6" max="20" step="1" value="13"></div>
+          <div class="stage-options"><span class="tile-switch" role="group" aria-label="Starting image"><span>Start from</span><button data-start="black" aria-pressed="true">Black</button><button data-start="noise" aria-pressed="false">Noise</button><button data-start="letter" aria-pressed="false">A letter</button></span><label><input type="checkbox" id="pifs-double"> Decode at twice the size</label><label id="pifs-partition-row" hidden><input type="checkbox" id="pifs-partition"> Show the blocks</label></div>
+        </div>
+        <dl class="readings readings-wide">
+          <div><dt>Stored</dt><dd id="pifs-stored">—</dd></div>
+          <div><dt>Compared with 8 bits for each pixel</dt><dd id="pifs-ratio">—</dd></div>
+          <div><dt>Quality after this pass</dt><dd id="pifs-psnr">—</dd></div>
+        </dl>
+        <figcaption>One pass applies every stored map once. The quality is the peak signal-to-noise ratio in decibels. A larger number means that the decoded image is closer to the original. With 8 × 8 or 4 × 4 all range blocks have one size. With Quadtree the coder starts with blocks of 16 × 16. It cuts a block into four when the best match is off by more than the tolerance, and stops at 4 × 4. The error of a match is the root of its mean square error in grey levels. The byte count includes one bit for each block that could be cut. The search tries every domain block on a grid whose step is the side of the range block, where Jacquin first sorted the blocks into classes. As in Fisher's book, <i>s</i> and <i>o</i> are fitted by least squares and stored with 5 and 7 bits.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Why any starting image works</h3>
+        <p>The stored list defines one operation <i>W</i> on images. On each range block, <i>W</i>(<i>f</i>) is <i>s</i> times the shrunken domain block of <i>f</i>, plus <i>o</i>. Shrinking a block replaces pixels by their averages. Averaging cannot increase the largest difference between two images. Every |<i>s</i>| is at most 0.9. So <i>W</i> brings any two images closer together, at least by the factor 0.9.</p>
+        <p>This is the situation of Banach's theorem from <a href="/ifs/#contraction">the first chapter of the IFS topic</a>, now in the space of all images. There is one fixed picture, and every start leads to it. The collage theorem bounds the distance between that picture and the original. The review of Wohlberg and de Jager notes that Jacquin's early work contains an error in a criterion for contraction, and refers to Bedford, Dekking and Keane (1992) for it.</p>
+        <h3>Blocks of several sizes</h3>
+        <p>A block of sky is easy to match, and a block that holds a ridge is not. So one block size is always a compromise. A <em>quadtree</em> removes it. Start with large blocks. Where the best match of a block is worse than a chosen tolerance, cut the block into four and search again. Fisher's book describes this scheme, and Jacquin's own coder used two block sizes in a similar way. The smooth parts of the picture then cost few maps, and the maps go where the detail is. At the tolerance 13 the quadtree code of this picture is smaller than the 8 × 8 code and closer to the original. Tick <b>Show the blocks</b> to see where the small blocks went.</p>
+        <p>The code never mentions the size of a pixel. So it can be decoded at any resolution. At twice the size the decoder invents detail. The detail agrees with the self-similarity that the code found in the image.</p>
+        <p class="aside not-typeset"><b>What became of it.</b> Fractal coders were sold in the 1990s. One customer was Microsoft, for its Encarta encyclopedia. Encoding is a search, so it was slow, and the method was protected by patents. Coders that are based on transforms, such as JPEG, became the standards. A review of 1999 found that pure fractal coders did not match the best coders of that time (Wohlberg and de Jager). The method fell out of use. The observation behind it did not: an image resembles itself at other scales.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="hilbert" data-short="An order for the plane">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">6</span>An order for the plane</h2>
+        <p>The memory and the disks of a computer are one-dimensional: their cells stand in a row. Maps, images and matrices are two-dimensional. To store one of them, you must choose an order for its cells.</p>
+        <p>Hilbert (1891) built an order by the recipe of an IFS. Cross the four quarters of a square along a path in the shape of a U. Inside each quarter, repeat the same path, turned so that the pieces join. Four maps of ratio ½ give the dimension 2: the limit is a curve that fills the square. Peano had found the first curve of this kind one year earlier.</p>
+        <p>The position of a cell along the curve is its <a href="/ifs/#addresses">address</a>, read as a number in base 4. A program often needs all the cells in a rectangular window. Such a request is called a <em>range query</em>. Move the pointer over the figure to place the window. The figure counts the unbroken runs of the order that cover the window.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-hilbert">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Order drawn"><button data-order="hilbert" aria-pressed="true">Hilbert</button><button data-order="morton" aria-pressed="false">Z-order</button><button data-order="rows" aria-pressed="false">Rows</button></span><span id="hilbert-title"></span></div>
+        <div class="exhibit-body">
+          <canvas id="hilbert-canvas" width="640" height="640" role="img" aria-label="The chosen order, drawn as a path through a grid, with a window for the query."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><label for="hilbert-level">Grid</label><output id="hilbert-level-value" for="hilbert-level"></output></div>
+            <input id="hilbert-level" type="range" min="2" max="6" value="4">
+            <div class="figure-label"><label for="hilbert-w">Window width</label><output id="hilbert-w-value" for="hilbert-w"></output></div>
+            <input id="hilbert-w" type="range" min="1" max="16" value="4">
+            <div class="figure-label"><label for="hilbert-h">Window height</label><output id="hilbert-h-value" for="hilbert-h"></output></div>
+            <input id="hilbert-h" type="range" min="1" max="16" value="4">
+            <table class="data-table" id="hilbert-table"><thead><tr><th scope="col">Order</th><th scope="col">Runs here</th><th scope="col">Average</th><th scope="col">Pages</th></tr></thead><tbody></tbody></table>
+            <p class="micro">A run is an unbroken stretch of the order inside the window. “Runs here” is for the window shown. “Average” is over every position of the window. A page is a block of 16 cells that follow each other in the order. “Pages” is the average number of pages that the window touches.</p>
+          </div>
+        </div>
+        <figcaption>The colour of the path runs from blue to ochre along the order. The thick part of the path lies inside the window.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>What the curve guarantees, and what no curve can</h3>
+        <div class="theorem not-typeset"><b>Locality.</b> Let <i>H</i> be the Hilbert curve from [0, 1] onto the unit square. Then <span class="nowrap">|<i>H</i>(<i>s</i>) − <i>H</i>(<i>t</i>)|<sup>2</sup> ≤ 6 |<i>s</i> − <i>t</i>|,</span> and the number 6 cannot be made smaller. <span class="who">Bauman (2006). Gotsman and Lindenbaum (1996) showed that no number below 6 works. Niedermeier, Reinhardt and Sanders (2002) proved the bound with 6.01 in place of 6, by a computer search.</span></div>
+        <p>So cells that are close in the order are close in the plane. That is why few runs cover a window. In a large grid the average number of runs is a quarter of the perimeter of the window, whatever its shape (Moon, Jagadish, Faloutsos and Saltz, 2001). Z-order touches the same number of pages here. But it jumps between them, so it needs more runs: about twice as many for a square window. Row order needs one run for each row of the window, and these runs lie a whole row of the file apart. Make the window tall and narrow to see the difference.</p>
+        <p>The converse fails for every order. Two cells that are neighbours across the centre line can be more than half the file apart. No curve can avoid this. A continuous map from a segment onto a square is never one-to-one. The reason is short. Remove one inner point. The segment falls into two pieces, but the square stays in one piece. The theorem goes back to Lüroth and Netto (1878–79).</p>
+        <p class="aside not-typeset"><b>In use.</b> Google's S2 library numbers the cells of the sphere along six Hilbert curves, one on each face of a cube. Geohash codes interleave the bits of longitude and latitude, which is Z-order. Programs for parallel computers cut a mesh into parts along a space-filling curve. Each processor then gets cells that lie together.</p>
+      </div>
+    </section>
+
+    <section class="chapter exhibit" id="terrain" data-short="Mountains from one number">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">7</span>Mountains from one number</h2>
+        <p>A mountain ridge looks as rough from ten kilometres as from ten metres. Mandelbrot and Van Ness (1968) supplied a model for such shapes. It is called <em>fractional Brownian motion</em>, and it is a random function. Its change over a distance <i>d</i> has a typical size that is proportional to <i>d</i><sup><i>H</i></sup>. The number <i>H</i>, between 0 and 1, is the <em>Hurst exponent</em>. It is the only parameter, and it sets the roughness at every scale at once.</p>
+        <p>Fournier, Fussell and Carpenter (1982) turned the model into a recipe that a computer can run. Fix the heights at the four corners of a square grid. Set each midpoint to the average of its neighbours plus a random offset. Halve the spacing of the grid, multiply the size of the offsets by 2<sup>−<i>H</i></sup>, and repeat.</p>
+        <p>Drag the landscape to turn it. Then move <i>H</i>, or press play. The figure can also make the surface by a second method, spectral synthesis, which is described below.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-terrain">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Method"><button data-method="midpoint" aria-pressed="true">Midpoint displacement</button><button data-method="spectral" aria-pressed="false">Spectral synthesis</button></span><span class="exhibit-actions"><button id="terrain-turn" class="subtle-button" aria-pressed="false">↻ Turn slowly</button><button id="terrain-new" class="subtle-button">New landscape ↻</button></span></div>
+        <div class="exhibit-body">
+          <canvas id="terrain-canvas" width="720" height="560" tabindex="0" role="img" aria-label="A fractal landscape. Drag to turn it. The arrow keys turn it too."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><label for="terrain-h">Hurst exponent <i>H</i></label><output id="terrain-h-value" for="terrain-h"></output></div>
+            <input id="terrain-h" type="range" min="0.1" max="0.95" step="0.05" value="0.7" data-play="8">
+            <div class="figure-label"><label for="terrain-sea">Sea level</label><output id="terrain-sea-value" for="terrain-sea"></output></div>
+            <input id="terrain-sea" type="range" min="0" max="0.7" step="0.02" value="0.34">
+            <dl class="readings">
+              <div><dt>Dimension of the surface, 3 − <i>H</i></dt><dd id="terrain-surface"></dd></div>
+              <div><dt>Dimension of the coast, 2 − <i>H</i></dt><dd id="terrain-coast"></dd></div>
+              <div><dt>Measured exponent</dt><dd id="terrain-measured"></dd></div>
+              <div><dt>Grid</dt><dd>65 × 65 heights</dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>The two dimensions are those of the ideal surface with this <i>H</i>. The figure does not measure them. It does measure the exponent of the landscape shown: the mean square difference of two heights at distance <i>d</i> grows like <i>d</i><sup>2<i>H</i></sup>, and the figure fits this over distances of 1 to 8 grid steps. One landscape gives a rough value. The same random numbers are used for every <i>H</i>, so you watch one landscape become rougher or smoother.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Roughness as a dimension</h3>
+        <p>The graph of a fractional Brownian surface has the dimension 3 − <i>H</i>. A flat cut through it has the dimension 2 − <i>H</i>. The shoreline at sea level is such a cut. With <i>H</i> near 0.75 the coast has the dimension 1.25 that Richardson's data gave for Britain in the first exhibit. Make <i>H</i> smaller, and the land crumples into a surface that nearly fills space.</p>
+        <p>Loren Carpenter's film <i>Vol Libre</i> (1980) flew a camera through mountains that were made in this way. Two years later the method reached cinema audiences in the Genesis sequence of <i>Star Trek II</i>. Landscapes in films and games are still made with methods that descend from it.</p>
+        <h3>Two ways to make the surface</h3>
+        <p><em>Midpoint displacement.</em> The figure uses the form of the recipe for a square grid, which is called the diamond–square algorithm. It is fast. But its statistics depend a little on the position in the grid. This can show as creases along the lines of the grid (Miller, 1986). For a large <i>H</i> the surface is also rougher than the model asks. With <i>H</i> = 0.9, the measured exponent in the figure is near 0.7.</p>
+        <p><em>Spectral synthesis.</em> A surface is a sum of waves. In a fractional Brownian surface the power of the waves of frequency <i>f</i> is proportional to 1/<i>f</i><sup>2<i>H</i>+2</sup>. So give every wave a random size that follows this law and a random phase, and add all the waves with one fast Fourier transform. Every point of the grid is then treated alike, and no creases appear. <i>The Science of Fractal Images</i> describes the method (Peitgen and Saupe, 1988). With <i>H</i>&nbsp;=&nbsp;0.9 the measured exponent is near 0.8, closer to the model than midpoint displacement. Near <i>H</i>&nbsp;=&nbsp;0.3 it is the other way round: midpoint displacement gives about 0.31 and spectral synthesis about 0.37.</p>
+        <p class="aside not-typeset"><b>The limits of the second method.</b> A sum of waves on a grid repeats: the opposite edges of the surface match. The figure makes a surface that is four times as wide as the part it shows and twice as fine, so the repeat does not show. The measured exponent still misses the model at both ends of the scale. A grid has a longest wave and a shortest wave, and the law of the model needs waves of every length. The cost is also higher: the transform works on 512 × 512 numbers for a landscape of 65 × 65.</p>
+      </div>
+    </section>
+
+    <section class="chapter coda coda-grid" id="more" data-short="Elsewhere and further reading">
+      <div class="coda-text typeset">
+        <h2>Elsewhere</h2>
+        <p>The same geometry does work in three more places. They have no figure here.</p>
+        <p>An antenna in the shape of a Sierpiński gasket works in several frequency bands. Each band lies at about twice the frequency of the band before it, and 2 is the scale factor of the gasket (Puente and co-workers, 1998).</p>
+        <p>The airways of a human lung branch about 23 times between the windpipe and the air sacs. The branching packs a large surface for the exchange of gases into a small volume.</p>
+        <p>West, Brown and Enquist (1997) studied supply networks of this kind, which branch until they fill space. They argued that such networks explain a rule of biology: the metabolic rate of an animal grows like the ¾ power of its body mass. Their derivation is still debated.</p>
+        <p class="next-topic not-typeset"><a href="/zoom/">Next, the research topics: Zooming in →</a></p>
+      </div>
+      <div class="coda-side typeset">
+        <h3>Further reading</h3>
+        <ul class="sources">
+          <li>B. B. Mandelbrot, <i>The Fractal Geometry of Nature</i>, Freeman (1982).</li>
+          <li>B. B. Mandelbrot, <i>How long is the coast of Britain? Statistical self-similarity and fractional dimension</i>, Science 156 (1967).</li>
+          <li>J. Feder, <i>Fractals</i>, Plenum (1988). Growth, percolation and measurement, by a physicist.</li>
+          <li>T. A. Witten and L. M. Sander, <i>Diffusion-limited aggregation, a kinetic critical phenomenon</i>, Physical Review Letters 47 (1981).</li>
+          <li>Y. L. Loh, <i>Bias-free simulation of diffusion-limited aggregation on a square lattice</i>, arXiv:1407.2586 (2014). Preprint. The usual rules for a walker and the errors that they cause.</li>
+          <li>O. Klimenkova, A. Yu. Menshutin and L. N. Shchur, <i>Variable-step-length algorithms for a random walk: hitting probability and computation performance</i>, Computer Physics Communications (2019). The law by which a far walker returns.</li>
+          <li>D. Stauffer and A. Aharony, <i>Introduction to Percolation Theory</i>, revised second edition, Taylor &amp; Francis (1994).</li>
+          <li>E. N. Lorenz, <i>Deterministic nonperiodic flow</i>, Journal of the Atmospheric Sciences 20 (1963).</li>
+          <li>W. Tucker, <i>A rigorous ODE solver and Smale's 14th problem</i>, Foundations of Computational Mathematics 2 (2002).</li>
+          <li>A. E. Jacquin, <i>Image coding based on a fractal theory of iterated contractive image transformations</i>, IEEE Transactions on Image Processing 1 (1992).</li>
+          <li>Y. Fisher (ed.), <i>Fractal Image Compression: Theory and Application</i>, Springer (1995).</li>
+          <li>B. Wohlberg and G. de Jager, <i>A review of the fractal image coding literature</i>, IEEE Transactions on Image Processing 8 (1999).</li>
+          <li>T. Bedford, F. M. Dekking and M. S. Keane, <i>Fractal image coding techniques and contraction operators</i>, Nieuw Archief voor Wiskunde 10 (1992). The review names this paper for the error in the early criterion. It was not read for this page.</li>
+          <li>H. Sagan, <i>Space-Filling Curves</i>, Springer (1994).</li>
+          <li>K. E. Bauman, <i>The dilation factor of the Peano–Hilbert curve</i>, Mathematical Notes 80 (2006).</li>
+          <li>B. Moon, H. V. Jagadish, C. Faloutsos and J. H. Saltz, <i>Analysis of the clustering properties of the Hilbert space-filling curve</i>, IEEE Transactions on Knowledge and Data Engineering 13 (2001).</li>
+          <li>A. Fournier, D. Fussell and L. Carpenter, <i>Computer rendering of stochastic models</i>, Communications of the ACM 25 (1982).</li>
+          <li>H.-O. Peitgen and D. Saupe (eds.), <i>The Science of Fractal Images</i>, Springer (1988). Terrain and fractional Brownian motion.</li>
+          <li>M. L. Bates, A. P. Whitworth and O. D. Lomax, <i>Characterising lognormal fractional-Brownian-motion density fields with a convolutional neural network</i>, Monthly Notices of the Royal Astronomical Society (2020). States the power law of spectral synthesis and cuts a part out of a periodic field.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer"><a href="/">Self-similarity · overview of the book</a><a href="#top">Back to top ↑</a></footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="noscript">The exhibits need JavaScript. You can read the text without it.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
