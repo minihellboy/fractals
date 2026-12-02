@@ -716,6 +716,17 @@ coefficients of `E` change sign five times, and for which Laguerre's refinement 
    to `k`-planes remain to be investigated.
 4. Lean: the spectrum formula and Corollary D of the carpet paper are not formalized, and
    neither are Lemma M and Lemma K.
+5. A scan for question 1, made on 2 December 2026. Let `E` be the numerator of
+   `(ψ_1 − ψ_2)'` for a two-map and a three-map column. The crossings on `t > 0` are at most
+   one more than the zeros of `E` on `t > 0`. A rule of Budan–Fourier type bounds these zeros
+   by a count of sign changes at `t = 0` along a sequence of generalized derivatives. The scan
+   used two such sequences and took the smaller bound. For 200,000 random pairs of columns
+   the bound was at most 3 in 199,996 cases, which gives at most four crossings there. In the
+   other 4 cases the bound was 4, and the true number of zeros was 0 or 2. So these two
+   sequences do not prove that four is the maximum. The rule allows a free shift in each
+   step, and the scan did not use it. The sequences are our reading of the abstract of
+   F. Bihan, arXiv:2611.12613; the paper itself was not read. Script:
+   `scripts/research/carpets/budan_fourier_probe.py`.
 
 ---
 

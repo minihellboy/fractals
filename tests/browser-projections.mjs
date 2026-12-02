@@ -18,7 +18,7 @@ await mkdir('artifacts',{recursive:true});
 try {
  await page.goto(base+'/projections/');await page.waitForSelector('html[data-ready="true"]');await page.evaluate(()=>document.fonts.ready);
  assert.equal(await text('h1'),'Shadows, slices and needles');assert.equal(await page.locator('.topics a[aria-current="page"]').textContent(),'Projections');
- assert.equal(await page.locator('#progress-ticks li').count(),7);assert.equal(await page.locator('.status-key .status').count(),3);
+ assert.equal(await page.locator('#progress-ticks li').count(),7);assert.equal(await page.locator('.status-key .status').count(),4);
  // 1. Marstrand: a typical direction gives min(s, 1); a side and the diagonal give less.
  await visit('#marstrand');await until('#mar-measured','\\d');
  assert.equal(await text('#mar-dim'),'0.861');assert.equal(await text('#mar-typical'),'0.861');near(await number('#mar-measured'),.861,.06,'typical direction');
@@ -80,8 +80,8 @@ try {
  await page.locator('[data-view="sets"]').click();assert.equal(await cell(1),1.2);assert.equal(await cell(2),1.4);assert.match(await page.locator('#fur-table tbody tr:nth-child(3) td:nth-child(2)').textContent(),/\(3s \+ t\)\/2/);
  await page.locator('#fur-s').fill('1');assert.equal(await cell(2),2);await page.locator('#fur-u').fill('0.5');assert.equal(await cell(2),1.5);assert.equal(await cell(1),1.5);
  // The list of results says how settled each one is; links reach the other topics.
- await visit('#frontier');assert.equal(await page.locator('.frontier li').count(),13);
- assert.equal(await page.locator('.frontier .status-proved').count(),7);assert.equal(await page.locator('.frontier .status-preprint').count(),5);assert.equal(await page.locator('.frontier .status-open').count(),1);
+ await visit('#frontier');assert.equal(await page.locator('.frontier li').count(),16);
+ assert.equal(await page.locator('.frontier .status-proved').count(),7);assert.equal(await page.locator('.frontier .status-preprint').count(),7);assert.equal(await page.locator('.frontier .status-formal').count(),1);assert.equal(await page.locator('.frontier .status-open').count(),1);
  assert.ok(await page.locator('a[href="/zoom/#frontier"]').count()>=1);assert.equal(await page.locator('.exhibit-lead a[href="/ifs/#moran"]').count(),1);assert.ok(await page.locator('a[href="/space/#marstrand"]').count()>=1);
  await visit('#marstrand');await page.screenshot({path:'artifacts/projections-desktop.png'});
  // Each exhibit keeps its own figure beside its own text.

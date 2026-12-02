@@ -99,7 +99,7 @@ try {
  const turned=await ink('#square-canvas');await page.locator('#square-canvas').focus();await page.keyboard.press('ArrowRight');await page.keyboard.press('ArrowRight');assert.notEqual(await ink('#square-canvas'),turned,'the arrow keys turn the view');
  // 7 and 8: the tables and the formal statement.
  await visit('#beyond');assert.equal(await page.locator('#fig-status tbody tr').count(),7);
- await visit('#machines');assert.equal(await page.locator('#fig-claims tbody tr').count(),6);assert.match(await text('#formal-kakeya'),/IsKakeyaSet F → dimH F = n/);
+ await visit('#machines');assert.equal(await page.locator('#fig-claims tbody tr').count(),7);assert.match(await text('#formal-kakeya'),/IsKakeyaSet F → dimH F = n/);
  await visit('#frontier');assert.ok(await page.locator('#frontier .frontier li').count()>=5);
  assert.ok(await overflow(),'no sideways scroll at desktop width');
  // every link inside the book leads to a page that exists, and to an exhibit that exists there

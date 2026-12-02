@@ -1,5 +1,7 @@
 /* Shadows, slices and needles: what this topic adds to the shared stylesheet. */
 @layer layout {
+  /* The mark for a result of this book that Lean accepted, as on the page Open problems. */
+  .status-formal { color: var(--ink); border-width: 2px; }
   /* Dragging across these figures turns the direction or moves the line. A vertical swipe still scrolls the page. */
   #mar-canvas, #sum-canvas { cursor: ew-resize; touch-action: pan-y; }
   #slice-canvas { cursor: move; touch-action: pan-y; }
