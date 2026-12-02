@@ -1,0 +1,879 @@
+Review and next step · 15 November 2026
+
+Every profile.
+Ten transitions.
+The two questions of the structural note have sharper answers. The functions that
+occur as dimensions of shadows are now classified completely, and Lean has
+checked the proof. Six maps give ten transitions, not eight, and N maps give at least
+3N − 9.
+These are our own results. Nobody outside this project has refereed them. Each result below says what a Lean
+file checks, what an exact computation checks, and what rests on the written argument alone. A search of the
+literature on 15 November 2026 found none of these results; that does not establish priority.
+Download this note as PDF · The proofs as plain text · File hashes and what was checked
+
+
+Three results
+
+    1. Classification of projection profiles. Let φ be a function from the directions of the plane to [0, 1].
+    There is a set F in the plane with
+
+    dimA πθF = φ(θ) for every direction θ
+
+    if and only if, for every s, the directions with φ(θ) ≥ s form a Gδ set (a countable intersection of open sets).
+    The set F can then be taken compact and countable, with Assouad dimension 0. An equivalent condition:
+    φ is the limit of a decreasing sequence of lower semicontinuous functions.
+    This answers Bonus question 1 of Fraser’s list. Every function of Baire class 1 occurs. Not every function
+    of Baire class 2 occurs. Both directions are checked by Lean.
+
+
+
+    2. Ten transitions with six maps. There is a Gatzouras–Lalley carpet with six maps whose Assouad
+    spectrum is non-analytic at exactly ten points. So
+
+    10 ≤ f(6) ≤ 14.
+
+    The pressure of a column with two maps and the pressure of a column with three maps can cross four
+    times. The structural note had three crossings and 8 ≤ f(6). Lean checks that these two pressures are equal
+    at exactly four points.
+    3. More maps. Explicit carpets, checked with exact arithmetic, give f(7) ≥ 12, f(8) ≥ 16 and f(9) ≥ 18. For
+    every number of maps N ≥ 6,
+
+    f(N) ≥ 3N − 8 for even N, f(N) ≥ 3N − 9 for odd N.
+
+    The earlier bound was 2N − 4 for odd N and 2N − 6 for even N. The new carpets have one column with
+    three maps and several columns with two maps, all close to one configuration in which the pressures
+    touch to order four.
+
+
+We also give evidence, which is not a proof, that four crossings is the largest number for a two-map and a
+three-map column. If that is true, then f(6) = 10.
+
+
+    Review extension: prescribe the original dimension too. Two distinct shadows must satisfy dimA F ≤
+    φ(θ) + φ(ψ). Countably many exceptional directions alone do not suffice: two zero-dimensional shadows
+    force the original set to have dimension zero.
+    Part IV gives exact answers for profiles with a zero, with at most one exceptional direction, and with at
+    most two exceptions when the original dimension is at least 1. The coordinate obstruction is checked by
+    Lean; the realization constructions have written proofs.
+
+
+
+Review of the structural note
+We read the three proofs of the structural note line by line and recomputed its certificate.
+    A. Zero–one profiles. The proof is correct. Its two ideas are kept in the proof below: blocks are placed
+    by their distance from the complement of an open set, and the number of points of a block depends
+    on the level and not on the place of the block in the list. The new theorem contains this result.
+
+    B. The maximum 4k − 2 for two-map columns. The proof is correct. Its key step, that two different
+    two-map pressures agree at no more than two points t > 0, is now proved in Lean
+    (twoMap_crossings_le_two, 358 lines, standard axioms only).
+
+    C. The six-map certificate. The certificate is correct: that carpet has exactly eight transitions. The
+    conclusion 8 ≤ f(6) is true but not the best: the example below has ten.
+
+    A fault in our own solver. The program gl.py judged “zero” against the largest size of the terms on
+    the whole interval. For columns whose heights differ by many orders of magnitude it then lost
+    crossings without a warning (it reported 8 points for the seven-map carpet of Theorem 3, which has
+    12). It now judges against the size of the terms at the same point. All earlier validation runs give the
+    same results after the change.
+Part I. Projection profiles
+
+I.1 Statement
+Directions. T = ℝ/πℤ is the circle of unoriented directions, with the distance d(θ, θ') = mink |θ − θ' + kπ| ∈ [0,
+π/2]. For a real θ put eθ = (cos θ, sin θ) and πθ(x) = ⟨x, eθ⟩. Since πθ+π = −πθ, the set πθ F is defined up to a
+reflection for θ ∈ T, and its Assouad dimension is well defined.
+Covering numbers. For a bounded set E of a metric space, Nr(E) is the least number of closed balls of
+radius r (centres anywhere) that cover E. The Assouad dimension dimA E is the infimum of the s ≥ 0 for
+which there is C with Nr(E ∩ B(x, R)) ≤ C (R/r)s for all x ∈ E and 0 < r ≤ R.
+A function φ : T → [0, 1] is called a profile if there is a non-empty bounded set F ⊂ ℝ² with dimA πθ F = φ(θ)
+for every θ.
+
+
+    Theorem 1 (classification). For φ : T → [0, 1] the following are equivalent.
+      1. φ is a profile.
+
+      2. φ is the profile of a compact countable set F ⊂ ℝ² with dimA F = 0.
+
+      3. For every s ∈ (0, 1] the set {θ : φ(θ) ≥ s} is a Gδ set (a countable intersection of open sets).
+
+      4. φ is the pointwise limit of a decreasing sequence of lower semicontinuous functions T → [0, 1].
+
+
+
+This answers Bonus question 1 in Fraser's list of updates to Chapter 17 of Assouad dimension and fractal
+geometry ("Which functions can be realised as π ↦ dimA πF for a fixed compact set F ⊆ ℝ²? For example,
+is it true that if φ is Baire 2, then …?"). The class in 3–4 contains every upper semicontinuous function (the
+theorem of Fraser and Käenmäki, arXiv:1811.00951), every lower semicontinuous function and every
+function of Baire class 1. It does not contain every function of Baire class 2: the indicator of a countable
+dense set is Baire 2 and fails 3.
+What was known, and what is new.
+    2 ⇒ 1 is trivial.
+
+    1 ⇒ 3 is the earlier necessary condition (Lean: isGδ_setOf_shadow_assouadDim_ge in
+    lean/Fractals/Shadows.lean; the mechanism is in Fraser–Miao–Troscheit, §6.4). The Lean
+    statement is for real angles θ; a Gδ set of the line that has the period π is a Gδ set of T.
+
+    3 ⇔ 4 is classical descriptive set theory; a short proof is in I.2.
+
+    3 ⇒ 2 is new here, and it is checked by Lean: exists_compact_countable_profile in
+    lean/Fractals/Profile/Main.lean (five files, 2,124 lines, standard axioms only). The formal
+    proof follows the written proof below; its small technical differences are listed at the top of that file.
+    The theorem isProfile_iff_isGδ in lean/Fractals/Profile/Classification.lean states
+    1 ⇔ 3 as one equivalence, for real angles and a function with the period π. The earlier structural note
+    proved 3 ⇒ 2 for functions with values in {0, 1} and {α, 1}. Two ideas remove that restriction: a
+    system of open sets that is monotone in the level and in the value at once (I.3), and blocks whose
+    heights shrink so fast that their shadow has the right covering bound in every direction (Lemma B (i)).
+
+
+
+I.2 Proof of 3 ⇔ 4
+4 ⇒ 3. Let φ = infn ln with ln lower semicontinuous. Then {φ < s} = ⋃n {ln < s} = ⋃n ⋃k {ln ≤ s − 1/k}, a
+countable union of closed sets. Its complement {φ ≥ s} is Gδ.
+3 ⇒ 4. For rational s ∈ (0, 1] write {φ ≥ s} = ⋂n Ws,n with Ws,n open and decreasing in n. Put hs,n = s + (1 −
+s)·1Ws,n. The indicator of an open set is lower semicontinuous, so hs,n is. We have hs,n ≥ φ: on Ws,n the value is
+1, and off Ws,n we are outside {φ ≥ s}, so φ < s = hs,n. And infs,n hs,n = φ: if φ(θ) < s then θ ∉ Ws,n for some n, so
+hs,n(θ) = s; take s ↓ φ(θ). Enumerate the pairs (s, n); the minimum of the first m functions h is lower
+semicontinuous and decreases to φ. ∎
+
+
+I.3 Proof of 3 ⇒ 2
+Throughout, φ : T → [0, 1] satisfies 3.
+
+
+Gauges
+
+Say that a subset E of a metric space has gauge (σ, K), where 0 ≤ σ ≤ 1 and K ≥ 1, if
+Nr(E ∩ B(x, R)) ≤ K (R/r)σ (1 + log(R/r)) for every point x of the space and 0 < r ≤ R.
+Five facts.
+    (G1) A subset of a set with gauge (σ, K) has gauge (σ, K). (Centres of covering balls are arbitrary, so Nr
+    is monotone.)
+
+    (G2) If E₁ has gauge (σ, K₁) and E₂ has gauge (σ, K₂), then E₁ ∪ E₂ has gauge (σ, K₁ + K₂). A gauge (σ, K)
+    is also a gauge (σ', K) for σ' ≥ σ.
+
+    (G3) Let h : E → E' be onto with (κ/L)|u − v| ≤ |h(u) − h(v)| ≤ κL|u − v| for some κ > 0, L ≥ 1. If E has gauge
+    (σ, K), then E' has gauge (σ, cL K) with cL = 4L²(1 + log 4L²). Proof. If E' ∩ B(x', R) is empty there is
+    nothing to do. Otherwise fix u₀ ∈ E with h(u₀) ∈ B(x', R). If h(u) ∈ B(x', R) then |u − u₀| ≤ 2RL/κ. Cover E
+    ∩ B(u₀, 2RL/κ) by balls of radius r/(2κL). The part of E in one such ball has diameter at most r/(κL), so
+    its image has diameter at most r and lies in one ball of radius r. (This radius is at most 2RL/κ because r
+    ≤ R.) The number of balls is at most K (4L²R/r)σ (1 + log(4L²R/r)). Now (4L²)σ ≤ 4L² because σ ≤ 1, and 1 +
+    log(ab) ≤ (1 + log a)(1 + log b) for a, b ≥ 1. ∎
+
+    (G4) A set with at most M points has gauge (0, M).
+
+    (G5) If Nr(E ∩ B(x, R)) ≤ K (R/r)σ (1 + log(R/r))2 for all x ∈ E, 0 < r ≤ R, then dimA E ≤ σ, because (1 + log u)2
+    ≤ Cε uε for u ≥ 1.
+Lemma L (lacunary sets)
+
+Let Z ⊂ (0, ∞) be such that z' ≤ z/2 whenever z' < z are in Z. Then Z and −Z have gauge (0, 5).
+Proof. Fix x and 0 < r ≤ R. One ball covers Z ∩ (0, r]. At most one point of Z ∩ B(x, R) is larger than 4R: two
+such points z' < z have z − z' ≥ z/2 > 2R. The points of Z in (r, 4R] number at most 1 + log₂(4R/r). In total at
+most 5 + log₂(R/r) ≤ 5(1 + log(R/r)) balls. ∎
+
+
+Lemma C (finite Cantor sets)
+
+Let s ∈ (0, 1], λ = 2−1/s ∈ (0, 1/2], n ≥ 1, and
+
+Y = Ys,n = { (1 − λ) Σl=1n al λl−1 : al ∈ {0, 1} } ⊂ [0, 1).
+
+Then Y has 2n points, two different points of Y are at least λn apart, and Y has gauge (s, 16).
+Proof. For a word w ∈ {0,1}l, 0 ≤ l ≤ n, let Yw be the points whose digits start with w, and yw = (1 − λ) Σi ≤ l wi
+λi−1. Then Yw ⊂ [yw, yw + λl), and it has 2n−l points. If w ≠ w' have length l and first differ at the digit j, then
+|yw − yw'| ≥ (1 − λ)λj−1 − (λj − λl) = λj−1(1 − 2λ) + λl ≥ λl. With l = n this gives the separation. It also shows that
+an interval of length 2R meets at most 2R/λl + 2 of the sets Yw with |w| = l.
+Fix x and 0 < r ≤ R, and put R' = min(R, 1). Let l be the largest index in {0, …, n} with λl ≥ R'. At most 4 sets
+Yw, |w| = l, meet B(x, R) (if R > 1 then l = 0 and there is one). Let m be the least index in {l, …, n} with λm ≤ r,
+or m = n if there is none. Each Yw is the union of 2m−l sets Yw', |w'| = m, and each of these lies in one ball of
+radius r (its diameter is below λm ≤ r, or it is one point). Now 2m−l = (λl/λm)s. If l < n then λl+1 < R', so λl < R/λ; if
+l = n then m = n and the count is 1. If m > l then λm−1 > r or (m = n and λn > r), so λm > λr; if m = l the count is 1.
+Hence 2m−l ≤ (R/(λ²r))s = 4 (R/r)s, and Nr(Y ∩ B(x, R)) ≤ 16 (R/r)s. ∎
+
+
+Lemma B (blocks)
+
+Let s, λ, n, Y be as in Lemma C, M = 2n, and y0, …, yM−1 an enumeration of Y. Put ρ = λn / 1000 and zj = ρj+1 for
+0 ≤ j < M. For real a ≥ 0 and b let
+
+Q(a, b) = { a yj + b zj : 0 ≤ j < M } ⊂ ℝ.
+
+There are absolute constants K₀, K₁ (they do not depend on s, n, a, b) such that:
+    (i) every direction: Q(a, b) has gauge (s, K₀);
+
+    (ii) aligned: if |b| z0 ≤ a λn / 10 and a > 0, then the M points of Q(a, b) are at least 0.9 a λn apart and lie
+    within 1.2 a of each other. So for x ∈ Q(a, b), R = 2a, r = aλn/4: Nr(Q(a,b) ∩ B(x, R)) = 2n = (R/(8r))s ≥ (1/8)
+    (R/r)s, with R/r = 8λ−n ≥ 2n+3;
+
+    (iii) far from aligned: if a ≤ |b| zM−1 / 10, then Q(a, b) has gauge (0, K₁);
+    (iv) in the plane: if e, f are orthonormal and 0 ≤ a ≤ zM−1/10, then { a yj e + zj f : 0 ≤ j < M } has gauge (0,
+    K₁).
+
+Proof. Write qj = a yj + b zj. Note zj+1 = ρ zj with ρ ≤ 1/2000.
+(iii) For j < k: a |yj − yk| ≤ a ≤ |b| zM−1/10 ≤ |b| zk / 10, and |b|(zj − zk) ≥ |b| zj (1 − ρ) ≥ 1999 |b| zk. So |qj − qk| is
+between 0.99 and 1.01 times |b| |zj − zk|. Thus Q(a, b) is the image of the lacunary set bZ, Z = {zj}, under a
+map as in (G3) with κ = 1, L = 1/0.99. Lemma L and (G3) give the gauge. (If b = 0 then a = 0 and Q is one
+point.)
+(iv) The same computation: the distance between the points j < k is between zj − zk and (zj − zk) + a ≤ 1.01
+(zj − zk).
+(ii) For j ≠ k: |b| |zj − zk| ≤ |b| z0 ≤ aλn/10 ≤ a|yj − yk|/10. So |qj − qk| ≥ 0.9 a |yj − yk| ≥ 0.9 a λn and |qj − qk| ≤ 1.1 a <
+1.2a. A ball of radius r = aλn/4 has diameter aλn/2 < 0.9aλn, so it holds one point of Q; all M points lie in B(x,
+2a). And 2n = λ−ns.
+(i) If a = 0 this is Lemma L (or one point). Let a > 0. Split the indices:
+J₁ = { j : |b| zj ≤ aλn/10 }, J₃ = { j : |b| zj > 10a }, J₂ = the rest.
+J₂ has at most one element: its zj lie in an interval (u, 100u/λn], and two consecutive z's differ by the factor
+1000/λn. For j ≠ k in J₁, as in (ii), |qj − qk| is between 0.9 and 1.1 times a|yj − yk|; so {qj : j ∈ J₁} is the image of a
+subset of Y under a map as in (G3) with κ = a, L = 10/9, and it has gauge (s, 16 cL) by Lemma C, (G1), (G3).
+For j < k in J₃: a|yj − yk| ≤ a < |b| zj/10 and |b|(zj − zk) ≥ 0.999 |b| zj, so |qj − qk| is between 0.89 and 1.11 times |b||zj
+− zk|, and {qj : j ∈ J₃} has gauge (0, 5cL'), L' = 1/0.89, by Lemma L, (G1), (G3). Add the three parts with (G2)
+and (G4). ∎
+The point of (i): the bound holds for all a, b, with one constant. This is what allows values of the profile
+below 1. It works because the heights zj shrink by the factor ρ, which is smaller than the ratio of the
+smallest gap of Y to its diameter: at any tilt, at most one point of the block is at the scale where the two
+coordinates compete.
+
+
+Lemma G (gluing)
+
+Let 0 < ρ < 1, 0 < c ≤ C, and let ζm (m ≥ 1) be points of a Euclidean space with |ζm| ≤ Cρm and |ζm − ζk| ≥ cρm for
+k > m. Let Em ⊂ B(ζm, cρm/10) have gauge (σ, K), the same for all m. Then E = {0} ∪ ⋃m Em satisfies
+Nr(E ∩ B(x, R)) ≤ K' (R/r)σ (1 + log(R/r))2 for all x and 0 < r ≤ R,
+with K' depending on ρ, c, C, K only. The same holds for the union of E with finitely many more sets of
+gauge (σ, K), with a constant that also depends on their number.
+Proof. Let 𝓜 be the set of m with Em ∩ B(x, R) ≠ ∅. If 𝓜 is empty one ball is enough. Otherwise let m₀ = min
+𝓜, put C' = C + c/10, and let L ≥ m₀ be the least integer with C'ρL ≤ r. The point 0 and all Em with m ≥ L lie in
+the ball B(0, r). If L = m₀ we are done. Each Em with m₀ ≤ m < L costs at most K (R/r)σ (1 + log(R/r)) balls. It
+remains to count these m when there are at least two in 𝓜, say m₀ < m₁ < L. Points p ∈ Em₀ and p' ∈ Em₁ in
+B(x, R) satisfy 2R ≥ |p − p'| ≥ cρm₀ − cρm₀/10 − cρm₁/10 ≥ (4c/5)ρm₀. By the choice of L, C'ρL−1 > r. Hence ρL−1−m₀ >
+r/(C'ρm₀) ≥ 2cr/(5C'R), that is L − m₀ < 1 + log(5C'R/(2cr))/log(1/ρ). So there are at most c₁(1 + log(R/r)) such m,
+and the bound follows. The last sentence is (G2). ∎
+The open sets
+
+Enumerate the rational numbers of (0, 1] as s1, s2, …. For each j write
+Dj := {θ : φ(θ) ≥ sj} = ⋂n Wj,n, with Wj,n ⊂ T open and decreasing in n.
+For 1 ≤ i ≤ n put
+
+Ui,n = ⋂ { Wj,n : j ≤ n, sj ≤ si }.
+
+This is a finite intersection (it contains Wi,n itself), so Ui,n is open. Three properties:
+    (U1) Di ⊂ Ui,n for all n ≥ i. Indeed if sj ≤ si then Di ⊂ Dj ⊂ Wj,n.
+
+    (U2) Ui,n ⊂ Wj,n whenever j ≤ n and sj ≤ si.
+
+    (U3) If φ(θ) < sj, there is N ≥ j such that θ ∉ Ui,n for all n ≥ N and all i ≤ n with si ≥ sj. Indeed θ ∉ Dj, so θ
+    ∉ Wj,N₀ for some N₀, hence θ ∉ Wj,n for n ≥ N₀; take N = max(N₀, j) and use (U2).
+
+
+(U3) is the point where the earlier argument needed the value 1. For a general profile, a direction θ must be
+protected from all blocks of value above φ(θ) + ε except boundedly small ones. With the sets Wi,n alone
+the bound would depend on i. With Ui,n one index j protects against all larger values at once.
+
+
+The blocks
+
+Fix 1 ≤ i ≤ n and c ∈ Ui,n. Let s = si, and let λ, Y, M, ρ, zj be as in Lemma B for (s, n). Put
+η = min{1, d(c, T ∖ Ui,n)} (η = 1 if Ui,n = T), ε = η zM−1/100, ω = ε λn / 100,
+Pi,n,c = { ε yj ec + zj ec+π/2 : 0 ≤ j < M }, Vi,n,c = {θ : d(θ, c) < ω} ⊂ Ui,n.
+Vi,n,c is an open ball; it lies in Ui,n because ω < η.
+The block lies in B(0, 2). For a direction θ, choose the representative with δ := θ − c ∈ (−π/2, π/2]. Then πθ
+Pi,n,c = Q(a, b) with a = ε cos δ ≥ 0, b = sin δ.
+
+    (P1) In the plane, Pi,n,c has gauge (0, K₁): Lemma B (iv), since ε ≤ zM−1/10.
+
+    (P2) For every θ, πθ Pi,n,c has gauge (si, K₀): Lemma B (i).
+
+    (P3) If θ ∈ Vi,n,c, then |δ| < ω ≤ 1/100, so a ≥ 0.99ε and |b| z0 ≤ ω = ελn/100 ≤ aλn/10. By Lemma B (ii) the
+    shadow contains 2n points in a ball of radius R about one of them, any r-ball holds at most one of
+    them, 2n ≥ (1/8)(R/r)si, R/r ≥ 2n+3.
+
+    (P4) If θ ∉ Ui,n, then |δ| ≥ η, so |b| ≥ 2|δ|/π ≥ 2η/π, and a ≤ ε = η zM−1/100 ≤ |b| zM−1/10. By Lemma B (iii) the
+    shadow has gauge (0, K₁).
+(P1)–(P4) are unchanged when the block is moved and scaled.
+The set
+
+For each pair i ≤ n the balls Vi,n,c, c ∈ Ui,n, cover Ui,n. The circle has a countable base, so countably many of
+them cover. Enumerate the chosen triples (i, n, c) over all pairs as m = 1, 2, … (a finite or empty
+enumeration is allowed), write Pm for the block and put
+tm = (2−m, 4−m), vm = 2−m² − 10, F = {0} ∪ ⋃m (tm + vm Pm).
+F is countable. It is compact: every block is finite, the m-th block lies within 2vm of tm, and tm → 0.
+The set has dimension 0. |tm| ≤ 2·2−m, |tm − tk| ≥ 2−m−1 for k > m, and 2vm ≤ 2−m−1/10. By (P1) and Lemma G with
+σ = 0, and (G5), dimA F = 0.
+Upper bound. Fix θ and let β = φ(θ). If β = 1 there is nothing to prove, because πθ F ⊂ ℝ. Let β < 1 and take a
+rational sj ∈ (β, 1]. Let N be as in (U3). Consider a block with triple (i, n, c):
+    if si < sj, its shadow has gauge (sj, K₀) by (P2) and (G2);
+
+    if si ≥ sj and n ≥ N, then θ ∉ Ui,n and its shadow has gauge (0, K₁) by (P4);
+
+    if si ≥ sj and n < N, it has at most 2N points, gauge (0, 2N) by (G4).
+So all shadows of blocks have the gauge (sj, Kθ), Kθ = max(K₀, K₁, 2N). The shadows of the centres are ζm =
+2−m cos θ + 4−m sin θ. If cos θ ≠ 0, then for all large m: |ζm| ≤ 2·2−m, |ζm − ζk| ≥ |cos θ| 2−m/2 − 4−m ≥ |cos θ| 2−m/4 for
+k > m, and 2vm ≤ |cos θ| 2−m/40. If cos θ = 0, then ζm = ±4−m and the same holds with ρ = 1/4. Lemma G for the
+tail (renumbered) plus the finitely many first blocks gives Nr(πθF ∩ B(x, R)) ≤ K' (R/r)sj(1 + log(R/r))2, so dimA
+πθF ≤ sj by (G5). Let sj ↓ β.
+Lower bound. Let β = φ(θ) > 0 and take a rational si ≤ β. Then θ ∈ Di ⊂ Ui,n for every n ≥ i (U1), so for every n
+≥ i one of the chosen balls Vi,n,c contains θ. By (P3) the shadow of F has, for every n ≥ i, a point x ∈ πθF and
+scales with Nr(πθF ∩ B(x, R)) ≥ (1/8)(R/r)si and R/r ≥ 2n+3. For t < si and any C, (1/8)usi > C ut when u is large. So
+dimA πθF ≥ si. Let si ↑ β. ∎
+
+
+
+I.4 Remarks
+    The construction follows Fraser and Käenmäki in its outline: finite Cantor sets, a second coordinate
+    that hides them, a sequence of small copies. Their proof needs upper semicontinuity for the upper
+    bound. Here the upper bound comes from three things: the open sets Ui,n; the number of points of a
+    block is tied to the level n and not to the place of the block in the enumeration; and the bound (i) of
+    Lemma B.
+
+    The class of profiles is closed under maxima of finitely many functions and under limits of decreasing
+    sequences. It is not closed under limits of increasing sequences.
+
+    Examples that are profiles by Theorem 1 and were not covered before: 1 − Thomae's function; the
+    indicator of the irrational directions (already in the structural note); every function of Baire class 1, for
+    example every derivative with values in [0, 1].
+    The literature check of 15 November 2026 (arXiv, the citing papers we could reach, Fraser's list dated
+    8 January 2025) found the question still listed as open and no paper with this classification. This
+    does not establish priority.
+
+
+
+I.5 The dimension of the set itself
+Theorem 1 gives a set of Assouad dimension 0. Which other dimensions a = dimA F can a set with a given
+profile have? Part IV collects the proofs and extends this question to several exact cases, so that the
+dimension arguments have one home in this note.
+The two-projection bound is a ≤ φ(θ) + φ(ψ) for any two different directions. In the other direction, adjoining
+a Cantor set on a line gives a realization at any a ≥ 0 such that a ≤ φ(θ) outside at most one direction. Thus
+every 0 ≤ a ≤ supθ0 infθ ≠ θ0 φ(θ) is realizable, and every realizable a is at most infθ ≠ ψ (φ(θ) + φ(ψ)). The
+supremum endpoint is included: there cannot be two values below it, since then every infimum in its
+definition would be bounded by their maximum. Wu's theorem (arXiv:2503.21923, Theorem 1.15) adds that
+φ ≥ min(1, a) outside a countable set.
+Proposition 5 in Part IV gives the obstruction and its coordinate Lean formalization; Theorems 6–8 give
+the exact cases. These include the exact ambient-dimension interval when one profile value is zero.
+
+
+Part II. Carpets
+Notation as in the earlier notes. A column j has nj maps, width e−Aj and heights e−Bji, Bji > Aj > 0. Sj(t) = Σi
+e−Bjit and ψj(t) = −log Sj(t)/Aj. By Corollary D of Banaji–Fraser–Kolossváry–Rutar, if the spectrum partition of
+[tmin, tmax] has m parts, all from non-homogeneous columns, and no change of column is tangential, then
+the spectrum is non-analytic at exactly 2m points. f(N) is the supremum, over all Gatzouras–Lalley carpets
+with N maps, of the number of points where the spectrum is not analytic (Question 2.5 in the version of
+the paper that we have; the number differs between versions).
+
+
+II.1 Descartes' rule for exponential sums
+
+    Lemma D. Let E(t) = Σi=1n ci e−ri t with r1 < … < rn and all ci ≠ 0. Let V be the number of i with ci ci+1 < 0.
+    Then E has at most V real zeros, counted with multiplicity.
+
+
+Proof (Laguerre). Induction on V. If V = 0 all terms have one sign. Otherwise choose k with ck ck+1 < 0 and rk
+< ρ < rk+1. The function G(t) = eρtE(t) has the same zeros with the same multiplicities. G'(t) = Σ ci (ρ − ri) e(ρ−ri)t
+has the coefficients ci(ρ − ri): the sign of ci is kept for i ≤ k and reversed for i > k, so G' has V − 1 changes of
+sign. By induction G' has at most V − 1 zeros, and by Rolle's theorem G has at most V. ∎
+For two columns, (ψ1 − ψ2)' = E/(A1A2S1S2) with E(t) = Σi,l (A2B1i − A1B2l) e−(B1i+B2l)t. So ψ1 − ψ2 has at most V +
+1 zeros on the line, with multiplicity, where V is read off from the parameters.
+II.2 A two-map column and a three-map column can change four times
+
+    Theorem 2. The carpet with the columns
+
+       column               A                                  B
+
+
+       0                    1/100                              10⁶
+
+
+       1                    9/10                               1, 1001
+
+
+       2                    36/25                              2, 902, 1402
+
+    (all multiplied by the common factor 10 to get widths and heights) has six maps, and its Assouad
+    spectrum is non-analytic at exactly ten points. Hence 10 ≤ f(6) ≤ 14.
+
+
+Proof. A2/A1 = 8/5, so the sign of ψ1 − ψ2 is the sign of S25 − S18. With x = e−t this is the sign of (x² + x902 +
+x1402)5 − (x + x1001)8.
+Signs. At x = 9999/10000, 799/800, 9977/10000, 9967/10000, 1991/2000 the signs are −, +, −, +, −, and at the last
+point S1 = x + x1001 > 1, so ψ1 < 0 there. This is exact rational arithmetic. Lean: exists_four_changes in
+lean/Fractals/TenTransitions.lean. The script certify_ten.py checks the same pattern at t =
+1/10000, 1/800, 23/10000, 33/10000, 45/10000 with interval bounds for the exponential.
+No more than four. The coefficients of (50/9)E, in the order of the rates 3, 903, 1003, 1403, 1903, 2403, are −2,
+−4502, 7998, −7002, 3498, 998. They change sign three times. By Lemma D and Rolle, ψ1 − ψ2 has at most
+four zeros with multiplicity. So there are exactly four, all simple: at each change of column the two
+derivatives differ.
+The carpet. Σj e−2Aj > 1, so the exponent d of the projection (before the common factor) is above 2. At τ =
+1/10000: Σj e−AjdSj(τ) ≤ e−100 + 2e−9/5 + 3e−72/25 < 1, so tmin < τ. At t = 45/10000, S1 > 1, so tmax is later. Column 0
+has ψ0 > 0 for t > 0 and is never the lowest. All B exceed their A, and after the common factor 10 the
+widths sum to less than 1 and the heights in each column sum to less than 1. So this is a Gatzouras–
+Lalley carpet with strict gaps, the spectrum partition has exactly five parts (columns 1, 2, 1, 2, 1), all non-
+homogeneous, with no tangential change. Corollary D gives exactly ten points. The upper bound 14 is the
+earlier theorem. ∎
+The project's own solver (gl.py, 60 digits) finds the same partition and ten points.
+Where the example comes from. Normalise the two columns to S1 = 1 + e−t and S2 = e−dt(1 + e−pt + e−qt), and
+put α = A2/A1. Then ψ1 − ψ2 has the sign of
+
+F(t) = −dt + log(1 + e−pt + e−qt) − α log(1 + e−t).
+
+The derivatives of F at t = 0 are cumulants: F(0) = log 3 − α log 2, F'(0) = −d − (p+q)/3 + α/2, F''(0) = κ2 − α/4,
+F'''(0) = −κ3, F''''(0) = κ4 + α/8, where κk are the cumulants of the uniform distribution on {0, p, q}. The four
+parameters can make the first four vanish: α = log 3/log 2, q = 2p, p² = 3α/8, d = α/2 − p. Then F''''(0) = α(4 −
+3α)/32 ≠ 0. So the two pressures touch to order four at t = 0, and a small change of the four parameters
+gives four simple zeros at small positive t. The map from the parameters to the first four Taylor
+coefficients has an invertible derivative there (α moves F(0), d moves F'(0), and (p, q) ↦ (κ2, κ3) is a local
+diffeomorphism at q = 2p). The parameters of Theorem 2 are a rational point of this family (p = 0.9, q = 1.4, α
+= 1.6, d = 0.0004), far enough from the touching point for round numbers.
+For two two-map columns the same computation gives α = 1 and equal spreads: the columns are then
+identical. This matches the bound of two crossings for such a pair.
+
+
+II.3 Several two-map columns around one three-map column: f(N) ≥ 3N − 9
+
+    Theorem 3 (certified carpets). f(7) ≥ 12, f(8) ≥ 16 and f(9) ≥ 18.
+
+
+
+    Theorem 4 (every number of maps). For every k ≥ 1, f(2k + 4) ≥ 6k + 4 and f(2k + 5) ≥ 6k + 6. That is:
+    f(N) ≥ 3N − 8 for even N ≥ 6, and f(N) ≥ 3N − 9 for odd N ≥ 7.
+
+
+
+The bound of the structural note was 2N − 4 for odd N and 2N − 6 for even N.
+
+
+Proof of Theorem 3
+
+Seven maps. Add a fourth map with B = 10⁵ to column 2 of Theorem 2, and take B0 = 10⁸. For t ≥ 10−4 the
+new term e−10⁵t is at most e−10, too small to change the pattern. At t = 10−6 it is close to 1: there S2 ≈ 4, and 45
+> 28, so column 2 is the lower one. This is the idea; the proof is the exact check (certify_ten.py): signs
++, −, +, −, +, − at t = 10−6, 10−4, 1/800, 23/10000, 33/10000, 45/10000; the coefficients of E change sign four
+times, so there are exactly five simple crossings; tmin < 10−6. Six parts, twelve points.
+Eight maps. Take two columns with two maps each (columns 1 and 2) and one column c with three maps;
+the parameters are in sixteen-transition-certificate.json. The script certify_sixteen.py
+checks with exact rational arithmetic (interval bounds for the exponential and the logarithm):
+    at t = 0.1, 0.6, 1.5, 2.06, 2.15, 2.4, 2.68, 3.2 the strictly lowest column is 1, 2, c, 2, c, 1, c, 1. So the partition
+    has at least eight parts.
+
+    Every change of column is simple. For the pairs (1, c) and (2, c), Lemma D and Rolle allow at most four
+    zeros of the difference with multiplicity, and the samples show four changes of sign. For the pair (1, 2),
+    two different two-map pressures are equal at no more than two points t > 0 (Lean:
+    twoMap_crossings_le_two), and the samples show two changes of sign. So the difference F has
+    exactly two zeros. If one of them had multiplicity 2 or more, it would be a zero of (F/t)', and Rolle's
+    theorem gives one more zero of (F/t)' between the two zeros of F/t. But (F/t)' has at most one zero on t
+    > 0: this is the strict monotonicity of the entropy ratio (ent_ratio_lt in the Lean file). The Lean
+    theorem itself says "at most two points"; this last step is on paper. So all crossings of all pairs are
+    simple.
+
+    tmin < 0.1, the lowest pressure is negative at t = 3.2, heights are below widths, and the common factor
+    10⁷ gives strict gaps.
+
+Corollary D gives at least sixteen points. The solver gl.py (90 digits) finds exactly eight parts and sixteen
+points.
+Nine maps. Add a fourth map with B = 300 to column c and take B0 = 100. The same script finds the lowest
+columns c, 1, 2, c, 2, c, 1, c, 1 (the first sample is t = 1/2000), with simple changes. Eighteen points. ∎
+
+
+Lemma M (from a model to carpets)
+
+    Let k ≥ 1, and let M1, …, Mk be polynomials Mi(s) = −s⁴ + a s³ + ui s² + vi s + wi with the same a. Let 0 < s0
+    < s1. Suppose that on [s0, s1] the lower envelope of the functions 0, M1, …, Mk has m parts, that at every
+    point of [s0, s1] where more than one of the functions has the lowest value, exactly two have it and their
+    derivatives differ there, and that the lowest function is unique at s0 and at s1. Then there is a Gatzouras–
+    Lalley carpet with 2k + 4 maps whose spectrum is non-analytic at 2m points or more.
+
+
+Proof. Put G(t) = log(1 + e−pt + e−qt) and L(x) = log(1 + e−x). Let column c have Ac and the heights D, D + p, D +
+q, and let column i (1 ≤ i ≤ k) have two maps, Ai = Ac/αi and the heights Bi, Bi + gi. Then
+ψi(t) − ψc(t) = Fi(t)/Ac, Fi(t) = −di t + G(t) − αi L(gi t), di = D − αi Bi.
+So the order of the pressures of the columns c, 1, …, k is the order of 0, F1, …, Fk. With the cumulants κ1,
+…, κ4 of the uniform distribution on {0, p, q},
+
+Fi(t) = (log 3 − αi log 2) + (αi gi/2 − κ1 − di) t + (κ2 − αi gi²/4) t²/2 − κ3 t³/6 + (κ4 + αi gi⁴/8) t⁴/24 + t⁵ Ri(t),
+
+where Ri and its derivative are bounded on |t| ≤ 1, uniformly for parameters near the base point α = α0 := log
+3/log 2, g = 1, p = p0 := (3α0/8)1/2, q = 2p0 of II.2. At the base point κ2 = α0/4, κ3 = 0 and κ4 + α0/8 = −24 c4 with c4 =
+α0(3α0 − 4)/768 > 0.
+Let ε > 0 be small. Keep p = p0 and choose q near 2p0 with κ3 = −6 c4 a ε; this is possible because the
+derivative of κ3 in q is p0²/3 ≠ 0 at the base point. For each i choose, in this order,
+αi with log 3 − αi log 2 = c4 wi ε⁴; gi > 0 with κ2 − αi gi²/4 = 2 c4 ui ε²; di with αi gi/2 − κ1 − di = c4 vi ε³.
+All parameters tend to the base point as ε → 0, and
+Fi(εs)/(c4 ε⁴) = wi + vi s + ui s² + a s³ − λi s⁴ + ε s⁵ Ri(εs)/c4, with λi → 1.
+So Fi(εs)/(c4ε⁴) → Mi(s) uniformly on [0, s1], with the first derivative. Because the changes of the model are
+simple, there are no other ties for the lowest value, and the lowest function is unique at the ends, for
+small ε the lower envelope of 0, F1, …, Fk on [εs0, εs1] has the same m parts in the same order, with simple
+changes.
+Now fix such an ε, small enough that also εs1 ≤ 1 and εs1 (D + q + 1) < log 2 below. Take D = 1 (then D > di,
+because di is near α0/2 − p0 < 1/10), Bi = (D − di)/αi > 0, and Ac > 0 below D and below every αi Bi. Then all
+heights are below the widths. Every one of these columns has S(t) > 1 on [0, εs1]: Sc(t) ≥ 3e−(D+q)t and Si(t) ≥
+2e−(Bi+gi)t, and Bi + gi < D + q + 1 near the base point (Bi is near 0.62, gi near 1). So all these pressures are
+negative there. Add a column 0 with one map such that tmin = εs0 exactly (the construction of the first
+note; it needs S > 1 at εs0 for the other columns, and column 0 is never the lowest). A common factor gives
+strict gaps. The spectrum partition of this carpet starts with the m parts found above (the last of them
+may be longer than in the model). All columns in it are non-homogeneous, and the changes between
+these parts are simple. So, in the notation of Corollary D,
+θ1,min < θ1,max < θ2,min < θ2,max < … < θm,min < θm,max:
+the inequality inside a part is strict because the column is not homogeneous, and the inequality between
+two parts is strict because the two derivatives differ at the change. These are 2m different points of non-
+analyticity, whatever happens after εs1 (the last part may be longer, there may be more parts, and a
+tangential change there can only make θm,max equal to the next value). The carpet has 1 + 2k + 3 maps. ∎
+This lemma is an existence statement. The ε it needs is very small, so the columns of these carpets differ
+only far behind the decimal point. The explicit carpets of Theorem 3 were found by solving for the
+positions of the crossings directly.
+
+
+Lemma K (a chain with 3k + 2 parts)
+
+    Let k ≥ 1, mj = 6j + 1, θ1 = 0, θj+1 = θj + 6/(j + 1), and for r > 0
+    Pj(s) = −(s + Rj)(s − Tj)(s − 3j)(s − 3j − 1), Rj = r + (mj − θj)/2, Tj = r − (mj + θj)/2.
+    The four roots of Pj add up to 0, so Pj(s) = −s⁴ + (a quadratic). For all large r the lower envelope of 0, P1,
+    …, Pk on the line has exactly 3k + 2 parts, in the order
+
+    Pk, Pk−1, …, P1, 0, P1, 0, P2, 0, …, Pk, 0, Pk,
+
+    every change is simple, and at every other point the lowest function is unique.
+
+
+Proof. Write nj = 3j(3j + 1) and ρj = Rj Tj = r² − θj r − (mj² − θj²)/4. Multiplying out, Pj(s) = −s⁴ + qj(s) with
+
+qj(s) = ρj (s − 3j)(s − 3j − 1) + (mj² − nj) s² − mj nj s.
+
+The roots. θj+1 − θj ≤ 3 < 6 = mj+1 − mj, so Rj increases with j and Tj decreases. For large r: −Rk < … < −R1 < 3
+< 4 < 6 < 7 < … < 3k < 3k + 1 < Tk < … < T1.
+The middle. On (−R1, Tk) every Pj is negative exactly on (3j, 3j + 1). So the parts there are 0, P1, 0, P2, …, Pk,
+0: 2k + 1 parts, and each change is at a simple root of one Pj where the other Pi are positive.
+Pairs. Let i < j. Pj − Pi = qj − qi is a quadratic with the leading coefficient ρj − ρi + O(1) = −(θj − θi) r + O(1) < 0.
+It is positive at 3i + 1/2 (there Pi < 0 < Pj) and negative at 3j + 1/2. So it has two simple roots σij < 3i + 1/2 < μij
+< 3j + 1/2, and Pj < Pi exactly outside [σij, μij].
+The right end. For s ≥ Tk we have s > μik for every i < k, so Pk is below every other Pi; and Pk < 0 for s > Tk.
+One part, Pk.
+The left end. Put s = −r x. From the formula for qj, qj(−rx) = r⁴x² + r³ x (mj − θj x) + O(r²), uniformly for x in a
+compact set, with the derivative in x. So (Pj − Pi)(−rx)/r³ → x (ℓj(x) − ℓi(x)) with the lines ℓj(x) = mj − θj x, and
+σij/r → −xij, where xij = (mj − mi)/(θj − θi) is the point where ℓi and ℓj meet. The slopes −θj decrease with j,
+and xj,j+1 = 6/(θj+1 − θj) = j + 1 increases with j. Hence for i < j the number xij, a weighted mean of xi,i+1, …,
+xj−1,j, lies in [i + 1, j], with xij < j if i < j − 1 and xij > i + 1 if j > i + 1. For large r this gives
+σk−1,k < σk−2,k−1 < … < σ12 < −R1, σij > σj−1,j for i < j − 1, σij < σi,i+1 for j > i + 1
+(recall −R1/r → −1 and x12 = 2). Put σ01 = −R1 and σk,k+1 = −∞. For s ∈ (σj,j+1, σj−1,j) and i < j we have s < σj−1,j ≤
+σij, so Pj < Pi; and for i > j we have s > σj,j+1 ≥ σji and s < μji, so Pj < Pi. So Pj is the lowest of the P's on this
+interval, and it is negative there because P1 < 0 for s < −R1. These are k parts, Pk, …, P1 from left to right,
+and each change is at a simple root of one difference where the other P's are strictly higher. At −R1 the
+change is between P1 and 0, at a simple root of P1, and the other Pj are positive there.
+In total k + (2k + 1) + 1 = 3k + 2 parts. ∎
+The script chain_model.py computes this envelope with exact rational arithmetic for k = 1, …, 8 (with r
+between 50 and 500) and finds the stated order of parts. How large r must be grows like 6k²: in
+computations for k ≤ 8 the order is as stated as soon as the leading coefficient of Pk − Pk−1 is negative.
+
+
+Proof of Theorem 4
+
+*Even N.* Let P1, …, Pk be as in Lemma K, with r so large that the lemma holds. All 3k + 1 changes lie in a
+bounded interval. Choose s_* > 0 so large that they lie in (s0 − s_*, s1 − s_*) for some 0 < s0 < s1, and put
+Mi(s) = Pi(s − s_*). Then Mi(s) = −s⁴ + 4 s_* s³ + …: all Mi have the same cubic term. By Lemma M with m = 3k
++ 2 there is a carpet with 2k + 4 maps and at least 6k + 4 points.
+*Odd N.* Use the model on [0, s1]. The interval [0, s0] lies to the left of all changes: in the coordinates of
+Lemma K it is where Pk is negative and strictly the lowest of the P's. In the proof of Lemma M the
+convergence holds on [0, s1]. So ε can be chosen so small that, in addition, on [0, εs0]
+Fk ≤ −μ and Fk ≤ Fi − μ for every i ≠ k, for some μ > 0.
+Now build the columns as in Lemma M, and, before column 0 is chosen, give column c a fourth map with
+the height e−E, E large. Every Fi becomes Fi + h, with the same h(t) = log(1 + e−Et/Sc(t)) > 0 for all i. So the
+order among the two-map columns does not change. As E → ∞, h → 0 on [εs0, εs1] with its derivative, so
+the m parts with their simple changes stay.
+On [0, εs0] column k stays strictly the lowest of the two-map columns, so only c and k matter. At t = 0, Fk +
+h = log 4 − αk log 2 > 0. At a zero of Fk + h in (0, εs0] we have h = −Fk ≥ μ, hence e−Et/Sc ≥ eμ − 1, and the
+derivative of h is below −(E − D − q)(1 − e−μ). For large E this is below −max |Fk'|. So at every such zero the
+derivative of Fk + h is negative: there is exactly one zero tc, it is simple, column c is the lowest on (0, tc), and
+column k is the lowest on (tc, εs0]. Choose column 0 such that tmin is a point of (0, tc). The partition now
+starts with m + 1 parts with simple changes. The carpet has 2k + 5 maps and at least 2(m + 1) = 6k + 6
+points. ∎
+A limit of this family. In the model, the lower envelope of 0 and k ≥ 2 polynomials −s⁴ + a s³ + (quadratic) has
+at most 4k parts; for k = 1 at most 5. Proof. Let U be the set where all Mi > 0; its components are the parts
+of 0. Each {Mi > 0} has at most two components, so its complement is a left ray, a right ray and at most
+one bounded interval; the union of k such complements leaves at most k + 1 components of U. The lower
+envelope of the Mi alone has at most 2k − 1 pieces, because two of them cross at most twice. A part of 0
+adds a part of a column only if it cuts one piece of some Mi in two; then it is a whole component of {Mi >
+0}. If two components of U cut pieces of the same Mi, they are the two components of {Mi > 0}, and U has
+only these two. So either U has at most two components, and there are at most 2 + (2k − 1) + 2 = 2k + 3
+parts, or at most k components cut, and there are at most (k + 1) + (2k − 1) + k = 4k parts. ∎
+So this mechanism gives between 3k + 2 and 4k parts for k ≥ 2. For k = 2 both numbers are 8: eight parts is
+the most that two two-map columns and one three-map column can give near the touching point. (The
+second referee found this sharper count.)
+
+
+II.4 Evidence that four is the maximum for this pair, so that f(6) = 10
+For six maps, the columns that occur in the partition have five maps or fewer (one map at least is in a
+column that never occurs). The splits are: one column (one part); two two-map columns (at most three
+parts, by the bound of two crossings); a two-map and a three-map column. A homogeneous column gives
+a line, which meets a strictly concave pressure at most twice, and a part of a homogeneous column gives
+one point, not two; such carpets have at most six points. So
+
+10 ≤ f(6) ≤ max(10, 2 + 2Z),
+
+where Z is the largest number of points t > 0 at which a two-map pressure and a three-map pressure
+(both non-homogeneous, not identical) can be equal.
+The general bound gives Z ≤ 6. We could not prove Z ≤ 4. What we have:
+   A reduction to one function of one variable. With the normal form of II.2, (F(t)/t)' = (α H1(t) − H2(t))/t²,
+   where H1 and H2 are the entropies of the Gibbs distributions ∝ e−E t on the levels {0, 1} and {0, p, q}.
+   So the number of zeros of F is at most 2 + the number of critical points of the ratio R = H1/H2 on t > 0.
+   (F/t = const has at most one more solution than F/t has critical points; these are the solutions of R = 1/α;
+   and R takes a value at most once more than it has critical points.)
+
+   Three scans (entropy_ratio_scan.py, results in entropy-ratio-scan.txt). On a grid of 57,600
+   pairs (p, q) with p from 0.00103 to 1029 and 1.0001 ≤ q/p ≤ 106, R has at most two critical points. (242
+   of these pairs lie where double precision is not enough, near p = 1 with q close to p; they were
+   recomputed with 60 digits.) On a fine grid of the region where anything happens (0.7 ≤ p ≤ 1.4, 1 ≤ q ≤ 2,
+   40 digits) the same holds. Two critical points occur only in a small curved triangle with corners near
+   (0.83, 1.55), (1, 1), (1, 1.5). A random search over 400,000 parameter sets (α, d, p, q) found no F with
+   more than four changes of sign.
+A scan is not a proof. If R has at most two critical points for every (p, q), then Z = 4 and f(6) = 10.
+In the language of fewnomials, the crossings are the solutions of x + y = 1, Σi=13 xdi yei = 1 with real
+exponents: a trinomial and a polynomial with four terms. The general bounds of that theory are weaker
+than ours: 14 from Li–Rojas–Wang (their bound 2m − 2 for a trinomial and an m-term polynomial; it allows
+real exponents), and 62 from the polynomial bound of Koiran–Portier–Tavenas, which is better only for
+many terms. The bound 6 above uses the special form of the pressures.
+Descartes' rule alone cannot give Z ≤ 4: there are admissible parameters for which the coefficients of E
+change sign five times, and for which Laguerre's refinement for the interval (0, 1) (signs of the partial
+sums) also allows five zeros.
+
+
+Part III. What is still open
+ 1. f(6): it is 10, 12 or 14. (An odd number of points needs a tangential change of column. That is a zero of
+    multiplicity at least 3, and then five or six changes have total multiplicity above the bound 6.) Prove
+    that the entropy ratio R of II.4 has at most two critical points.
+
+ 2. The growth of f(N). We have 3N − 9 ≤ f(N) ≤ N² − 5N + 8. Is f linear? In the model of Lemma M the
+    largest number of parts is between 3k + 2 and 4k (equal for k = 2); which is it for k ≥ 3? A pair of
+    columns with n1 + n2 maps has n1 + n2 − 1 essential parameters, which suggests at most n1 + n2 − 1
+    crossings for a pair; no such bound is proved beyond two two-map columns.
+
+ 3. Profiles of sets with a given dimension a = dimA F > 0. Three conditions are necessary: every upper
+    level set is Gδ; φ(θ) < min(1, a) for at most countably many directions (Wu); φ(θ) + φ(ψ) ≥ a for any two
+    different directions (Proposition 5). Are they sufficient? Theorem 6 below settles profiles with a zero;
+    Theorems 7 and 8 settle one exceptional direction, and two exceptional directions when a ≥ 1. The
+    cases with more exceptional directions remain open here. The same questions for projections from ℝd
+    to k-planes remain to be investigated.
+
+ 4. Lean: the spectrum formula and Corollary D of the carpet paper are not formalized, and neither are
+    Lemma M and Lemma K.
+
+
+
+Part IV. Review and extensions: prescribing the ambient
+dimension
+The classification in Part I prescribes all shadows simultaneously, but its realizing set has dimension zero.
+Fixing the dimension of the original set is a different problem. The following extensions combine that
+classification with standard product and Cantor-set arguments. No priority claim is made for these
+consequences.
+IV.1 Two projections control the original set
+
+    Proposition 5 (two-projection bound). If a non-empty bounded planar set F has dimension a = dimA F
+    and profile φ, then for any two distinct directions of T,
+
+    a ≤ φ(θ) + φ(ψ).
+
+
+
+
+Proof. The linear map L(x) = (πθ x, πψ x) is invertible when the directions are distinct modulo π. It is bi-
+Lipschitz, and L(F) ⊆ πθ F × πψ F. Multiplying local covers in the maximum metric gives dimA(A × B) ≤ dimA
+A + dimA B: take exponents strictly above the two dimensions, multiply their covering constants, and then
+let the exponents decrease. Monotonicity and bi-Lipschitz invariance give the result. ∎
+Consequently every profile of a set of dimension a satisfies φ(θ) ≥ max(0, a − 1). In particular dimension 2
+forces the constant profile 1, and at most one direction can have value strictly below a/2.
+The covering-product step is formalized in lean/Fractals/Profile/Positive.lean as
+assouadDimLE_of_coordinate_images. The same file proves that zero-dimensional shadows in the
+two coordinate directions force zero ambient dimension, and rules out every positive ambient dimension
+for such a profile. The passage from arbitrary distinct directions to coordinates is the elementary
+invertible-linear-map argument above, not part of that file.
+Wu (arXiv:2503.21923, Theorem 1.15) proves that the set of directions where φ(θ) < min(1, a) is at most
+countable. That condition and the Gδ condition alone are not sufficient at fixed a. For example, prescribe
+value 0 in two perpendicular directions and value 1 everywhere else, and ask for a = 1. Its upper level sets
+are open apart from the trivial empty/full cases, and there are just two exceptional directions;
+nevertheless Proposition 5 forces a = 0. Part I does realize this profile at dimension 0.
+
+
+IV.2 Exact answer when one shadow has dimension zero
+
+    Theorem 6 (profiles with a zero). Let φ : T → [0,1] have Gδ upper level sets and φ(θ0) = 0. Put b = infθ ≠ θ0
+    φ(θ). The ambient dimensions of its bounded planar realizations are exactly the interval [0,b]. Every
+    dimension in this interval has a compact realization.
+
+
+Proof. Necessity follows from Proposition 5 applied to θ0 and every other direction. For sufficiency choose
+0 ≤ a ≤ b. By Theorem 1 there is a compact set F0 of dimension zero with profile φ. Place a compact set Ca
+of Assouad dimension a on the line ker πθ0. Its projection has dimension 0 at θ0 and dimension a in every
+other direction, because every nonzero linear map on a line is a similarity. Hence its profile is bounded
+above by φ. The compact set F0 ∪ Ca has ambient dimension a and profile φ, by stability of Assouad
+dimension under finite unions. ∎
+Here and below, for 0 < a < 1, one may use the two-branch Cantor set with contraction λa = 2−1/a; it is a-
+Ahlfors regular. For the endpoints use a point and an interval. Ahlfors regularity gives both Hausdorff and
+Assouad dimension a.
+Thus two zero values force ambient dimension zero. Even a single zero value forces that conclusion if the
+other values have infimum zero. This is an exact consequence of Part I and Proposition 5; the realization
+argument in this subsection is not formalized in Lean.
+
+
+IV.3 Exact answer with at most one exceptional direction
+
+    Theorem 7. Fix 0 ≤ a ≤ 2, and let φ : T → [0,1] have Gδ upper level sets. Suppose {θ : φ(θ) < min(1,a)} has
+    at most one element. Then φ has a compact realization of ambient dimension a if and only if φ(θ) ≥
+    max(0,a−1) for every θ.
+
+
+
+Proof. Necessity is Proposition 5. For sufficiency it is enough to construct a compact set E with dimension
+a and profile bounded above by φ: adjoining the zero-dimensional realizer F0 from Theorem 1 then gives
+precisely φ. If a = 0, use F0 itself.
+Suppose first 0 < a < 1. If there is no exceptional direction, the union of two copies of Ca on nonparallel
+lines has constant profile a, as required. Otherwise rotate coordinates so the exceptional direction is
+horizontal, and put b = φ(0) < a. For b = 0, use Ca on the vertical axis. For 0 < b < a, let g : Ca → Cb be the
+address-preserving bijection between the two binary Cantor sets, and put E = {(g(x), x) : x ∈ Ca}. This
+construction has the stronger property of being a-Ahlfors regular and having exactly the value b in the
+exceptional direction and a in every other direction, before adjoining F0.
+We verify all its projections. If the addresses of x,y first differ at digit j, then
+|x − y| ≥ (1−2λa)λaj−1, |g(x) − g(y)| ≤ λbj−1.
+Thus g is Lipschitz, and on any level-n cylinder its Lipschitz constant is at most Ln = (λb/λa)n/(1−2λa), which
+tends to zero. The graph is bi-Lipschitz to Ca, so it is a-Ahlfors regular and its ambient dimension is a; its
+horizontal shadow is exactly Cb. For any other direction θ, choose n so that |cos θ| Ln ≤ |sin θ|/2. On each
+level-n cylinder, the projection x ↦ cos θ g(x) + sin θ x has distance between images at least |sin θ| |x−y|/2
+and at most (|sin θ| + |cos θ| Ln)|x−y|. It is therefore bi-Lipschitz on each of finitely many cylinders, each of
+dimension a. Finite-union stability gives projection dimension a. This proves the required bound in every
+direction.
+Now suppose 1 ≤ a ≤ 2. If there is an exceptional direction, let its value be b and rotate it to the horizontal
+axis; otherwise select any direction and put b = 1. By the assumed lower bound 0 ≤ a−b ≤ 1. Take E = Cb ×
+Ca−b in these coordinates. The product of the regular measures is a-Ahlfors regular, so dimA E = a. Its
+selected shadow has dimension b, and all other shadows have dimension at most 1, the prescribed value
+in those directions. This finishes the construction. ∎
+IV.4 Two exceptional directions when the ambient dimension is at least one
+
+    Theorem 8. Fix 1 ≤ a ≤ 2. Suppose φ : T → [0,1] has Gδ upper level sets and differs from 1 in at most two
+    directions. It has a compact realization of dimension a if and only if φ(θ) + φ(ψ) ≥ a for every two distinct
+    directions.
+
+
+Proof. Necessity is Proposition 5. If there are fewer than two exceptional directions, use Theorem 7.
+Otherwise call their values b,c. The condition b+c ≥ a permits u ∈ [0,b], v ∈ [0,c] with u+v = a (for example u
+= a−c, v = c; a ≥ 1 ≥ c ensures u ≥ 0). Let L(x) = (πθ x, πψ x) and set E = L−1(Cu × Cv). It has dimension a and its
+two specified shadows have dimensions u,v, no larger than b,c. All other shadows have dimension at most
+1. Adjoin F0 from Theorem 1 to make every shadow exactly the prescribed value. ∎
+For example, two directions of value 1/2 and value 1 everywhere else are realizable at ambient dimension
+1: use the inverse coordinate image of C1/2 × C1/2 and adjoin the zero-dimensional realizer. No assertion
+about the other projections of that product is needed beyond their universal upper bound 1. Theorems 7
+and 8 are written proofs; their Cantor/product constructions are not formalized in the new Lean file.
+
+
+IV.5 Scope of this review
+The classification and crossing modules were rebuilt in a fresh directory on linuxbox, using the installed
+Mathlib dependencies and no previously built project modules. Exact source hashes accompany the build.
+The new coordinate obstruction was then compiled against those rebuilt dependencies. All printed
+theorem dependencies are the standard axioms propext, Classical.choice, Quot.sound. The four exact
+certificate/model programs reproduce their archived results, and the 193 JavaScript unit tests pass. The
+solver regression reproduces the old interval-wide-tolerance failure on e2000t − 5e1000t + 6: the old test
+returns a false root at 0, while the current test finds log(2)/1000 and log(3)/1000 to over 70 decimal places.
+The full solver validation suite passes. This remains a numerical solver; exact certificates carry the
+rigorous transition claims. The six browser suites for the deeper note, research guide, two preceding
+notes, open-problems page and overview pass; the exported PDF includes the new results.
+Two earlier project agents reviewed different portions of the written arguments. These were internal
+checks, not outside peer review. No competing classification or general carpet bound was found in the
+targeted literature search; citation coverage was incomplete, so priority remains unestablished. The
+general carpet construction is a written existence proof, not a family of explicit rational certificates for
+every map count. The published spectrum formula and Corollary D remain external dependencies of every
+transition count.
+What is checked, and by what
+
+ Statement          Checked by                                              Not checked
+
+
+ Every profile      Lean: isGδ_setOf_shadow_assouadDim_ge                   —
+ has Gδ upper       (earlier file).
+ level sets (1 ⇒
+ 3)
+
+
+ Every such         Lean: exists_compact_countable_profile; the             The Lean statement uses
+ function is a      two directions are joined in isProfile_iff_isGδ         real angles and a function
+ profile (3 ⇒ 2)    (five files, 2,124 lines: gauges and gluing, finite     with the period π. This has
+                    Cantor sets, blocks, open sets, the set). An internal   not been externally
+                    project agent also reviewed the written proof and       refereed.
+                    reported no error.
+
+
+ Two two-map        Lean: twoMap_crossings_le_two.                          —
+ pressures cross
+ at most twice
+
+
+ Descartes’ rule    Lean: expSum_zeros_ncard_le.                            The Lean statement
+ for sums of                                                                counts different zeros; the
+ exponentials                                                               written one counts
+ (Lemma D)                                                                  multiplicity.
+
+
+ The difference     Lean: exists_four_changes,                              —
+ of the two         psiTwo_psiThree_crossings_pos. Exact rational
+ pressures has      arithmetic: certify_ten.py.
+ alternating
+ signs at five
+ sample points;
+ the pressures
+ are equal at
+ exactly four
+ points t > 0
+
+
+ The six-map        Exact rational arithmetic for tmin, tmax, separation    The spectrum formula and
+ carpet has         and the count (certificate). The solver gl.py finds     Corollary D are taken from
+ exactly ten        the same partitions.                                    the published paper. They
+ transitions; the                                                           are not formalized.
+ seven-map
+  Statement            Checked by                                                 Not checked
+
+  carpet has
+  twelve
+
+
+  The eight-map        Exact rational arithmetic (certify_sixteen.py,             As above. Not in Lean.
+  carpet has at        certificate). The solver gl.py finds exactly 16 and 18.
+  least 16
+  transitions; the
+  nine-map
+  carpet at least
+  18
+
+
+  f(N) ≥ 3N − 9 for    Written proof (Lemma M, Lemma K). The model of             No explicit carpet for N ≥
+  N ≥ 10               Lemma K is computed exactly for up to eight two-           10. Not in Lean. Not
+  (Theorem 4)          map columns (chain_model.py, results). A second            externally refereed.
+                       internal project agent reviewed this portion,
+                       recomputed the model and built test carpets for up
+                       to four two-map columns; no error was reported.
+
+
+  Two zero-            Lean: assouadDimLE_of_coordinate_images                    The change of coordinates
+  dimensional          and                                                        for arbitrary distinct
+  coordinate           no_positive_dimension_with_two_zero_shad                   directions is written.
+  shadows force        ows.
+  ambient
+  dimension zero
+
+
+  Exact ambient-       Written constructions in Part IV, using the                The realization
+  dimension            classification, Cantor sets, finite unions and products.   constructions are not
+  criteria in                                                                     formalized. No priority
+  Theorems 6–8                                                                    claim.
+
+
+  Four crossings       Three numerical scans (results, script).                   Not proved. This is a
+  is the maximum                                                                  conjecture.
+  for a two-map
+  and a three-
+  map column
+
+The Lean files were compiled with Lean 4.35.0 and Mathlib on ubuntu@linuxbox, with freshly built project
+dependencies. They depend only on the axioms propext, Classical.choice and Quot.sound. The
+packager checks the source hashes against the build log. Review findings and verification scope.
+Sources for the fixed-dimension discussion: Wu, Theorem 1.15 (offline PDF). The general fewnomial comparison
+in II.4 uses Li–Rojas–Wang, Theorem 1(a) (offline PDF) and Koiran–Portier–Tavenas, Corollary 16 (offline PDF);
+62 is not the best general bound for this small case.
+Download the scripts and Lean files
+
+
+
+
+Return to the research frontier · Structural note · Earlier proofs
+

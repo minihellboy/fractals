@@ -1,0 +1,1 @@
+PASS: structural proof links, exact certificate, interactive blocks and dents, animation controls, responsive layout, no-JS proofs and PDF export

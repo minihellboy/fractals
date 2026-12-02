@@ -1,0 +1,297 @@
+Project inventory · 15 November 2026
+
+What we have proved.
+What remains.
+A complete classification of planar projection profiles. General bounds and explicit constructions
+for carpet transitions. Exact cases with prescribed ambient dimension. Earlier formal work on
+Takagi graphs, together with the experiments and sources that support the project.
+“Potentially novel” has a precise limit here. The recorded literature searches found no competing full classification or general
+carpet bounds. Those searches were incomplete, and nobody outside the project has refereed the proofs. The strongest
+candidates for original mathematical contributions are identified below; classical tools, corollaries and formalizations receive
+separate credit.
+
+
+
+The main mathematical contributions
+The inventory groups consequences with their parent result. A new proof or formalization of a classical
+ingredient is useful work, but does not establish a new mathematical theorem.
+
+
+Strongest candidate contribution · formal classification
+
+1. Every admissible projection profile is realizable
+Let φ map the unoriented planar directions to [0,1]. There exists a nonempty bounded planar set F with dimA
+πθF = φ(θ) in every direction exactly when every upper level set {φ ≥ s} is Gδ. Every admissible profile has a
+compact, countable realizer of ambient Assouad dimension zero.
+The equivalent descriptive condition is that φ is a decreasing limit of lower semicontinuous functions. Every
+Baire-1 function occurs; some Baire-2 functions do not. This supplies a complete answer to Fraser's Bonus
+question 1, subject to the review and priority limits above.
+New ingredient: the sufficiency construction beyond upper semicontinuous profiles: compatible open sets
+across value thresholds, fixed block complexity at each level, and projection covering estimates uniform in
+direction. The earlier zero–one and {α,1} classifications are now special cases. The zero–one example takes
+value 1 at irrational normalized angles and 0 at rational ones; the reverse assignment is impossible.
+Credit: Fraser–Käenmäki already realized upper semicontinuous profiles. The Gδ necessity method has
+precedent in Fraser–Miao–Troscheit; the descriptive-set equivalence is classical. The construction and full
+equivalence are Lean-checked for real π-periodic angles.
+Full proof and block experiment · Formal equivalence · Formal realizing set
+
+
+Candidate contribution · written bounds using a published formula
+
+2. Finiteness, quantitative bounds and sharp small cases for carpets
+For separated, strictly dominated Gatzouras–Lalley carpets with N maps, let f(N) be the maximum number of
+non-analytic points of the Assouad spectrum. The project proves, for N ≥ 3 and M = N − 1,
+
+f(N) ≤ M² − 3M + 2 + 2·1M ≡ 2 (mod 3) ≤ N² − 5N + 8.
+This answers the finiteness question quantitatively. It also gives f(3) = f(4) = 2 and f(5) = 6. The five-map
+example attaining six was already published; the matching upper bound is the additional local result.
+The mechanism bounds intersections of exponential-sum pressures, then counts pieces of their lower
+envelope while accounting for at least one inactive map. The two-map crossing improvement sharpens the
+general product bound.
+General upper-bound proof · Published spectrum formula and Corollary D
+
+
+Candidate contributions · sharp restricted results
+
+3. Exact corner and two-map-column maxima
+First-derivative corners: their maximum is c(N) = ⌊(N − 1)/2⌋, with valid separated carpets attaining the bound
+for every N ≥ 3.
+
+Two-map pressures: two distinct such pressures meet at most twice for t > 0. The entropy-ratio argument is
+now in Lean.
+
+k active two-map pressures: the sharp maximum is 4k − 2 non-analytic points, attained with 2k + 1 maps. The
+envelope-combinatorial bound used here is classical; the pressure restriction and attaining construction are
+the local application.
+
+Order at fixed map budget: an odd transition order q ≥ 3 is bounded by ninj ≤ ⌊(N − 1)²/4⌋. This is an upper
+bound, not an attainment theorem for every order.
+Corner construction · Sharp 4k − 2 proof and envelope animation · Two-map Lean proof
+
+
+Candidate contributions · explicit certified constructions
+
+4. Four crossings and more transitions with small map budgets
+A two-map and a three-map column can cross four times. The six-map example has exactly ten transitions,
+verified by exact arithmetic and the published spectrum formula; Lean verifies exactly four pressure
+intersections.
+Current bounds on the maximum f(N)
+
+ N                        Proved lower         Proved upper        What the explicit certificate proves
+                          bound                bound
+
+ 3                        2                    2                   Exact maximum by construction and upper bound
+
+ 4                        2                    2                   Exact maximum by construction and upper bound
+
+ 5                        6                    6                   Published example plus local matching upper
+                                                                   bound
+
+ 6                        10                   14                  The exhibited carpet has exactly 10
+
+ 7                        12                   20                  The exhibited carpet has exactly 12
+
+ 8                        16                   30                  The exhibited carpet has at least 16
+ N                          Proved lower           Proved upper             What the explicit certificate proves
+                            bound                  bound
+
+ 9                          18                     44                       The exhibited carpet has at least 18
+
+Exact counts for particular carpets are not exact values of f(N). Numerical calculations find exactly 16 and 18 in
+the eight- and nine-map examples, but their rational certificates establish the lower bounds only. The earlier
+six-map/eight-transition example remains valid and is superseded as a lower bound.
+Proofs and crossing visualization · 10/12 certificate · 16/18 certificate
+
+
+Candidate contribution · general written construction
+
+5. An improved lower bound for every map count
+f(N) ≥ 3N − 8 for even N ≥ 6;
+f(N) ≥ 3N − 9 for odd N ≥ 7.
+
+The construction unfolds a fourth-order contact between two-map and three-map pressures. A chain of
+quartic models gives 3k + 2 lower-envelope pieces; a realization lemma transfers these to genuine carpets.
+Adding another map produces the odd-N family.
+The infinite family has a written existence proof. Exact model checks cover k = 1,…,8; they support the
+construction but do not replace that proof. There is no explicit certified carpet for every N ≥ 10. The model
+maximum is between 3k + 2 and 4k for k ≥ 2, exactly 8 at k = 2.
+The construction · Exact finite model checks
+
+
+
+What fixing the ambient dimension adds
+These are additional local deductions from the classification and standard product/Cantor arguments. They are
+not accompanied by a separate priority claim. Throughout, φ has Gδ upper level sets, a ∈ [0,2], and an
+exceptional direction means φ(θ) < min(1,a).
+
+
+     The essential obstruction. For any distinct directions,
+
+     a = dimA F ≤ φ(θ) + φ(ψ).
+
+     The two projections form an invertible coordinate map into their product. Thus two zero shadows force a = 0,
+     every value must be at least max(0,a−1), and dimension 2 forces the constant profile 1. Wu's countability
+     condition together with Gδ upper levels alone is insufficient.
+
+
+
+ Case                       Exact conclusion                                                      Evidence
+
+ A zero at θ0               Precisely the ambient dimensions 0 ≤ a ≤ infθ ≠ θ₀ φ(θ) occur.        Written Theorem 6
+
+ At most one exception      Realizable at a exactly when φ(θ) ≥ max(0,a−1) everywhere.            Written Theorem 7
+ Case                       Exact conclusion                                                  Evidence
+
+ a ≥ 1, at most two         Realizable at a exactly when every pair of distinct values has    Written Theorem 8
+ exceptions                 sum at least a.
+
+ One lower value, 0 < b <   An a-Ahlfors regular Cantor graph has projection dimension b in   Explicit graph construction
+ a<1                        the selected direction and a in every other direction.            within Theorem 7
+
+Construction principle: build a compact set E of dimension a whose shadows do not exceed the target, then
+adjoin the classification's dimension-zero realizer F0. The union has ambient dimension a and every shadow
+has exactly the requested dimension.
+The coordinate product-covering inequality and the two-zero obstruction are Lean-checked. Arbitrary
+coordinate changes and the new realization constructions have written proofs.
+Complete arguments · Coordinate obstruction in Lean · Wu's countability theorem
+
+
+
+Earlier project work that remains relevant
+This work predates the latest projection/carpet review. Its formal verification and its originality are separate
+questions.
+Base-2 Takagi slice-growth reduction. The Assouad dimension is represented through the asymptotic growth
+of the fattest slices; both bounds and the existence of the rate are formalized. The rate is still an infinite-scale
+optimization, not an evaluated formula at every amplitude. The related projection/slice characterization of
+Anttila–Bárány–Käenmäki is prior work.
+
+A strict Assouad–box gap. At an algebraic amplitude a ≈ 0.54314, the formal construction gives Assouad
+dimension at least 8/7, above box dimension ≈ 1.1194, and a level set of Hausdorff dimension at least 1/7. It
+adapts Han Yu's repeated-copy construction; the concrete base-2 parameter and formal proof are the project
+contribution.
+
+A certified upper bound at a = 0.7. The bound is 1 + log2(14882/10000) ≈ 1.573568424. Its concrete integer
+table uses Lean's native_decide mechanism. The smaller floating-point estimate near 1.503 has not been
+certified by that table.
+
+Porous level sets. The formal theorem assumes both Hölder control and a matching lower oscillation condition.
+It does not remove either hypothesis; earlier porosity results remain relevant prior art.
+
+General-base, cosine, spectrum and density arguments. These remain written research arguments with
+narrower formal coverage. The base-2 Lean development does not certify all of these extensions.
+
+A preprint audit. The research guide records a flat interpolation example contradicting Theorem 4.2 as stated
+in arXiv:2609.39524v1. This concerns that version's theorem, not every result in the paper.
+Slice-growth argument · Gap and fat level set · Certified versus numerical parameter bounds · Preprint audit
+example · Earlier contribution audit
+The work and tools built so far
+Interactive book: ten topics covering IFS, IFS with memory, Julia sets, spatial fractals, applications, Assouad
+dimensions, overlaps, projections, random fractals and open problems; an animated overview and
+accompanying film.
+
+Research guide: 25 questions with topic/status filters, source attribution, 40 locally available PDFs, and
+demonstrations of parameter regimes, densities across tilts and the preprint counterexample.
+
+Three proof notes: the original quantitative bounds and audit, the structural zero–one/two-map note, and the
+complete classification and stronger carpet constructions, now with fixed-dimension extensions.
+
+Interactive explanations: directional block regimes, pressure crossings, contact unfolding, lower-envelope
+switches, transition-bound comparisons, slice counts and repeated-copy gaps.
+
+Mathematical tooling: the carpet solver, arbitrary-precision scans, exact rational certificates, exact chain-
+model verification, and Lean proofs with recorded build dependencies.
+
+Reproducibility: downloadable source bundles, printable PDFs, isolated remote Lean replays, source SHA-256
+records and packaging checks that reject Lean files changed since compilation.
+The solver's interval-wide zero tolerance was repaired after it lost crossings at large dynamic ranges. A
+regression reproduces the old failure and verifies the repair. This remains a numerical tool; the rigorous
+transition claims use exact certificates and written proofs.
+
+
+
+What the verification establishes
+ Check                    Recorded result                                        Limit
+
+ Latest Lean              13 relevant project modules compiled; exported         The fixed-dimension realization
+ development              theorem dependencies use propext,                      constructions and full carpet spectrum
+                          Classical.choice and Quot.sound.                       formula are not formalized.
+
+ Earlier Lean             15 project modules plus the audit file replayed in     The concrete Takagi table uses
+ development              an isolated directory.                                 native_decide; distinguish this from the
+                                                                                 latest standard-axiom proofs.
+
+ Exact arithmetic         Four certificate/model programs reproduce the          Finite model checks do not prove the
+                          archived results.                                      infinite family on their own.
+
+ Numerical solver         Regression and full validation suite pass, including   Finite precision is not a rigorous root-
+                          published examples and random-carpet                   completeness guarantee.
+                          comparisons.
+
+ Book software            The recorded review has 193 passing unit tests         Software tests do not establish
+                          and six passing browser suites.                        mathematical novelty or substitute for a
+                                                                                 proof.
+ Check                    Recorded result                                 Limit
+
+ Literature and           Targeted primary-source checks and internal     Incomplete citation coverage; no outside
+ refereeing               reviews completed.                              peer review or certified priority.
+
+Latest source-bound Lean log · Earlier replay log · Latest artifact manifest · Reproduction sources
+Corrections retained in the current account: five alternating sample signs mean four crossings; the integer
+coefficient list represents (50/9)E; the eight- and nine-map exact certificates give lower bounds; and two
+internal review agents are not outside referees. For the fewnomial comparison, Li–Rojas–Wang already gives
+14 where the cited Koiran–Portier–Tavenas formula gives 62. The pressure-specific bound is 6.
+Li–Rojas–Wang, Theorem 1(a) · Koiran–Portier–Tavenas, Corollary 16
+
+
+
+The questions still open here
+Determine f(6). The remaining possibilities are 10, 12 or 14. An entropy-ratio bound of at most two critical points
+would prove f(6) = 10. Numerical scans support it; no uniform proof exists here.
+
+Determine the growth of f(N). The current gap is linear versus quadratic: 3N − 9 ≤ f(N) ≤ N² − 5N + 8 for N ≥ 6.
+Is f linear? What are the sharp bounds for larger active columns?
+
+Sharper pressure geometry. Prove or refute the proposed n1 + n2 − 1 pairwise crossing bound; classify
+attainable higher contacts and transition orders; determine the quartic-model maximum for k ≥ 3.
+
+General prescribed ambient dimension. Beyond Theorems 6–8, do Gδ upper levels, Wu countability and every
+two-projection inequality suffice? Two or more exceptions with a < 1, and more than two with a ≥ 1, remain
+unresolved in general.
+
+Projection extensions. Higher-dimensional sources and k-plane targets, quasi-Assouad profiles, and
+projection theorems for the Assouad spectrum of bounded planar sets.
+
+Broader carpet classes. Lower spectra, Barański carpets and higher-dimensional sponges require separate
+arguments.
+
+Rough graphs. Evaluate the Takagi slice-growth rate; improve exact certificates; locate more strict gaps; audit
+uniform density/spectrum arguments and extensions beyond base 2.
+
+Verification and publication. Formalize the carpet spectrum bridge and the general construction, obtain
+outside review, and complete a wider priority search.
+The broader guide also tracks questions about overlaps, Favard decay, Julia/Mandelbrot geometry and
+random fractals. Developments attributed to outside papers there are not project discoveries.
+Where to read the full work
+ Page                    Purpose
+
+ Book overview           Animated entrance to all ten topics.
+
+ Research frontier       25 source-backed questions, experiments and offline reading.
+
+ Every profile, ten      Current classification, improved constructions, fixed-dimension proofs and exact verification
+ transitions             scope.
+
+ Prescribing shadows,    Earlier zero–one construction, sharp 4k − 2 theorem and eight-transition certificate.
+ counting transitions
+
+ From experiments to     General upper bound, sharp corners, projection necessity and earlier contribution audit.
+ proofs
+
+ Open-problems chapter   Detailed rough-graph arguments and the wider research context.
+
+
+
+
+This overview summarizes the current project record. Read the linked theorem hypotheses and verification
+scopes before citing a result. The page and its PDF are local project artifacts.
+

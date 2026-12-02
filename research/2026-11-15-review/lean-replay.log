@@ -1,0 +1,40 @@
+Review directory: ubuntu@linuxbox:/home/ubuntu/fractals-work/review-hQC9F3AY
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+f0b90b396eaed345c0e498cb96cca718954441387c51fb089fa6de39248b248c  src/Fractals/Takagi.lean
+== Takagi
+03d08691296ac6d1a1ef9f656af575bc2868f7d062a4f8e3a9d25265187865c9  src/Fractals/Assouad.lean
+== Assouad
+487023681545210100bf42f2634103f0c2a7f1c98afcaff1cd207dc95e6c4d59  src/Fractals/Shadows.lean
+== Shadows
+'Fractals.isGδ_setOf_shadow_assouadDim_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+b4d1728d6b128c6f08fbcc4906873b1b40b078404409032ab40d2eedc016f107  src/Fractals/Profile/Gauge.lean
+== Profile/Gauge
+4639f107fead71888e9232578d83f4b7611c1a0ee7f3addede2b55340657d1e0  src/Fractals/Profile/Cantor.lean
+== Profile/Cantor
+ff7f47d104cf7fa8f867086fc28e06d6788a51e81a8e2205b701c8d7c0d919b1  src/Fractals/Profile/Blocks.lean
+== Profile/Blocks
+9a3be15c38a7acc7d5b27c9dc00a6da685d18e2042703ce5ab0c516ca534cff1  src/Fractals/Profile/OpenSys.lean
+== Profile/OpenSys
+28c176edbc0812bc152ec069a345d2fc2281d069e453f84cb06a31d95c0299d0  src/Fractals/Profile/Main.lean
+== Profile/Main
+'Fractals.exists_compact_countable_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+b176f024ad4680a586c159ed0656a7478eda57012726435ee6534e497519be34  src/Fractals/Profile/Classification.lean
+== Profile/Classification
+'Fractals.isProfile_iff_isGδ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.exists_compact_countable_isProfile_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2e9530e179071ee07e67c87b9852bcd698578c25153cd43f2dd56dceae94c148  src/Fractals/TenTransitions.lean
+== TenTransitions
+'Fractals.exists_four_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+687c5e2874375929dcfb1502c24a4d634cf9c16fbe93852e68fb5608a4a73235  src/Fractals/ExpSums.lean
+== ExpSums
+'Fractals.encard_zeros_le_of_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.expSum_zeros_encard_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.expSum_zeros_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.expSum_zeros_ncard_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.psiTwo_psiThree_crossings_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.psiTwo_psiThree_crossings_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.psiTwo_psiThree_crossings_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+bd0df09ae0f7210a0eab3f32364630bb8af9016bd405abef5e34d96e94a03a2c  src/Fractals/TwoMap.lean
+== TwoMap
+'Fractals.twoMap_crossings_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+FRESH REVIEW REPLAY COMPLETE

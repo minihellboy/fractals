@@ -1,0 +1,4 @@
+PASS: exact rational signs +,-,+,-; exactly three transverse negative-pressure crossings; valid six-map geometry; exactly eight transitions in this example; f(6) >= 8
+Root 1: 835725974713/1717986918400000000 < t < 26116436741/53687091200000000; derivative sign -1
+Root 2: 64970513383381/109951162777600000 < t < 1624262834587/2748779069440000; derivative sign 1
+Root 3: 2494960440379/549755813888000 < t < 4989920880759/1099511627776000; derivative sign -1

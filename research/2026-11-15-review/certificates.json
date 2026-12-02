@@ -1,0 +1,22 @@
+[
+  {
+    "script": "scripts/research/carpets/certify_six.py",
+    "sha256": "3d86a5da8d1fcd012459262f7e6fab9451984478b3b92b856fa320160e178ed8",
+    "matches_archived_certificate": true
+  },
+  {
+    "script": "scripts/research/carpets/certify_ten.py",
+    "sha256": "44ed2c57358910328876c62613be7e60e37bc7202172a7f14d00c98f5fa086aa",
+    "matches_archived_certificate": true
+  },
+  {
+    "script": "scripts/research/carpets/certify_sixteen.py",
+    "sha256": "f28ac4780d1a074f4f252af28040829a2e11fcd2968f01f03fb7f491439fbd69",
+    "matches_archived_certificate": true
+  },
+  {
+    "script": "scripts/research/carpets/chain_model.py",
+    "sha256": "028c30e2700155c3e8eda928c0e5dade264fcf906553534e5c104b9edd0419f3",
+    "matches_archived_certificate": true
+  }
+]

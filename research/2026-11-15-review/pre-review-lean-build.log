@@ -1,0 +1,25 @@
+== Fractals/Takagi.lean
+== Fractals/Assouad.lean
+== Fractals/Shadows.lean
+'Fractals.isGδ_setOf_shadow_assouadDim_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Fractals/Profile/Gauge.lean
+== Fractals/Profile/Cantor.lean
+== Fractals/Profile/Blocks.lean
+== Fractals/Profile/OpenSys.lean
+== Fractals/Profile/Main.lean
+'Fractals.exists_compact_countable_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Fractals/Profile/Classification.lean
+'Fractals.isProfile_iff_isGδ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.exists_compact_countable_isProfile_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Fractals/TenTransitions.lean
+'Fractals.exists_four_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Fractals/ExpSums.lean
+'Fractals.encard_zeros_le_of_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.expSum_zeros_encard_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.expSum_zeros_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.expSum_zeros_ncard_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.psiTwo_psiThree_crossings_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.psiTwo_psiThree_crossings_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.psiTwo_psiThree_crossings_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Fractals/TwoMap.lean
+'Fractals.twoMap_crossings_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]

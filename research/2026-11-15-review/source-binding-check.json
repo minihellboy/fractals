@@ -1,0 +1,5 @@
+{
+  "passed": true,
+  "rejected": "Lean source differs from replay: Takagi.lean",
+  "scope": "Simulated stale source hash in an in-memory log read; rejection occurred before any packaging writes."
+}

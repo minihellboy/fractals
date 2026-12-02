@@ -1,0 +1,161 @@
+{
+  "date": "2026-11-15",
+  "verdict": "The main classification and carpet lower bounds withstand the present source and proof audit, within the scope below. Priority is not established.",
+  "corrections": [
+    {
+      "claim": "G-delta upper levels and Wu countability characterize fixed ambient dimension.",
+      "verdict": "False.",
+      "reason": "For distinct directions a <= phi(theta)+phi(psi). A profile zero in two directions and one elsewhere satisfies the proposed conditions at a=1 but forces a=0."
+    },
+    {
+      "claim": "62 is the best available general fewnomial bound for the crossing system.",
+      "verdict": "False.",
+      "reason": "Li-Rojas-Wang Theorem 1(a), with real exponents allowed in the definitions, gives 2^4-2=14 isolated positive solutions. The pressure-specific bound is 6. No assertion that 14 is best currently known."
+    },
+    {
+      "claim": "The integer coefficient list in II.2 is the coefficient list of E.",
+      "verdict": "Normalization corrected.",
+      "reason": "It is the coefficient list of (50/9)E. The positive factor leaves the argument unchanged."
+    },
+    {
+      "claim": "The two pressures change order at five points.",
+      "verdict": "Wording corrected.",
+      "reason": "Five alternating sample signs certify four crossings."
+    },
+    {
+      "claim": "Two independent referees reviewed the proofs.",
+      "verdict": "Scope clarified.",
+      "reason": "Two internal agents from the same project reviewed different portions. Neither constitutes external peer review."
+    }
+  ],
+  "formal_replay": {
+    "fresh_project_modules": 12,
+    "additional_module": "Fractals/Profile/Positive.lean compiled against those fresh dependencies",
+    "lean_version": "4.35.0",
+    "standard_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "logs": [
+      "lean-replay.log",
+      "positive-lean.log"
+    ],
+    "source_binding": "SHA256 of all 13 project modules checked by package_deeper_artifacts.py against the combined build log"
+  },
+  "certificates": [
+    {
+      "script": "scripts/research/carpets/certify_six.py",
+      "sha256": "3d86a5da8d1fcd012459262f7e6fab9451984478b3b92b856fa320160e178ed8",
+      "matches_archived_certificate": true
+    },
+    {
+      "script": "scripts/research/carpets/certify_ten.py",
+      "sha256": "44ed2c57358910328876c62613be7e60e37bc7202172a7f14d00c98f5fa086aa",
+      "matches_archived_certificate": true
+    },
+    {
+      "script": "scripts/research/carpets/certify_sixteen.py",
+      "sha256": "f28ac4780d1a074f4f252af28040829a2e11fcd2968f01f03fb7f491439fbd69",
+      "matches_archived_certificate": true
+    },
+    {
+      "script": "scripts/research/carpets/chain_model.py",
+      "sha256": "028c30e2700155c3e8eda928c0e5dade264fcf906553534e5c104b9edd0419f3",
+      "matches_archived_certificate": true
+    }
+  ],
+  "unit_tests": {
+    "passed": 193,
+    "log": "unit-tests.txt"
+  },
+  "solver_regression": {
+    "source_sha256": "1b59250ebd48bb5fc86822d9de12412a32680a1ca90c841f0a9ddb04a2bc37ba",
+    "equation": "exp(2000*t) - 5*exp(1000*t) + 6 = 0 on [0,1]",
+    "historical_scope": "Reconstruction of the old interval-wide tolerance only; not a historical source snapshot",
+    "reconstructed_old": [
+      "0.0"
+    ],
+    "current": [
+      "0.00069314718055994530941723212145817656807550013436025525412068000949339362196969472",
+      "0.001098612288668109691395245236922525704647490557822749451734694333637494293218609"
+    ],
+    "passed": true
+  },
+  "solver_validation": {
+    "passed": true,
+    "log": "solver-validation.log",
+    "scope": "Published examples, Bedford-McMullen formulas, endpoint limits, direct versus piecewise formula, grid minimization, and 300 float versus high-precision random carpet comparisons."
+  },
+  "new_written_results": [
+    "Proposition 5: pairwise projection sum >= ambient dimension; coordinate covering form is formalized.",
+    "Theorem 6: if phi(theta0)=0, the exact ambient dimension range is [0, inf_{theta != theta0} phi(theta)].",
+    "Theorem 7: with at most one direction below min(1,a), admissible profiles are realizable at a iff all values are at least max(0,a-1).",
+    "Theorem 8: for 1<=a<=2 and at most two directions below 1, admissible profiles are realizable at a iff all pairwise sums are >=a."
+  ],
+  "literature": [
+    {
+      "url": "https://arxiv.org/abs/1811.00951v3",
+      "scope": "Fraser-Kaenmaki USC profile realization and question."
+    },
+    {
+      "url": "https://jonathan-fraser.github.io/homepage/Chapter17.pdf",
+      "scope": "Bonus question 1, version 8 January 2025."
+    },
+    {
+      "url": "https://arxiv.org/abs/2503.21923v2",
+      "scope": "Wu, Theorem 1.15, planar exceptional directions."
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.23295",
+      "scope": "Selmi addresses Questions 17.8.1/17.8.2, not Bonus question 1."
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.28830",
+      "scope": "Question 2.12 asks for a spectrum projection theorem for bounded planar sets."
+    },
+    {
+      "url": "https://arxiv.org/abs/2401.07168v4",
+      "scope": "Published carpet formula and Corollary D, question about f(N)."
+    },
+    {
+      "url": "https://arxiv.org/abs/math/0212178",
+      "scope": "Real-exponent definitions and Theorem 1(a), read directly."
+    },
+    {
+      "url": "https://arxiv.org/abs/1205.1015v3",
+      "scope": "Corollary 16 and comparison to earlier exponential bounds, read directly."
+    }
+  ],
+  "limitations": [
+    "Targeted literature checks are not an exhaustive citation search or a priority determination.",
+    "The formal statements use real pi-periodic angles; the quotient-circle interpretation was checked in the written argument.",
+    "The full carpet spectrum formula and Corollary D are published dependencies, not formalized here.",
+    "The 8/9-map rational certificates prove at least 16/18 transitions, respectively; exact equality for those examples is only numerical here.",
+    "The all-N lower-bound construction is a written existence argument, not a rational carpet certificate for every N>=10.",
+    "The solver remains a finite-precision numerical tool; local tolerance repair does not make it an exact certification algorithm.",
+    "f(6)=10, global growth of f(N), general positive-dimensional profiles and higher-dimensional analogues remain open here.",
+    "The new positive-dimensional realization constructions are written proofs, not Lean formalizations; no novelty priority is claimed for these corollaries."
+  ],
+  "browser_checks": {
+    "status": "passed",
+    "logs": {
+      "browser-contributions.log": "0de4d267803aa9d3d3e5a5c45a220e9d7a31cdb71824d341a32ecc08597120f1",
+      "browser-deeper.log": "053b0d02f90668949936ab517850d33bc8f6915f07fd74f08d94f27effe3f8b2",
+      "browser-open.log": "ac9c90fed3ecce494b2cde6bd879af2237a0c7f869022a1f2c6f8adab6698416",
+      "browser-overview.log": "6d03b71e111e84089301a875bf00a8b8c6f00763a8819ef6105f6113ed369786",
+      "browser-research.log": "210e406770dc92b52907906b4d702b5217a32c2c0e711f31ebedb78513b1ffd5",
+      "browser-structural.log": "56b4db7b1f21cb7dce4ed9e4f4d9615278d379f85a7870f1ee6abc18cbf304d0"
+    },
+    "scope": "Six browser suites: deeper note, guide, contributions, structural note, open-problems page and overview; responsive layouts, links, interactive controls, no-script reading and PDF exports as implemented in each suite."
+  },
+  "source_binding_negative_check": {
+    "passed": true,
+    "rejected": "Lean source differs from replay: Takagi.lean",
+    "scope": "Simulated stale source hash in an in-memory log read; rejection occurred before any packaging writes."
+  },
+  "offline_papers": {
+    "memory-lab/open/research/papers/math-0212178.pdf": "7de93063a455a026cf09b05ca6d831ecd23ff5665b63fd7e4351a9b057cb7242",
+    "memory-lab/open/research/papers/1205.1015v3.pdf": "f5b411f4273334d214a3a4cc41b75e0a00262c3af61581bd64bb1ecfeb87ed60"
+  }
+}

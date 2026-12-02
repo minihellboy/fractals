@@ -1,0 +1,4 @@
+Python: 3.12.3
+Source SHA256: 3d86a5da8d1fcd012459262f7e6fab9451984478b3b92b856fa320160e178ed8
+Retained artifacts: /home/ubuntu/fractals-work/structural-certificate-8k2o5ume
+PASS: Exactly three transverse switches between strictly concave pressures, inside the negative envelope: exactly eight second-order transition points for this carpet

@@ -1,0 +1,1 @@
+PASS: SymPy exact identities for entropy derivative, log-tail integrand curvature and (pressure difference / t) derivative

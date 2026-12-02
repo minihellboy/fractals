@@ -1,0 +1,348 @@
+Further proof developments · 15 November 2026
+
+Prescribing shadows.
+Counting transitions.
+A topological obstruction becomes an exact classification for zero–one profiles. A
+restriction on pairs of carpet columns becomes a sharp bound for an entire family.
+These are complete local written arguments, not externally reviewed publications. The earlier necessary
+condition is Lean-checked; the new realization and extremal proofs below are not formalized. The six-map
+certificate uses exact rational arithmetic. Literature comparisons support the stated distinctions, but do not
+establish publication priority.
+Download the complete note · Artifact hashes and verification scope
+
+Three advances
+A. Binary projection profiles. Let D be a set of unoriented planar directions. There is a compact,
+countable F ⊂ ℝ² with dimA F = 0 and
+dimA πθF = 1D(θ) for every θ
+
+if and only if D is Gδ (a countable intersection of open sets). Thus “dimension 1 at every irrational
+normalized angle, dimension 0 at every rational normalized angle” is realizable. The reverse assignment
+is impossible.
+
+B. Sharp restricted carpet maximum. If exactly k distinct pressures occur on open pieces of the lower
+envelope and each comes from a two-map column, the spectrum has at most 4k − 2 non-analytic points.
+Equality is attainable with 2k + 1 maps, all active columns inhomogeneous.
+Consequently f(N) ≥ 2N − 4 for odd N ≥ 3, and f(N) ≥ 2N − 6 for even N ≥ 4. This improves the earlier
+general construction. It does not bound carpets with larger active columns by a linear function of N.
+
+C. An exact six-map certificate. Rational interval arithmetic certifies three transverse crossings in a twomap/three-map pressure pair, inside the negative envelope. This gives 8 ≤ f(6) ≤ 14; the upper bound is
+the earlier general theorem.
+
+A. Every Gδ high-direction set can be realized
+
+Work on the compact direction circle T = ℝ/πℤ, with angular distance d ∈ [0,π/2]. Write πθx = x · eθ. We
+use the usual Assouad dimension: dimAE is the infimum of exponents s for which Nr(E ∩ B(x,R)) ≤ C(R/r)s
+uniformly for x ∈ E and 0 < r ≤ R. The covering balls have radius r.
+
+Necessity
+
+The earlier finite-witness argument proves that {θ : dimA πθF ≥ s} is Gδ. Apply it with s = 1. Its
+mathematical mechanism already appears in Fraser–Miao–Troscheit, §6.4; the local Lean theorem is
+isGδ_setOf_shadow_assouadDim_ge.
+
+1. Localize a finite block inside an open set
+
+For the converse write D = ⋂n≥2 Un, where the Un are decreasing open subsets of T. For c ∈ Un put
+ηn,c = min{1, d(c,T ∖ Un)}, εn,c = 2−nηn,c/100.
+
+If Un = T, set ηn,c = 1. Choose an orthonormal pair (ec,fc) with ec in direction c, and form the n-point block
+Pn,c = {εn,c j/(n−1) ec + 2−(j+1) fc : j = 0,…,n−1}.
+
+The long coordinate is lacunary: successive heights shrink geometrically. The short coordinate is an
+equally spaced grid. Let Vn,c = B(c, εn,c/(100n)). This ball lies in Un. As c varies these balls cover Un;
+choose a countable subcover for each n, using second countability of the circle.
+The crucial separation of roles: n controls the number of points. A different index, introduced below,
+controls where the block is placed. A fixed n may require infinitely many centers; those blocks must still
+have only n points. Otherwise an excluded direction accumulating on an open-set boundary could inherit
+arbitrarily complicated blocks.
+
+2. Three uniform estimates for one block
+
+In the plane. For distinct j,k the lacunary coordinate gap is at least 2−n, while the short-coordinate gap is
+at most ε ≤ 2−n/100. Projection onto fc therefore identifies Pn,c with {2−1,…,2−n} with distortion at most 2,
+uniformly in n and c.
+At a good angle. If θ ∈ Vn,c, choose a signed angle δ with |δ| < ε/(100n). Projected coordinates are
+ε cos δ · j/(n−1) + sin δ · 2−(j+1).
+
+Since cos δ ≥ 0.99 and |sin δ| ≤ ε/(100n), any two projected points are separated by more than ε/(2n). The
+entire projected block has diameter less than 2ε. With R = 2ε and r = ε/(8n), a radius-r ball contains at
+most one point. Thus Nr ≥ n while R/r = 16n. These estimates are invariant under scaling and translation.
+Outside the open set. Suppose θ ∉ Un. Then δ = d(θ,c) ≥ η, and |sin δ| ≥ 2δ/π ≥ 2η/π. If ΔZ denotes a
+difference of lacunary coordinates and ΔY a difference of j/(n−1),
+
+|ε cos δ · ΔY| ≤ η 2−n/100 ≤ (π/200)|sin δ · ΔZ|.
+
+Consequently the projected distance lies between (1−π/200)|sin δ · ΔZ| and (1+π/200)|sin δ · ΔZ|. After a
+common similarity, this projected block is uniformly bi-Lipschitz to its lacunary heights. The sign of sin δ
+and possible cancellation cause no problem because the inequality controls the absolute error.
+Lacunary covering estimate. Every subset of Z = {2−j : j ≥ 1} has a local covering bound C(1 +
+log(R/r)), uniformly in the subset. The same is true, with a changed absolute constant, for any of
+the uniformly bi-Lipschitz images above.
+Proof. An interval of length 2R contains at most one point of Z above 4R, because consecutive
+such points differ by more than 2R. There are at most 1 + log2(4R/r) points between r and 4R, and
+all points below r fit into one radius-r ball. For a bi-Lipschitz image, pull back the local ball and
+cover at the appropriately rescaled radius; only fixed factors change R/r. ∎
+
+3. Place all blocks without creating unintended dimension
+
+Enumerate the selected, tagged blocks over all levels as Pm, m ≥ 1. Tags preserve the level n even if two
+blocks happen to coincide. Put
+tm = (2−m,4−m), vm = 2−m²−10m−20, F = {0} ∪ ⋃m≥1(tm + vmPm).
+
+The set is countable and compact: each block is finite, all blocks lie within distance vm of tm, and tm → 0.
+If the enumeration is finite, use a finite union; if empty, use {0}.
+For planar centers, |tm| ≤ 2·2−m and |tm−tk| ≥ 2−m−1 when k > m. The gluing lemma below and the uniform
+planar block estimate give dimAF = 0.
+Fix θ ∉ D. There is N with θ ∉ UN, hence θ ∉ Un for all n ≥ N. Those blocks have the uniform projected
+lacunary bound. Blocks from levels n < N have at most N points each, even though there may be infinitely
+many of them. Thus every projected block obeys a common logarithmic local bound, with a constant
+depending on θ.
+The projected centers are zm = cos θ·2−m + sin θ·4−m. If cos θ ≠ 0, after deleting a finite prefix their sizes
+are bounded by Cθ2−m, and their pairwise gaps for k > m are at least cθ2−m: indeed |zm−zk| ≥ |cos
+θ|2−m/2 − |sin θ|4−m ≥ |cos θ|2−m/4 for all sufficiently large m. If cos θ = 0, they equal ±4−m, so use ρ =
+1/4. In both cases vm/ρm → 0. Apply the gluing lemma to the tail and then add back the finite prefix. This
+
+proves dimAπθF = 0.
+Fix instead θ ∈ D. At every level n some selected Vn,c contains θ. Its placed block gives Nr ≥ n and R/r =
+16n. For every s < 1 and C > 0, n > C(16n)s once n is large. The block indices are distinct across these
+tagged levels, so their scales tend to zero as well. No uniform Assouad bound with exponent s < 1 can
+hold. A subset of a line always has Assouad dimension at most 1, proving equality and completing the
+theorem. ∎
+
+Consequences and relation to earlier constructions
+
+The complement of the countable set {θ : θ/π ∈ ℚ} is Gδ. The resulting indicator is discontinuous
+everywhere and is not upper semicontinuous. Conversely a countable dense subset of T is not Gδ: if it
+were, it would be both meagre and comeagre in the Baire space T. Thus the reversed indicator is
+impossible.
+For every fixed 0 ≤ α < 1, the same classification holds for the profile α + (1−α)1D. Take the finite union of
+our set with the compact zero-Assouad-dimensional set realizing the constant profile α from Fraser–
+Käenmäki. Assouad dimension is stable under finite unions, both before and after projection. Necessity
+again follows at level 1.
+The long thin blocks, lacunary coordinate and placement near a parabola build on Fraser–Käenmäki’s
+realization method. The additional mechanism here is localization by distance to the complement of Un,
+together with keeping block cardinality tied to n rather than the enumeration index. The proof above uses
+direct covering estimates and does not require their weak-tangent argument. It does not yet prove
+sufficiency for arbitrary profiles with Gδ upper level sets, or for arbitrary two values below 1.
+
+The uniform gluing estimate
+Lemma. Let 0 < ρ < 1 and suppose centers zm in a Euclidean space satisfy |zm| ≤ Cρm and |zm−zk|
+≥ cρm for k > m. Let Em ⊂ B(zm,dm) with dm ≤ cρm/10. Suppose every Em has the same local
+estimate K(1 + log(R/r)). Then E = {0} ∪ ⋃ Em satisfies
+Nr(E ∩ B(x,R)) ≤ K′(1 + log(R/r))², 0 < r ≤ R,
+
+where K′ depends only on c,C,ρ,K. In particular dimAE = 0. The conclusion also holds after adding
+finitely many finite blocks.
+Proof. Taking k → ∞ in the center-gap estimate gives |zm| ≥ cρm. Distinct clusters with indices m < k are
+separated by at least (4c/5)ρm, and cluster m has distance at least (9c/10)ρm from 0.
+If the local ball meets only one cluster and not 0, use that cluster’s estimate. If its center is not in the
+cluster, recenter at a point of the intersection and double R. If it meets only {0}, one ball suffices.
+Otherwise let m be the least cluster index it meets. The separation just proved gives 2R ≥ (4c/5)ρm, hence
+ρm ≤ 5R/(2c).
+
+Put C′ = C + c/10, and choose the smallest L ≥ m with C′ρL ≤ r. All clusters with index at least L, together
+with 0, lie in a single radius-r ball centered at 0. If L = m there is nothing else to cover. Otherwise
+minimality gives C′ρL−1 > r, so
+L − m ≤ 1 + max{0, log((5C′/2c)R/r) / log(1/ρ)}.
+
+There are therefore O(1 + log(R/r)) remaining clusters. Each intersection with B(x,R) costs at most K(1 +
+log(2R/r)) balls after recentering. Multiplying proves the estimate. Finally, for every s > 0, (1 + log u)² ≤ Csus
+for u ≥ 1. Finite sets add only a constant covering cost. ∎
+This is the step that prevents infinitely many individually simple pieces from creating positive dimension
+through their arrangement. Small block diameters alone would not suffice; the quantitative center
+separation is used when a window sees more than one block.
+
+B. An exact maximum for two-map active columns
+Use the separated, strictly dominated Gatzouras–Lalley carpets of Banaji–Fraser–Kolossváry–Rutar. A
+column with logarithmic contractions A > 0, Bi > A has pressure ψ(t) = −log(Σe−Bᵢt)/A. The lower envelope
+on (tmin,tmax) controls the spectrum. Identical pressures are merged; “active” means occurring on an open
+piece.
+
+1. The active word cannot alternate four times
+
+The earlier binary entropy ratio proof shows that two distinct two-map pressures intersect at most twice
+for t > 0. Record the successive active labels, deleting adjacent repeats. An alternating subsequence
+a,b,a,b would require three sign-changing intersections of ψa−ψb. Thus this word avoids a,b,a,b.
+The classical order-two Davenport–Schinzel bound says such a word on k labels has length at most 2k−1;
+see Pettie’s account (offline PDF). Here is a short independent proof of this combinatorial fact.
+If all labels occur once, the bound holds. Otherwise choose a closest pair of repeated labels a. There is at
+least one label b between them because adjacent repeats are forbidden. No b can occur twice inside this
+pair, by minimality; no b can also occur outside it, since that would give a,b,a,b or b,a,b,a. Thus b occurs
+exactly once in the whole word. Delete b, and merge its neighbors if they coincide. This removes at most
+two positions and exactly one label, and preserves the avoidance property. Induction gives length ≤
+[2(k−1)−1]+2 = 2k−1.
+Each analytic pressure piece contributes at most two non-analytic spectrum points by Corollary D of the
+carpet paper. Hence the restricted maximum is at most 2(2k−1) = 4k−2.
+
+2. Construct the extremal word for every k
+
+Use the base pressure ψ(t) = −log(e−2t+e−4t), which is strictly concave, has derivative greater than 2, and
+has zero s = ½ log((1+√5)/2). Choose k−1 distinct points pi ∈ (0,s) with disjoint closed neighborhoods Ii
+contained in (0,s). Let Li be the tangent at pi, and write
+κi = ψ′(pi), Hi = piκi−ψ(pi), Li(t) = κit−Hi.
+
+Here 0 < Hi < log 2; it is the binary entropy of the two normalized exponential weights. Strict concavity
+gives Li−ψ > 0 away from pi. Choose ηi > 0 smaller than log 2−Hi and the two values of Li−ψ at the
+endpoints of Ii. Then ℓi = Li−ηi cuts below ψ on exactly one interval inside Ii.
+
+For completeness, ψ−ℓi has derivative ψ′(t)−ψ′(pi), positive to the left of pi and negative to its right. It is
+positive at pi and negative at both selected endpoints. It therefore has exactly two roots, both transverse,
+and stays negative outside that pair. Disjointness of the Ii makes all other lines lie above ψ on the active
+interval of ℓi.
+Each line is a valid homogeneous two-map pressure: set Ai = log 2/(Hi+ηi) and Bi1 = Bi2 = κiAi > Ai. The
+envelope uses
+base, 1, base, 2, …, base, k−1, base.
+
+Now replace each equal pair Bi,Bi by Bi−δi, Bi+δi, with sufficiently small positive δi. The pressures
+converge in C¹ to the lines. All 2k−1 witnessed pieces and their transverse switches persist. The upper
+bound just proved prevents additional pieces. Every active pressure is now strictly concave.
+Choose a positive τ before the first switch, small enough that every active column has pressure negative
+at τ. Add the inactive column from the earlier explicit construction, setting tmin = τ. A common contraction
+power gives positive horizontal and vertical gaps while preserving the envelope word. With one map in
+the inactive column, the total is 2k+1; with two maps it is 2k+2. For k = 1 simply use the base pressure
+and the inactive column.
+Each strictly concave piece has different endpoint slopes. At every switch transversality makes the
+derivative drop strictly; thus neighboring endpoint parameters cannot coincide. Corollary D gives
+precisely 4k−2 second-order non-analytic points. This proves attainability and the theorem. ∎
+The new ingredient is the combination of the two-map entropy restriction, classical envelope
+combinatorics, and a pressure realization attaining the entire extremal word. Neither the Davenport–
+Schinzel theorem nor the already published five-map/six-transition example is claimed as new.
+
+C. Eight transitions with six maps
+Before applying a common contraction power, choose these exact logarithmic parameters:
+Column
+
+A
+
+Vertical logarithms B
+
+Inactive
+
+1/100
+
+100000000
+
+Two-map
+
+1
+
+2, 800
+
+Three-map
+
+5/4
+
+120, 180, 2000000
+
+Let SB(t) = e−2t+e−800t and SD(t) = e−120t+e−180t+e−2000000t. Their pressure difference is F(t) = −log SB(t)+
+(4/5)log SD(t), so its sign is the sign of
+SD(t)⁴ − SB(t)⁵.
+
+The verifier certifies signs +,−,+,− at the exact rational samples 10−8, 10−5, 10−3, 1/200. It bisects each
+intervening interval and certifies a strict sign of the derivative numerator throughout each final bracket:
+E(t) = Σb∈B,d∈D ((5/4)b−d)e−(b+d)t.
+
+The denominator F′(t) = E(t)/[(5/4)SB(t)SD(t)] is positive. Both pressure sums exceed 1 throughout each
+bracket. The machine-readable certificate records the rational endpoints and derivative enclosures. The
+three roots are approximately 0.000000486456, 0.000590903, and 0.004538307; those decimals are
+only orientation, not the certificate.
+
+Why the crossings belong to a valid carpet
+
+The horizontal exponent d satisfying Σe−Aⱼd = 1 exceeds 2, because the sum at 2 exceeds 1. At τ = 10−8, the
+weighted pressure sum is at most e−1+2e−2+3e−5/2 < 1. It is greater than 1 at zero, so 0 < tmin < τ. At the
+last sample SB > 1, so it lies before tmax. The single-map column has positive pressure for t > 0 and
+cannot interfere with these negative-pressure crossings.
+Multiply every A and B by 10, and set aj = e−10Aⱼ, bji = e−10Bⱼᵢ. The verifier checks Σaj < 1, each Σbji < 1 and bji
+< aj. The rectangles can therefore be placed with strict gaps. Rescaling sends t to t/10 and preserves the
+sequence of controlling columns.
+There are exactly three crossings. Write E(t) = Σ are−rt. Its rates in order are 122, 182, 920, 980, 2000002,
+2000800; its coefficient signs are −,−,+,+,−,−. Set H(t) = e920tE(t) and K(t) = e60tH′(t). Then
+K′(t) = Σ (r−980)(r−920)are−(r−980)t < 0.
+
+The two positive terms vanish; each of the four remaining coefficients is strictly negative, checked
+exactly by the verifier. K therefore has at most one zero, H′ at most one, H at most two, and E at most two.
+Since F′ is E times a positive function, Rolle’s theorem gives at most three zeros of F. The three isolated
+roots are all of them.
+Both live pressures are strictly concave. Their four pieces contribute two distinct endpoint parameters
+each. Thus this carpet has exactly eight non-analytic points. This still does not prove f(6) = 8.
+
+Why the interval certificate is exact
+
+For rational x ∈ [0,1], the alternating Taylor sum for e−x through degree 40 is an upper bound and that
+through degree 41 is a lower bound. The verifier rounds outward to multiples of 2−128. For 1 < x < 128 it first
+divides x repeatedly by 2, then squares the positive interval with outward integer rounding. For x ≥ 128 it
+uses 0 ≤ e−x < 2−128, which follows from e > 2.
+All sign, derivative and geometry tests use integer arithmetic and exact fractions. A bracket with
+uncertain sign is rejected. No logarithm approximation, floating-point sign test or numerical root solver is
+trusted. Reproduce with python scripts/research/carpets/certify_six.py. The trust boundary
+
+is the written interval argument and the Python verifier, together with the published spectrum theorem;
+this is not a Lean certificate.
+
+What these results leave open
+Question
+
+Established here
+
+Still missing
+
+Directional
+profiles
+
+Exact classification for {0,1}, and for
+{α,1} with fixed α < 1.
+
+Sufficiency of Gδ upper level sets for
+general [0,1]-valued profiles; even the
+analogous arbitrary {α,β} classification with
+β < 1 needs an additional argument.
+
+Carpet
+transitions
+
+Exact 4k−2 maximum when all k
+active columns have two maps;
+stronger lower bounds for general
+N; 8 ≤ f(6) ≤ 14.
+
+The exact f(N) for N ≥ 6 and its growth.
+Larger columns may create more
+complicated pressure words; the two-map
+linear bound does not apply to them.
+
+Verification and
+priority
+
+Full written proofs, an exact rational
+certificate, numerical cross-checks
+explicitly distinguished from proofs,
+and the earlier Lean necessary
+condition.
+
+Independent mathematical review,
+formalization of the new infinite
+construction, and a comprehensive priority
+assessment.
+
+Other project
+questions
+
+These arguments address two
+selected parts of the frontier.
+
+They do not settle the general Takagi
+parameter problem, bounded projectionspectrum question, deterministic Favard
+decay, or the remaining questions in the
+research catalogue.
+
+The next obstruction is concrete: to replace the high value 1 by β < 1, near-aligned projected blocks must
+have a uniform β-dimensional upper covering estimate. Here the automatic ambient bound of 1 makes
+that step unnecessary. For carpets, the analogous next target is a sharp crossing theorem for a two-map
+pressure against a three-map pressure, beyond the three crossings certified above.
+Download reproduction sources · Verification transcript · High-precision sharp-family examples ·
+Reproduction script for the finite cross-checks
+
+Return to the research frontier · Earlier proof and contribution audit
+
+

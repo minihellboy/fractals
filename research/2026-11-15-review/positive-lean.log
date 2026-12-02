@@ -1,0 +1,4 @@
+7f7e6b49fc6f026b2552d3c39af2293e90c9f32a8850d80521e6bbe053cd6b49  src/Fractals/Profile/Positive.lean
+'Fractals.assouadDimLE_of_coordinate_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.assouadDimLE_of_zero_coordinate_shadows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.no_positive_dimension_with_two_zero_shadows' depends on axioms: [propext, Classical.choice, Quot.sound]

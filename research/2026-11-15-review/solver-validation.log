@@ -1,0 +1,53 @@
+[PASS] (a) BM m=2 n=3 columns=[2, 1]  max|direct-FY|=2.67e-51 max|piecewise-FY|=2.67e-51 corner at 0.630929753571 (log m/log n=0.630929753571) jump of derivative=-1.124548791
+[PASS] (a) BM m=3 n=5 columns=[1, 3, 2]  max|direct-FY|=5.35e-51 max|piecewise-FY|=5.35e-51 corner at 0.682606194486 (log m/log n=0.682606194486) jump of derivative=-1.162814901
+[PASS] (a) BM m=3 n=4 columns=[4, 1, 0]  max|direct-FY|=5.35e-51 max|piecewise-FY|=2.67e-51 corner at 0.792481250361 (log m/log n=0.792481250361) jump of derivative=-2.061576319
+[PASS] (a) BM m=4 n=9 columns=[1, 5, 0, 9]  max|direct-FY|=1.6e-50 max|piecewise-FY|=5.35e-51 corner at 0.630929753571 (log m/log n=0.630929753571) jump of derivative=-1.148828597
+[PASS] (a) BM m=2 n=7 columns=[7, 3]  max|direct-FY|=4.81e-50 max|piecewise-FY|=2.67e-51 corner at 0.356207187108 (log m/log n=0.356207187108) jump of derivative=-0.7540109449
+[PASS] (a) BM m=5 n=6 columns=[1, 0, 3, 0, 2]  max|direct-FY|=8.02e-51 max|piecewise-FY|=8.02e-51 corner at 0.898244401704 (log m/log n=0.898244401704) jump of derivative=-2.475830722
+[PASS] (a) BM m=5 n=36 columns=[1, 0, 9, 0, 2]  max|direct-FY|=7.22e-50 max|piecewise-FY|=2.67e-51 corner at 0.449122200852 (log m/log n=0.449122200852) jump of derivative=-0.914647992
+[PASS] (a) BM with uniform fibres has a constant spectrum  
+    paper 2.4.2: maps=5 columns=3 dimB eta=0.8247616518 t_min=0.1467142533 t_max=0.1672854192 dimB=0.9714759051 dimA=0.9920470711 kappa_max=12.56470797
+      part [0.1467142533, 0.1521162186] column 2 (inhomogeneous)  g=-0.059108481 .. -0.042907723
+      part [0.1521162186, 0.1624989321] column 3 (inhomogeneous)  g=-0.042907723 .. -0.013142723
+      part [0.1624989321, 0.1672854192] column 2 (inhomogeneous)  g=-0.013142723 .. 0.0
+      theta=0.2629098796 order 2      jump f'=-6.06538e-44 (+-8.5e-43; predicted 0.0) jump f''=-4.60747 (+-1.8e-33)
+      theta=0.2689853486 order 2      jump f'=-6.97908e-42 (+-4.0e-43; predicted 0.0) jump f''=4.50419 (+-9.9e-34)
+      theta=0.2719964062 order 2      jump f'=-5.93536e-42 (+-2.5e-42; predicted 0.0) jump f''=-9.23924 (+-2.5e-34)
+      theta=0.2776862259 order 2      jump f'=3.65211e-42 (+-2.5e-42; predicted 0.0) jump f''=9.0783 (+-2.3e-33)
+      theta=0.2807792763 order 2      jump f'=1.27922e-41 (+-4.7e-43; predicted 0.0) jump f''=-4.33752 (+-4.4e-34)
+      theta=0.2862527619 order 2      jump f'=-3.8718e-42 (+-2.8e-43; predicted 0.0) jump f''=4.27401 (+-5.1e-34)
+[PASS] (b) 2.4.2: three parts, column 2 on I_1 and I_3, column 3 on I_2  
+[PASS] (b) 2.4.2: six phase transitions, each of order 2  first derivative continuous (|jump| < 1e-15), second derivative jumps
+[PASS] (b) 2.4.2: theta_{1,max}, theta_{2,min}, theta_{2,max}, theta_{3,min} as in the figure  0.26898535 0.27199641 0.27768623 0.28077928
+[PASS] (b) 2.4.2: six points of the plotted spectrum  max difference 9.78e-17
+    paper 2.4.3: maps=53 columns=2 dimB eta=1.0 t_min=0.08435215727 t_max=0.41737483 dimB=1.084352157 dimA=1.41737483 kappa_max=30.95655348
+      part [0.08435215727, 0.41737483] column 2 (inhomogeneous)  g=-0.63223957 .. 0.0
+      theta=0.08392569177 order 2      jump f'=-2.72028e-39 (+-6.4e-41; predicted 0.0) jump f''=-6.6749 (+-3.1e-33)
+      theta=0.5003644014 order 2      jump f'=-4.88387e-36 (+-1.5e-37; predicted 0.0) jump f''=60028.8 (+-7.2e-26)
+[PASS] (b) 2.4.3: numbers of the figures (t_0, g(t_0), t_1, dim_B, dim_A, theta_{1,min}, theta_{1,max})  theta_1,min=0.0839256918 theta_1,max=0.500364401
+[PASS] (b) 2.4.3: differentiable on (0,1), also at theta_{1,max}  
+[PASS] (b) 2.4.3: strictly convex on a sub-interval of (theta_1,min, theta_1,max), concave elsewhere in it  second derivative > 0 for theta in about [0.195, 0.4657]
+    reconstruction of the fourth column: one map of height 0.0089987898
+    figure homog, reconstructed (fourth column 0.05 x 0.009): maps=7 columns=4 dimB eta=0.9008235917 t_min=0.2749762865 t_max=0.3010299957 dimB=1.175799878 dimA=1.201853587 kappa_max=2.713402705
+      part [0.2749762865, 0.2847726716] column 1 (homogeneous)  g=-0.052895 .. -0.026313462
+      part [0.2847726716, 0.2953293352] column 2 (homogeneous)  g=-0.026313462 .. -0.0059468151
+      part [0.2953293352, 0.3010299957] column 3 (homogeneous)  g=-0.0059468151 .. 0.0
+      theta=0.368540946 order 1      jump f'=-0.0420954 (+-4.3e-43; predicted -0.0420954) jump f''=-0.133327 (+-2.8e-33)
+      theta=0.450804884 order 1      jump f'=-0.0426394 (+-9.1e-43; predicted -0.0426394) jump f''=-0.15528 (+-5.9e-33)
+      theta=0.6028725175 order 1      jump f'=-0.0238106 (+-5.9e-44; predicted -0.0238106) jump f''=-0.119914 (+-3.8e-34)
+[PASS] (b) figure 'homog': three corners at theta_1, theta_2, theta_3 and the plotted t_n, g(t_n)  thetas 0.36854095 0.45080488 0.60287252
+[PASS] (b) figure 'homog': each corner is a jump of the first derivative, equal to the predicted jump  
+    figure 'carpets': maps=4 columns=2 dimB eta=0.787884911 t_min=0.4766198792 t_max=0.5604988652 dimB=1.26450479 dimA=1.348383776 kappa_max=2.095903274
+      part [0.4766198792, 0.5604988652] column 2 (inhomogeneous)  g=-0.14905558 .. 0.0
+      theta=0.518182237 order 2      jump f'=2.0369e-38 (+-6.9e-40; predicted 0.0) jump f''=-960.214 (+-3.2e-33)
+      theta=0.5185320478 order 2      jump f'=-1.88153e-38 (+-4.9e-40; predicted 0.0) jump f''=960.693 (+-8.3e-33)
+    figure 'piecewise' (t_min=0.118585, t_max=0.430605) is NOT the carpet of figure 'carpets'
+[PASS] (c) limits for paper 2.4.2  f(1e-12)-dimB=5.44e-14; f=dimA on [theta_max,1), theta_max=0.28625276; dimA-f(theta_max(1-1e-6))=1.75e-13
+[PASS] (c) limits for paper 2.4.3  f(1e-12)-dimB=6.12e-13; f=dimA on [theta_max,1), theta_max=0.5003644; dimA-f(theta_max(1-1e-6))=6.8e-9
+[PASS] (c) limits for figure homog (reconstructed)  f(1e-12)-dimB=3.34e-14; f=dimA on [theta_max,1), theta_max=0.60287252; dimA-f(theta_max(1-1e-6))=1.44e-8
+[PASS] (c) limits for BM 3x5 [1,3,2]  f(1e-12)-dimB=1.17e-13; f=dimA on [theta_max,1), theta_max=0.68260619; dimA-f(theta_max(1-1e-6))=7.94e-7
+[PASS] (d) Theorem A (golden section) = Corollary B (piecewise) on 40 random carpets  max difference 2.3e-37; 82 transitions in total
+[PASS] (d) Theorem A (golden section) = brute-force minimum on a grid of 200001 points  max difference 2.11e-8
+[PASS] (d) float and mpmath versions give the same counts on 300 random carpets  0 differ
+
+ALL PASS
