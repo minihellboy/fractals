@@ -1,0 +1,63 @@
+@layer layout {
+  .research-guide { max-width: 1440px; padding-bottom: 60px; }
+  .research-guide .opening { max-width: 800px; }
+  .research-guide .eyebrow { font: 12px/1.5 var(--mono); color: var(--ochre); letter-spacing: .08em; text-transform: uppercase; }
+  .research-guide .opening h1 { font-size: clamp(34px, 5vw, 64px); line-height: 1.04; }
+  .research-guide .opening .lede { font: 22px/1.55 var(--serif); margin-block: 18px; }
+  .research-guide .exhibit-lead { font: 17px/1.65 var(--serif); }
+  .research-guide .exhibit-lead h2, .research-guide .catalogue h2 { font: 30px/1.18 var(--serif); margin-bottom: 18px; }
+  .research-guide .exhibit-lead p { margin-block: 14px; }
+  .research-guide .catalogue > p { max-width: 80ch; font: 17px/1.65 var(--serif); margin-block: 14px; }
+  .research-guide .route-list { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 16px 0; font: 14px/1.5 var(--sans); border-block: 1px solid var(--line); margin: 24px 0 36px; }
+  .research-guide .exhibit { margin-block: 50px; }
+  .research-guide canvas { width: 100%; height: auto; display: block; }
+  .research-guide .exhibit-figure { position: static; align-self: start; }
+  .research-guide .readings dd { white-space: normal; }
+  .research-guide .figure-label { flex-wrap: wrap; gap: 6px 12px; }
+  .research-guide .figure-label output { font-size: 12px; }
+  .research-guide input[type=range] { width: 100%; }
+  .research-guide .tile-switch { display: flex; flex-wrap: wrap; gap: 5px; }
+  .research-guide .tile-switch button { padding: 6px 10px; }
+  .research-guide .numerics { display: block; margin-block: 12px; font: 13px/1.5 var(--sans); color: var(--ochre); }
+  .research-guide .note { font: 13px/1.6 var(--sans); color: var(--muted); }
+  .research-guide .lead-equation { font: 24px/1.6 var(--serif); padding-block: 8px; border-block: 1px solid var(--line); }
+  #uniform-profile, #audit-plot { display: block; width: 100%; height: auto; margin-top: 10px; }
+  #uniform-description { font: 13px/1.5 var(--sans); }
+  .research-guide .catalogue { margin-top: 60px; border-top: 1px solid var(--line-strong); padding-top: 24px; }
+  .research-filters { display: grid; grid-template-columns: minmax(180px, 2fr) 1fr 1fr auto; gap: 12px; align-items: end; margin-block: 22px 10px; font: 13px/1.5 var(--sans); }
+  .research-filters label { display: grid; gap: 5px; }
+  .research-filters input, .research-filters select, .research-filters button { min-height: 42px; width: 100%; font: 14px var(--sans); border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); padding: 8px; border-radius: 0; }
+  .research-filters button { cursor: pointer; }
+  #research-count { font: 13px var(--mono); color: var(--muted); }
+  .question { display: grid; grid-template-columns: minmax(190px, .8fr) minmax(0, 2fr); gap: 24px 40px; border-top: 1px solid var(--line); padding: 25px 0; scroll-margin-top: 80px; }
+  .question[hidden] { display: none; }
+  .question h3 { margin: 8px 0 12px; font: 24px/1.22 var(--serif); }
+  .question h4 { font: 600 13px/1.5 var(--sans); margin: 14px 0 4px; }
+  .question p { font: 16px/1.65 var(--serif); margin: 0 0 10px; max-width: 75ch; }
+  .question .question-meta { font: 12px/1.5 var(--mono); color: var(--ochre); }
+  .question .source-list { margin: 18px 0 0; padding: 0; list-style: none; font: 12px/1.7 var(--sans); }
+  .question .source-list li { margin: 7px 0; }
+  .question a { overflow-wrap: anywhere; }
+  .question .pdf { white-space: nowrap; margin-left: 7px; }
+  .research-guide :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .research-guide footer { padding-top: 24px; border-top: 1px solid var(--line); font: 13px/1.6 var(--sans); color: var(--muted); }
+  @media(max-width: 650px) {
+    .research-filters { grid-template-columns: 1fr 1fr; }
+    .research-filters label:first-child { grid-column: 1 / -1; }
+    .question { grid-template-columns: 1fr; gap: 8px; }
+    .research-guide .exhibit { margin-block: 34px; }
+    .research-guide .exhibit-figure { min-width: 0; }
+  }
+  @media print {
+    .research-filters, #research-count, #research-empty, .route-list, .masthead, button, input { display: none !important; }
+    .research-guide { width: 100%; }
+    .question { break-inside: avoid; }
+  }
+}
+/* Important rules in the reset layer outrank later layers. Keep this print
+   exception alongside the book's [hidden] reset so every question is printed. */
+@layer reset {
+  @media print {
+    .research-guide .question[hidden] { display: grid !important; }
+  }
+}

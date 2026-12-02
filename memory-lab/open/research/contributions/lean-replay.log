@@ -1,0 +1,51 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+03d08691296ac6d1a1ef9f656af575bc2868f7d062a4f8e3a9d25265187865c9  src/Fractals/Assouad.lean
+e8229c0ea46ebc0b60031e86a0a661df0a0f5006c9fe69bcbe3c1a330643e49c  src/Fractals/AssouadLower.lean
+0e452133c389d82c5c06a166d06608c35747f33816f982b132efe9f68ada6f05  src/Fractals/CertData.lean
+f736e45e1e0f55801fe26ab9647edaf3361d2738316212c0ca24d1034a338e6f  src/Fractals/Certificate.lean
+624939760083cdeee023abe8816547ff63297f7145b9556bfc447d968ef21c95  src/Fractals/Copies.lean
+62ffba060faf79fb9d2781a0de111cc14939ee2cf325a1536dcdc353138b1053  src/Fractals/FormulaCover.lean
+ef6fc264fad8d10013a9cdccd760437a0a1e2e34042b935783c16108a530c798  src/Fractals/Formula.lean
+bdaa61cc8fe89414c3710408adbebc5ba2e716f93af0ed5077cb71c271c36361  src/Fractals/Gap.lean
+707ba82bf7fdaf86e77396f0f98458153e9c402f00cff201387de67aacab29a6  src/Fractals/LevelDim.lean
+49f782be28f31dc1ea000e5c65c5c0b20a4a840228e3a305055185d8f874fab1  src/Fractals/LevelSet.lean
+3007d4a4df2e6319f3988ef8c471a61c2c2312f30fa3be5bd88ac1e27f5d5fd1  src/Fractals/Main.lean
+470f4e689dd23d007e47135004ad5c44f93f4bd9f5b4851c63316e1086e4a0eb  src/Fractals/Porous.lean
+487023681545210100bf42f2634103f0c2a7f1c98afcaff1cd207dc95e6c4d59  src/Fractals/Shadows.lean
+e7c47ea969c0078b15a25e3b186593c089645e5ed61f89f672e61e71912e97df  src/Fractals/Slices.lean
+f0b90b396eaed345c0e498cb96cca718954441387c51fb089fa6de39248b248c  src/Fractals/Takagi.lean
+4e9e29a2d3a98078a1daf6585bfba67986341ed5c57d1cae664c9c0515d52eba  src/Audit.lean
+== Fractals/Takagi
+== Fractals/Slices
+== Fractals/Assouad
+== Fractals/Certificate
+== Fractals/CertData
+== Fractals/Main
+'Fractals.exists_rate_fattestSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.rate_le_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.assouadDimLE_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.assouadDimLE_takagi_seven_tenths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ takagiCert_check._native.native_decide.ax_1_1]
+== Fractals/Copies
+== Fractals/LevelSet
+== Fractals/AssouadLower
+== Fractals/Gap
+== Fractals/LevelDim
+== Fractals/FormulaCover
+== Fractals/Formula
+== Fractals/Porous
+== Fractals/Shadows
+'Fractals.isGδ_setOf_shadow_assouadDim_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.assouadDimLE_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.assouadDimLE_takagi_seven_tenths_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Fractals.takagiCert_check._native.native_decide.ax_1_1]
+'Fractals.assouadDim_takagi_eq_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.exists_takagi_assouad_gt_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.exists_takagi_fat_levelSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.assouadDimLE_levelSet_of_holder_countHolder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fractals.isGδ_setOf_shadow_assouadDim_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+REPLAY COMPLETE

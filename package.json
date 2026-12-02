@@ -3,8 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "start": "uv run fractals serve --port 8765",
     "test": "node --test tests/*.test.mjs",
     "test:browser": "for t in tests/browser*.mjs; do node $t || exit 1; done"
   },
-  "devDependencies": {"playwright": "^1.56.1"}
+  "devDependencies": {
+    "playwright": "^1.56.1"
+  }
 }

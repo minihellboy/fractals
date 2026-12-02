@@ -15,3 +15,9 @@ artifacts/
 /media/
 /memory-lab/media/
 /memory-lab/assets/film-poster.png
+
+# Third-party papers and their extracted text: restore with
+# python research/2026-11-15-open-problems/fetch_papers.py (URLs and hashes are in manifest.json)
+/memory-lab/open/research/papers/
+/research/2026-11-15-open-problems/text/
+/memory-lab/open/research/structural/pettie-ds.pdf

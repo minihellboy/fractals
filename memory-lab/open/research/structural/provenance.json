@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-15",
+  "scope": {
+    "binary_realization": "Complete local written proof; not formalized or externally reviewed",
+    "projection_necessity": "Previously Lean-checked in Fractals/Shadows.lean; unchanged this turn",
+    "sharp_two_map_family": "Complete local written proof using prior entropy lemma, classical DS2 bound and published carpet formula",
+    "six_map_example": "Exact rational interval signs and derivative enclosures; exact coefficient test plus Rolle bounds crossings; published formula gives exactly eight transitions",
+    "finite_checks": "858 rational block cases and eight high-precision carpet examples; these do not replace the infinite written proofs"
+  },
+  "superseded_by": {
+    "page": "/open/research/deeper/",
+    "scope": "The later note proves the full profile classification in Lean, proves the two-map crossing lemma in Lean, and improves the six-map lower bound from 8 to 10. This earlier example still has exactly 8 transitions."
+  },
+  "unresolved": [
+    "Exact f(N) for N >= 6",
+    "Sharp general growth of f(N)",
+    "General fixed-ambient-dimension profiles beyond the later special cases",
+    "External review and publication priority"
+  ],
+  "reproduction": [
+    "python scripts/research/carpets/certify_six.py",
+    "uv run --with mpmath --with numpy python scripts/research/carpets/structural_checks.py"
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/1811.00951v3",
+      "scope": "Theorem 2.1 and thin-block/parabola placement method"
+    },
+    {
+      "url": "https://arxiv.org/abs/2401.07168v4",
+      "scope": "Pressure formula and Corollary D; published five-map/six-transition example"
+    },
+    {
+      "url": "https://web.eecs.umich.edu/~pettie/papers/DS-JACM.pdf",
+      "scope": "Classical order-two Davenport\u2013Schinzel bound",
+      "sha256": "087bcaa030043f2e7dfd3885435717b0bd2a75b7d89cfe710f19c5c82649728d"
+    }
+  ],
+  "literature_search": {
+    "date": "2026-11-15",
+    "queries": [
+      "Assouad G-delta projection realization",
+      "Assouad projections irrational directions",
+      "Assouad projection Baire profiles",
+      "Gatzouras Davenport transitions"
+    ],
+    "finding": "No matching binary realization or sharp two-map-column theorem found in targeted searches; absence is not proof of priority"
+  },
+  "artifacts": {
+    "app.mjs": "fb172c5ed39f03b9e459a33f4b48cc0b5c0e049dc9938d5c951dc3d5fdd2a573",
+    "certify_six.py": "3d86a5da8d1fcd012459262f7e6fab9451984478b3b92b856fa320160e178ed8",
+    "engine.mjs": "288c1fc2239c5171fef7e3b1c68f4a0843a5b788c1aaca6c24ffaf6b049ebeae",
+    "index.html": "89ec769852c184b0813319f7eac6c398442710b44fe0cb5b70ca31d121677834",
+    "page.css": "008bc782d54835a7e85594b6a9c5ff85f5c0d583ca37c7cb879c887d43a74b30",
+    "pettie-ds.pdf": "087bcaa030043f2e7dfd3885435717b0bd2a75b7d89cfe710f19c5c82649728d",
+    "reproduction-sources.zip": "7369a99bd4a70934dfb0862f13556d0e6d000adfc41c92ffff448bd49d16bd63",
+    "sharp-family-examples.json": "6b846f058c41879389b8fc2ae366d6ac8f40c1c4978bdbfc670ae76fb3031067",
+    "six-map-certificate.json": "22c9202aa7fe0fdbb5cba1ccb5fc49b2d614618adb2d62fefcd134cbbd8627a1",
+    "six-map-verification.txt": "2d01120a06e930a470af0abdef9c993f6c1d7ae8d44b8f9eee0f8fe34c008c7c",
+    "structural-note.pdf": "506b2812f94e44e98998c855fc8fe907a7d43501ec8158dd7da65ae6ecc4a17c",
+    "structural_checks.py": "161755f60fc6b66f4d8bda12103bdcda2eb4345dc65f30bbb6bace1a22f837bc",
+    "verification.txt": "9c3168235cefc37440f15e9b9687ad3b5e019305f7e246a6d89ae99bc579a6aa"
+  },
+  "remote_certificate_log_sha256": "50c446e76299efbea74f6fc1e51d4d1a5d489cf604861a4eab10be3f31c9849c",
+  "test_logs": {
+    "browser-tests.txt": "56b4db7b1f21cb7dce4ed9e4f4d9615278d379f85a7870f1ee6abc18cbf304d0",
+    "earlier-browser-tests.txt": "0de4d267803aa9d3d3e5a5c45a220e9d7a31cdb71824d341a32ecc08597120f1",
+    "guide-browser-tests.txt": "210e406770dc92b52907906b4d702b5217a32c2c0e711f31ebedb78513b1ffd5",
+    "open-browser-tests.txt": "ac9c90fed3ecce494b2cde6bd879af2237a0c7f869022a1f2c6f8adab6698416",
+    "unit-tests.txt": "e7d62f9ef353afb58f4bde854e4b8ca012e79438905d7d86ea958a9ce4d049f5"
+  }
+}

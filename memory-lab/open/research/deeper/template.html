@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every profile, ten transitions — Self-similarity</title>
+<meta name="description" content="A complete classification, checked by Lean, of the functions that occur as Assouad dimensions of projections of a planar set; a six-map carpet with ten transitions; and the bound f(N) ≥ 3N − 9. Written proofs, exact certificates and Lean files.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="../contributions/page.css"><link rel="stylesheet" href="../structural/page.css"><link rel="stylesheet" href="page.css"></head>
+<body><a class="skip-link" href="#results">Skip to the results</a><header class="proof-nav"><a href="/">Self-similarity</a><nav aria-label="Research navigation"><a href="../">Research frontier</a><a href="../structural/">Structural note</a><a href="../contributions/">Earlier proofs</a></nav></header>
+<main><header class="opening"><p class="eyebrow">Review and next step · 15 November 2026</p><h1>Every profile.<br>Ten transitions.</h1>
+<p class="lede">The two questions of the structural note have sharper answers. The functions that occur as dimensions of shadows are now classified completely, and Lean has checked the proof. Six maps give ten transitions, not eight, and N maps give at least 3N − 9.</p>
+<p class="note">These are our own results. Nobody outside this project has refereed them. Each result below says what a Lean file checks, what an exact computation checks, and what rests on the written argument alone. A search of the literature on 15 November 2026 found none of these results; that does not establish priority.</p>
+<p><a href="deeper-note.pdf" download>Download this note as PDF</a> · <a href="proofs.md">The proofs as plain text</a> · <a href="provenance.json">File hashes and what was checked</a></p></header>
+<nav class="contents" aria-label="On this page"><a href="#results">Results</a><a href="#review">Review of the earlier note</a><a href="#part-i">Profiles</a><a href="#part-ii">Carpets</a><a href="#part-iii">Open</a><a href="#part-iv">Fixed dimension</a><a href="#checked">What is checked</a></nav>
+
+<section id="results"><h2>Three results</h2>
+<div class="theorem"><p><b>1. Classification of projection profiles.</b> Let φ be a function from the directions of the plane to [0, 1]. There is a set F in the plane with</p><p class="equation">dim<sub>A</sub> π<sub>θ</sub>F = φ(θ) for every direction θ</p><p>if and only if, for every s, the directions with φ(θ) ≥ s form a G<sub>δ</sub> set (a countable intersection of open sets). The set F can then be taken compact and countable, with Assouad dimension 0. An equivalent condition: φ is the limit of a decreasing sequence of lower semicontinuous functions.</p><p>This answers Bonus question 1 of Fraser’s list. Every function of Baire class 1 occurs. Not every function of Baire class 2 occurs. <b>Both directions are checked by Lean.</b></p></div>
+<div class="theorem"><p><b>2. Ten transitions with six maps.</b> There is a Gatzouras–Lalley carpet with six maps whose Assouad spectrum is non-analytic at exactly ten points. So</p><p class="equation">10 ≤ f(6) ≤ 14.</p><p>The pressure of a column with two maps and the pressure of a column with three maps can cross four times. The structural note had three crossings and 8 ≤ f(6). Lean checks that these two pressures are equal at exactly four points.</p></div>
+<div class="theorem"><p><b>3. More maps.</b> Explicit carpets, checked with exact arithmetic, give f(7) ≥ 12, f(8) ≥ 16 and f(9) ≥ 18. For every number of maps N ≥ 6,</p><p class="equation">f(N) ≥ 3N − 8 for even N, &nbsp; f(N) ≥ 3N − 9 for odd N.</p><p>The earlier bound was 2N − 4 for odd N and 2N − 6 for even N. The new carpets have one column with three maps and several columns with two maps, all close to one configuration in which the pressures touch to order four.</p></div>
+<p>We also give evidence, which is not a proof, that four crossings is the largest number for a two-map and a three-map column. If that is true, then f(6) = 10.</p>
+<div class="theorem"><p><b>Review extension: prescribe the original dimension too.</b> Two distinct shadows must satisfy dim<sub>A</sub> F ≤ φ(θ) + φ(ψ). Countably many exceptional directions alone do not suffice: two zero-dimensional shadows force the original set to have dimension zero.</p><p><a href="#part-iv">Part IV</a> gives exact answers for profiles with a zero, with at most one exceptional direction, and with at most two exceptions when the original dimension is at least 1. The coordinate obstruction is checked by Lean; the realization constructions have written proofs.</p></div>
+</section>
+
+<section id="review"><h2>Review of the structural note</h2>
+<p>We read the three proofs of the <a href="../structural/">structural note</a> line by line and recomputed its certificate.</p>
+<ul>
+<li><b>A. Zero–one profiles.</b> The proof is correct. Its two ideas are kept in the proof below: blocks are placed by their distance from the complement of an open set, and the number of points of a block depends on the level and not on the place of the block in the list. The new theorem contains this result.</li>
+<li><b>B. The maximum 4k − 2 for two-map columns.</b> The proof is correct. Its key step, that two different two-map pressures agree at no more than two points t &gt; 0, is now proved in Lean (<a href="TwoMap.lean"><code>twoMap_crossings_le_two</code></a>, 358 lines, standard axioms only).</li>
+<li><b>C. The six-map certificate.</b> The certificate is correct: that carpet has exactly eight transitions. The conclusion 8 ≤ f(6) is true but not the best: the example below has ten.</li>
+<li><b>A fault in our own solver.</b> The program <code>gl.py</code> judged “zero” against the largest size of the terms on the whole interval. For columns whose heights differ by many orders of magnitude it then lost crossings without a warning (it reported 8 points for the seven-map carpet of Theorem 3, which has 12). It now judges against the size of the terms at the same point. All earlier validation runs give the same results after the change.</li>
+</ul>
+</section>
+
+<!-- proofs -->
+
+<section id="checked"><h2>What is checked, and by what</h2>
+<div class="table-wrap"><table><thead><tr><th>Statement</th><th>Checked by</th><th>Not checked</th></tr></thead><tbody>
+<tr><td>Every profile has G<sub>δ</sub> upper level sets (1 ⇒ 3)</td><td>Lean: <a href="../contributions/Shadows.lean"><code>isGδ_setOf_shadow_assouadDim_ge</code></a> (earlier file).</td><td>—</td></tr>
+<tr><td>Every such function is a profile (3 ⇒ 2)</td><td>Lean: <a href="Profile/Main.lean"><code>exists_compact_countable_profile</code></a>; the two directions are joined in <a href="Profile/Classification.lean"><code>isProfile_iff_isGδ</code></a> (five files, 2,124 lines: <a href="Profile/Gauge.lean">gauges and gluing</a>, <a href="Profile/Cantor.lean">finite Cantor sets</a>, <a href="Profile/Blocks.lean">blocks</a>, <a href="Profile/OpenSys.lean">open sets</a>, <a href="Profile/Main.lean">the set</a>). An internal project agent also reviewed the written proof and reported no error.</td><td>The Lean statement uses real angles and a function with the period π. This has not been externally refereed.</td></tr>
+<tr><td>Two two-map pressures cross at most twice</td><td>Lean: <a href="TwoMap.lean"><code>twoMap_crossings_le_two</code></a>.</td><td>—</td></tr>
+<tr><td>Descartes’ rule for sums of exponentials (Lemma D)</td><td>Lean: <a href="ExpSums.lean"><code>expSum_zeros_ncard_le</code></a>.</td><td>The Lean statement counts different zeros; the written one counts multiplicity.</td></tr>
+<tr><td>The difference of the two pressures has alternating signs at five sample points; the pressures are equal at exactly four points t &gt; 0</td><td>Lean: <a href="TenTransitions.lean"><code>exists_four_changes</code></a>, <a href="ExpSums.lean"><code>psiTwo_psiThree_crossings_pos</code></a>. Exact rational arithmetic: <a href="certify_ten.py"><code>certify_ten.py</code></a>.</td><td>—</td></tr>
+<tr><td>The six-map carpet has exactly ten transitions; the seven-map carpet has twelve</td><td>Exact rational arithmetic for t<sub>min</sub>, t<sub>max</sub>, separation and the count (<a href="ten-transition-certificate.json">certificate</a>). The solver <code>gl.py</code> finds the same partitions.</td><td>The spectrum formula and Corollary D are taken from the published paper. They are not formalized.</td></tr>
+<tr><td>The eight-map carpet has at least 16 transitions; the nine-map carpet at least 18</td><td>Exact rational arithmetic (<a href="certify_sixteen.py"><code>certify_sixteen.py</code></a>, <a href="sixteen-transition-certificate.json">certificate</a>). The solver <code>gl.py</code> finds exactly 16 and 18.</td><td>As above. Not in Lean.</td></tr>
+<tr><td>f(N) ≥ 3N − 9 for N ≥ 10 (Theorem 4)</td><td>Written proof (Lemma M, Lemma K). The model of Lemma K is computed exactly for up to eight two-map columns (<a href="chain_model.py"><code>chain_model.py</code></a>, <a href="chain-model.json">results</a>). A second internal project agent reviewed this portion, recomputed the model and built test carpets for up to four two-map columns; no error was reported.</td><td>No explicit carpet for N ≥ 10. Not in Lean. Not externally refereed.</td></tr>
+<tr><td>Two zero-dimensional coordinate shadows force ambient dimension zero</td><td>Lean: <a href="Profile/Positive.lean"><code>assouadDimLE_of_coordinate_images</code></a> and <code>no_positive_dimension_with_two_zero_shadows</code>.</td><td>The change of coordinates for arbitrary distinct directions is written.</td></tr>
+<tr><td>Exact ambient-dimension criteria in Theorems 6–8</td><td>Written constructions in Part IV, using the classification, Cantor sets, finite unions and products.</td><td>The realization constructions are not formalized. No priority claim.</td></tr>
+<tr><td>Four crossings is the maximum for a two-map and a three-map column</td><td>Three numerical scans (<a href="entropy-ratio-scan.txt">results</a>, <a href="entropy_ratio_scan.py">script</a>).</td><td>Not proved. This is a conjecture.</td></tr>
+</tbody></table></div>
+<p class="note">The Lean files were compiled with Lean 4.35.0 and Mathlib on <code>ubuntu@linuxbox</code>, with freshly built project dependencies. They depend only on the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The packager checks the source hashes against the <a href="lean-build.log">build log</a>. <a href="review.json">Review findings and verification scope</a>.</p>
+<p class="note">Sources for the fixed-dimension discussion: <a href="https://arxiv.org/abs/2503.21923v2">Wu, Theorem 1.15</a> (<a href="../papers/2503.21923.pdf">offline PDF</a>). The general fewnomial comparison in II.4 uses <a href="https://arxiv.org/abs/math/0212178">Li–Rojas–Wang, Theorem 1(a)</a> (<a href="../papers/math-0212178.pdf">offline PDF</a>) and <a href="https://arxiv.org/abs/1205.1015">Koiran–Portier–Tavenas, Corollary 16</a> (<a href="../papers/1205.1015v3.pdf">offline PDF</a>); 62 is not the best general bound for this small case.</p>
+<p><a href="reproduction-sources.zip">Download the scripts and Lean files</a></p>
+</section>
+<footer><p><a href="../">Return to the research frontier</a> · <a href="../structural/">Structural note</a> · <a href="../contributions/">Earlier proofs</a></p></footer></main>
+
+<template id="figure-block">
+<figure class="experiment" id="block-lab"><h3>One point at a time</h3>
+<p>A block has 2<sup>n</sup> points. One coordinate is a finite Cantor set of dimension s. The other coordinate is a fast-shrinking sequence of heights. Tilt the direction of projection away from the Cantor coordinate. Each point then either still sits where the Cantor set puts it, or it is moved far away by its height. The lemma says that at most one point is in between, at every tilt.</p>
+<label for="block-s">Dimension s of the Cantor coordinate <output id="block-s-value" for="block-s">0.60</output></label><input id="block-s" type="range" min="0.2" max="1" step="0.01" value="0.6">
+<label for="block-n">Levels n <output id="block-n-value" for="block-n">4</output></label><input id="block-n" type="range" min="1" max="6" step="1" value="4">
+<label for="block-tilt">Tilt of the direction (logarithmic scale) <output id="block-tilt-value" for="block-tilt">0°</output></label><input id="block-tilt" type="range" min="0" max="1000" step="1" value="700">
+<div class="actions"><button type="button" id="block-aligned">Aligned</button><button type="button" id="block-away">At 90°</button></div>
+<canvas id="block-canvas" width="900" height="185" role="img" aria-label="Top: the points of the finite Cantor set. Bottom: one cell for each point of the block, coloured by its behaviour at the chosen tilt."></canvas>
+<p id="block-reading" aria-live="polite"></p>
+<figcaption>The heights are ρ<sup>j+1</sup> with ρ = λ<sup>n</sup>/1000, far too small to draw; the cells show only which regime each point is in. The picture uses the same inequalities as Lemma B (i), for a block with sides of equal length.</figcaption></figure>
+</template>
+
+<template id="figure-cross">
+<figure class="experiment" id="cross-lab"><h3>Four crossings</h3>
+<p>The curve is the difference of the two pressures in the normal form, F(t). Where it is below the axis, the two-map column is the lower one. The vertical scale is the fourth root of the size, so that all the lobes can be seen: the real differences are between 10<sup>−6</sup> and 10<sup>−2</sup>.</p>
+<div class="actions"><button type="button" data-mode="certified" aria-pressed="true">The certified example</button><button type="button" data-mode="touch" aria-pressed="false">The touching point</button><button type="button" data-mode="unfold" aria-pressed="false">Move the crossings</button></div>
+<label for="cross-eps">Spacing of the four crossings <output id="cross-eps-value" for="cross-eps">—</output></label><input id="cross-eps" type="range" min="20" max="100" step="1" value="60">
+<canvas id="cross-canvas" width="900" height="330" role="img" aria-label="Graph of the difference of a two-map and a three-map column pressure against t, with its zeros marked, and a strip that shows which column is the lower one."></canvas>
+<p id="cross-reading" aria-live="polite"></p>
+<figcaption>Blue strip: the two-map column is the lower one. Violet: the three-map column. The plot uses floating-point numbers; the proof is the exact certificate and the Lean files.</figcaption></figure>
+</template>
+
+<template id="figure-bounds">
+<figure class="experiment" id="bound-lab"><h3>The bounds now</h3>
+<label for="bound-n">Number of maps N <output id="bound-n-value" for="bound-n">6</output></label><input id="bound-n" type="range" min="3" max="40" step="1" value="6">
+<dl class="readings"><div><dt>Lower bound (constructions)</dt><dd id="bound-lower">10</dd></div><div><dt>Upper bound (proved)</dt><dd id="bound-upper">14</dd></div></dl>
+<p id="bound-note" aria-live="polite"></p>
+<figcaption>Lower bound: 2 for N = 3, 4; 6 for N = 5; from N = 6 on, 3N − 8 for even N and 3N − 9 for odd N. Upper bound: the earlier theorem, M² − 3M + 2 (+2 when M ≡ 2 mod 3), M = N − 1.</figcaption></figure>
+</template>
+<script type="module" src="app.mjs"></script></body></html>

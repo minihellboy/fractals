@@ -1,0 +1,209 @@
+{
+  "status": "verified using Python integer/Fraction arithmetic only",
+  "method": "interval bounds for exp as in certify_six.py; atanh series with remainder for log; Descartes rule for exponential sums; the two-crossing bound for two-map pairs",
+  "carpets": [
+    {
+      "name": "eight maps",
+      "maps": 8,
+      "log_parameters": [
+        [
+          "1/1000000",
+          [
+            "1"
+          ]
+        ],
+        [
+          "1/1000",
+          [
+            "1/200",
+            "201/200"
+          ]
+        ],
+        [
+          "200022115279/200000000000000",
+          [
+            "12661665609/2500000000000",
+            "2510984969109/2500000000000"
+          ]
+        ],
+        [
+          "16047496571/10000000000000",
+          [
+            "10813035171/1250000000000",
+            "1129752509421/1250000000000",
+            "1763205267171/1250000000000"
+          ]
+        ]
+      ],
+      "column_order": [
+        "0",
+        "1",
+        "2",
+        "c"
+      ],
+      "common_power": "10000000",
+      "sample_t": [
+        "1/10",
+        "3/5",
+        "3/2",
+        "103/50",
+        "43/20",
+        "12/5",
+        "67/25",
+        "16/5"
+      ],
+      "lowest_column_at_samples": [
+        "1",
+        "2",
+        "c",
+        "2",
+        "c",
+        "1",
+        "c",
+        "1"
+      ],
+      "extra_points_for_counting": [
+        "4"
+      ],
+      "pairs": {
+        "1c": {
+          "sign_changes_at_samples": 4,
+          "coefficient_signs_by_rate": [
+            -1,
+            -1,
+            1,
+            -1,
+            1,
+            1
+          ],
+          "zeros_at_most": 4
+        },
+        "2c": {
+          "sign_changes_at_samples": 4,
+          "coefficient_signs_by_rate": [
+            -1,
+            -1,
+            1,
+            -1,
+            1,
+            1
+          ],
+          "zeros_at_most": 4
+        },
+        "12": {
+          "sign_changes_at_samples": 2,
+          "zeros_at_most": 2,
+          "reason": "two-map pair: twoMap_crossings_le_two"
+        }
+      },
+      "parts_at_least": 8,
+      "transitions_at_least": 16
+    },
+    {
+      "name": "nine maps",
+      "maps": 9,
+      "log_parameters": [
+        [
+          "1/1000000",
+          [
+            "100"
+          ]
+        ],
+        [
+          "1/1000",
+          [
+            "1/200",
+            "201/200"
+          ]
+        ],
+        [
+          "200022115279/200000000000000",
+          [
+            "12661665609/2500000000000",
+            "2510984969109/2500000000000"
+          ]
+        ],
+        [
+          "16047496571/10000000000000",
+          [
+            "10813035171/1250000000000",
+            "1129752509421/1250000000000",
+            "1763205267171/1250000000000",
+            "300"
+          ]
+        ]
+      ],
+      "column_order": [
+        "0",
+        "1",
+        "2",
+        "c"
+      ],
+      "common_power": "10000000",
+      "sample_t": [
+        "1/2000",
+        "1/10",
+        "3/5",
+        "3/2",
+        "103/50",
+        "43/20",
+        "12/5",
+        "67/25",
+        "16/5"
+      ],
+      "lowest_column_at_samples": [
+        "c",
+        "1",
+        "2",
+        "c",
+        "2",
+        "c",
+        "1",
+        "c",
+        "1"
+      ],
+      "extra_points_for_counting": [
+        "4"
+      ],
+      "pairs": {
+        "1c": {
+          "sign_changes_at_samples": 5,
+          "coefficient_signs_by_rate": [
+            -1,
+            -1,
+            1,
+            -1,
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "zeros_at_most": 5
+        },
+        "2c": {
+          "sign_changes_at_samples": 5,
+          "coefficient_signs_by_rate": [
+            -1,
+            -1,
+            1,
+            -1,
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "zeros_at_most": 5
+        },
+        "12": {
+          "sign_changes_at_samples": 2,
+          "zeros_at_most": 2,
+          "reason": "two-map pair: twoMap_crossings_le_two"
+        }
+      },
+      "parts_at_least": 9,
+      "transitions_at_least": 18
+    }
+  ],
+  "conclusion": "f(8) >= 16 and f(9) >= 18",
+  "scope": "Uses the published spectrum formula and Corollary D; not a Lean certificate"
+}

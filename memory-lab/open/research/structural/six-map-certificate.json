@@ -1,0 +1,96 @@
+{
+  "status": "verified using Python integer/Fraction arithmetic only",
+  "precision_bits": 128,
+  "method": "Taylor terms 0..40 upper and 0..41 lower; outward dyadic squaring; e>2 tail",
+  "normalized_log_parameters": [
+    [
+      "1/100",
+      [
+        "100000000"
+      ]
+    ],
+    [
+      "1",
+      [
+        "2",
+        "800"
+      ]
+    ],
+    [
+      "5/4",
+      [
+        "120",
+        "180",
+        "2000000"
+      ]
+    ]
+  ],
+  "geometric_common_power": "10",
+  "tau": "1/100000000",
+  "sample_t": [
+    "1/100000000",
+    "1/100000",
+    "1/1000",
+    "1/200"
+  ],
+  "sample_signs": [
+    1,
+    -1,
+    1,
+    -1
+  ],
+  "roots": [
+    {
+      "left": "835725974713/1717986918400000000",
+      "right": "26116436741/53687091200000000",
+      "left_sign": 1,
+      "right_sign": -1,
+      "derivative_numerator_lower": "-256886558280420189195442135872710595662894005/170141183460469231731687303715884105728",
+      "derivative_numerator_upper": "-1027546231925303908918198951961224791544472455/680564733841876926926749214863536422912",
+      "both_pressures_negative": true
+    },
+    {
+      "left": "64970513383381/109951162777600000",
+      "right": "1624262834587/2748779069440000",
+      "left_sign": -1,
+      "right_sign": 1,
+      "derivative_numerator_lower": "238799113604669345449765484391187137229335/340282366920938463463374607431768211456",
+      "derivative_numerator_upper": "477598227209928662345401468120311307249515/680564733841876926926749214863536422912",
+      "both_pressures_negative": true
+    },
+    {
+      "left": "2494960440379/549755813888000",
+      "right": "4989920880759/1099511627776000",
+      "left_sign": 1,
+      "right_sign": -1,
+      "derivative_numerator_lower": "-20778881138783533884675902332582354793415/170141183460469231731687303715884105728",
+      "derivative_numerator_upper": "-83115524555106754514935210184647637564765/680564733841876926926749214863536422912",
+      "both_pressures_negative": true
+    }
+  ],
+  "crossing_upper_certificate": {
+    "H": "exp(920t)*E(t)",
+    "K": "exp(60t)*H_prime(t)",
+    "K_prime_terms": [
+      {
+        "rate": "-858",
+        "coefficient": "-80450370"
+      },
+      {
+        "rate": "-798",
+        "coefficient": "-104534010"
+      },
+      {
+        "rate": "1999022",
+        "coefficient": "-7992407805085755490"
+      },
+      {
+        "rate": "1999820",
+        "coefficient": "-7994800643178400000"
+      }
+    ],
+    "argument": "All K-prime coefficients are negative; Rolle gives at most two zeros of E and three of F"
+  },
+  "conclusion": "Exactly three transverse switches between strictly concave pressures, inside the negative envelope: exactly eight second-order transition points for this carpet",
+  "scope": "Uses the published spectrum formula and Corollary D; not an exact value of f(6) and not Lean-certified"
+}

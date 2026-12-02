@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-15",
+  "scope": {
+    "profile_classification": "Written proof of 3 => 2 (research/2026-11-15-deeper/proofs.md, Part I); Lean: Fractals/Profile, exists_compact_countable_profile; the two directions are joined in isProfile_iff_isGδ; 1 => 3 is Lean-checked in Fractals/Shadows.lean",
+    "two_map_bound": "Lean: Fractals/TwoMap.lean, twoMap_crossings_le_two",
+    "coordinate_dimension_obstruction": "Lean: Fractals/Profile/Positive.lean; coordinate image covers multiply, and two zero-dimensional orthogonal shadows rule out positive ambient dimension. The general-direction change of coordinates is written.",
+    "fixed_dimension_realizations": "Written proofs in Part IV: Theorem 6 (a profile containing a zero), Theorem 7 (at most one exceptional direction), Theorem 8 (at most two exceptions, ambient dimension at least one). Not formalized; consequences of the classification and standard Cantor/product arguments.",
+    "descartes_rule": "Lean: Fractals/ExpSums.lean, expSum_zeros_ncard_le (distinct zeros)",
+    "six_map_carpet": "Sign pattern and exact count of crossings in Lean (TenTransitions.lean, ExpSums.lean); t_min, t_max, separation and the count by exact rational arithmetic (certify_ten.py); the spectrum formula and Corollary D are taken from arXiv:2401.07168 and are not formalized",
+    "seven_map_carpet": "Exact rational arithmetic (certify_ten.py) and the solver gl.py; not in Lean",
+    "eight_and_nine_map_carpets": "Exact rational arithmetic (certify_sixteen.py): at least 16 and 18 points; the solver gl.py finds exactly 16 and 18; not in Lean",
+    "general_lower_bound": "Written proof (Theorem 4: Lemma M, Lemma K); the model of Lemma K is computed exactly for k = 1..8 (chain_model.py); no explicit carpet for N >= 10; not in Lean",
+    "four_is_maximal": "Numerical evidence only (entropy_ratio_scan.py); a conjecture"
+  },
+  "unresolved": [
+    "f(6) is 10, 12 or 14",
+    "The growth of f(N): 3N - 9 <= f(N) <= N^2 - 5N + 8",
+    "Profiles of sets of positive dimension beyond the special cases of Theorems 6–8, and in higher dimensions",
+    "Review outside this project and publication priority"
+  ],
+  "lean_source_hashes": {
+    "Takagi.lean": "f0b90b396eaed345c0e498cb96cca718954441387c51fb089fa6de39248b248c",
+    "Assouad.lean": "03d08691296ac6d1a1ef9f656af575bc2868f7d062a4f8e3a9d25265187865c9",
+    "Shadows.lean": "487023681545210100bf42f2634103f0c2a7f1c98afcaff1cd207dc95e6c4d59",
+    "Profile/Gauge.lean": "b4d1728d6b128c6f08fbcc4906873b1b40b078404409032ab40d2eedc016f107",
+    "Profile/Cantor.lean": "4639f107fead71888e9232578d83f4b7611c1a0ee7f3addede2b55340657d1e0",
+    "Profile/Blocks.lean": "ff7f47d104cf7fa8f867086fc28e06d6788a51e81a8e2205b701c8d7c0d919b1",
+    "Profile/OpenSys.lean": "9a3be15c38a7acc7d5b27c9dc00a6da685d18e2042703ce5ab0c516ca534cff1",
+    "Profile/Main.lean": "28c176edbc0812bc152ec069a345d2fc2281d069e453f84cb06a31d95c0299d0",
+    "Profile/Classification.lean": "b176f024ad4680a586c159ed0656a7478eda57012726435ee6534e497519be34",
+    "TenTransitions.lean": "2e9530e179071ee07e67c87b9852bcd698578c25153cd43f2dd56dceae94c148",
+    "ExpSums.lean": "687c5e2874375929dcfb1502c24a4d634cf9c16fbe93852e68fb5608a4a73235",
+    "TwoMap.lean": "bd0df09ae0f7210a0eab3f32364630bb8af9016bd405abef5e34d96e94a03a2c",
+    "Profile/Positive.lean": "7f7e6b49fc6f026b2552d3c39af2293e90c9f32a8850d80521e6bbe053cd6b49"
+  },
+  "reproduction": [
+    "python scripts/research/carpets/certify_ten.py",
+    "python scripts/research/carpets/certify_sixteen.py",
+    "python scripts/research/carpets/chain_model.py",
+    "uv run --with numpy --with mpmath python scripts/research/carpets/entropy_ratio_scan.py",
+    "cd lean && ./check.sh <tag> Fractals/Takagi.lean Fractals/Assouad.lean Fractals/Shadows.lean Fractals/Profile/Gauge.lean Fractals/Profile/Cantor.lean Fractals/Profile/Blocks.lean Fractals/Profile/OpenSys.lean Fractals/Profile/Main.lean Fractals/Profile/Classification.lean Fractals/Profile/Positive.lean Fractals/TenTransitions.lean Fractals/ExpSums.lean Fractals/TwoMap.lean",
+    "bash research/2026-11-15-review/replay.sh",
+    "uv run --with mpmath python research/2026-11-15-review/solver_regression.py",
+    "python scripts/package_deeper_artifacts.py"
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/1811.00951",
+      "scope": "Fraser-Kaenmaki: upper semicontinuous profiles; finite Cantor sets and the outline of the construction"
+    },
+    {
+      "url": "https://jonathan-fraser.github.io/homepage/Chapter17.pdf",
+      "scope": "Bonus question 1 (version of 8 January 2025)"
+    },
+    {
+      "url": "https://arxiv.org/abs/2401.07168",
+      "scope": "Spectrum formula, Corollary D, the question about f(N) (Question 2.5; 2.9 in the fourth arXiv version)"
+    },
+    {
+      "url": "https://arxiv.org/abs/2503.21923v2",
+      "scope": "Wu, Theorem 1.15: at most countably many exceptional directions"
+    },
+    {
+      "url": "https://arxiv.org/abs/math/0212178",
+      "scope": "Li–Rojas–Wang, Theorem 1(a): at most 14 isolated positive roots for a (3,4) fewnomial system; real exponents allowed"
+    },
+    {
+      "url": "https://arxiv.org/abs/1205.1015",
+      "scope": "Koiran–Portier–Tavenas, Corollary 16: the bound 62 is weaker in this case"
+    }
+  ],
+  "literature_search": {
+    "date": "2026-11-15",
+    "finding": "No paper with the classification of profiles or with bounds for f(N) was found (arXiv searches, the papers that cite the sources as far as they could be reached, Fraser's list). Absence is not proof of priority."
+  },
+  "artifacts": {
+    "ExpSums.lean": "687c5e2874375929dcfb1502c24a4d634cf9c16fbe93852e68fb5608a4a73235",
+    "Profile/Blocks.lean": "ff7f47d104cf7fa8f867086fc28e06d6788a51e81a8e2205b701c8d7c0d919b1",
+    "Profile/Cantor.lean": "4639f107fead71888e9232578d83f4b7611c1a0ee7f3addede2b55340657d1e0",
+    "Profile/Classification.lean": "b176f024ad4680a586c159ed0656a7478eda57012726435ee6534e497519be34",
+    "Profile/Gauge.lean": "b4d1728d6b128c6f08fbcc4906873b1b40b078404409032ab40d2eedc016f107",
+    "Profile/Main.lean": "28c176edbc0812bc152ec069a345d2fc2281d069e453f84cb06a31d95c0299d0",
+    "Profile/OpenSys.lean": "9a3be15c38a7acc7d5b27c9dc00a6da685d18e2042703ce5ab0c516ca534cff1",
+    "Profile/Positive.lean": "7f7e6b49fc6f026b2552d3c39af2293e90c9f32a8850d80521e6bbe053cd6b49",
+    "TenTransitions.lean": "2e9530e179071ee07e67c87b9852bcd698578c25153cd43f2dd56dceae94c148",
+    "TwoMap.lean": "bd0df09ae0f7210a0eab3f32364630bb8af9016bd405abef5e34d96e94a03a2c",
+    "app.mjs": "22b42f2c9a5c544eda623e072f854531773981250bf3f84e342d92981fea6afa",
+    "certify_six.py": "3d86a5da8d1fcd012459262f7e6fab9451984478b3b92b856fa320160e178ed8",
+    "certify_sixteen.py": "f28ac4780d1a074f4f252af28040829a2e11fcd2968f01f03fb7f491439fbd69",
+    "certify_ten.py": "44ed2c57358910328876c62613be7e60e37bc7202172a7f14d00c98f5fa086aa",
+    "chain-model.json": "81b2f490a984f7c6dd6c6310d0c8514f62993a32bb89f5ac5a81442d69e09bec",
+    "chain_model.py": "028c30e2700155c3e8eda928c0e5dade264fcf906553534e5c104b9edd0419f3",
+    "deeper-note.pdf": "e93a1821c8190475ce15c7a844f2678ab64fdcdcc8f4f302a51f1f322640c66b",
+    "engine.mjs": "616513e59e208e270514d017be091cb18edc4bd6817866623a570a0abdd83a1a",
+    "entropy-ratio-scan.txt": "f2b1bc40a1d6cc24fb2417d00dddfab8edc15c9c9f94d207325707c8551344d9",
+    "entropy_ratio_scan.py": "6a30bf51303e2bc2ac0b965c7883d73c68b5f4a9c53d86193b51e3a7fcd0118e",
+    "index.html": "29f9c45d874a7968bd86c5c6526cd5f242440bd8070209ffcc6970b4a9a989f5",
+    "lean-build.log": "aebb53673044fc54fa8c796b1eb0037d2dbe91c79c3b9d33ca4134c25919bba9",
+    "page.css": "4e3808b4412f5c4d035be6180a1db0fdcfdb35df9139411151e6cf8cf9a2aa05",
+    "proofs.md": "56f8bb1a1f226c5804dbfd73346a4a3d3a70a414b99b7326694c1fe7d9a3f971",
+    "reproduction-sources.zip": "417b56e3cc9d979d5f2d800b7bc5f9dc4593bb412f948abcd997bd76b7af33c1",
+    "review.json": "968af654fac3e94104ac50a85e60437d2d9419e3b0caa770c1a5c1f471070476",
+    "sixteen-transition-certificate.json": "9dde7a88216cc78bb3bcee72ad62bc17459fff1bfcd8bffee13af474e75c0884",
+    "template.html": "b3fba58414ddd40b2865eeb2289a0eb54b3fa895dbecb67cf9753759016e3947",
+    "ten-transition-certificate.json": "239cbf7f2c9428791e1b71e53641ba960666293284940033e79a4719b7ff36a9"
+  }
+}

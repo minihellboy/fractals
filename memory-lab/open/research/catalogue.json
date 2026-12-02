@@ -1,0 +1,530 @@
+[
+  {
+    "id": "rough",
+    "topic": "Graphs",
+    "status": "Open",
+    "title": "How crowded can a rough graph become?",
+    "question": "The box dimension counts the whole graph at one scale. The Assouad dimension asks for the most crowded window at every pair of scales. Do rare windows force a larger exponent?",
+    "progress": "For T(a,b), the tent-wave sum, and W(a,b), the cosine sum, write α = −log(a)/log(b). In the rough regime ab > 1, the box dimension is D = 2 − α. Anttila–Bárány–Käenmäki relate the base-2 Takagi Assouad dimension to the largest straight-line slice and prove it is below 2. Chrontsios Garitsis extends the strict upper bound to both families for every integer base.",
+    "remaining": "An exact value throughout the rough parameter range, and a characterization of equality with D. A formula involving an unknown largest slice is a reduction of the problem, not an evaluated answer.",
+    "sources": [
+      [
+        "2305.08181",
+        "Slices of the Takagi function · published 2024"
+      ],
+      [
+        "2608.11145",
+        "Chrontsios Garitsis · v2, August 2026"
+      ]
+    ],
+    "chapter": "/open/#graphs"
+  },
+  {
+    "id": "boundary",
+    "topic": "Graphs",
+    "status": "Partial solution",
+    "title": "The classical Takagi boundary is settled in a preprint",
+    "question": "What changes at a = 1/b, where the amplitude falls just as fast as the horizontal scale?",
+    "progress": "Jiang’s March 2025 revision proves Assouad dimension 1 for all 0 < a ≤ 1/b, including the classical a = 1/2, b = 2 function. Consequently its spectrum and quasi-Assouad dimension are also 1. The result covers more general coefficient sequences with bounded limsup bⁿ|cₙ|.",
+    "remaining": "This does not evaluate the dimension for ab > 1. The classical boundary must not be conflated with the rough family. The September 2026 classical-Takagi spectrum claim is already implied by Jiang’s stronger result.",
+    "sources": [
+      [
+        "2502.01140",
+        "Jiang · v2, March 2025"
+      ],
+      [
+        "2609.39524",
+        "Shah–Jha · September 2026; audit below"
+      ]
+    ],
+    "chapter": "/open/#graphs"
+  },
+  {
+    "id": "slices",
+    "topic": "Graphs",
+    "status": "Open",
+    "title": "Can one level set determine the answer?",
+    "question": "A level set consists of the times at which a function takes a fixed height. How does the size of this slice constrain the graph?",
+    "progress": "Yu–Selmi–Liu–Liang obtain a lower bound of one plus the largest upper box dimension of a level set, under a quantitative lower-oscillation condition. Their title announces an affirmative answer, but their abstract and final questions explicitly describe partial progress.",
+    "remaining": "Their Questions 6.1–6.3 ask about smaller real bases, full-dimensional level sets under the lower condition alone, and matching upper bounds. This book proposes stronger reductions, with a base-2 Takagi formalization; their other extensions remain local arguments. Chrontsios Garitsis’s Theorem 1.4 already gives small level sets under his positive-difference condition.",
+    "sources": [
+      [
+        "2610.37477",
+        "Yu–Selmi–Liu–Liang · October 2026"
+      ],
+      [
+        "2608.11145",
+        "Chrontsios Garitsis · Theorem 1.4"
+      ]
+    ],
+    "chapter": "/open/#formula"
+  },
+  {
+    "id": "density",
+    "topic": "Graphs",
+    "status": "Open",
+    "title": "One density estimate for every zoom",
+    "question": "Can every normalized small column spread its heights with one common bound, regardless of where or how deeply we zoom?",
+    "progress": "Imkeller–Menoukeu Pamen–Proske prove square-integrable local times for certain drift-corrected curves at almost every parameter, and for the undrifted Takagi curve at a = 2^(−1/m), m ≥ 7. A density for one curve says much less than a uniform bound for a family of curves.",
+    "remaining": "No common L² or L∞ bound over every normalized column is supplied by these theorems. In the book’s proposed occupation-measure reduction, uniform Lᵖ control would give A ≤ 2 − α(1 − 1/p); uniform bounded density would give A = D. This is a sufficient route, not a necessary condition for equality.",
+    "sources": [
+      [
+        "2107.07185",
+        "Local times · v4, Theorems 4.18 and 4.23"
+      ],
+      [
+        "2009.03628",
+        "Earlier local-time approach"
+      ]
+    ],
+    "chapter": "/open/#density"
+  },
+  {
+    "id": "gap",
+    "topic": "Graphs",
+    "status": "Local result",
+    "title": "A base-2 example where the dimensions differ",
+    "question": "Can a straight line meet unusually many repeated copies of a Takagi graph?",
+    "progress": "The book constructs a root a ≈ 0.54314 with box dimension about 1.1194 and Assouad dimension at least 8/7 ≈ 1.1429. Its Lean files contain the existence theorem and a fat-level-set theorem. The construction follows Han Yu’s copy mechanism; it is a local base-2 specialization.",
+    "remaining": "The exact Assouad dimension at this root is still unknown. The existing 14 Lean modules were freshly rebuilt, followed by the completed projection module. At a = 0.7 the certified bound is 1 + log₂(1.4882) ≈ 1.573568424; floating-point estimates near 1.503 have not been promoted to certificates. Equality or strict inequality at other parameters remains open.",
+    "sources": [
+      [
+        "1611.04172",
+        "Han Yu · published 2020"
+      ]
+    ],
+    "chapter": "/open/#gap",
+    "external": [
+      [
+        "/open/research/contributions/#audit",
+        "Fresh proof replay and contribution audit"
+      ]
+    ]
+  },
+  {
+    "id": "frequencies",
+    "topic": "Graphs",
+    "status": "Partial solution",
+    "title": "Changing the frequencies changes the problem",
+    "question": "What if successive frequencies grow faster and faster, instead of having the fixed ratio b?",
+    "progress": "Xiong–Luo obtain sufficient conditions for full Assouad dimension 2, lower dimension 1, and spectrum results for rapidly growing frequencies. These are useful examples of a different geometric mechanism.",
+    "remaining": "Their frequency ratio tends to infinity. The classical Weierstrass series has a fixed ratio b, so these results do not contradict its dimension being strictly below 2.",
+    "sources": [
+      [
+        "2609.37388",
+        "Xiong–Luo · September 2026"
+      ]
+    ],
+    "chapter": "/open/#graphs"
+  },
+  {
+    "id": "exceptional",
+    "topic": "Shadows",
+    "status": "Partial solution",
+    "title": "How many directions lose dimension?",
+    "question": "Project a fractal onto a line. How large is the collection of directions where its Assouad dimension drops below the expected lower bound?",
+    "progress": "Wu’s preprint reduces the planar exceptional set from Hausdorff dimension zero to at most countably many directions. Selmi gives counterexamples to the proposed higher-dimensional bound for projections onto planes: a square in three dimensions collapses to a segment for a circle of projection planes.",
+    "remaining": "For line projections in ℝᵈ, d ≥ 3, the proposed bound d − 2 remains open for general sets. For k-planes with k ≥ 2, the old bound is false; a sharp replacement is needed. Countably many is stronger than dimension zero.",
+    "sources": [
+      [
+        "2503.21923",
+        "Wu · v2, October 2025"
+      ],
+      [
+        "2610.23295",
+        "Selmi · October 2026"
+      ]
+    ],
+    "chapter": "/open/#shadows"
+  },
+  {
+    "id": "projection-spectrum",
+    "topic": "Shadows",
+    "status": "Open",
+    "title": "Do almost all shadows have the same spectrum?",
+    "question": "Hausdorff dimension has an almost-everywhere projection theorem. Does the Assouad spectrum have one too?",
+    "progress": "Falconer–Fraser–Käenmäki construct unbounded sets whose shadows have different spectra on open intervals of directions, and give almost-sure bounds for bounded sets.",
+    "remaining": "The bounded planar case remains unresolved by that construction. Shrinking and packing the unbounded example into a bounded region changes the relative scales and does not automatically preserve the spectrum.",
+    "sources": [
+      [
+        "2606.28830",
+        "Falconer–Fraser–Käenmäki · June 2026"
+      ]
+    ],
+    "chapter": "/open/#shadows"
+  },
+  {
+    "id": "sumsets",
+    "topic": "Shadows",
+    "status": "Partial solution",
+    "title": "Two thin sets can have locally thick sums",
+    "question": "If X and Y are self-similar subsets of the line, can X + Y look one-dimensional under magnification even when its Hausdorff dimension is small?",
+    "progress": "Anttila–Fraser prove Assouad dimension 1 for sums of nontrivial self-similar sets with multiplicatively independent contraction ratios. They apply it to all non-principal projections of carpets satisfying their structural hypotheses.",
+    "remaining": "The condition means there is no common power of the two contractions. It excludes dependent grids such as bases 2 and 4; the result is not a theorem for every carpet or every resonant pair.",
+    "sources": [
+      [
+        "2610.26119",
+        "Anttila–Fraser · October 2026"
+      ]
+    ],
+    "chapter": "/projections/#sums"
+  },
+  {
+    "id": "shadow-functions",
+    "topic": "Shadows",
+    "status": "Local result",
+    "title": "Which functions of direction can occur?",
+    "question": "As a projection direction turns, how wildly can the Assouad dimension of its shadow change?",
+    "progress": "Every upper semicontinuous profile is realizable by Fraser–Käenmäki. The local Lean proof establishes Gδ upper level sets, using a method with earlier precedent. The converse is now proved in full: every function from the directions to [0, 1] whose sets {φ ≥ s} are all Gδ is the profile of a compact countable planar set of Assouad dimension zero. Lean has checked this converse (2,124 lines, standard axioms). So the profiles are exactly the limits of decreasing sequences of lower semicontinuous functions; every Baire-1 function occurs, and not every Baire-2 function.",
+    "remaining": "Nobody outside this project has refereed the result, and priority is not established. Part IV adds the two-projection obstruction and settles fixed ambient dimension for profiles with a zero, with at most one exceptional direction, and with at most two exceptions when the ambient dimension is at least 1. The general fixed-dimension problem, higher-dimensional projections and dense-rotation questions remain separate.",
+    "sources": [
+      [
+        "1811.00951",
+        "Fraser–Käenmäki · published 2020"
+      ],
+      [
+        "fraser-open-problems",
+        "Fraser’s question list · January 2025"
+      ]
+    ],
+    "chapter": "/open/#shadows",
+    "external": [
+      [
+        "/open/research/deeper/#part-i",
+        "Complete classification: written proof and Lean files"
+      ],
+      [
+        "/open/research/deeper/#part-iv",
+        "Fixed ambient dimension: obstruction and three exact cases"
+      ],
+      [
+        "/open/research/structural/#binary",
+        "Earlier zero–one case"
+      ],
+      [
+        "/open/research/contributions/#shadows",
+        "The Gδ condition: formal proof and attribution"
+      ],
+      [
+        "/open/research/papers/fraser-miao-troscheit.pdf",
+        "Earlier Gδ argument · §6.4"
+      ]
+    ]
+  },
+  {
+    "id": "overlaps",
+    "topic": "Overlaps",
+    "status": "Claimed solution",
+    "title": "Exact overlaps on the line",
+    "question": "Can copies that almost coincide lower dimension, or must some finite compositions coincide exactly?",
+    "progress": "Kittle–Kogler’s October preprint proves the entropy-rate formula dim μ = min(1, hRW/χ) for arbitrary finite systems of real contracting similarities. Random-walk entropy accounts for compositions that coincide. A separate OpenAI manuscript and formalization are also available.",
+    "remaining": "This is a claimed general solution on the line, not a proof of absolute continuity. The checked arXiv page lists no journal publication. Extensions with suitable rotation groups are discussed; the general higher-dimensional problem and the Markov-measure extension are distinct remaining tasks.",
+    "sources": [
+      [
+        "2610.10511",
+        "Kittle–Kogler · October 2026"
+      ],
+      [
+        "2509.22042",
+        "Varjú · entropy-rate survey"
+      ]
+    ],
+    "chapter": "/overlaps/#frontier"
+  },
+  {
+    "id": "markov",
+    "topic": "Overlaps",
+    "status": "Open",
+    "title": "What changes when the map choices have memory?",
+    "question": "Instead of independent choices of map, let the next choice depend on the previous state. Does the overlap dimension formula survive?",
+    "progress": "Käenmäki–Prokaj–Simon–Troscheit obtain new planar dimension formulas for systems with diagonal and anti-diagonal maps. Memory enters naturally when the dynamics track which coordinate is expanded more strongly.",
+    "remaining": "A general Markov version of the overlap theorem is still requested in their paper. It would remove a separation assumption in part of their argument. The independent-choice theorem cannot simply be applied to correlated symbols.",
+    "sources": [
+      [
+        "2611.09066",
+        "Box-like sets with rotations · November 2026"
+      ]
+    ],
+    "chapter": "/open/#beyond"
+  },
+  {
+    "id": "affine",
+    "topic": "Overlaps",
+    "status": "Partial solution",
+    "title": "Does every self-affine set have a box dimension?",
+    "question": "Must the exponents measured at finer and finer grids converge, or can their liminf and limsup differ?",
+    "progress": "Bárány–Käenmäki–Kolossváry prove existence for sets with upper box dimension at most 1 under strong pinching and irreducibility assumptions, without separation or translation restrictions. Li–Pan–Zhang obtain dimension and projection formulas under different matrix hypotheses.",
+    "remaining": "Neither paper covers every self-affine set. Zariski density is a substantial condition. In Li–Pan–Zhang, the equality with affinity/Lyapunov dimension uses the strong open set condition; their projection theorem has no separation assumption.",
+    "sources": [
+      [
+        "2607.14740",
+        "Projections of self-affine sets · Corollary 1.6"
+      ],
+      [
+        "2610.15485",
+        "Li–Pan–Zhang · October 2026"
+      ]
+    ],
+    "chapter": "/open/#beyond"
+  },
+  {
+    "id": "quasi",
+    "topic": "Overlaps",
+    "status": "Open",
+    "title": "Does mild zooming ignore near-overlaps?",
+    "question": "The Assouad dimension can jump because pieces come extremely close. Does the quasi-Assouad dimension still equal the box dimension for every self-similar set?",
+    "progress": "Equality is known in important cases, including algebraic systems without exact overlaps. The June 2026 projection-spectrum paper supplies further generic bounds and still states the general question as open.",
+    "remaining": "A Hausdorff-dimension formula does not by itself control the worst local coverings. The exact-overlap theorem therefore does not automatically settle this question.",
+    "sources": [
+      [
+        "2606.28830",
+        "Projection spectra · §2.3"
+      ],
+      [
+        "fraser-open-problems",
+        "Question 17.5.3"
+      ]
+    ],
+    "chapter": "/open/#beyond"
+  },
+  {
+    "id": "carpets",
+    "topic": "Overlaps",
+    "status": "Local result",
+    "title": "How many changes of scaling can a carpet have?",
+    "question": "The Assouad spectrum can switch its controlling column as the two scales change. How many non-analytic points can N maps produce?",
+    "progress": "The earlier local proof gives a quadratic uniform bound, f(3) = f(4) = 2, f(5) = 6, and a sharp first-order corner count; the structural note gives the exact maximum 4k − 2 when all k active columns have two maps. New: a two-map and a three-map column can cross four times, so a six-map carpet has exactly ten transitions (exact certificate; Lean checks the number of crossings). Certified carpets give f(7) ≥ 12, f(8) ≥ 16, f(9) ≥ 18, and a written proof gives f(N) ≥ 3N − 9 for every N ≥ 6. The two-crossing bound for two-map columns is now proved in Lean.",
+    "remaining": "Now 10 ≤ f(6) ≤ 14, and 3N − 9 ≤ f(N) ≤ N² − 5N + 8 in general. Numerical scans suggest f(6) = 10, without proof. Whether f grows linearly is open. The spectrum formula is not formalized, and nobody outside this project has refereed the arguments. General Barański carpets, higher-dimensional sponges and lower spectra need other formulas.",
+    "sources": [
+      [
+        "2401.07168",
+        "Assouad spectrum of carpets · published 2026"
+      ],
+      [
+        "2609.35092",
+        "Multifractal analysis · September 2026"
+      ]
+    ],
+    "chapter": "/open/#beyond",
+    "external": [
+      [
+        "/open/research/deeper/#part-ii",
+        "Ten transitions with six maps; f(N) ≥ 3N − 9"
+      ],
+      [
+        "/open/research/structural/#carpets",
+        "Sharp two-map theorem and the earlier six-map certificate"
+      ],
+      [
+        "/open/research/contributions/#carpets",
+        "Upper bound, constructions and remaining questions"
+      ]
+    ]
+  },
+  {
+    "id": "bernoulli",
+    "topic": "Overlaps",
+    "status": "Claimed solution",
+    "title": "Dimension one does not mean a density",
+    "question": "For a Bernoulli convolution with 1/2 < λ < 1, can the measure be singular when 1/λ is not a Pisot number?",
+    "progress": "The OpenAI collection contains a manuscript claiming singularity at reciprocals of quartic Salem numbers in (1,2), and another explicit algebraic example. No formalization is listed for this family in the checked catalogue.",
+    "remaining": "Treat this as a reported answer awaiting independent assessment. Singularity and dimension drop are different: a singular measure can have dimension 1. The separate question of non-Pisot dimension drop is not settled by this claim.",
+    "sources": [
+      [
+        "2509.22042",
+        "Varjú · distinction and open questions"
+      ]
+    ],
+    "external": [
+      [
+        "https://github.com/openai/math",
+        "OpenAI collection · family 153"
+      ]
+    ],
+    "chapter": "/overlaps/#frontier"
+  },
+  {
+    "id": "favard",
+    "topic": "Shadows",
+    "status": "Open",
+    "title": "How fast does a Cantor shadow disappear?",
+    "question": "Favard length is the average length of a set’s shadows. The deterministic four-corner set has zero limiting length, but how fast do its finite approximations approach zero?",
+    "progress": "Marshall v2 improves the upper decay bound to n^(−1/5+ε) for every ε > 0. A separate Lean repository reports exponent 0.2500912. Chang–Shmerkin–Suomala prove sharp almost-sure rates for broad random classes, including 1/log(1/r); aligned random examples behave differently.",
+    "remaining": "The exact deterministic four-corner decay is unresolved in the checked sources. The lower bound log(n)/n and the available upper bounds leave a large gap. The separate formal repository was inspected but not rebuilt here; its reported improvement is labelled accordingly.",
+    "sources": [
+      [
+        "2509.02882",
+        "Marshall · v2, August 2026"
+      ],
+      [
+        "2512.17753",
+        "Sharp random Favard length · published 2026"
+      ]
+    ],
+    "external": [
+      [
+        "https://github.com/CoolRmal/FavardLength",
+        "Reported formal improvement · 0.2500912"
+      ]
+    ],
+    "chapter": "/projections/#favard"
+  },
+  {
+    "id": "percolation",
+    "topic": "Random",
+    "status": "Partial solution",
+    "title": "Different lattices, the same critical geometry?",
+    "question": "Does ordinary critical bond percolation on a square lattice converge to the same conformally invariant curve as triangular site percolation?",
+    "progress": "Hansen–Manolescu compare large-scale random-cluster geometry across bi-periodic isoradial graphs, including square, triangular and hexagonal bond models. Their q=4 full-plane limit is identified as nested CLE₄. Zhou separately claims square-bond SLE₆ convergence.",
+    "remaining": "For ordinary bond percolation q=1, Hansen–Manolescu still describe limit identification as conjectural. Lattice universality is substantial progress but does not itself identify SLE₆. Triangular site percolation is not triangular bond percolation.",
+    "sources": [
+      [
+        "2611.00425",
+        "Hansen–Manolescu · 2026"
+      ],
+      [
+        "2409.03235",
+        "Zhou · v7, November 2026; claimed proof"
+      ]
+    ],
+    "chapter": "/chance/#frontier"
+  },
+  {
+    "id": "walks",
+    "topic": "Random",
+    "status": "Open",
+    "title": "The shape of a long self-avoiding walk",
+    "question": "Does a walk that never visits a vertex twice converge, after rescaling in the plane, to SLE₈/₃?",
+    "progress": "The October 2026 quantitative sub-ballisticity preprint bounds displacement on ℤᵈ by n/exp(c log* n) with very high probability. A published hexagonal-lattice result gives a stronger radius bound of order n/log n.",
+    "remaining": "These estimates improve control of displacement but are far from the conjectured planar n^(3/4) scale. They do not establish existence or conformal invariance of the scaling limit.",
+    "sources": [
+      [
+        "2610.40520",
+        "Arikök–Panagiotis–Pischke–Powell · October 2026"
+      ],
+      [
+        "2310.17299",
+        "Krachun–Panagiotis · published 2026"
+      ]
+    ],
+    "chapter": "/chance/#frontier"
+  },
+  {
+    "id": "dla",
+    "topic": "Random",
+    "status": "Open",
+    "title": "Why does diffusion-limited growth look fractal?",
+    "question": "Particles arrive along random walks and stick on contact. Is there a limiting mass–radius exponent, and what is its value?",
+    "progress": "Kesten’s planar radius bound gives a lower constraint of 3/2 on a mass–radius exponent, if it exists. Dembo–Junge’s October preprint rules out convergence in relative volume to regular bounded shapes and proves linear growth of boundary edges.",
+    "remaining": "The new results do not identify the simulated exponent near 1.71. Boundary edges include internal holes. A finite lattice cluster is not itself a set of Hausdorff dimension 1.71; the question concerns asymptotic growth or a suitable scaling limit.",
+    "sources": [
+      [
+        "2610.37625",
+        "Dembo–Junge · October 2026"
+      ]
+    ],
+    "chapter": "/work/#growth"
+  },
+  {
+    "id": "lqg",
+    "topic": "Random",
+    "status": "Open",
+    "title": "The dimension of a random metric surface",
+    "question": "How does the intrinsic Hausdorff dimension of Liouville quantum gravity depend on γ?",
+    "progress": "At γ = √(8/3), the dimension is 4. Existence, uniqueness, bounds and monotonicity are known more generally. Bhatia–Gwynne–Harper add lower bounds for geometric subsets such as points from which three disjoint geodesics start.",
+    "remaining": "These dimensions of subsets do not give a closed formula for the dimension of the entire metric surface. Euclidean, metric Hausdorff and spectral dimensions are different quantities.",
+    "sources": [
+      [
+        "2606.10496",
+        "Dimension lower bounds in random geometry · June 2026"
+      ]
+    ],
+    "chapter": "/chance/#frontier"
+  },
+  {
+    "id": "mlc",
+    "topic": "Dynamics",
+    "status": "Open",
+    "title": "Can the Mandelbrot set be understood locally?",
+    "question": "Is the Mandelbrot set locally connected at every parameter, so that arbitrarily small connected neighborhoods describe it?",
+    "progress": "Dudko’s ICM survey explains substantial progress in renormalization, including completion of the pure bounded-type quadratic-like hyperbolicity program and new near-neutral results.",
+    "remaining": "The survey still states MLC as a conjecture. Results for important renormalization regimes must not be promoted to a proof at all parameters.",
+    "sources": [
+      [
+        "2512.24171",
+        "Dudko · ICM 2026 survey"
+      ]
+    ],
+    "chapter": "/julia/"
+  },
+  {
+    "id": "kakeya",
+    "topic": "Proofs",
+    "status": "Claimed solution",
+    "title": "Kakeya: a needle in every direction",
+    "question": "Must a subset of ℝⁿ containing a unit segment in every direction have Hausdorff dimension n?",
+    "progress": "The three-dimensional dimension conjecture has a proof by Wang–Zahl and a streamlined Guth–Wang–Zahl paper accepted by Mathematika. OpenAI’s family 079 claims local smoothing and the Kakeya conjectures in every dimension, with a published formalization scope and comparator statements.",
+    "remaining": "The all-dimensional formal development was not independently rebuilt in this update. Distinguish the dimension theorem from the stronger maximal-operator estimate, and distinguish a repository’s verification report from a local verification run.",
+    "sources": [
+      [
+        "2502.17655",
+        "Wang–Zahl · three dimensions"
+      ],
+      [
+        "2601.14411",
+        "Guth–Wang–Zahl · accepted 2026"
+      ]
+    ],
+    "external": [
+      [
+        "https://github.com/openai/math/blob/main/lean/docs/079.md",
+        "All-dimensional claim · formalization scope"
+      ]
+    ],
+    "chapter": "/open/#machines"
+  },
+  {
+    "id": "embedding",
+    "topic": "Proofs",
+    "status": "Claimed solution",
+    "title": "Can a doubling Hilbert subset fit in finite dimensions?",
+    "question": "If every ball can be covered by a fixed number of half-size balls, can a subset of Hilbert space be embedded into ℝᴺ with bounded multiplicative distortion?",
+    "progress": "OpenAI family 098 claims a negative answer to Lang–Plaut, with a formalized doubling constant at most 76,800. Its catalogue also describes compact counterexamples in every infinite-dimensional Banach space. Fukano studies embeddings allowing logarithmic losses.",
+    "remaining": "The exact bi-Lipschitz claim and an almost bi-Lipschitz embedding concern different distortion requirements. The formal proof was not rebuilt here. No specialist assessment was located in this targeted search; that does not establish that none exists.",
+    "sources": [
+      [
+        "2610.40601",
+        "Fukano · almost bi-Lipschitz embeddings"
+      ]
+    ],
+    "external": [
+      [
+        "https://github.com/openai/math/blob/main/lean/docs/098.md",
+        "Counterexample · formalization scope"
+      ]
+    ],
+    "chapter": "/zoom/#embedding"
+  },
+  {
+    "id": "distances",
+    "topic": "Proofs",
+    "status": "Claimed solution",
+    "title": "Do sufficiently large fractals determine many distances?",
+    "question": "Falconer’s conjecture asks whether a compact set of Hausdorff dimension above d/2 has a distance set of positive length.",
+    "progress": "OpenAI family 073 claims the conjecture in every dimension and publishes a formalization scope. Separately, Assouad-dimension distance questions have different hypotheses and conclusions.",
+    "remaining": "Positive Lebesgue measure is stronger than dimension 1. The all-dimensional formal proof was not rebuilt in this update. It does not automatically settle all Assouad-distance questions in Fraser’s list.",
+    "sources": [
+      [
+        "fraser-open-problems",
+        "Fraser’s Assouad-distance questions"
+      ]
+    ],
+    "external": [
+      [
+        "https://github.com/openai/math/blob/main/lean/docs/073.md",
+        "Falconer claim · formalization scope"
+      ]
+    ],
+    "chapter": "/open/#machines"
+  }
+]

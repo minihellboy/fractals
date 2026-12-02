@@ -8,8 +8,159 @@ and what the comparison found. It was written on 12 November 2026.
 paper itself. "Abstract" means that only the abstract page was read. "Secondary" means
 that the statement was checked only in a later paper or survey that quotes it.
 
-No proof was checked. A row that says "agrees" means that the page and the code say
-what the source says, not that the source is right.
+The original 12 November source comparison did not check full proofs. A historical
+row that says "agrees" means that the page and code match the source. The subsequent
+proof development and remote Lean replay below have a different, explicit scope.
+
+## Proof development — 15 November 2026
+
+The latest note is `memory-lab/open/research/deeper/index.html` (built from
+`research/2026-11-15-deeper/proofs.md`), with its verification scope in
+`research/2026-11-15-deeper/provenance.json`. Sources checked for it:
+
+- **Profiles:** Fraser–Käenmäki, [arXiv:1811.00951](https://arxiv.org/abs/1811.00951), Theorem 2.1
+  (upper semicontinuous profiles; finite Cantor sets `E_n(c)`; the question in their Section 4).
+  Fraser's list of updates to Chapter 17 (version of 8 January 2025): Bonus question 1 is listed
+  as open. The literature check of 15 November 2026 found no classification (also not in
+  arXiv:2610.23295, which treats Questions 17.8.1 and 17.8.2). Absence is not proof of priority.
+- **Carpets:** Banaji–Fraser–Kolossváry–Rutar, [arXiv:2401.07168](https://arxiv.org/abs/2401.07168)
+  (Adv. Math. 484 (2026)): Definition 1.1, Sections 1.2–1.3, Corollary B, Corollary D, and the
+  question about f(N) (Question 2.5 in the version stored here; the number differs between
+  versions). No later paper on f(N) was found.
+- **Zeros of sums of exponentials:** the rule of signs is classical (Laguerre; Pólya–Szegő,
+  Part V). The crossings of a two-map and a three-map pressure are the solutions of a system of
+  a trinomial and a four-term polynomial with real exponents. Known general bounds: 14
+  (Li–Rojas–Wang, [arXiv:math/0212178](https://arxiv.org/abs/math/0212178), Theorem 1(a):
+  `2^m − 2` for a trinomial and an m-term polynomial; the theorem and real-exponent definitions
+  were read directly in the full text) and 62 (Koiran–Portier–Tavenas,
+  [arXiv:1205.1015](https://arxiv.org/abs/1205.1015), Corollary 16, better only for many terms).
+  Thus 62 is not the best available general bound in this case. The project's own bound
+  for pressures is 6, and the examples have 4.
+- **Fixed ambient dimension:** Wu, [arXiv:2503.21923v2](https://arxiv.org/abs/2503.21923v2),
+  Theorem 1.15, gives countably many directions below min(1, dim_A F). The theorem was read
+  directly. Part IV of the deeper note adds the elementary product obstruction
+  dim_A F ≤ φ(θ)+φ(ψ), refuting sufficiency of that countability condition alone, and derives
+  three exact special cases from the local classification. The obstruction is formalized
+  for coordinate directions; the new Cantor/product realization arguments are written.
+
+The structural note before it is
+`memory-lab/open/research/structural/index.html`, with explicit verification scope in
+`research/2026-11-15-structural/provenance.json`.
+
+- **Binary profiles:** Fraser–Käenmäki, [arXiv:1811.00951v3](https://arxiv.org/abs/1811.00951v3),
+  Theorem 2.1 and its proof supply the earlier upper-semicontinuous realization
+  theorem and the thin-block/parabola placement idea. The new local proof uses
+  distance-to-complement localization, fixed per-level cardinality, and a direct
+  logarithmic gluing estimate to realize precisely the Gδ zero–one profiles.
+  The {α,1} corollary additionally uses their constant-profile theorem. The
+  earlier Gδ necessity method remains credited to Fraser–Miao–Troscheit §6.4.
+- **Envelope combinatorics:** Seth Pettie,
+  [Sharp Bounds on Davenport–Schinzel Sequences of Every Order](https://web.eecs.umich.edu/~pettie/papers/DS-JACM.pdf),
+  JACM 62 (2015), gives the classical order-two bound λ₂(k)=2k−1. The local
+  application combines it with the entropy lemma and a realizable extremal
+  pressure family to prove the sharp 4k−2 subclass bound. The combinatorial
+  theorem is not new; a short proof is included for completeness.
+- **Six-map example:** `scripts/research/carpets/certify_six.py` certifies three
+  transverse negative-envelope crossings using only integers and fractions.
+  A rescaled derivative has four strictly negative exponential coefficients,
+  ruling out further crossings by Rolle's theorem. The published carpet formula
+  then gives exactly eight transitions for this example, hence f(6) ≥ 8.
+  The rational computation and the written proof are not Lean formalizations.
+
+Targeted searches on 15 November 2026 found no matching binary Gδ realization
+theorem or sharp two-map-column result. This is not a proof of novelty or priority.
+At that stage the general profile characterization remained open; the deeper note above
+now supplies it. The exact f(N) for N ≥ 6 remains open here.
+
+The complete written arguments and interactive illustrations are in
+`memory-lab/open/research/contributions/index.html`. The fresh build log is
+`research/2026-11-15-contributions/lean-replay.log`.
+
+- **Carpets:** §2.1 and Corollary D of Banaji–Fraser–Kolossváry–Rutar,
+  arXiv:2401.07168v4, supply the pressure partition and endpoint description.
+  The existing `scripts/research/carpets/gl.py` already derives the exponential
+  numerator and its n_i n_j zero bound. The new written proof uses that observation
+  to obtain an initial quadratic bound, then sharpens two-map crossings using a
+  binary-entropy ratio lemma. This gives f(N) ≤ N² − 5N + 8 with a modulo-3
+  improvement, f(3)=f(4)=2, f(5)=6, a sharp
+  floor((N−1)/2) corner count and a bound on odd transition orders. The all-k
+  construction includes an inactive column and strict geometric separation.
+  The six-transition five-map example is already in the paper's §2.4.2: the
+  additional result for f(5) is the matching upper bound, with an alternative
+  tangent-based construction supplied locally, not a claim of the first example.
+  These are local, unrefereed proofs, not Lean theorems. Targeted searches of the
+  question, exponential-zero argument and quantitative bounds found no prior stated
+  uniform bound; this does not establish priority.
+- **Projections:** all six placeholders in `lean/Fractals/Shadows.lean` were replaced.
+  The Gδ necessary condition passed Lean with standard axioms only. The Baire-2
+  counterexample is explained in prose. Fraser–Miao–Troscheit, *The Assouad dimension
+  of randomly generated fractals*, author manuscript dated 14 June 2016, §6.4,
+  already uses the Gδ superlevel argument. This source was downloaded and read;
+  the method must not be claimed as new. The added formalization is direct and
+  includes the finite packing/covering equivalence.
+- **Fresh replay:** all 15 project modules compiled in an isolated directory with
+  Lean 4.35.0 and the remote Mathlib installation. Source SHA-256 hashes and axiom
+  reports are recorded. The concrete Takagi table additionally uses native_decide;
+  its bound is 1 + log₂(1.4882), not merely the rounded 1.58. General-base, cosine,
+  density and spectrum claims are outside these Lean modules.
+- **Cross-checks:** `transition_bounds.py` exhausts 22,995 active-map allocations
+  through N=30 using integers and checks exact cancellation cases using rational
+  logarithmic parameters. `proof_checks.py` independently differentiates pressures
+  and checks geometric realizations at high precision. These calculations support
+  the written proof but are not interval certificates of floating roots.
+
+## Research update — 15 November 2026
+
+This dated addition supersedes the older rows where noted. The new guide is
+`memory-lab/open/research/`; its structured catalogue records the question, progress,
+remaining obstruction, and sources separately. The archive at
+`research/2026-11-15-open-problems/manifest.json` records 38 PDF downloads with URLs,
+hashes and extracted first-page headers. Full searchable texts are beside the manifest;
+PDFs are served from `memory-lab/open/research/papers/`. Relevant statements,
+hypotheses and selected proof steps were read; this is not a full proof verification.
+
+| Source | Scope read | Update |
+|---|---|---|
+| Jiang, arXiv:2502.01140v2 | Abstract and main statements | Takagi Assouad dimension 1 for a ≤ 1/b, including the classical boundary. Does not solve ab > 1. Added to open/zoom and the parameter explorer. |
+| Shah–Jha, arXiv:2609.39524v1 | Definitions §2.3, Theorems 4.2/5.1/5.2, selected proof steps and examples | Theorem 4.2 is false as stated: the zero interpolation data below give a counterexample. Specialized lower bounds are not adopted. Classical boundary spectrum was already implied by Jiang. |
+| Chrontsios Garitsis, arXiv:2608.11145v2 | Main theorems and assumptions | A < 2 for cosine and tent, integer b and ab > 1. General periodic waves require the positive-difference condition. Theorem 1.4 is relevant prior art on small level sets. |
+| Imkeller–Menoukeu Pamen–Proske, arXiv:2107.07185v4 | Theorems 4.18/4.23 and their setup | The a.e.-parameter result concerns a particular drift-corrected curve. No uniform L² estimate across every zoom is stated. The new heatmap uses common height coordinates and physical density units, not per-row rescaling. |
+| Yu–Selmi–Liu–Liang, arXiv:2610.37477v1 | Main statements and Questions 6.1–6.3 | Partial bounds, not a complete evaluation of the rough-graph dimension. Local formulas retain their separate unrefereed/formal scopes. |
+| Kittle–Kogler 2610.10511; Wu 2503.21923v2; Selmi 2610.23295; Falconer–Fraser–Käenmäki 2606.28830 | Relevant theorem statements and scope | Retain preprint status; distinguish line/general rotations, countable/zero-dimensional exceptions, and bounded/unbounded projection counterexamples. |
+| Bárány–Käenmäki–Kolossváry 2607.14740; Li–Pan–Zhang 2610.15485; Käenmäki–Prokaj–Simon–Troscheit 2611.09066 | Hypotheses, main statements and open questions | Explicitly state upper box dimension ≤ 1 and matrix hypotheses for the existence result. Separate separation-free projection theorem from SOSC dimension equalities. Markov extension remains open in the checked paper. |
+| Banaji et al. 2401.07168, published 2026; Jordan et al. 2609.35092 | Main statements and further questions | “Number of corners” corrected to number of non-analytic points; higher-order transitions count. Assouad spectrum of sets and multifractal spectra of measures are distinct. |
+| Marshall 2509.02882v2; Chang–Shmerkin–Suomala 2512.17753, published GAFA 2026 | Relevant statements; publication page | Deterministic bound is n^(−1/5+ε), ε > 0. Sharp almost-sure random-set results do not give the deterministic rate. |
+| CoolRmal/FavardLength | README, Challenge, Solution and comparator configuration | Reports exponent 0.2500912, with standard-axiom checks. Statement inspected, no local rebuild/dependency audit; explicitly a reported formal improvement. |
+| Hansen–Manolescu 2611.00425; Zhou 2409.03235v7 | Main statements and scope; claim/version page | q=4 full-plane CLE4 is identified; ordinary q=1 bond percolation identification remains conjectural in Hansen–Manolescu. Zhou’s separate SLE6 claim stays labelled as a claim. |
+| Arikök et al. 2610.40520; Krachun–Panagiotis 2310.17299 | Main statements and publication metadata | Quantitative sub-ballisticity added, with lattice-specific n/exp(c log* n) and n/log n bounds; neither proves SLE8/3. |
+| Dembo–Junge 2610.37625 | Abstract and main results | Replace stale “only rigorous result” wording. Shape exclusion and boundary-edge growth do not determine DLA’s exponent; finite lattice-cluster Hausdorff dimension is not a mass–radius exponent. |
+| OpenAI math families 073/079/098/148/153 | Current catalogue, history and available formalization scope documents | Claims and listed formal scope confirmed; proofs not rebuilt. Replace universal assertions about absence of external review with the limits of this targeted search. |
+
+### Explicit counterexample to Shah–Jha Theorem 4.2
+
+In equation (2.4), take nodes (0, 1/2, 1), interpolation values (0, 0, 0),
+N = 2 and constant scaling α = 2^(−1/2). Then h = b = 0 and the unique
+interpolation function is f = 0. Its graph is a horizontal segment with lower box
+dimension D_* = 1 and Assouad θ-spectrum 1. The theorem's stated inequality
+N^(−1) < ‖α‖∞ < N^(1−D_*) holds. With γ = 1/2 and θ = 1/4 it predicts
+dimension at least 1 + θ(1−γ)/(1−θ) = 7/6, a contradiction.
+
+This is an audit finding from this session, not an external erratum. It invalidates
+the general theorem as written; it does not independently disprove each specialized
+Weierstrass/Takagi assertion. At a = .6 the specialized lower bound also conflicts
+with local floating-point estimates. At a = .7 it conflicts with the fine-grid
+estimate 1.503 but **not** the documented Lean certificate 1.58. Example 5.1 also
+mixes λ=.6,N=3 with values appropriate to λ=.5; that example error alone would
+not invalidate a theorem.
+
+### Verification of the project additions
+
+The new numerical engine checks probability conservation, reflection symmetry,
+monotonicity of L²/peak estimates under nested bin refinement, and the separation
+between an exact algebraic parameter and its rounded neighbors. Browser checks
+exercise controls, filters, offline PDFs and chapter anchors, no-JavaScript reading,
+print filtering, and desktop/mobile overflow. The catalogue and prose remain
+readable without JavaScript. No theorem is certified by these UI/numerical tests.
 
 ## Zooming in (`/zoom/`)
 
@@ -21,7 +172,7 @@ what the source says, not that the source is right.
 | Fraser, *Assouad type dimensions and homogeneity of fractals*, Trans. AMS 366 (2014), arXiv:1301.2934 | The example x ↦ αx, βx, γx + 1 − γ with Assouad dimension 1 (Section 3.1); equal dimensions under the open set condition | `rasterOverlap`, `overlapShare`, `nearCoincidences`, `similarityDimension` | Parts (Section 3.1, Section 2) | Agrees |
 | Fraser, Henderson, Olson and Robinson, Adv. Math. 273 (2015), arXiv:1404.1016 | The rule with two cases on the line (Theorem 1.3); the definition of weak separation; failure of the rule in the plane | Text only; the figure of chapter 6 shows the mechanism | Full text (Sections 1 and 4) | Agrees |
 | Käenmäki, Ojala and Rossi, IMRN 2018, arXiv:1607.02244; Furstenberg 2008; Fraser, arXiv:1703.06900 (Theorem 1.3) | The Assouad dimension is the largest Hausdorff dimension of a weak tangent, for closed sets | Text; `rasterCarpet` and `rasterProduct` draw the tangents of a carpet | Parts (the statement and its attribution) | Agrees |
-| Banaji, Fraser, Kolossváry and Rutar, Adv. Math. 484 (2026), arXiv:2401.07168 | Spectra of Gatzouras–Lalley carpets can be smooth, strictly concave, or have many corners | Text only | Parts (definitions, main theorem, corollaries) | Corrected: the page now describes these carpets correctly (columns and cells of unequal size) |
+| Banaji, Fraser, Kolossváry and Rutar, Adv. Math. 484 (2026), arXiv:2401.07168 | Spectra of Gatzouras–Lalley carpets can be smooth, strictly concave, or have many non-analytic phase transitions | Text only | Parts (definitions, main theorem, corollaries) | Corrected: the page now describes these carpets correctly (columns and cells of unequal size) |
 | Fraser and Stuart, Math. Z. 312 (2026), arXiv:2203.04943 | Parabolic Julia sets: Assouad dimension max{1, h}, lower dimension min{1, h}; Cremer points | Text; one test pins that their sequence formula is `sequenceSpectrum` with p = 1/q | Parts (definition, Theorem 3.2) | Corrected: the page now gives the definition of a parabolic rational map and the lower dimension |
 | Anttila and Fraser, arXiv:2610.26119 (October 2026) | Assouad dimension 1 for sums of self-similar sets; shadows of carpets | Text only | Full text (Section 2) | Corrected. The page said the carpet result covers the carpets of chapter 4. It needs three conditions, and the 2 × 4 grid fails one of them. The page now states the conditions |
 | Falconer, Fraser and Käenmäki, arXiv:2606.28830 (June 2026) | No Marstrand theorem for the Assouad spectrum; almost sure bounds | Text only | Parts (Section 2) | Corrected. The counterexamples are unbounded sets, and the bounded case is open. The page now says so and gives the upper bound |
@@ -34,7 +185,7 @@ what the source says, not that the source is right.
 | Assouad, Bull. Soc. Math. France 111 (1983); Naor and Neiman, Rev. Mat. Iberoam. 28 (2012), arXiv:1012.2307; Pansu 1989; Semmes 1996; Lang and Plaut 2001 | The embedding theorem; the Heisenberg group does not embed; the open question | `kochPoint`, `snowflakeRatio` (the snowflake), `heisenbergProduct`, `lift`, `verticalDistance`, `heisenbergBalls`; the tests check the bounds 0.48 and 1.02, and the fourth-power growth of balls | Secondary (the introduction of Naor and Neiman) | Agrees |
 | García, Hare and Mendivil (as Theorem 6.1 in Fraser and Yu) | A decreasing sequence with decreasing gaps has Assouad dimension 0 or 1 | Text only | Secondary | Was missing; added |
 | Gupta, Krauthgamer and Lee 2003; Krauthgamer and Lee 2004 | The doubling dimension in computer science | Text only | Secondary | Agrees |
-| Fraser, *Assouad Dimension and Fractal Geometry*, Cambridge University Press (2020) | Background; Questions 17.8.1 and 17.11.1 | — | Not read (the file is too large to fetch). The questions are quoted as later papers quote them | Could not check directly |
+| Fraser, *Assouad Dimension and Fractal Geometry*, Cambridge University Press (2020) | Background; Questions 17.8.1 and 17.11.1 | — | Chapter 17 checked from the author’s January 2025 update; full book not read | Question statements compared with the November 2026 papers; see the new research guide |
 
 ## Projections (`/projections/`)
 
@@ -44,8 +195,8 @@ what the source says, not that the source is right.
 | Besicovitch (projections of sets of finite length) | Zero length in two directions gives zero length in almost every direction | Text only | Secondary (Nazarov, Peres and Volberg) | Agrees |
 | Nazarov, Peres and Volberg, arXiv:0801.2942 | Favard length of stage n is at most C·n^(δ−1/6); the Buffon needle reading; the rate is an open problem | `favardLengths`, `randomLine`, `lineHits`; guide slope −1/6 in `app.mjs` | Full text | Agrees |
 | Bateman and Volberg, arXiv:0807.2953 | Lower bound c·log n / n | Guide slope −1 | Abstract | Agrees |
-| Peres and Solomyak 2002 | Earlier upper bound; the random version has order 1/n | Text only | Secondary | Agrees |
-| Marshall, arXiv:2509.02882 (2025, second version August 2026) | An exponent 1/5 for the four-corner set | Text and results list | Abstract and first part | Was missing; added as Preprint |
+| Peres and Solomyak 2002 | Earlier upper bound; the expected Favard length of the random version has order 1/n | Text only | Secondary | Agrees |
+| Marshall, arXiv:2509.02882 (2025, second version August 2026) | Upper bound n^(−1/5+ε), ε > 0, for the four-corner set | Text and results list | Abstract and first part | Was missing; added as Preprint |
 | Kenyon; Lagarias and Wang | An irrational slope gives a shadow of length zero | New test on the slopes 1/8, 2/3 and 1 | Secondary | Was missing; added |
 | Peres and Shmerkin, Ergodic Theory Dynam. Systems 29 (2009), arXiv:0705.2628 | Dimension of sums of self-similar sets | `shadowCounts`; test "sums" | Full text | Corrected. The page gave a condition that the paper does not state |
 | Hochman and Shmerkin, Ann. of Math. 175 (2012), arXiv:0910.1956 | Sums of sets invariant under multiplication by m and by n | Theorem box; test "sums" | First 100,000 characters | Agrees |

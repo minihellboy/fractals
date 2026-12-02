@@ -1,0 +1,35 @@
+PASS: 22995 exact active-map allocations through N=30; cancellation cases
+PASS: pressure derivative identity, repeated rates and constant nonzero differences (80 digits)
+PASS: binary entropy ratio has the predicted monotonicity in cross-checks
+PASS: N=3, perturb=0, 1 active pieces, 1 transitions of order 1; direct minimization agrees
+PASS: N=3, perturb=.01, 1 active pieces, 2 transitions of order 2; direct minimization agrees
+PASS: N=4, perturb=0, 1 active pieces, 1 transitions of order 1; direct minimization agrees
+PASS: N=4, perturb=.01, 1 active pieces, 2 transitions of order 2; direct minimization agrees
+PASS: N=5, perturb=0, 2 active pieces, 2 transitions of order 1; direct minimization agrees
+PASS: N=5, perturb=.01, 2 active pieces, 4 transitions of order 2; direct minimization agrees
+PASS: N=6, perturb=0, 2 active pieces, 2 transitions of order 1; direct minimization agrees
+PASS: N=6, perturb=.01, 2 active pieces, 4 transitions of order 2; direct minimization agrees
+PASS: N=7, perturb=0, 3 active pieces, 3 transitions of order 1; direct minimization agrees
+PASS: N=7, perturb=.01, 3 active pieces, 6 transitions of order 2; direct minimization agrees
+PASS: N=8, perturb=0, 3 active pieces, 3 transitions of order 1; direct minimization agrees
+PASS: N=8, perturb=.01, 3 active pieces, 6 transitions of order 2; direct minimization agrees
+PASS: N=9, perturb=0, 4 active pieces, 4 transitions of order 1; direct minimization agrees
+PASS: N=9, perturb=.01, 4 active pieces, 8 transitions of order 2; direct minimization agrees
+PASS: N=10, perturb=0, 4 active pieces, 4 transitions of order 1; direct minimization agrees
+PASS: N=10, perturb=.01, 4 active pieces, 8 transitions of order 2; direct minimization agrees
+PASS: N=11, perturb=0, 5 active pieces, 5 transitions of order 1; direct minimization agrees
+PASS: N=11, perturb=.01, 5 active pieces, 10 transitions of order 2; direct minimization agrees
+PASS: N=12, perturb=0, 5 active pieces, 5 transitions of order 1; direct minimization agrees
+PASS: N=12, perturb=.01, 5 active pieces, 10 transitions of order 2; direct minimization agrees
+PASS: N=13, perturb=0, 6 active pieces, 6 transitions of order 1; direct minimization agrees
+PASS: N=13, perturb=.01, 6 active pieces, 12 transitions of order 2; direct minimization agrees
+PASS: N=14, perturb=0, 6 active pieces, 6 transitions of order 1; direct minimization agrees
+PASS: N=14, perturb=.01, 6 active pieces, 12 transitions of order 2; direct minimization agrees
+PASS: N=15, perturb=0, 7 active pieces, 7 transitions of order 1; direct minimization agrees
+PASS: N=15, perturb=.01, 7 active pieces, 14 transitions of order 2; direct minimization agrees
+PASS: N=16, perturb=0, 7 active pieces, 7 transitions of order 1; direct minimization agrees
+PASS: N=16, perturb=.01, 7 active pieces, 14 transitions of order 2; direct minimization agrees
+PASS: N=17, perturb=0, 8 active pieces, 8 transitions of order 1; direct minimization agrees
+PASS: N=17, perturb=.01, 8 active pieces, 16 transitions of order 2; direct minimization agrees
+PASS: N=5, two-crossing construction, 6 second-order transitions; independent minimization agrees
+PASS: N=6, two-crossing construction, 6 second-order transitions; independent minimization agrees

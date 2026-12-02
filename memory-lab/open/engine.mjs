@@ -8,8 +8,9 @@ export const WAVES = {
   cos: u => Math.cos(2 * Math.PI * u),
   tent: u => { const v = u - Math.floor(u); return v < .5 ? v : 1 - v; },
 };
-// Box dimension of the graph, 2 + log a / log b, for a·b > 1. A typical horizontal line meets the
-// graph in a set of dimension one less (Marstrand's slicing theorem).
+// Box dimension of the graph, 2 + log a / log b, for a·b > 1. Dimension minus one is the
+// reference growth rate for an average crossing count; Marstrand's theorem alone does not
+// establish equality for slices in the fixed horizontal direction.
 export const graphBoxDimension = (a, b) => a * b > 1 ? 2 + Math.log(a) / Math.log(b) : 1;
 export const typicalSlice = (a, b) => graphBoxDimension(a, b) - 1;
 

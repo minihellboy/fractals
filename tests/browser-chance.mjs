@@ -64,7 +64,7 @@ try {
  const sample=await text('#cantor-count');await page.locator('#cantor-new').click();await page.locator('#cantor-depth').fill('5');assert.notEqual(await text('#cantor-count'),sample);
  // The last chapter: every line carries a status mark, and links reach the other topics.
  assert.equal(await page.locator('.frontier li').count(),await page.locator('.frontier li > .status').count());
- assert.ok(await page.locator('.frontier .status-open').count()>=4);assert.equal(await page.locator('.frontier .status-preprint').count(),3);
+ assert.ok(await page.locator('.frontier .status-open').count()>=4);assert.equal(await page.locator('.frontier .status-preprint').count(),6);
  assert.equal(await page.locator('.frontier a[href="/work/#growth"]').count(),1);assert.equal(await page.locator('.exhibit-lead a[href="/work/#percolation"]').count(),1);
  // Each exhibit keeps its own figure beside its own text.
  await visit('#loops');assert.ok(await page.locator('#fig-loops').evaluate(f=>{const r=f.getBoundingClientRect();return r.top>=40&&r.left>innerWidth*.35;}),'The figure should sit beside its text');

@@ -1,0 +1,10 @@
+PASS: exact rational six-map interval certificate
+PASS: 858 finite rational block cases, including both cancellation signs; not an all-scale proof
+PASS: k=1, N=3, word=[0], 2 second-order transitions; independent minimization agrees (70 digits)
+PASS: k=2, N=5, word=[0, 1, 0], 6 second-order transitions; independent minimization agrees (70 digits)
+PASS: k=3, N=7, word=[0, 1, 0, 2, 0], 10 second-order transitions; independent minimization agrees (70 digits)
+PASS: k=4, N=9, word=[0, 1, 0, 2, 0, 3, 0], 14 second-order transitions; independent minimization agrees (70 digits)
+PASS: k=5, N=11, word=[0, 1, 0, 2, 0, 3, 0, 4, 0], 18 second-order transitions; independent minimization agrees (70 digits)
+PASS: k=6, N=13, word=[0, 1, 0, 2, 0, 3, 0, 4, 0, 5, 0], 22 second-order transitions; independent minimization agrees (70 digits)
+PASS: k=7, N=15, word=[0, 1, 0, 2, 0, 3, 0, 4, 0, 5, 0, 6, 0], 26 second-order transitions; independent minimization agrees (70 digits)
+PASS: k=4, N=10, word=[0, 1, 0, 2, 0, 3, 0], 14 second-order transitions; independent minimization agrees (70 digits)

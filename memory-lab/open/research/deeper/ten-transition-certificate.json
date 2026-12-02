@@ -1,0 +1,123 @@
+{
+  "status": "verified using Python integer/Fraction arithmetic only",
+  "method": "interval bounds for exp as in certify_six.py; Descartes rule for exponential sums; Rolle",
+  "carpets": [
+    {
+      "name": "six maps",
+      "maps": 6,
+      "log_parameters": [
+        [
+          "1/100",
+          [
+            "1000000"
+          ]
+        ],
+        [
+          "9/10",
+          [
+            "1",
+            "1001"
+          ]
+        ],
+        [
+          "36/25",
+          [
+            "2",
+            "902",
+            "1402"
+          ]
+        ]
+      ],
+      "common_power": "10",
+      "sample_t": [
+        "1/10000",
+        "1/800",
+        "23/10000",
+        "33/10000",
+        "9/2000"
+      ],
+      "sample_signs": [
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "sign_meaning": "sign of psi_1 - psi_2; -1 means the two-map column is the lower one",
+      "derivative_numerator_signs_by_rate": [
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1
+      ],
+      "descartes_sign_changes": 3,
+      "crossings": 4,
+      "parts": 5,
+      "transitions": 10
+    },
+    {
+      "name": "seven maps",
+      "maps": 7,
+      "log_parameters": [
+        [
+          "1/100",
+          [
+            "100000000"
+          ]
+        ],
+        [
+          "9/10",
+          [
+            "1",
+            "1001"
+          ]
+        ],
+        [
+          "36/25",
+          [
+            "2",
+            "902",
+            "1402",
+            "100000"
+          ]
+        ]
+      ],
+      "common_power": "10",
+      "sample_t": [
+        "1/1000000",
+        "1/10000",
+        "1/800",
+        "23/10000",
+        "33/10000",
+        "9/2000"
+      ],
+      "sample_signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "sign_meaning": "sign of psi_1 - psi_2; -1 means the two-map column is the lower one",
+      "derivative_numerator_signs_by_rate": [
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "descartes_sign_changes": 4,
+      "crossings": 5,
+      "parts": 6,
+      "transitions": 12
+    }
+  ],
+  "conclusion": "f(6) >= 10 and f(7) >= 12",
+  "scope": "Uses the published spectrum formula and Corollary D; not an exact value of f(6); the sign pattern of the six-map carpet is also checked in Lean"
+}

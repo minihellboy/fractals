@@ -304,6 +304,7 @@
   /* Exhibits: where one pinned figure for a whole topic does not fit, each section brings its own.
      The figure stays beside its text while that text scrolls, and leaves with it. */
   .atlas { width: var(--page); margin-inline: auto; padding-top: 36px; }
+  .research-update { max-width: 76ch; margin: 36px 0; padding: 20px 24px; border-left: 3px solid var(--ochre); background: var(--paper); }
   .atlas > .opening { max-width: 46rem; }
   .exhibit { display: grid; grid-template-columns: minmax(0, 36rem) minmax(0, 1fr); grid-template-areas: "lead figure" "more figure"; grid-template-rows: auto 1fr; column-gap: clamp(24px, 3vw, 56px); align-items: start; }
   .exhibit-lead { grid-area: lead; min-width: 0; }
