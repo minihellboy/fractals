@@ -1,0 +1,13 @@
+@layer layout {
+  #subdivide-canvas { touch-action: pan-y; }
+  @container exhibit (min-width: 541px) { #fig-subdivide .exhibit-body { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+  #fig-subdivide .readings > div { padding: 6px 0; gap: 12px; }
+  #fig-subdivide .readings dd { flex: none; white-space: nowrap; }
+  #fig-subdivide .readings dt { flex: none; }
+  #fig-subdivide #subdivide-theorem { flex: 0 1 auto; white-space: normal; overflow-wrap: normal; font: 12.5px/1.4 var(--sans); }
+  #fig-subdivide #subdivide-note { min-height: 6.2em; }
+  /* marks under the slider for w: the thumb is 13 px wide, so its centre runs from 6.5 px to 100% − 6.5 px */
+  #subdivide-marks { position: relative; height: 26px; font: 11px/1.2 var(--sans); color: var(--muted); }
+  #subdivide-marks span { position: absolute; top: 0; left: calc(6.5px + (100% - 13px) * var(--at)); transform: translateX(-50%); padding-top: 8px; white-space: nowrap; }
+  #subdivide-marks span::before { content: ""; position: absolute; left: 50%; top: 0; height: 6px; border-left: 1px solid currentColor; }
+}

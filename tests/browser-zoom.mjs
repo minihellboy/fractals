@@ -18,7 +18,7 @@ await mkdir('artifacts',{recursive:true});
 try {
  await page.goto(base+'/zoom/');await page.waitForSelector('html[data-ready="true"]');await page.evaluate(()=>document.fonts.ready);
  assert.equal(await text('h1'),'Zooming in');assert.equal(await page.locator('.topics a[aria-current="page"]').textContent(),'Zooming in');
- assert.equal(await page.locator('#progress-ticks li').count(),9);assert.equal(await page.locator('.topics a').count(),10);
+ assert.equal(await page.locator('#progress-ticks li').count(),9);assert.equal(await page.locator('.topics a').count(),11);
  // 1. Two scales: a self-similar set has the same exponent in every window that holds a piece of it.
  await visit('#two-scales');await until('#scale-fit','\\d');
  assert.equal(await text('#scale-exact'),'1.585');near(await number('#scale-fit'),1.585,.2,'gasket window');

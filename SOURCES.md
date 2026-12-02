@@ -109,6 +109,29 @@ The complete written arguments and interactive illustrations are in
   and checks geometric realizations at high precision. These calculations support
   the written proof but are not interval certificates of floating roots.
 
+## Research update — 2 December 2026
+
+Papers that appeared between 27 October and 2 December 2026, and what the pages now
+take from them. No PDF of these papers is stored in the repository.
+
+| Source | Scope read | Update |
+|---|---|---|
+| Rapaport, arXiv:2612.02048v1 | Source: abstract, introduction, Theorems 1.1 and 1.3 | Dimension formula min{d, affinity dimension} for diagonal systems with no exact overlap on any coordinate and with coordinates of different factor sizes. The measure version assumes one common linear part. The paper calls the conjecture on the line resolved; the book keeps the mark Preprint. Added to `/overlaps/` (text and list) and to the catalogue. |
+| Kittle–Kogler, arXiv:2611.17277v1 | Source: abstract, introduction, Theorems 1.1 to 1.3, Corollary 1.4, the statement on the contribution of a model | A self-similar measure with a density has a density in L^p for some p > 1 (every dimension). Continuous density of the Bernoulli convolution for λ = 1 − 1/n, n ≥ 588. The repository github.com/ckkogler/lpselfsimilar-lean exists and is public; it was not built. Added to `/overlaps/` and `/open/#machines`. |
+| Kulkarni, arXiv:2611.41538v1 | Abstract | Sticky Kakeya sets in dimension n ≥ 5 have Hausdorff dimension at least 0.60376707287 n + O(1). The abstract says that the OpenAI manuscript on local smoothing resolves the Kakeya conjecture; the pages report this as the view of the author. |
+| Altaf, arXiv:2611.30622v1 | Abstract | Kakeya sets in ℝ^d whose δ-neighbourhoods have measure at most a constant times \|log δ\|^−(d−1). Added beside Keich's bound in the plane. |
+| Joseph–Keleti–Kökényesi–Máthé–Schmidt, arXiv:2611.21316v1 | Abstract | A continuous motion of a needle whose centre covers a bounded set up to area ε while the other points sweep area below ε. Added as an aside to the Kakeya exhibit. |
+| Małysz, arXiv:2611.33516v2 | Abstract | Common Hausdorff and box dimension of every linear image of the graph of a vector-valued affine fractal interpolation function with positive vertical factors. Added to the list of `/projections/` and named in `/data/#interpolate`. |
+| Falconer, arXiv:2602.22002v1; Bright–Taylor, arXiv:2611.18250v1 | Abstracts | Two surveys, added to the reading list of `/projections/`. |
+| Sienicki–Sienicki, arXiv:2608.14673v3 | Abstract | An audit by people of 18 reviews of the ten results that OpenAI announced on 1 August 2026. It does not cover the manuscripts of the autumn. Added to `/open/#machines`. |
+| Bihan, arXiv:2611.12613 | Abstract only | A Budan–Fourier rule for functions with positive Wronskians. Our scan (`scripts/research/carpets/budan_fourier_probe.py`) uses our own reading of the rule and is not a proof; see Part III of the note at `/open/research/deeper/`. |
+
+Checked and not changed: Fraser's list of open problems still carries the date 8 January
+2025; the repository `openai/math` added no manuscript on fractal geometry on 23 and 24
+November 2026; no paper found in this window treats projection profiles of the Assouad
+dimension, the number of phase transitions of carpets, or the Assouad dimension of Takagi
+graphs above the classical boundary.
+
 ## Research update — 15 November 2026
 
 This dated addition supersedes the older rows where noted. The new guide is
@@ -382,6 +405,21 @@ papers on sums, on the exact overlaps conjecture and on projections of a square.
 | Fournier, Fussell and Carpenter 1982; the law of fractional Brownian motion | Midpoint displacement with the factor 2^(−H) for each level | `diamondSquare`; new tests | The paper could not be opened | Code corrected. Inside one level the offsets at edge midpoints used the factor 1/√2 for every H. The law of the model asks for 2^(−H/2) |
 | Lüroth and Netto 1878–79; Miller 1986; Mandelbrot and Van Ness 1968; Puente 1998; West, Brown and Enquist 1997 | As cited on the page | Text only | Secondary or abstract | Agree |
 | The 23 generations of airways; Google S2; Geohash | Remarks in the text | — | Not checked against a source | Could not check |
+
+## With data (`/data/`)
+
+Written on 2 December 2026. The list "Further reading" on the page has one entry for each
+source and says there how far it was read. This table gives the main sources of each
+exhibit and the limits that matter.
+
+| Exhibit | Main sources | How far read | Limits |
+|---|---|---|---|
+| Finding the nearest point (`engine-search.mjs`) | Krauthgamer and Lee 2004 (Theorems 2.1, 2.4, Lemma 3.1); Gupta, Krauthgamer and Lee 2003; Clarkson 2006; Beygelzimer, Kakade and Langford 2006; Karger and Ruhl 2002; Elkin and Kurlin 2022 and 2023; manuals of mlpack, FNN and Faiss | Full text of the theorems; Clarkson in the manuscript of 2005; cover trees in the longer version | Assouad 1983 and Curtin's thesis were not read. The proof of Theorem 2.4 rests on a theorem that the extended abstract only sketches; the page says so. No source read says whether the bound O(c¹² log n) is true. |
+| The dimension of an attractor (`engine-attractor.mjs`) | Barański, Gutman and Śpiewak 2020 for the embedding theorem of Sauer, Yorke and Casdagli; Eckmann and Ruelle 1992; Sprott and Rowlands 2001; Theiler 1986 and 1991; Scholarpedia (Grassberger) | Full text of the first three; abstracts of the others | The two papers of Grassberger and Procaccia (1983) were not read; their values are quoted from later sources, which disagree for the Hénon map, and the page gives both. Osborne and Provenzale 1989 is known through Theiler 1991. The theorem box is a special case and says so. |
+| The roughness of a record (`engine-roughness.mjs`) | Dieker's thesis 2004; Hu and co-authors 2001; Kantelhardt and co-authors 2001; Graves and co-authors 2017; Leland and co-authors 1993; Schied and Zhang 2026 for Adler's theorem | Full text of these; abstracts for Peng 1992, 1994, 1995, Karlin and Brendel 1993, Lo 1991, Bardet and Kammoun 2008 | Hurst 1951, Adler 1977, Anis and Lloyd 1976, Davies and Harte 1987 are known through second sources. The engine uses a ring of even length for the circulant embedding; the tests compute every eigenvalue for both record lengths and find none negative. |
+| Many dimensions in one measure (`engine-spectrum.mjs`) | Mijović and Olsen 2017 for the multifractal formalism (Cawley and Mauldin; Arbeiter and Patzschke); Besicovitch 1934 (first two pages of the scan); Airey and Mance; Bacry and co-authors for Ossiander and Waymire 2000; Meneveau and Sreenivasan 1987; Jensen and co-authors 2002 | Statements read in the papers named first; abstracts for several others | Eggleston 1949, Cawley and Mauldin 1992, Hentschel and Procaccia 1983 are known through second sources. The bound 2^(n f(α)) and the cascade with one shared draw are our own; a test checks the bound. |
+| A curve through the data (`engine-interpolate.mjs`) | Hardin and Massopust 1986; Jiang and Ruan 2023 for Barnsley, Elton, Hardin and Massopust 1989; Bárány, Rams and Simon 2021; Małysz, arXiv:2611.33516 (Preprint); Manousopoulos, Drakopoulos and Theoharis 2008 | Full text or the relevant statements; Barnsley 1986 in its abstract and first two pages | The paper of Mazel and Hayes 1992 could not be obtained. The fitting rule of the figure is our own least-squares rule on the collage and may differ from theirs; the page says "a rule of this kind". |
+| Smooth curves from the same maps (`engine-subdivide.mjs`) | Hechler, Mößner and Reif 2009; de Rham 1947; Schaefer, Levin and Goldman 2005; Sweldens and Schröder 1996; DeRose, Kass and Truong 1998; Apple's TrueType Reference Manual | Full text of the statements used | Chaikin 1974, Riesenfeld 1975, Dubuc 1986, Dyn, Levin and Gregory 1987, Catmull and Clark 1978 were not read. No theorem was found on the length or the dimension of the four-point curve for a large tension parameter; the page gives a measurement and says so. |
 
 ## Added on request after the audit
 

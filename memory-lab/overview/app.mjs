@@ -8,6 +8,11 @@ import {backwardOrbit} from '../julia/engine.mjs';
 import {chaosGame3} from '../space/engine.mjs';
 import {presets as spacePresets} from '../space/presets.mjs';
 import {kochCurve, rasterPolyline, createDLA, percolationField, clusters, lorenzPath, hilbertPoint, diamondSquare, testImage, prepareDomains, encodeRange, decodeStep} from '../work/engine.mjs';
+import {sample as sampleSet, buildNets} from '../data/engine-search.mjs';
+import {henonSeries} from '../data/engine-attractor.mjs';
+import {cascade} from '../data/engine-spectrum.mjs';
+import {stages, PRESETS as INTERPOLATION} from '../data/engine-interpolate.mjs';
+import {subdivide} from '../data/engine-subdivide.mjs';
 import {carpet, rasterCarpet, sequenceIndex, rasterOverlap, kochPoint, lift} from '../zoom/engine.mjs';
 import {bernoulliHistogram, fatGasketDensity} from '../overlaps/engine.mjs';
 import {perronTree, needle} from '../projections/engine.mjs';
@@ -271,6 +276,72 @@ anims.decode = canvas => {
     const c = cycle(t - since, 5.5, 2.5), wanted = t === this.still ? 10 : Math.min(10, Math.floor(c.at * 11));
     if (c.turn !== turn || !picture) { turn = c.turn; passes = 0; const random = seededRandom(31 + turn); picture = Float32Array.from({length: SIDE * SIDE}, () => 255 * random()); paint(picture); }
     while (passes < wanted) { picture = decodeStep({side: SIDE, R, codes}, picture); passes++; paint(picture); }
+  }};
+};
+
+// ---------- With data ----------
+// Nets of a gasket from coarse to fine. Each level keeps the points of the level before it and adds more.
+anims.nets = canvas => {
+  const ctx = c2(canvas), W = canvas.width, H = canvas.height, N = 2500, points = sampleSet('gasket', N, 5), nets = buildNets(points, 2), view = fit(points, W, H, 28);
+  const levels = nets.sizes.findIndex(size => size > .6 * N); let shown = -1;
+  return {still: 2.8, step(t) {
+    const k = 1 + Math.floor(t / .9) % (levels + 2); if (k === shown) return; shown = k;
+    wipe(ctx, W, H); ctx.fillStyle = 'rgba(141,150,159,.6)';
+    for (let i = 0; i < N; i++) ctx.fillRect(view.x(points[2 * i]), view.y(points[2 * i + 1]), 1.3, 1.3);
+    const level = Math.min(k, levels), radius = Math.max(1.7, 10 * .74 ** level); ctx.fillStyle = rgba(B, .92);
+    for (let j = 0; j < nets.sizes[level]; j++) { const i = nets.order[j]; ctx.beginPath(); ctx.arc(view.x(points[2 * i]), view.y(points[2 * i + 1]), radius, 0, 7); ctx.fill(); }
+  }};
+};
+// One record of the Hénon map: each value against the next one. The points draw the attractor behind the record.
+anims.delay = canvas => {
+  const ctx = c2(canvas), W = canvas.width, H = canvas.height, TOTAL = 9000, x = henonSeries(TOTAL + 1), points = new Float64Array(2 * TOTAL);
+  for (let i = 0; i < TOTAL; i++) { points[2 * i] = x[i]; points[2 * i + 1] = x[i + 1]; }
+  const view = fit(points, W, H, 26); let turn = -1, drawn = 0;
+  return {still: 8, step(t) {
+    const c = cycle(t, 8, 3), target = Math.floor(TOTAL * c.at);
+    if (c.turn !== turn || target < drawn) { turn = c.turn; drawn = 0; wipe(ctx, W, H); }
+    ctx.fillStyle = rgba(B, .82);
+    for (; drawn < target; drawn++) ctx.fillRect(view.x(points[2 * drawn]), view.y(points[2 * drawn + 1]), 1.5, 1.5);
+  }};
+};
+// The binomial cascade: each step splits every interval and gives one half 0.7 of its mass. The height of a
+// bar is the square root of the density, so that the thin places stay visible.
+anims.cascade = canvas => {
+  const ctx = c2(canvas), W = canvas.width, H = canvas.height, STEPS = 9; let shown = -1;
+  return {still: 7.5, step(t) {
+    const steps = Math.min(STEPS, 1 + Math.floor(t % (STEPS + 2))); if (steps === shown) return; shown = steps;
+    const masses = cascade('fixed', .7, steps), count = masses.length, width = (W - 40) / count, top = Math.max(...masses) * count;
+    wipe(ctx, W, H);
+    for (let i = 0; i < count; i++) {
+      const density = masses[i] * count, h = (H - 46) * Math.sqrt(density / top);
+      ctx.fillStyle = density >= 1 ? OCHRE : BLUE; ctx.fillRect(20 + i * width, H - 22 - h, Math.max(1, width - (count <= 64 ? 1 : 0)), h);
+    }
+  }};
+};
+// Fractal interpolation: the polygon through five data points, and each stage lays small copies of the stage before over it.
+anims.interpolation = canvas => {
+  const ctx = c2(canvas), W = canvas.width, H = canvas.height, LAST = 6, {points, d} = INTERPOLATION.five, all = stages(points, d, LAST), end = all[LAST];
+  const flat = new Float64Array(2 * end.x.length); for (let i = 0; i < end.x.length; i++) { flat[2 * i] = end.x[i]; flat[2 * i + 1] = end.y[i]; }
+  const view = fit(flat, W, H, 24); let shown = -1;
+  return {still: 6.5, step(t) {
+    const k = Math.min(LAST, Math.floor(t % (LAST + 3))); if (k === shown) return; shown = k;
+    const {x, y} = all[k]; wipe(ctx, W, H); ctx.strokeStyle = BLUE; ctx.lineWidth = 1.5; ctx.lineJoin = 'round'; ctx.beginPath();
+    for (let i = 0; i < x.length; i++) ctx[i ? 'lineTo' : 'moveTo'](view.x(x[i]), view.y(y[i]));
+    ctx.stroke(); ctx.fillStyle = PAPER; ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
+    for (const [px, py] of points) { ctx.beginPath(); ctx.arc(view.x(px), view.y(py), 4, 0, 7); ctx.fill(); ctx.stroke(); }
+  }};
+};
+// Corner cutting: each step cuts every corner of the polygon. The limit is a smooth curve.
+anims.corners = canvas => {
+  const ctx = c2(canvas), W = canvas.width, H = canvas.height, LAST = 5, START = [[.2, .51], [.3, .22], [.52, .33], [.74, .21], [.81, .5], [.64, .72], [.35, .73]];
+  const view = fit(START.flatMap(([x, y]) => [x, -y]), W, H, 30); let shown = -1;
+  const draw = (polygon, colour, width, dash) => {
+    ctx.strokeStyle = colour; ctx.lineWidth = width; ctx.setLineDash(dash); ctx.lineJoin = 'round'; ctx.beginPath();
+    polygon.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo'](view.x(x), view.y(-y))); ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
+  };
+  return {still: 5.5, step(t) {
+    const k = Math.min(LAST, Math.floor(t % (LAST + 3))); if (k === shown) return; shown = k;
+    wipe(ctx, W, H); draw(START, GREY, 1.2, [5, 4]); draw(subdivide(START, {kind: 'corner'}, k), BLUE, 2, []);
   }};
 };
 

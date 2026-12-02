@@ -1,6 +1,6 @@
 # Self-similarity — an interactive book
 
-A local interactive book with an overview page and ten topics in two parts, and an
+A local interactive book with an overview page and eleven topics in two parts, and an
 accompanying Manim film.
 The first part builds the theory. The second part, *Research*, reports current
 mathematics and says how settled each statement is.
@@ -49,7 +49,11 @@ phase-transition bound for Gatzouras–Lalley carpets, an all-N sharp corner con
 and a completed Lean proof restricting projection-dimension profiles. The note separates
 existing project contributions, prior literature, new deductions and open questions.
 All 15 Lean modules were freshly replayed on 15 November 2026; see
-`research/2026-11-15-contributions/lean-replay.log` and `lean/replay.sh`.
+`research/2026-11-15-contributions/lean-replay.log`.
+Since 2 December 2026 the folder `lean/` is a Lake project: `lake exe cache get` and
+`lake build` compile all 25 modules against Mathlib `v4.35.0`, and `lake build Audit`
+prints the axioms of each main theorem. The record of that build is
+`research/2026-12-02-lake/lake-build.log`.
 The carpet argument is a written local proof, not a Lean-certified or refereed result.
 
 - **IFS** (`/ifs/`): iterated function systems from the ground up. Contractions, the
@@ -64,6 +68,9 @@ The carpet argument is a written local proof, not a Lean-certified or refereed r
 - **At work** (`/work/`): measurement, physics and computing. Box counting, growth by
   diffusion, percolation, the Lorenz attractor, fractal image compression, the Hilbert
   order, and terrain.
+- **With data** (`/data/`): methods that people use on data. Nearest-point search and
+  the doubling dimension, the dimension of an attractor from one record, the Hurst
+  exponent, the multifractal spectrum, fractal interpolation, and subdivision curves.
 
 Research:
 
@@ -314,6 +321,41 @@ Numbers quoted from the literature (the DLA exponent 1.71, the site threshold 0.
 91/48, the Lorenz exponents and dimensions, the Hilbert constant 6) are stated as such
 in the text. The node tests check the ones a short computation can reach.
 
+## The data topic
+
+`/data/` has six exhibits in the layout of `/work/`. Each one starts from data, runs a
+method that is in use, and shows a case in which the method goes wrong:
+
+- **Finding the nearest point.** A hierarchy of nets (a cover tree) on a gasket, a
+  circle, a square and a cube in eight dimensions. The search is exact; the figure
+  counts the distances that it computes and compares them with a full scan. A query at
+  the centre of the circle costs all n distances.
+- **The dimension of an attractor from one record.** The method of Grassberger and
+  Procaccia on delay vectors of the Hénon map, the Lorenz system, white noise and a
+  random walk. The random walk gives a false low dimension when pairs that are close in
+  time are counted.
+- **The roughness of a record.** Fractional Gaussian noise made exactly by circulant
+  embedding, and three estimates of its Hurst exponent: detrended fluctuation analysis
+  with lines and with parabolas, and the rescaled range. A trend, a shuffle and a short
+  record show which estimate fails.
+- **Many dimensions in one measure.** The binomial cascade, its exact multifractal
+  spectrum, and the spectrum measured from the masses by the method of moments. For a
+  cascade with a random multiplier the measurement fails in the tails.
+- **A curve through the data that stays rough.** Fractal interpolation functions with
+  draggable data points and one vertical scaling factor for each interval, the
+  dimension formula against a box count, the Takagi function as a special case, and a
+  least-squares fit to a rough record.
+- **Smooth curves from the same maps.** Corner cutting and the four-point scheme on a
+  draggable polygon. A piece of the corner-cutting curve is shown as the attractor of
+  two affine maps. The tension parameter leaves the proved smooth range at about 0.193.
+
+The page is assembled: `python scripts/build_data_page.py` makes `index.html` and
+`page.css` from `template.html` and the files in `sections/` (text, sources and rules of
+each exhibit). `dev.html?x=<key>` shows one exhibit alone. Six helper agents wrote the
+exhibits, one each, from a common brief; each statement with a name, a year or a number
+was checked against a source, and the list "Further reading" on the page says how far
+each source was read.
+
 ## The research topics
 
 The five research topics use the exhibit layout of `/work/`: each section has its own
@@ -489,7 +531,7 @@ node compute/sweep_json.mjs compute/results/takagi_sweep.tsv > memory-lab/open/t
 ```
 
 The folder `lean/` holds the formal proof. Its `README.md` says what is proved, what the
-proof rests on and how to check it. `node compute/lean_cert.mjs 7 10 800 1600 0.002`
+proof rests on and how to check it (`lake build` in that folder). `node compute/lean_cert.mjs 7 10 800 1600 0.002`
 makes the table that Lean tests.
 
 ## The Manim film
@@ -588,6 +630,11 @@ plate rides at the top of the screen above the text and its legend folds behind
 - `memory-lab/space/index.html`, `app.mjs`, `engine.mjs`, `presets.mjs`, `shaders.mjs`,
   `page.css`: the *In space* topic.
 - `memory-lab/work/index.html`, `app.mjs`, `engine.mjs`: the *At work* topic.
+- `memory-lab/data/`: the *With data* topic. `template.html` and `sections/` are the
+  sources of `index.html` and `page.css` (`scripts/build_data_page.py`). Each exhibit
+  has `engine-<key>.mjs` (mathematics, no DOM) and `fig-<key>.mjs` (its figure), for the
+  keys `search`, `attractor`, `roughness`, `spectrum`, `interpolate`, `subdivide`.
+  Tests: `tests/data-<key>.test.mjs` and `tests/browser-data/<key>.mjs`.
   `engine.mjs` holds box counting, DLA, percolation clusters, the Lorenz integrator,
   Hilbert and Z-order indices with range-query measures, diamond–square terrain, and the
   fractal image coder.
@@ -610,7 +657,8 @@ plate rides at the top of the screen above the text and its legend folds behind
   `compute/sweep_json.mjs` turns the result into the data file of the page, and
   `compute/lean_cert.mjs` makes a table of whole numbers for the Lean checker.
 - `lean/Fractals/`: the formal proofs of chapters 2, 5 and 6 for the Takagi function with
-  b = 2, for Lean 4 with Mathlib. `lean/README.md` describes it.
+  b = 2, of the classification of projection profiles, and of the crossing bounds for
+  carpets, for Lean 4 with Mathlib. `lean/` is a Lake project; `lean/README.md` describes it.
 - `memory-lab/exhibit.mjs`: what the exhibit pages share: figures that are built when
   they come near the screen, a small plot, dragging to turn a figure, and `playable`,
   which gives a slider marked `data-play` a button that runs it through its range.
@@ -639,7 +687,8 @@ uv run python -m unittest discover -s tests -p 'test_*.py'
 npm run test:browser
 ```
 
-Browser checks use local Google Chrome at `/usr/bin/google-chrome`; set
+`node tests/browser-data.mjs <key>` checks one exhibit of the data topic on its
+development page. Browser checks use local Google Chrome at `/usr/bin/google-chrome`; set
 `CHROME_PATH` for another compatible executable, and `LAB_URL` for another server
 URL. Playwright is only a development dependency. The app has no runtime JavaScript
 dependencies. Tests cover exact counts, asymmetric address orientation, periodic

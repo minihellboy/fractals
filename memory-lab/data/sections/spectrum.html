@@ -1,0 +1,57 @@
+<section class="chapter exhibit" id="spectrum" data-short="Many dimensions in one measure">
+  <div class="exhibit-lead typeset">
+    <h2><span class="cell-no">4</span>Many dimensions in one measure</h2>
+    <p>Spread the mass 1 evenly over the interval [0, 1]. Split the interval into two halves. Give the left half the fraction <i>p</i> of the mass and the right half the rest. Do the same in each half, and repeat. This process is a <em>multiplicative cascade</em>. Its limit is the <em>binomial measure</em> μ. After <i>n</i> steps an interval that was reached by <i>k</i> turns to the left holds the mass <span class="nowrap"><i>p</i><sup><i>k</i></sup>(1 − <i>p</i>)<sup><i>n</i>−<i>k</i></sup>.</span> For <i>p</i> ≠ ½ the mass is very uneven, and μ has no density.</p>
+    <p>The upper bars show the cascade. Move <i>n</i>, or press play, to watch it form. The lower bars show how much each interval <i>I</i> adds to the sum <span class="nowrap"><i>Z</i><sub><i>n</i></sub>(<i>q</i>) = Σ μ(<i>I</i>)<sup><i>q</i></sup>.</span> A large <i>q</i> selects the densest places, and a negative <i>q</i> the thinnest. From these sums the figure measures a curve of dimensions, the <em>multifractal spectrum</em>, and compares it with the exact curve.</p>
+  </div>
+  <figure class="exhibit-figure not-typeset" id="fig-spectrum">
+    <div class="figure-label"><span class="tile-switch" role="group" aria-label="Kind of cascade"><button data-cascade="fixed" aria-pressed="true">Fixed order</button><button data-cascade="order" aria-pressed="false">Random order</button><button data-cascade="multiplier" aria-pressed="false">Random multiplier</button></span><span class="exhibit-actions"><button id="spectrum-new" class="subtle-button" hidden>New sample ↻</button></span></div>
+    <div class="exhibit-body">
+      <div id="spectrum-stage">
+        <div class="figure-label"><span id="spectrum-mass-title">Density of the mass</span><span class="tile-switch" role="group" aria-label="Scale of the bars"><button data-bars="linear" aria-pressed="true">Linear</button><button data-bars="log" aria-pressed="false">Logarithmic</button></span></div>
+        <canvas id="spectrum-mass" width="1024" height="640" role="img" aria-label="The mass of the cascade as bars, one for each interval. Ochre bars are denser than an even spread, and blue bars are thinner."></canvas>
+        <div class="figure-label"><span>Share of each interval in <i>Z</i>(<i>q</i>)</span><output id="spectrum-half" for="spectrum-q"></output></div>
+        <canvas id="spectrum-share" width="1024" height="320" role="img" aria-label="The share of each interval in the sum Z(q), as bars."></canvas>
+        <div class="figure-label"><label for="spectrum-p">Weight <i>p</i></label><output id="spectrum-p-value" for="spectrum-p"></output></div>
+        <input id="spectrum-p" type="range" min="0.5" max="0.95" step="0.01" value="0.7">
+        <div class="figure-label"><label for="spectrum-n">Steps <i>n</i></label><output id="spectrum-n-value" for="spectrum-n"></output></div>
+        <input id="spectrum-n" type="range" min="1" max="12" step="1" value="8" data-play="6">
+      </div>
+      <div class="exhibit-side">
+        <div class="figure-label"><span>Dimension <i>f</i>(α)</span><span>curve and measured points</span></div>
+        <svg id="spectrum-plot" viewBox="0 0 300 210" role="img" aria-label="Plot of the dimension f against the exponent α: the curve, the measured points and the point that q selects"></svg>
+        <div class="figure-label"><label for="spectrum-q">Order <i>q</i></label><output id="spectrum-q-value" for="spectrum-q"></output></div>
+        <input id="spectrum-q" type="range" min="-5" max="5" step="0.25" value="2">
+        <dl class="readings">
+          <div><dt>Exponent α(<i>q</i>)</dt><dd id="spectrum-alpha"></dd></div>
+          <div><dt>Dimension <i>f</i>(α(<i>q</i>))</dt><dd id="spectrum-f"></dd></div>
+          <div><dt><i>D</i><sub>0</sub>, support</dt><dd id="spectrum-d0"></dd></div>
+          <div><dt><i>D</i><sub>1</sub>, information</dt><dd id="spectrum-d1"></dd></div>
+          <div><dt><i>D</i><sub>2</sub>, correlation</dt><dd id="spectrum-d2"></dd></div>
+        </dl>
+        <p class="micro" id="spectrum-note" role="status"></p>
+      </div>
+    </div>
+    <figcaption>Ochre bars are denser than an even spread: their exponent log μ(<i>I</i>) / log |<i>I</i>| is below 1. Blue bars are thinner: their exponent is above 1. The curve has the same colours. The dashed line in the upper picture is the density 1 of an even spread. Each reading gives the measured value first. Dark dots: measured from the masses shown, for <i>q</i> = −5, −4.5, …, 5. Red dot: the measured point for the chosen <i>q</i>. Red ring: the point of the curve. The dashed line on the plot is the tangent there, with slope <i>q</i>. It meets the vertical axis at −τ(<i>q</i>). From 11 steps on, a column of pixels holds several intervals and shows the extreme ones.</figcaption>
+  </figure>
+  <div class="exhibit-more typeset">
+    <h3>One exponent for each point</h3>
+    <p>Let <i>I</i><sub><i>n</i></sub>(<i>x</i>) be the interval of step <i>n</i> that holds the point <i>x</i>. Its mass is about a power of its length:</p>
+    <p class="display-math not-typeset">α(<i>x</i>) = lim log μ(<i>I</i><sub><i>n</i></sub>(<i>x</i>)) / log 2<sup>−<i>n</i></sup></p>
+    <p>This exponent is the <em>local dimension</em> of μ at <i>x</i>. A left turn is a binary digit 0 of <i>x</i>. If the share of zeros among the digits tends to <i>t</i>, then <span class="nowrap">α = −<i>t</i> log<sub>2</sub> <i>p</i> − (1 − <i>t</i>) log<sub>2</sub>(1 − <i>p</i>).</span></p>
+    <p>The numbers with the share <i>t</i> of zeros form a set of <a href="/ifs/#moran">Hausdorff dimension</a> <span class="nowrap"><i>H</i>(<i>t</i>) = −<i>t</i> log<sub>2</sub> <i>t</i> − (1 − <i>t</i>) log<sub>2</sub>(1 − <i>t</i>).</span> Besicovitch (1934) proved this formula for the numbers whose share of ones is, in the long run, at most <i>t</i> &lt; ½. Eggleston (1949) proved it for the digits of other bases. So one measure carries a curve of dimensions, <span class="nowrap"><i>f</i>(α) = <i>H</i>(<i>t</i>):</span> the multifractal spectrum. At <i>t</i> = <i>p</i>, where almost all of the mass lies, <span class="nowrap"><i>f</i>(α) = α.</span></p>
+    <h3>The spectrum from sums</h3>
+    <p>Data give masses of intervals, not limits at points. Here <span class="nowrap"><i>Z</i><sub><i>n</i></sub>(<i>q</i>) = 2<sup>−<i>n</i>τ(<i>q</i>)</sup></span> with <span class="nowrap">τ(<i>q</i>) = −log<sub>2</sub>(<i>p</i><sup><i>q</i></sup> + (1 − <i>p</i>)<sup><i>q</i></sup>).</span> Halsey and four co-authors (1986) proposed to read the spectrum from τ by a <em>Legendre transform</em>:</p>
+    <p class="display-math not-typeset">α = τ′(<i>q</i>),&emsp;<i>f</i>(α) = <i>q</i>α − τ(<i>q</i>)</p>
+    <p>The figure fits a line to log<sub>2</sub> <i>Z</i><sub><i>k</i></sub>(<i>q</i>) against <i>k</i> for the steps 0 to <i>n</i>. The slope is −τ(<i>q</i>). A difference of two near values of <i>q</i> gives τ′. The numbers <span class="nowrap"><i>D</i><sub><i>q</i></sub> = τ(<i>q</i>) / (<i>q</i> − 1)</span> are the <em>generalised dimensions</em> of Hentschel and Procaccia (1983). <i>D</i><sub>2</sub> is the correlation dimension of <a href="/data/#attractor">the second exhibit</a>.</p>
+    <div class="theorem not-typeset"><b>The multifractal formalism.</b> Let similarity maps with ratios <i>r</i><sub><i>i</i></sub> satisfy the <a href="/ifs/#moran">open set condition</a>, and let μ be their <a href="/ifs/#chaos">invariant measure</a> for weights <i>p</i><sub><i>i</i></sub> &gt; 0 with sum 1. Define τ(<i>q</i>) by <span class="nowrap">Σ <i>p</i><sub><i>i</i></sub><sup><i>q</i></sup> <i>r</i><sub><i>i</i></sub><sup>−τ(<i>q</i>)</sup> = 1.</span> Then the points with the exponent α, if there are any, form a set of Hausdorff dimension <span class="nowrap">inf<sub><i>q</i></sub> (<i>q</i>α − τ(<i>q</i>)).</span> <span class="who">Cawley and Mauldin (1992); Arbeiter and Patzschke (1996); as stated by Mijović and Olsen (2017). The exponent is taken with balls around the point. The cascade has two maps of ratio ½.</span></div>
+    <h3>What one sample can show</h3>
+    <p>With <b>Random order</b> a coin decides at each split which half gets the fraction <i>p</i>. The same masses occur, in other places. So no sum changes.</p>
+    <p>With <b>Random multiplier</b> the left half gets a fraction <i>W</i> of the mass, drawn evenly between <span class="nowrap">1 − <i>p</i></span> and <i>p</i>. The mean of <i>Z</i><sub><i>n</i></sub>(<i>q</i>) over all samples is an exact power, and its exponent gives the curve. Near its ends the curve is below 0. There the expected number of intervals with such an exponent is at most <span class="nowrap">2<sup><i>n</i> <i>f</i>(α)</sup>,</span> less than 1. So the measured points of one sample stop before it. Set <i>p</i> to 0.9 and <i>q</i> to −5: one or two intervals carry half of the sum.</p>
+    <p>For independent multipliers of mean 1, under conditions on their moments, Ossiander and Waymire (2000) proved that the sums of one sample have the exponent of the mean only between two critical values of <i>q</i>. The cascade of the figure differs: its two halves share one draw.</p>
+    <h3>Where it is used</h3>
+    <p>Mandelbrot (1974) analysed random cascades as models of turbulence. Meneveau and Sreenivasan (1987) fitted the binomial cascade to measured exponents of the dissipation of energy. Their weights are in the ratio of about 7 to 3: <i>p</i> = 0.7.</p>
+    <p>Mandelbrot, Fisher and Calvet (1997, preprint) proposed a model of asset prices in which trading time is the mass that a cascade has laid down.</p>
+    <p>The <a href="/work/#growth">cluster grown by diffusion</a> has a harmonic measure: the chance that the next particle lands at each place. Jensen and three co-authors (2002) computed its spectrum and found <i>D</i><sub><i>q</i></sub> infinite for <i>q</i> below about −0.2.</p>
+  </div>
+</section>

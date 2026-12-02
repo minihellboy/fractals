@@ -1,0 +1,51 @@
+    <section class="chapter exhibit" id="subdivide" data-short="Smooth curves from the same maps">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">6</span>Smooth curves from the same maps</h2>
+        <p>A design program draws a curve from a few <em>control points</em>. One method is <em>subdivision</em>: a rule replaces the polygon through the points by a polygon with twice as many points, again and again. The limit is the curve.</p>
+        <p>The figure runs two rules on a closed polygon. <em>Corner cutting</em> (Chaikin, 1974) puts two new points on each side, at one quarter and at three quarters of its length, and drops the old points. The <em>four-point scheme</em> (Dubuc, 1986; Dyn, Levin and Gregory, 1987) keeps the old points and adds one new point between each two neighbours. Its <em>tension parameter</em> <i>w</i> sets how far the new point lies from the middle of the side.</p>
+        <p>Drag the control points and run the steps. Then choose <b>Four points</b> and raise <i>w</i>. A small <i>w</i> gives a smooth curve. With a large <i>w</i> the polygons keep sharp turns. <b>Show the two maps</b> shows why both belong in a book on fractals.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-subdivide">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Rule of subdivision"><button data-scheme="corner" aria-pressed="true">Corner cutting</button><button data-scheme="four" aria-pressed="false">Four points</button></span><span class="exhibit-actions"><span class="tile-switch" role="group" aria-label="One piece of the curve and its two maps"><button id="subdivide-maps" aria-pressed="false">Show the two maps</button></span><button id="subdivide-reset" class="subtle-button">Reset the points ↻</button></span></div>
+        <div class="exhibit-body">
+          <canvas id="subdivide-canvas" width="640" height="640" tabindex="0" role="img" aria-label="A closed control polygon with seven points, and the polygon that the rule makes from it after the chosen number of steps. Drag a point to move it. With the keyboard: the arrow keys move the selected point, and the space bar selects the next point."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><label for="subdivide-steps">Steps</label><output id="subdivide-steps-value" for="subdivide-steps"></output></div>
+            <input id="subdivide-steps" type="range" min="0" max="7" step="1" value="4" data-play="6">
+            <div id="subdivide-w-row" hidden>
+              <div class="figure-label"><label for="subdivide-w">Tension <i>w</i></label><output id="subdivide-w-value" for="subdivide-w"></output></div>
+              <input id="subdivide-w" type="range" min="0" max="0.3" step="0.0025" value="0.0625" data-play="9">
+              <div id="subdivide-marks" aria-hidden="true"><span style="--at: .20833">1/16</span><span style="--at: .64243"><i>w</i>* ≈ 0.193</span></div>
+            </div>
+            <div class="figure-label"><span>Largest turn of the polygon</span><span>steps 0 to 12</span></div>
+            <svg id="subdivide-plot" viewBox="0 0 300 170" role="img" aria-label="Plot of the largest turn of the polygon, in degrees, against the number of steps"></svg>
+            <dl class="readings">
+              <div><dt>Points of the polygon</dt><dd id="subdivide-points"></dd></div>
+              <div><dt>Largest turn</dt><dd id="subdivide-turn"></dd></div>
+              <div><dt>Length against the step before</dt><dd id="subdivide-ratio"></dd></div>
+              <div><dt>Box-counting slope, measured</dt><dd id="subdivide-box"></dd></div>
+              <div><dt>Derivative, proved</dt><dd id="subdivide-theorem"></dd></div>
+            </dl>
+            <p class="micro" id="subdivide-note" role="status"></p>
+          </div>
+        </div>
+        <figcaption>Circles are the control points, and the dashed line joins them. The blue line is the polygon after the chosen number of steps. A ring marks the selected point: when the picture has the focus, the arrow keys move it and the space bar selects the next point. On the plot, the ochre dot is the step in the picture, and hollow dots are steps that are computed but not drawn. With the two maps shown, one piece of the limit curve is blue in one half and ochre in the other. For corner cutting the picture is enlarged, and the shaded triangles are images of the dark triangle around the piece. For four points, filled circles are the six control points of the piece. The blue line joins the six points of its blue half, and the dashed ochre line joins those of its ochre half. The <a href="/work/#measure">box-counting</a> slope is measured on the polygon of step 12, with boxes from 1/16 to 1/512 of its width. It is not a proved dimension.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>A parabola made of two smaller parabolas</h3>
+        <p>Three control points in a row, <i>A</i>, <i>B</i> and <i>C</i>, fix one piece of the corner-cutting curve. It joins the midpoints of <i>AB</i> and <i>BC</i>. One step puts four points on these two sides. Three of them fix each half of the piece:</p>
+        <p class="display-math not-typeset" id="subdivide-rules">(<i>A</i>, <i>B</i>, <i>C</i>) ↦ (¾<i>A</i> + ¼<i>B</i>, ¼<i>A</i> + ¾<i>B</i>, ¾<i>B</i> + ¼<i>C</i>)<br>(<i>A</i>, <i>B</i>, <i>C</i>) ↦ (¼<i>A</i> + ¾<i>B</i>, ¾<i>B</i> + ¼<i>C</i>, ¼<i>B</i> + ¾<i>C</i>)</p>
+        <p>If <i>A</i>, <i>B</i> and <i>C</i> are not on one line, each rule fixes an affine map of the plane. The piece is the union of its two images: it is the <a href="/ifs/#attractor">attractor</a> of the two maps. Both are <a href="/ifs/#contraction">contractions</a> with the ratio ½ when distance is measured along <i>AB</i> and <i>BC</i>. The piece is an arc of a parabola, because corner cutting tends to the quadratic B-spline of the control polygon (Riesenfeld, 1975).</p>
+        <p>De Rham (1947) cut the corners of a square at one third of each side. He proved that the limit curve has a continuous tangent, but no analytic arc. Micchelli and Prautzsch (1989) analysed such rules by two matrices. Schaefer, Levin and Goldman (2005) showed that the curves of every convergent rule that is the same at every step are attractors of iterated function systems. For a four-point piece, with six control points, the plane curve is a projection of an attractor in a higher dimension.</p>
+        <h3>Where the smooth range ends</h3>
+        <p>The four-point scheme puts the new point between <i>P</i><sub><i>i</i></sub> and <i>P</i><sub><i>i</i>+1</sub> at</p>
+        <p class="display-math not-typeset" id="subdivide-rule-four">(½ + <i>w</i>)(<i>P</i><sub><i>i</i></sub> + <i>P</i><sub><i>i</i>+1</sub>) − <i>w</i>(<i>P</i><sub><i>i</i>−1</sub> + <i>P</i><sub><i>i</i>+2</sub>)</p>
+        <p>With <i>w</i> = 0 this is the midpoint, and the polygon keeps its shape. With <i>w</i> = 1/16 the scheme reproduces cubic polynomials. For every <i>w</i> on the slider the limit is a continuous curve, because two steps shorten the longest side by a fixed factor.</p>
+        <div class="theorem not-typeset"><b>The smooth range.</b> The limit curve of the four-point scheme has a continuous derivative for every control polygon if and only if 0 &lt; <i>w</i> &lt; <i>w</i>*, where <i>w</i>* ≈ 0.19273 is the real solution of 32<i>w</i><sup>3</sup> + 4<i>w</i> − 1 = 0. <span class="who">Hechler, Mößner and Reif (2009). The derivative is taken with one unit of time for each side of the control polygon.</span></div>
+        <p>The <em>turn</em> of a polygon at a point is the change of its direction there. If the derivative is continuous and never zero, the largest turn tends to 0. After 7 steps of the polygon at the start it is 106° with <i>w</i> = 0.19 and 118° with <i>w</i> = 0.195, on the two sides of <i>w</i>*. The figure cannot find <i>w</i>*. With <i>w</i> = 0.3 the length still grows by 11% at step 21 of a computation for this page. That is measured, not proved.</p>
+        <p class="aside not-typeset"><b>A relative.</b> The <a href="/open/#graphs">Takagi function</a> adds the tents <i>a</i><sup><i>j</i></sup> φ(2<sup><i>j</i></sup><i>x</i>). Its graph from <i>x</i> = 0 to <i>x</i> = 1 is the attractor of (<i>x</i>, <i>y</i>) ↦ (<i>x</i>/2, <i>ay</i> + <i>x</i>/2) and (<i>x</i>, <i>y</i>) ↦ ((<i>x</i> + 1)/2, <i>ay</i> + (1 − <i>x</i>)/2). With <i>a</i> = ¼ these are the two maps of this exhibit, and the graph is a parabola. With <i>a</i> above ½ it is rough. <a href="/data/#interpolate">The exhibit before this one</a> calls <i>a</i> the vertical scaling factor.</p>
+        <h3>Where it is used</h3>
+        <p>A TrueType font stores an outline as quadratic curves with control points off the curve. Where two arcs join midway between two such points, the font can leave the joining point out (Apple's TrueType Reference Manual). A closed outline of off-curve points only is their corner-cutting curve.</p>
+        <p>Pixar used a variant of the surface rule of Catmull and Clark (1978) for the skin and the clothing of Geri in the film <i>Geri's Game</i> (DeRose, Kass and Truong, 1998). Sweldens and Schröder (1996) predict samples in wavelet transforms by the four-point rule with <i>w</i> = 1/16. De Rham reports that makers of hammers shaped the handles by two or three such cuts and a file.</p>
+      </div>
+    </section>

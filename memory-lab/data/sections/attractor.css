@@ -1,0 +1,20 @@
+/* Fractals with data, exhibit 2: what the figure of the correlation dimension adds to the shared stylesheet. */
+@layer layout {
+  /* The switch for the record may break into two lines on a narrow screen. */
+  #fig-attractor .tile-switch { flex-wrap: wrap; row-gap: 4px; }
+  #fig-attractor .tile-switch button { white-space: nowrap; }
+  /* One line that says what the record is. */
+  #attractor-what { margin: 9px 0 0; min-height: 1.55em; font: 12.5px/1.55 var(--sans); color: var(--muted); }
+  #attractor-what a { color: var(--blue); }
+  /* The switch for the Theiler correction, and beside it a sentence that says which pairs are left out. */
+  #attractor-close { justify-content: flex-start; gap: 5px 14px; margin-top: 7px; }
+  #attractor-close-note { font-weight: 400; letter-spacing: 0; }
+  #fig-attractor .exhibit-body { margin-top: 10px; }
+  #fig-attractor .exhibit-side input[type=range] { margin-bottom: 9px; }
+  /* The slopes for the six values of m in one narrow row. */
+  #attractor-slopes { margin-top: 2px; table-layout: fixed; }
+  #attractor-slopes th, #attractor-slopes td { padding: 5px 0 5px 2px; font-size: 12px; }
+  #attractor-slopes th:first-child { width: 3.4em; color: var(--muted); }
+  #attractor-slopes .active { color: var(--blue); font-weight: 600; }
+  #fig-attractor .readings dd { white-space: nowrap; }
+}

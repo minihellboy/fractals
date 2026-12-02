@@ -1,0 +1,63 @@
+<section class="chapter exhibit" id="roughness" data-short="The roughness of a record">
+  <div class="exhibit-lead typeset">
+    <h2><span class="cell-no">3</span>The roughness of a record</h2>
+    <p>The exhibit <a href="/work/#terrain">Mountains from one number</a> makes a rough surface from a chosen <em>Hurst exponent</em> <i>H</i>. Here the direction is reversed. You have a list of measurements, called a <em>record</em>, and you want its exponent.</p>
+    <p>The record in the figure is <em>fractional Gaussian noise</em>. Its values are the steps of a fractional Brownian motion, so their <em>running sum</em> is that motion. For <i>H</i> = ½ the values are independent, and the running sum is a <a href="/chance/#brownian">Brownian motion</a>. For a larger <i>H</i> a high value tends to follow a high value, and the running sum wanders far. For a smaller <i>H</i> a high value tends to follow a low one.</p>
+    <p>Move <i>H</i>, or press play. The table gives three estimates of <i>H</i> that use only the record. Then spoil the record: add a trend, shuffle the values, or keep only 512 of them. Watch which estimate goes wrong.</p>
+  </div>
+  <figure class="exhibit-figure not-typeset" id="fig-roughness">
+    <div class="figure-label">
+      <span class="tile-switch" role="group" aria-label="Length of the record"><span>Record</span><button data-length="4096" aria-pressed="true">4,096 values</button><button data-length="512" aria-pressed="false">512 values</button></span>
+      <span class="tile-switch" role="group" aria-label="Trend added to the record"><span>Trend</span><button data-trend="none" aria-pressed="true">None</button><button data-trend="linear" aria-pressed="false">Line</button><button data-trend="sine" aria-pressed="false">Wave</button></span>
+      <span class="tile-switch" role="group" aria-label="Order of the values"><span>Order</span><button data-shuffle="no" aria-pressed="true">As made</button><button data-shuffle="yes" aria-pressed="false">Shuffled</button></span>
+      <span class="exhibit-actions"><button id="roughness-new" class="subtle-button">New record ↻</button></span>
+    </div>
+    <div class="exhibit-body">
+      <canvas id="roughness-canvas" width="720" height="760" role="img" aria-label="Top: the record. Bottom: its running sum, with the line or parabola that is fitted to it in each window."></canvas>
+      <div class="exhibit-side">
+        <div class="figure-label"><label for="roughness-h">Hurst exponent <i>H</i> of the model</label><output id="roughness-h-value" for="roughness-h"></output></div>
+        <input id="roughness-h" type="range" min="0.1" max="0.9" step="0.01" value="0.7" data-play="6">
+        <div class="figure-label"><label for="roughness-window">Window length <i>n</i></label><output id="roughness-window-value" for="roughness-window"></output></div>
+        <input id="roughness-window" type="range" min="0" max="14" step="1" value="10">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Curve fitted in each window"><span>Fit in each window</span><button data-order="1" aria-pressed="true">Line</button><button data-order="2" aria-pressed="false">Parabola</button></span></div>
+        <svg id="roughness-plot" viewBox="0 0 300 200" role="img" aria-label="Plot of F(n) and of R/S against the window length n, on logarithmic axes, with the fitted lines"></svg>
+        <dl class="readings">
+          <div><dt>Windows of this length</dt><dd id="roughness-windows"></dd></div>
+          <div><dt><i>F</i>(<i>n</i>) at this length</dt><dd id="roughness-f"></dd></div>
+          <div><dt>Dimension of the graph, 2 − <i>H</i></dt><dd id="roughness-dim"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="figure-label" id="roughness-table-label"><span>Estimates of <i>H</i>. The model has <i>H</i> = <b id="roughness-chosen"></b>.</span><span class="exhibit-actions"><button id="roughness-many" class="primary-button">Measure 100 records</button></span></div>
+    <table class="data-table" id="roughness-table">
+      <thead><tr><th scope="col">Method</th><th scope="col">This record</th><th scope="col" id="roughness-count">Mean of 100 records</th><th scope="col">Their standard deviation</th></tr></thead>
+      <tbody>
+        <tr data-row="dfa1"><th scope="row">Detrended fluctuation analysis, lines</th><td id="roughness-dfa1"></td><td id="roughness-dfa1-mean">—</td><td id="roughness-dfa1-sd">—</td></tr>
+        <tr data-row="dfa2"><th scope="row">Detrended fluctuation analysis, parabolas</th><td id="roughness-dfa2"></td><td id="roughness-dfa2-mean">—</td><td id="roughness-dfa2-sd">—</td></tr>
+        <tr data-row="rs"><th scope="row">Rescaled range <i>R</i>/<i>S</i></th><td id="roughness-rs"></td><td id="roughness-rs-mean">—</td><td id="roughness-rs-sd">—</td></tr>
+      </tbody>
+    </table>
+    <figcaption>Top: the record. A trend is red. Bottom: the running sum of the record (dark) and the pieces that are fitted to it in windows of <i>n</i> values (blue). On the plot, blue is <i>F</i>(<i>n</i>) for the chosen fit and ochre is <i>R</i>/<i>S</i>. Each solid line is fitted to all dots of its colour, and its slope is the estimate of <i>H</i>. The dashed curve is the expected <i>R</i>/<i>S</i> of independent values. The grey line marks the window length of the picture. The axes of the plot are logarithmic, as for <a href="/work/#measure">box counting</a>, and stay fixed. The same random numbers serve every <i>H</i>, so you watch one record change. The dimension is that of the model. The figure does not measure it. The button measures 100 more records with the same settings and adds them to the mean.</figcaption>
+  </figure>
+  <div class="exhibit-more typeset">
+    <h3>The model</h3>
+    <p>The values have mean 0 and variance 1. Two values <i>k</i> places apart have the covariance</p>
+    <p class="display-math not-typeset">γ(<i>k</i>) = ½ ( |<i>k</i> + 1|<sup>2<i>H</i></sup> − 2 |<i>k</i>|<sup>2<i>H</i></sup> + |<i>k</i> − 1|<sup>2<i>H</i></sup> )</p>
+    <p>For <i>H</i> = ½ this is zero for every <i>k</i> ≥ 1. For <i>H</i> above ½ it falls like <i>k</i><sup>2<i>H</i>−2</sup>, and the sum of all covariances is infinite (Dieker, 2004). Such a record has <em>long memory</em>.</p>
+    <div class="theorem not-typeset"><b>The graph of the running sum.</b> With probability one, the graph of a fractional Brownian motion with Hurst exponent <i>H</i> has Hausdorff dimension 2 − <i>H</i>. <span class="who">Adler (1977), quoted from Schied and Zhang (2026).</span></div>
+    <h3>Two ways to read <i>H</i></h3>
+    <p><em>Detrended fluctuation analysis</em> (Peng and co-authors, 1994). Cut the running sum into windows of <i>n</i> values. In each window fit a straight line by least squares and subtract it. <i>F</i>(<i>n</i>) is the root of the mean square of the rest. For this model <i>F</i>(<i>n</i>) grows like <i>n</i><sup><i>H</i></sup>, and the slope of log <i>F</i> against log <i>n</i> converges to <i>H</i> (Bardet and Kammoun, 2008). A parabola can take the place of the line.</p>
+    <p><em>Rescaled range</em> (Hurst, 1951). In each window subtract the mean and form the running sum. <i>R</i> is its largest value minus its smallest, and <i>S</i> is the standard deviation of the window. For long windows <i>R</i>/<i>S</i> grows like <i>n</i><sup><i>H</i></sup>.</p>
+    <h3>What goes wrong</h3>
+    <p><b>Short windows.</b> For <i>H</i> = 0.5, <i>R</i>/<i>S</i> reads about 0.55. That is the slope of the dashed curve, the exact expected <i>R</i>/<i>S</i> of independent normal values (Anis and Lloyd, 1976). Hu and co-authors (2001) report the rule: at short windows <i>R</i>/<i>S</i> reads too high when <i>H</i> is below about 0.7 and too low above.</p>
+    <p><b>A trend.</b> The <b>Line</b> rises by 4 standard deviations over the record. Its running sum is a parabola. With straight pieces the trend alone gives an <i>F</i>(<i>n</i>) that grows like <i>n</i><sup>2</sup> (Hu and co-authors). The estimates with lines and with <i>R</i>/<i>S</i> are too high. Parabolas remove this trend completely. They do not remove the <b>Wave</b>, and all three estimates are wrong. A known cycle, such as the seasons in a record of temperature, must be removed first (Kantelhardt and co-authors, 2001).</p>
+    <p><b>A shuffle</b> keeps every value and destroys the order. Memory and trend are gone, and the estimates fall to those of independent values.</p>
+    <p><b>A short record.</b> Press <b>Measure 100 records</b>. With 512 values the standard deviation of each estimate is about twice that with 4,096.</p>
+    <h3>Where it is used</h3>
+    <p>Hurst (1951) worked on the control of the Nile. <i>R</i>/<i>S</i> stands for the height of a dam that evens out the flow over <i>n</i> years. In 690 records of river levels, rainfall and other quantities his exponent was 0.72 on average. His method was not the fit of today (Graves and co-authors, 2017).</p>
+    <p>Leland and co-authors (1993) counted the bytes on an Ethernet network every 10 milliseconds. Three methods gave <i>H</i> near 0.8. Almost all traffic models of that time gave ½.</p>
+    <p>Peng and co-authors (1992) reported long memory in DNA sequences with non-coding parts. Karlin and Brendel (1993) answered that patches of different composition fully account for it. Detrended fluctuation analysis (1994) was made to tell the two apart, and its authors concluded that patches are not sufficient. Four of them applied it to the heartbeat in 1995.</p>
+    <p>Lo (1991) made <i>R</i>/<i>S</i> robust to dependence over short times. He found no evidence of long memory in the returns of stock indexes.</p>
+    <p class="aside not-typeset"><b>An exact record.</b> <em>Circulant embedding</em> (Davies and Harte, 1987) turns independent normal numbers into a record with exactly these covariances.</p>
+  </div>
+</section>

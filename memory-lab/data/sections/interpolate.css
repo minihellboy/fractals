@@ -1,0 +1,26 @@
+/* Fractals with data, exhibit 5: a wide picture of the function, and below it the controls beside the plot. */
+@layer layout {
+  #interpolate-canvas { cursor: pointer; }
+  #fig-interpolate > .figure-label:first-child { justify-content: flex-start; gap: 6px 22px; }
+  #fig-interpolate .tile-switch button { white-space: nowrap; }
+  /* On a narrow screen the four data sets do not fit in one row: the switch breaks between two buttons. */
+  #fig-interpolate > .figure-label:first-child .tile-switch { flex-wrap: wrap; row-gap: 5px; }
+  #fig-interpolate .exhibit-side .figure-label { align-items: center; }
+  #fig-interpolate .exhibit-side input[type=range] { margin: 9px 0 12px; }
+  #fig-interpolate output { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  #fig-interpolate .readings > div { padding: 7px 0; }
+  #fig-interpolate .readings dd { white-space: nowrap; }
+  #interpolate-hint { margin-top: 4px; }
+  #interpolate-record .exhibit-actions { gap: 16px; }
+  #interpolate-fit { padding: 4px 12px; }
+  #interpolate-new { white-space: nowrap; }
+  #interpolate-errors { margin-top: 8px; }
+  /* A function needs width. The picture takes the whole width of the figure at every size. Where the figure is at
+     least 440 pixels wide, the controls stand beside the plot. */
+  #fig-interpolate .exhibit-body { grid-template-columns: minmax(0, 1fr); }
+  @container exhibit (min-width: 440px) {
+    #fig-interpolate .exhibit-body { gap: 12px; }
+    #fig-interpolate .exhibit-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 26px; align-items: start; }
+    #interpolate-plot { margin-top: 0; }
+  }
+}

@@ -1,0 +1,57 @@
+<section class="chapter exhibit" id="attractor" data-short="Dimension from one record">
+  <div class="exhibit-lead typeset">
+    <h2><span class="cell-no">2</span>The dimension of an attractor from one record</h2>
+    <p>An experiment often gives one number at each time, such as a temperature. Such a list is a <em>record</em>. Suppose that the system behind the record moves on a <a href="/work/#lorenz">strange attractor</a>. Grassberger and Procaccia (1983) introduced a method that estimates a dimension of the attractor from the record alone.</p>
+    <p>The figure runs the method. It makes points from the record: a value and the values a little later are the coordinates of one point. The slider sets the number <i>m</i> of coordinates. The figure counts the pairs of points that are closer than <i>r</i>. On the plot, the slope of the fitted line estimates the dimension.</p>
+    <p>Move the slider for <i>m</i>. For the Hénon map and the Lorenz system the slope stops growing. For <em>white noise</em>, a list of independent random numbers, it grows with <i>m</i>. Then choose the random walk and count the pairs that are close in time. The slope stops growing, but there is no attractor.</p>
+  </div>
+  <figure class="exhibit-figure not-typeset" id="fig-attractor">
+    <div class="figure-label">
+      <span class="tile-switch" role="group" aria-label="Record"><span>Record</span><button data-record="henon" aria-pressed="true">Hénon map</button><button data-record="lorenz" aria-pressed="false">Lorenz system</button><button data-record="noise" aria-pressed="false">White noise</button><button data-record="walk" aria-pressed="false">Random walk</button></span>
+      <span class="exhibit-actions"><button id="attractor-new" class="subtle-button">New record ↻</button></span>
+    </div>
+    <p id="attractor-what"></p>
+    <div class="figure-label" id="attractor-close">
+      <span class="tile-switch" role="group" aria-label="Pairs of points that are close in time"><span>Pairs close in time</span><button data-close="out" aria-pressed="true">Left out</button><button data-close="in" aria-pressed="false">Counted</button></span>
+      <span id="attractor-close-note"></span>
+    </div>
+    <div class="exhibit-body">
+      <canvas id="attractor-canvas" width="610" height="752" role="img" aria-label="Top: the first values of the record. Below: the points made from the record, with the value at one time across and the value one delay later upward. Squares mark the smallest and the largest distance of the fit around one point."></canvas>
+      <div class="exhibit-side">
+        <div class="figure-label"><label for="attractor-m">Coordinates of a point, <i>m</i></label><output id="attractor-m-value" for="attractor-m"></output></div>
+        <input id="attractor-m" type="range" min="1" max="6" step="1" value="2" data-play="6">
+        <div class="figure-label"><label for="attractor-n">Number of points, <i>N</i></label><output id="attractor-n-value" for="attractor-n"></output></div>
+        <input id="attractor-n" type="range" min="1000" max="8000" step="1000" value="4000">
+        <svg id="attractor-plot" viewBox="0 0 300 210" role="img" aria-label="Plot of log C(r) against log r for m from 1 to 6, with the line that is fitted for the chosen m"></svg>
+        <table class="data-table" id="attractor-slopes">
+          <thead><tr><th scope="col"><i>m</i></th><th scope="col" data-col="1">1</th><th scope="col" data-col="2">2</th><th scope="col" data-col="3">3</th><th scope="col" data-col="4">4</th><th scope="col" data-col="5">5</th><th scope="col" data-col="6">6</th></tr></thead>
+          <tbody><tr><th scope="row">Slope</th><td data-m="1"></td><td data-m="2"></td><td data-m="3"></td><td data-m="4"></td><td data-m="5"></td><td data-m="6"></td></tr></tbody>
+        </table>
+        <dl class="readings">
+          <div><dt id="attractor-slope-label">Slope of the fitted line</dt><dd id="attractor-slope"></dd></div>
+          <div><dt id="attractor-known-label"></dt><dd id="attractor-known"></dd></div>
+          <div><dt>Pairs of points counted</dt><dd id="attractor-pairs"></dd></div>
+          <div><dt>Largest slope that <i>N</i> points can show</dt><dd id="attractor-bound"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <figcaption>Top: the record, or its start. The ochre dots are the <i>m</i> values that make one point. Below: every point, with its first coordinate across and its second coordinate upward. The distance between two points is the largest difference between their coordinates. So the points closer than <i>r</i> to the marked point lie in a square. The two squares are for the smallest and the largest <i>r</i> of the fit. Ochre points are closer than the largest <i>r</i> in all <i>m</i> coordinates. On the plot, each grey curve is one <i>m</i>, from <i>m</i> = 1 at the top. The ochre dots are the chosen <i>m</i>. The blue line is fitted to the dots between the dashed lines. Here <i>r</i> is a fraction of the difference between the largest and the smallest value of the record. A dash means too few close pairs for a fit. The last reading is the bound of Eckmann and Ruelle.</figcaption>
+  </figure>
+  <div class="exhibit-more typeset">
+    <h3>The correlation dimension</h3>
+    <p>Take <i>N</i> points of one orbit. The <em>correlation sum</em> <i>C</i>(<i>r</i>) is the fraction of the pairs of points that are closer than <i>r</i>. Suppose that for small <i>r</i></p>
+    <p class="display-math not-typeset"><i>C</i>(<i>r</i>) ≈ constant × <i>r</i><sup><i>D</i></sup>.</p>
+    <p>Then <i>D</i> is the <em>correlation dimension</em>: the slope of log <i>C</i> against log <i>r</i>. It is at most the <a href="/work/#measure">box-counting dimension</a>. Box counting ignores how often the orbit visits each part. The correlation sum does not.</p>
+    <h3>Points from one record</h3>
+    <p>The record <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, … gives one coordinate of the system. The method uses <em>delay vectors</em> (<i>x</i><sub><i>t</i></sub>, <i>x</i><sub><i>t</i>+τ</sub>, …, <i>x</i><sub><i>t</i>+(<i>m</i>−1)τ</sub>). Here <i>m</i> is the <em>embedding dimension</em> and τ is the <em>delay</em>.</p>
+    <div class="theorem not-typeset"><b>Delay embedding.</b> Let <i>X</i> be a compact set in <i>n</i>-dimensional space with box-counting dimension <i>d</i>. Let <i>T</i> map <i>X</i> into <i>X</i>, one-to-one and Lipschitz: <i>T</i> stretches no distance by more than a fixed factor. Take a whole number <i>k</i> &gt; 2<i>d</i>. Suppose that for each <i>p</i> &lt; <i>k</i> only finitely many points have <i>T</i><sup><i>p</i></sup><i>x</i> = <i>x</i>. Let <i>h</i> be a Lipschitz function on the space. Add to <i>h</i> a polynomial of degree at most 2<i>k</i>. Then for almost every choice of its coefficients, different points <i>x</i> of <i>X</i> give different lists <i>h</i>(<i>x</i>), <i>h</i>(<i>Tx</i>), …, <i>h</i>(<i>T</i><sup><i>k</i>−1</sup><i>x</i>). <span class="who">A special case of a theorem of Sauer, Yorke and Casdagli (1991), in the form of Robinson (2011), as Barański, Gutman and Śpiewak (2020) state it. Takens (1981) proved the original theorem, for smooth maps on a manifold.</span></div>
+    <p>So enough delays give a copy of the attractor with no two states merged. The slope needs fewer. Ding, Grebogi, Ott, Sauer and Yorke (1993) report a rigorous result. With enough data, the slope stops growing when <i>m</i> first exceeds the correlation dimension.</p>
+    <h3>What the slope does not show</h3>
+    <p>A slope that stops growing is necessary for an attractor of low dimension. It is not sufficient.</p>
+    <p class="aside not-typeset"><b>Neighbours in time.</b> Two values measured shortly after each other are close. Theiler (1986) showed that such pairs can give a false dimension, and proposed to leave them out. This is the <em>Theiler correction</em>. Osborne and Provenzale (1989) found that the method gives the finite value 2/(α − 1) for noise with a power spectrum that falls like <i>f</i><sup>−α</sup>, 1 &lt; α &lt; 3. A random walk has α = 2. In the figure, with 4,000 points, its slopes stay below 3 when every pair is counted. With the correction they grow as for white noise.</p>
+    <p class="aside not-typeset"><b>Too few points.</b> Eckmann and Ruelle (1992) argue that <i>N</i> points cannot show a dimension above 2 log <i>N</i> / log(1/ρ). The fit ends at the fraction ρ of the diameter of the attractor. For 1,000 points and ρ = 0.1 the bound is 6. A slope near the bound says nothing about the system.</p>
+    <p class="aside not-typeset"><b>Measured, not proved.</b> Sprott and Rowlands (2001) measured 1.220 ± 0.036 for the Hénon map and 2.049 ± 0.096 for the Lorenz system. Later sources quote Grassberger and Procaccia (1983) with 1.21 ± 0.01 or 1.25 ± 0.02 for the Hénon map, and 2.05 ± 0.01 for the Lorenz system. Galias and Tucker (2015) ask whether the attractor of the Hénon map is strange, or a stable periodic orbit. They found such orbits for parameters extremely close to 1.4 and 0.3.</p>
+    <h3>Where it is used</h3>
+    <p>Malraison, Atten, Bergé and Dubois (1983) reconstructed orbits from records of two convection experiments and reported attractors of low dimension. Theiler and Rapp (1996) examined records of the electrical activity of the brain for which the method had given a low dimension. Their analysis suggests that the result came from neighbours in time. Grassberger (2007) judges that a large part of this literature is questionable. In economics, Brock, Scheinkman, Dechert and LeBaron (1996) based a test for independence on the correlation dimension.</p>
+  </div>
+</section>

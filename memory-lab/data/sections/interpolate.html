@@ -1,0 +1,64 @@
+<section class="chapter exhibit" id="interpolate" data-short="A rough curve through data points">
+  <div class="exhibit-lead typeset">
+    <h2><span class="cell-no">5</span>A curve through the data that stays rough</h2>
+    <p>You have a few points of a profile and want a curve through them. The polygon joins the points with straight pieces. A <em>cubic spline</em> joins them with pieces of cubic curves and has no corners. But the profile of a mountain ridge is not smooth at any scale. Barnsley (1986) gave a curve of a third kind, the <em>fractal interpolation function</em>. Its graph passes through every data point. Each piece of the graph between two neighbouring data points is a copy of the whole graph, squeezed and slanted.</p>
+    <p>Drag a data point up or down. Then move the <em>vertical scaling factor</em> <i>d</i>, which sets the height of each copy. With <i>d</i> = 0 the curve is the polygon. Press play to build the curve stage by stage. The readings give the dimension of the graph by a formula and by a measurement. The last data set is a rough record, and the figure fits a function to it.</p>
+  </div>
+  <figure class="exhibit-figure not-typeset" id="fig-interpolate">
+    <div class="figure-label">
+      <span class="tile-switch" role="group" aria-label="Data"><span>Data</span><button data-preset="five" aria-pressed="true">Five points</button><button data-preset="takagi" aria-pressed="false">Takagi</button><button data-preset="zero" aria-pressed="false">Two factors zero</button><button data-preset="record" aria-pressed="false">A rough record</button></span>
+      <span class="tile-switch" role="group" aria-label="Comparison"><span>Compare with</span><button id="interpolate-spline" aria-pressed="false">Cubic spline</button></span>
+    </div>
+    <div class="exhibit-body">
+      <canvas id="interpolate-canvas" width="735" height="309" tabindex="0" role="img" aria-label="The fractal interpolation function through the data points. Drag a data point up or down. With the keyboard: the left and right arrow keys choose a data point, and the up and down arrow keys move it."></canvas>
+      <div class="exhibit-side">
+        <div id="interpolate-controls">
+          <div class="figure-label"><label for="interpolate-stage">Stage of the construction</label><output id="interpolate-stage-value" for="interpolate-stage"></output></div>
+          <input id="interpolate-stage" type="range" min="0" max="7" step="1" value="7" data-play="6">
+          <div class="figure-label"><label for="interpolate-interval">The factor belongs to</label><output id="interpolate-interval-value" for="interpolate-interval"></output></div>
+          <input id="interpolate-interval" type="range" min="0" max="4" step="1" value="0">
+          <div class="figure-label"><label for="interpolate-d">Vertical scaling factor <i>d</i></label><output id="interpolate-d-value" for="interpolate-d"></output></div>
+          <input id="interpolate-d" type="range" min="-0.9" max="0.9" step="0.01" value="0.5">
+          <p class="micro" id="interpolate-hint">Drag a data point up or down. Click between two data points to choose that interval. Its piece of the graph turns ochre, and the slider sets its factor alone.</p>
+          <div id="interpolate-record" hidden>
+            <div class="figure-label"><label for="interpolate-n">Data points taken from the record</label><output id="interpolate-n-value" for="interpolate-n"></output></div>
+            <input id="interpolate-n" type="range" min="2" max="5" step="1" value="3">
+            <div class="figure-label"><span class="exhibit-actions"><button id="interpolate-fit" class="primary-button">Fit the factors</button><button id="interpolate-new" class="subtle-button">New record ↻</button></span></div>
+            <dl class="readings" id="interpolate-errors">
+              <div><dt>The factors are</dt><dd id="interpolate-how"></dd></div>
+              <div><dt>Error of the drawn stage</dt><dd id="interpolate-error"></dd></div>
+              <div><dt>Error of the polygon</dt><dd id="interpolate-error-polygon"></dd></div>
+              <div><dt>Error of the cubic spline</dt><dd id="interpolate-error-spline"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <div id="interpolate-numbers">
+          <svg id="interpolate-plot" viewBox="0 0 300 144" role="img" aria-label="Box counts of the drawn stage: the mean number of boxes in one column against the number of columns, on logarithmic axes, with the fitted line and a line with the slope of the formula"></svg>
+          <dl class="readings">
+            <div><dt>Sum of the moduli, Σ |<i>d</i><sub><i>i</i></sub>|</dt><dd id="interpolate-sum"></dd></div>
+            <div><dt>Dimension by the formula</dt><dd id="interpolate-formula"></dd></div>
+            <div><dt>Measured on the drawn stage</dt><dd id="interpolate-measured"></dd></div>
+            <div><dt>Numbers stored / points drawn</dt><dd id="interpolate-stored"></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <figcaption>Blue: the drawn stage. Circles: the data points. Under each interval stands its factor. Ochre: the piece over the chosen interval. Grey: the cubic spline. Dark: the record. The plot counts boxes on a grid of 1,024 × 1,024 cells over the drawn stage. The dots of a smooth curve lie level. The blue line is fitted to the filled dots, which are boxes of 4 to 64 cells. Its slope plus 1 is the measured dimension. The dashed line has the slope of the formula. The measurement belongs to a polygon, not to the limit function. With equal factors in the first two data sets, the last stage reads within 0.13 of the formula: too low for the roughest graphs, too high where <span class="nowrap">Σ |<i>d</i><sub><i>i</i></sub>|</span> is near 1. An error is the root of the mean square difference in height at the samples of the record.</figcaption>
+  </figure>
+  <div class="exhibit-more typeset">
+    <h3>The maps</h3>
+    <p>Let the data points be (<i>x</i><sub>0</sub>, <i>y</i><sub>0</sub>), …, (<i>x</i><sub><i>N</i></sub>, <i>y</i><sub><i>N</i></sub>), from left to right, with <i>N</i> ≥ 2. Interval <i>i</i>, between the points <i>i</i> − 1 and <i>i</i>, gets the map</p>
+    <p class="display-math not-typeset"><i>w</i><sub><i>i</i></sub>(<i>x</i>, <i>y</i>) = (<i>a</i><sub><i>i</i></sub><i>x</i> + <i>e</i><sub><i>i</i></sub>, <i>c</i><sub><i>i</i></sub><i>x</i> + <i>d</i><sub><i>i</i></sub><i>y</i> + <i>f</i><sub><i>i</i></sub>)</p>
+    <p>You choose the factor <i>d</i><sub><i>i</i></sub> between −1 and 1. Two conditions fix the other four numbers: <i>w</i><sub><i>i</i></sub> sends the first data point to point <i>i</i> − 1, and the last data point to point <i>i</i>. So <i>a</i><sub><i>i</i></sub> is the share of interval <i>i</i> in the whole width. Barnsley (1986) proved that this <a href="/ifs/#hutchinson">iterated function system</a> has exactly one <a href="/ifs/#attractor">attractor</a>: the graph of a continuous function through all data points.</p>
+    <p>The figure starts with the polygon and applies all maps again and again. From one stage to the next, the largest change in height shrinks by the factor <span class="nowrap">max |<i>d</i><sub><i>i</i></sub>|</span>.</p>
+    <h3>The dimension of the graph</h3>
+    <div class="theorem not-typeset"><b>Box-counting dimension.</b> Suppose that the data points are not on one line and that <span class="nowrap">Σ |<i>d</i><sub><i>i</i></sub>| &gt; 1</span>. Then the <a href="/work/#measure">box-counting dimension</a> <i>D</i> of the graph solves <span class="nowrap">Σ |<i>d</i><sub><i>i</i></sub>| <i>a</i><sub><i>i</i></sub><sup><i>D</i>−1</sup> = 1</span>. In every other case <i>D</i> = 1. <span class="who">Hardin and Massopust (1986) for equal intervals, where <i>D</i> = 1 + log(Σ |<i>d</i><sub><i>i</i></sub>|) / log <i>N</i>. Barnsley, Elton, Hardin and Massopust (1989) for any intervals, quoted here from Jiang and Ruan (2023).</span></div>
+    <p>The <a href="/ifs/#moran">Hausdorff dimension</a> is harder. Barnsley (1986) gave bounds. From a theorem of Bárány, Hochman and Rapaport (2019), Bárány, Rams and Simon (2021) derive that it equals <i>D</i> in this case: the data lie over the interval from 0 to 1, <span class="nowrap">Σ |<i>d</i><sub><i>i</i></sub>| &gt; 1</span>, no factor is 0, and the numbers <span class="nowrap"><i>c</i><sub><i>i</i></sub> / (<i>a</i><sub><i>i</i></sub> − <i>d</i><sub><i>i</i></sub>)</span> are not all equal. A preprint of Małysz (2026) claims equality whenever all factors are positive, and gives examples in which the two dimensions differ. <b>Two factors zero</b> is one. Its graph consists of countably many straight pieces and of points on the base line, so its Hausdorff dimension is 1. The formula gives 1.29.</p>
+    <p><b>Takagi</b> has the data points (0, 0), (½, ½), (1, 0). With both factors equal to <i>a</i>, the function is the Takagi function: the sum of the waves <i>a</i><sup><i>j</i></sup> φ(2<sup><i>j</i></sup><i>x</i>) for <i>j</i> = 0, 1, 2, …, where φ(<i>x</i>) is the distance from <i>x</i> to the nearest whole number. For <i>a</i> = ¼ it is the parabola 2<i>x</i>(1 − <i>x</i>). For <i>a</i> above ½ the topic <a href="/open/#graphs">Open problems</a> asks for the Assouad dimension of its graph.</p>
+    <h3>Fitting a record</h3>
+    <p>Mazel and Hayes (1992) used iterated function systems as models of sequences of data. Manousopoulos, Drakopoulos and Theoharis (2008) describe their algorithm. It takes the factors that minimise the sum of the squared distances between the original and the reconstructed points. The figure has a rule of this kind. For each interval it lays the squeezed copy of the whole record over the record, as in a <a href="/ifs/#collage">collage</a>. It takes the factor with the least sum of squared differences in height.</p>
+    <p>The <b>rough record</b> has 257 samples. It is not measured: <a href="/work/#terrain">midpoint displacement</a> and two waves make it. With 9 data points the function takes 26 numbers, and its error is 0.031. The polygon through the same points has 0.038, and the cubic spline 0.035. Over 12 such records, each with 5, 9, 17 and 33 data points, the error was 0.42 to 1.05 times that of the polygon, and 0.73 times on average. So the fit often helps and sometimes does not. It is not a copy of the record: the record is not made of copies of itself.</p>
+    <h3>Where it is used</h3>
+    <p>Barnsley (1986) had the profiles of mountain ranges and of cloud tops in mind. Manousopoulos, Drakopoulos and Theoharis (2008) fit the coastlines of Greek islands, each of several thousand points, from every 10th to 100th point. Cochran, Hart and Flynn (1998) fit the boundary of a maple leaf. Craciunescu and co-authors (2001) rebuild the blood flow in a tumour in three dimensions from magnetic resonance images of slices. They report that fractal interpolation keeps the fractal structure of the data better than linear, spline or polynomial interpolation.</p>
+  </div>
+</section>

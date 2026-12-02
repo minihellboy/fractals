@@ -1,0 +1,22 @@
+/* Fractals with data, exhibit 3: what the figure of the roughness of a record adds to the shared stylesheet. */
+@layer layout {
+  /* Three switches and one action share the first row. They wrap as whole groups. */
+  #fig-roughness > .figure-label:first-child { justify-content: flex-start; gap: 6px 18px; }
+  #fig-roughness > .figure-label:first-child .exhibit-actions { margin-left: auto; }
+  #fig-roughness .tile-switch { white-space: nowrap; }
+  /* The switch for the fitted curve stands between the sliders and the plot. */
+  #fig-roughness .exhibit-side input[type=range] { margin-bottom: 6px; }
+  #fig-roughness .exhibit-side .figure-label { align-items: center; }
+  /* The table of estimates: a label row with the button, then long row names that may wrap. */
+  #roughness-table-label { margin-top: 14px; align-items: center; flex-wrap: wrap; row-gap: 6px; }
+  #roughness-table-label b { color: var(--ink); font-weight: 500; font-family: var(--mono); }
+  #roughness-table { margin-top: 4px; }
+  #roughness-table th, #roughness-table td { padding-block: 6px; }
+  #roughness-table thead th, #roughness-table tbody th { white-space: normal; }
+  #roughness-table tbody th { font-weight: 400; }
+  #roughness-table tr.active th { color: var(--blue); font-weight: 500; }
+  #roughness-many { padding: 4px 12px; min-width: 11.5em; }
+  #roughness-many:disabled { opacity: .7; cursor: default; }
+  /* The caption has one link. The shared stylesheet colours links only in the captions of the older figures. */
+  #fig-roughness figcaption a { color: var(--blue); }
+}

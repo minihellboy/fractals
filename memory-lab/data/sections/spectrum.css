@@ -1,0 +1,11 @@
+/* Exhibit "Many dimensions in one measure": two pictures above each other, and a note that keeps its room. */
+@layer layout {
+  #spectrum-stage { min-width: 0; }
+  #spectrum-stage canvas { display: block; width: 100%; height: auto; margin: 5px 0 9px; border: 1px solid var(--line-strong); background: var(--paper); }
+  #spectrum-stage .figure-label, #fig-spectrum .exhibit-side .figure-label { align-items: center; flex-wrap: wrap; row-gap: 2px; }
+  #spectrum-stage input[type=range], #fig-spectrum .exhibit-side input[type=range] { margin: 9px 0 12px; }
+  #fig-spectrum output { font-variant-numeric: tabular-nums; text-align: right; }
+  /* The note changes with the kind of cascade: it keeps the height of its longest text. */
+  #spectrum-note { min-height: 6.3em; }
+  #fig-spectrum .readings dd { white-space: nowrap; }
+}

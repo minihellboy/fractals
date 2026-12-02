@@ -1,0 +1,116 @@
+/* Fractals with data: what this topic adds to the shared stylesheet.
+   Made by scripts/build_data_page.py from the files in sections/. */
+/* Finding the nearest point */
+@layer layout {
+  #search-canvas { cursor: crosshair; touch-action: pan-y; }
+  #fig-search .readings > div { padding: 6px 0; }
+  #fig-search .exhibit-body > .micro { margin: 0; }
+  /* Wide: the canvas has more room, and the note on the measured dimension stands under it, beside the readings. */
+  @container exhibit (min-width: 541px) {
+    #fig-search .exhibit-body { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto 1fr; row-gap: 10px; }
+    #fig-search .exhibit-side { grid-column: 2; grid-row: 1 / span 2; }
+    #fig-search .exhibit-body > .micro { grid-column: 1; grid-row: 2; }
+  }
+}
+
+/* The dimension of an attractor from one record */
+/* Fractals with data, exhibit 2: what the figure of the correlation dimension adds to the shared stylesheet. */
+@layer layout {
+  /* The switch for the record may break into two lines on a narrow screen. */
+  #fig-attractor .tile-switch { flex-wrap: wrap; row-gap: 4px; }
+  #fig-attractor .tile-switch button { white-space: nowrap; }
+  /* One line that says what the record is. */
+  #attractor-what { margin: 9px 0 0; min-height: 1.55em; font: 12.5px/1.55 var(--sans); color: var(--muted); }
+  #attractor-what a { color: var(--blue); }
+  /* The switch for the Theiler correction, and beside it a sentence that says which pairs are left out. */
+  #attractor-close { justify-content: flex-start; gap: 5px 14px; margin-top: 7px; }
+  #attractor-close-note { font-weight: 400; letter-spacing: 0; }
+  #fig-attractor .exhibit-body { margin-top: 10px; }
+  #fig-attractor .exhibit-side input[type=range] { margin-bottom: 9px; }
+  /* The slopes for the six values of m in one narrow row. */
+  #attractor-slopes { margin-top: 2px; table-layout: fixed; }
+  #attractor-slopes th, #attractor-slopes td { padding: 5px 0 5px 2px; font-size: 12px; }
+  #attractor-slopes th:first-child { width: 3.4em; color: var(--muted); }
+  #attractor-slopes .active { color: var(--blue); font-weight: 600; }
+  #fig-attractor .readings dd { white-space: nowrap; }
+}
+
+/* The roughness of a record */
+/* Fractals with data, exhibit 3: what the figure of the roughness of a record adds to the shared stylesheet. */
+@layer layout {
+  /* Three switches and one action share the first row. They wrap as whole groups. */
+  #fig-roughness > .figure-label:first-child { justify-content: flex-start; gap: 6px 18px; }
+  #fig-roughness > .figure-label:first-child .exhibit-actions { margin-left: auto; }
+  #fig-roughness .tile-switch { white-space: nowrap; }
+  /* The switch for the fitted curve stands between the sliders and the plot. */
+  #fig-roughness .exhibit-side input[type=range] { margin-bottom: 6px; }
+  #fig-roughness .exhibit-side .figure-label { align-items: center; }
+  /* The table of estimates: a label row with the button, then long row names that may wrap. */
+  #roughness-table-label { margin-top: 14px; align-items: center; flex-wrap: wrap; row-gap: 6px; }
+  #roughness-table-label b { color: var(--ink); font-weight: 500; font-family: var(--mono); }
+  #roughness-table { margin-top: 4px; }
+  #roughness-table th, #roughness-table td { padding-block: 6px; }
+  #roughness-table thead th, #roughness-table tbody th { white-space: normal; }
+  #roughness-table tbody th { font-weight: 400; }
+  #roughness-table tr.active th { color: var(--blue); font-weight: 500; }
+  #roughness-many { padding: 4px 12px; min-width: 11.5em; }
+  #roughness-many:disabled { opacity: .7; cursor: default; }
+  /* The caption has one link. The shared stylesheet colours links only in the captions of the older figures. */
+  #fig-roughness figcaption a { color: var(--blue); }
+}
+
+/* Many dimensions in one measure */
+/* Exhibit "Many dimensions in one measure": two pictures above each other, and a note that keeps its room. */
+@layer layout {
+  #spectrum-stage { min-width: 0; }
+  #spectrum-stage canvas { display: block; width: 100%; height: auto; margin: 5px 0 9px; border: 1px solid var(--line-strong); background: var(--paper); }
+  #spectrum-stage .figure-label, #fig-spectrum .exhibit-side .figure-label { align-items: center; flex-wrap: wrap; row-gap: 2px; }
+  #spectrum-stage input[type=range], #fig-spectrum .exhibit-side input[type=range] { margin: 9px 0 12px; }
+  #fig-spectrum output { font-variant-numeric: tabular-nums; text-align: right; }
+  /* The note changes with the kind of cascade: it keeps the height of its longest text. */
+  #spectrum-note { min-height: 6.3em; }
+  #fig-spectrum .readings dd { white-space: nowrap; }
+}
+
+/* A curve through the data that stays rough */
+/* Fractals with data, exhibit 5: a wide picture of the function, and below it the controls beside the plot. */
+@layer layout {
+  #interpolate-canvas { cursor: pointer; }
+  #fig-interpolate > .figure-label:first-child { justify-content: flex-start; gap: 6px 22px; }
+  #fig-interpolate .tile-switch button { white-space: nowrap; }
+  /* On a narrow screen the four data sets do not fit in one row: the switch breaks between two buttons. */
+  #fig-interpolate > .figure-label:first-child .tile-switch { flex-wrap: wrap; row-gap: 5px; }
+  #fig-interpolate .exhibit-side .figure-label { align-items: center; }
+  #fig-interpolate .exhibit-side input[type=range] { margin: 9px 0 12px; }
+  #fig-interpolate output { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  #fig-interpolate .readings > div { padding: 7px 0; }
+  #fig-interpolate .readings dd { white-space: nowrap; }
+  #interpolate-hint { margin-top: 4px; }
+  #interpolate-record .exhibit-actions { gap: 16px; }
+  #interpolate-fit { padding: 4px 12px; }
+  #interpolate-new { white-space: nowrap; }
+  #interpolate-errors { margin-top: 8px; }
+  /* A function needs width. The picture takes the whole width of the figure at every size. Where the figure is at
+     least 440 pixels wide, the controls stand beside the plot. */
+  #fig-interpolate .exhibit-body { grid-template-columns: minmax(0, 1fr); }
+  @container exhibit (min-width: 440px) {
+    #fig-interpolate .exhibit-body { gap: 12px; }
+    #fig-interpolate .exhibit-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 26px; align-items: start; }
+    #interpolate-plot { margin-top: 0; }
+  }
+}
+
+/* Smooth curves from the same maps */
+@layer layout {
+  #subdivide-canvas { touch-action: pan-y; }
+  @container exhibit (min-width: 541px) { #fig-subdivide .exhibit-body { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+  #fig-subdivide .readings > div { padding: 6px 0; gap: 12px; }
+  #fig-subdivide .readings dd { flex: none; white-space: nowrap; }
+  #fig-subdivide .readings dt { flex: none; }
+  #fig-subdivide #subdivide-theorem { flex: 0 1 auto; white-space: normal; overflow-wrap: normal; font: 12.5px/1.4 var(--sans); }
+  #fig-subdivide #subdivide-note { min-height: 6.2em; }
+  /* marks under the slider for w: the thumb is 13 px wide, so its centre runs from 6.5 px to 100% − 6.5 px */
+  #subdivide-marks { position: relative; height: 26px; font: 11px/1.2 var(--sans); color: var(--muted); }
+  #subdivide-marks span { position: absolute; top: 0; left: calc(6.5px + (100% - 13px) * var(--at)); transform: translateX(-50%); padding-top: 8px; white-space: nowrap; }
+  #subdivide-marks span::before { content: ""; position: absolute; left: 50%; top: 0; height: 6px; border-left: 1px solid currentColor; }
+}

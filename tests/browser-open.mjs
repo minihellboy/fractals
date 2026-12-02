@@ -18,7 +18,7 @@ await mkdir('artifacts',{recursive:true});
 try {
  await page.goto(base+'/open/');await page.waitForSelector('html[data-ready="true"]');await page.evaluate(()=>document.fonts.ready);
  assert.equal(await text('h1'),'Open problems');assert.equal(await page.locator('.topics a[aria-current="page"]').textContent(),'Open problems');
- assert.equal(await page.locator('#progress-ticks li').count(),10);assert.equal(await page.locator('.topics a').count(),10);
+ assert.equal(await page.locator('#progress-ticks li').count(),10);assert.equal(await page.locator('.topics a').count(),11);
  assert.equal(await page.locator('.status-key .status').count(),5,'five marks: the fourth for work of this book, the fifth for what a proof checker accepted');
  // 1. Rough graphs: the count of the Weierstrass function, and the bound of step 2 of the proof.
  await visit('#graphs');await until('#slice-count','\\d');

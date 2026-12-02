@@ -1,0 +1,44 @@
+<section class="chapter exhibit" id="search" data-short="Finding the nearest point">
+  <div class="exhibit-lead typeset">
+    <h2><span class="cell-no">1</span>Finding the nearest point</h2>
+    <p>A program holds <i>n</i> points. It is given one more point, the <em>query</em>, and must find the point of its set nearest to the query. This task is called <em>nearest-neighbour search</em>. The plain method is a <em>full scan</em>: it computes the distance from the query to every point, <i>n</i> distances for each query.</p>
+    <p>The figure uses a faster method. It describes the set coarsely with a few of its points, then more finely with more points, and so on. A search goes down these levels. At each level it drops the points that are too far away to matter. Move the pointer over the picture to move the query. Move the slider, or press play, to step through one search.</p>
+    <p>Change the data set. A search computes more distances when the set has a higher dimension, in the sense of <a href="/zoom/#two-scales">Zooming in</a>. The number of coordinates does not matter, because the method uses only distances.</p>
+  </div>
+  <figure class="exhibit-figure not-typeset" id="fig-search">
+    <div class="figure-label"><span class="tile-switch" role="group" aria-label="Data set"><button data-search-set="gasket" aria-pressed="true">Gasket</button><button data-search-set="circle" aria-pressed="false">Circle</button><button data-search-set="square" aria-pressed="false">Square</button><button data-search-set="cube" aria-pressed="false">Cube in 8 dimensions</button></span><span class="exhibit-actions"><button id="search-centre" class="subtle-button">Query at the centre</button></span></div>
+    <div class="exhibit-body">
+      <canvas id="search-canvas" width="640" height="640" tabindex="0" role="img" aria-label="The data set, the net of one level and the search for the point nearest to the query. Move the pointer, or use the arrow keys, to move the query."></canvas>
+      <div class="exhibit-side">
+        <div class="figure-label"><label for="search-level">Level</label><output id="search-level-value" for="search-level"></output></div>
+        <input id="search-level" type="range" min="0" max="16" step="1" value="16" data-play="6">
+        <div class="figure-label"><span>Mean distances for one query</span><span>log–log</span></div>
+        <svg id="search-plot" viewBox="0 0 300 170" role="img" aria-label="Plot of the mean number of distances computed for one query against the number of points, on logarithmic scales, with the line of the full scan"></svg>
+        <dl class="readings">
+          <div><dt>Net of this level</dt><dd id="search-net"></dd></div>
+          <div><dt>Candidates kept at this level</dt><dd id="search-kept"></dd></div>
+          <div><dt>Distances computed down to this level</dt><dd id="search-so-far"></dd></div>
+          <div><dt>Distances computed for this query</dt><dd id="search-cost"></dd></div>
+          <div><dt>A full scan computes</dt><dd id="search-full"></dd></div>
+          <div><dt>Mean over 300 queries</dt><dd id="search-mean"></dd></div>
+          <div><dt>Dimension measured from the nets</dt><dd id="search-dim"></dd></div>
+          <div><dt>Dimension of the set itself</dt><dd id="search-exact"></dd></div>
+        </dl>
+      </div>
+      <p class="micro">The number after × is the growth of the net from the level above: about 2<sup><i>D</i></sup> for a set of dimension <i>D</i>. The measured dimension is a fit to this growth, over the nets with at least 8 points and at most <i>n</i>/8. It reads low. More points raise it: 64,000 points give 1.84 for the square. In the cube nine tenths of the points are in the net after three halvings, and no fit is possible.</p>
+    </div>
+    <figcaption>Grey dots: the data. Dark dots: the net of the level shown. Open circles: the net points whose distance to the query has been computed, larger for a coarser level. Filled circles: the candidates kept at the level shown. Dashed circle: the limit for candidates. Red: the query. Ochre: the nearest point found so far. The cube is drawn by two of its eight coordinates. The pointer moves these two coordinates of the query, the other six stay at ½, and the limit is not drawn. In the cube a typical point is less than four times as far from the query as the nearest one, so the search drops little. The mean is over 300 new points drawn like the data. The plot repeats it for the first 125, 250, … points of the set. Its dashed line is the full scan.</figcaption>
+  </figure>
+  <div class="exhibit-more typeset">
+    <h3>Nets at every scale</h3>
+    <p>A <em>metric space</em> is a set of points with a distance between any two of them. An <em><i>r</i>-net</em> of it is a subset whose points are more than <i>r</i> apart, such that every point is within <i>r</i> of one of them. The figure makes a net for each radius <i>r</i>, <i>r</i>/2, <i>r</i>/4, …, each inside the next, until the net is the whole set. A point that is new at the radius <i>r</i>/2 gets one link, to a net point of radius <i>r</i> at most <i>r</i> away. So every point below a net point of radius <i>r</i> is within <i>r</i> + <i>r</i>/2 + … = 2<i>r</i> of it.</p>
+    <p>Let <i>b</i> be the smallest distance found so far. A net point farther than <i>b</i> + 2<i>r</i> from the query has no point below it nearer than <i>b</i>. The search drops it, so the answer stays exact.</p>
+    <h3>Why few candidates survive</h3>
+    <p>A metric space is <em>doubling</em> with constant λ if every ball can be covered by λ balls of half the radius. Its <em>doubling dimension</em> is log<sub>2</sub> of the smallest such λ. Halve <i>k</i> times: λ<sup><i>k</i></sup> balls of radius <i>R</i>/2<sup><i>k</i></sup> cover a ball of radius <i>R</i>. A ball of radius below <i>r</i>/2 holds at most one point of an <i>r</i>-net. So a ball of radius 5<i>r</i> holds at most a fixed power of λ net points, whatever <i>n</i> is. The candidates lie in such a ball while <i>r</i> exceeds the distance to the nearest point.</p>
+    <div class="theorem not-typeset"><b>Navigating nets.</b> Let <i>S</i> be <i>n</i> points of a metric space, with doubling dimension <i>d</i>. Let Δ be its largest distance between two points, divided by its smallest. A structure of nets and links of size 2<sup>O(<i>d</i>)</sup> <i>n</i> finds the point of <i>S</i> nearest to any query in time <span class="nowrap">2<sup>O(<i>d</i>)</sup> (log Δ + <i>N</i>).</span> Here <i>N</i> is the number of points of <i>S</i> within a fixed multiple of the nearest distance. <span class="who">Krauthgamer and Lee (2004), an extended abstract. It only sketches one step of the proof.</span></div>
+    <p>The <a href="/zoom/#two-scales">Assouad dimension</a> asks for <i>N</i> ≤ <i>C</i> (<i>R</i>/<i>r</i>)<sup><i>s</i></sup> with one constant <i>C</i>. With balls in place of mesh squares, halving gives <i>C</i> = λ and <i>s</i> = log<sub>2</sub> λ. So the Assouad dimension is at most the doubling dimension, and a space is doubling exactly when its Assouad dimension is finite (Clarkson, 2006). The data of the figure are finite sets, of Assouad dimension 0. Gupta, Krauthgamer and Lee (2003) call the doubling dimension very similar to a notion of <a href="/zoom/#embedding">Assouad</a> (1983).</p>
+    <p class="aside not-typeset"><b>Where the method fails.</b> Choose the circle and press <b>Query at the centre</b>. All points are equally far away, and the search computes all <i>n</i> distances: <i>N</i> = <i>n</i>. Krauthgamer and Lee give a doubling set for which every exact method that uses only distances must compute, for some query, a number of them proportional to <i>n</i>.</p>
+    <p class="aside not-typeset"><b>Cover trees.</b> The structure of the figure is a <em>cover tree</em> (Beygelzimer, Kakade and Langford, 2006). Its authors stated a query time of O(<i>c</i><sup>12</sup> log <i>n</i>) under a growth condition of Karger and Ruhl (2002) with constant <i>c</i>. Elkin and Kurlin (2022) built data sets on which a step of the proof fails. In 2023 they proved time bounds for a variant, the compressed cover tree.</p>
+    <p class="aside not-typeset"><b>In use.</b> The libraries mlpack and FNN offer cover trees. The manual of mlpack calls them useful in low to moderate dimensions, and often not as fast as another of its trees. Most methods of Faiss, a library for search among vectors, trade search quality against speed and memory. One is HNSW, a hierarchy of graphs (Malkov and Yashunin, 2020).</p>
+  </div>
+</section>

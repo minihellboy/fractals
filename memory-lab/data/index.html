@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="An interactive book on self-similarity. Fractals with data: nearest point search and the doubling dimension, the dimension of an attractor from one record, the Hurst exponent, the multifractal spectrum, fractal interpolation, and subdivision curves.">
+  <title>Self-similarity — Fractals with data</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/typeset.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body class="topic-data">
+  <!-- This page is made by scripts/build_data_page.py from template.html and the files in sections/.
+       Change those files and run the script. Do not edit index.html. -->
+  <a class="skip-link" href="#search">Skip to the first exhibit</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity: overview of the book" title="Overview of the book"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <nav class="topics" aria-label="Book topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><a href="/data/" aria-current="page">With data</a><span class="topics-part">Research</span><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></nav>
+    <nav class="progress" aria-label="Exhibits of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+  </header>
+
+  <main class="atlas" id="top">
+    <header class="opening typeset">
+      <h1>Fractals with data</h1>
+      <p class="lede">The topic <a href="/work/">Fractals at work</a> found fractals in physical processes. This topic starts from data: a cloud of points, a record over time, a few points of a curve. Each exhibit runs a method that people use on such data. The first uses a dimension to make a search fast. Three measure a dimension or an exponent of the data. Two build a curve from a few numbers. Each figure runs the real method in your browser. Each one also shows a case in which the method gives a wrong answer or loses its advantage.</p>
+      <nav class="contents not-typeset" aria-label="Contents"><ol>
+        <li><a href="#search"><span class="cell-no">1</span>Finding the nearest point</a></li>
+        <li><a href="#attractor"><span class="cell-no">2</span>The dimension of an attractor from one record</a></li>
+        <li><a href="#roughness"><span class="cell-no">3</span>The roughness of a record</a></li>
+        <li><a href="#spectrum"><span class="cell-no">4</span>Many dimensions in one measure</a></li>
+        <li><a href="#interpolate"><span class="cell-no">5</span>A curve through the data that stays rough</a></li>
+        <li><a href="#subdivide"><span class="cell-no">6</span>Smooth curves from the same maps</a></li>
+      </ol></nav>
+    </header>
+
+    <section class="chapter exhibit" id="search" data-short="Finding the nearest point">
+  <div class="exhibit-lead typeset">
+    <h2><span class="cell-no">1</span>Finding the nearest point</h2>
+    <p>A program holds <i>n</i> points. It is given one more point, the <em>query</em>, and must find the point of its set nearest to the query. This task is called <em>nearest-neighbour search</em>. The plain method is a <em>full scan</em>: it computes the distance from the query to every point, <i>n</i> distances for each query.</p>
+    <p>The figure uses a faster method. It describes the set coarsely with a few of its points, then more finely with more points, and so on. A search goes down these levels. At each level it drops the points that are too far away to matter. Move the pointer over the picture to move the query. Move the slider, or press play, to step through one search.</p>
+    <p>Change the data set. A search computes more distances when the set has a higher dimension, in the sense of <a href="/zoom/#two-scales">Zooming in</a>. The number of coordinates does not matter, because the method uses only distances.</p>
+  </div>
+  <figure class="exhibit-figure not-typeset" id="fig-search">
+    <div class="figure-label"><span class="tile-switch" role="group" aria-label="Data set"><button data-search-set="gasket" aria-pressed="true">Gasket</button><button data-search-set="circle" aria-pressed="false">Circle</button><button data-search-set="square" aria-pressed="false">Square</button><button data-search-set="cube" aria-pressed="false">Cube in 8 dimensions</button></span><span class="exhibit-actions"><button id="search-centre" class="subtle-button">Query at the centre</button></span></div>
+    <div class="exhibit-body">
+      <canvas id="search-canvas" width="640" height="640" tabindex="0" role="img" aria-label="The data set, the net of one level and the search for the point nearest to the query. Move the pointer, or use the arrow keys, to move the query."></canvas>
+      <div class="exhibit-side">
+        <div class="figure-label"><label for="search-level">Level</label><output id="search-level-value" for="search-level"></output></div>
+        <input id="search-level" type="range" min="0" max="16" step="1" value="16" data-play="6">
+        <div class="figure-label"><span>Mean distances for one query</span><span>log–log</span></div>
+        <svg id="search-plot" viewBox="0 0 300 170" role="img" aria-label="Plot of the mean number of distances computed for one query against the number of points, on logarithmic scales, with the line of the full scan"></svg>
+        <dl class="readings">
+          <div><dt>Net of this level</dt><dd id="search-net"></dd></div>
+          <div><dt>Candidates kept at this level</dt><dd id="search-kept"></dd></div>
+          <div><dt>Distances computed down to this level</dt><dd id="search-so-far"></dd></div>
+          <div><dt>Distances computed for this query</dt><dd id="search-cost"></dd></div>
+          <div><dt>A full scan computes</dt><dd id="search-full"></dd></div>
+          <div><dt>Mean over 300 queries</dt><dd id="search-mean"></dd></div>
+          <div><dt>Dimension measured from the nets</dt><dd id="search-dim"></dd></div>
+          <div><dt>Dimension of the set itself</dt><dd id="search-exact"></dd></div>
+        </dl>
+      </div>
+      <p class="micro">The number after × is the growth of the net from the level above: about 2<sup><i>D</i></sup> for a set of dimension <i>D</i>. The measured dimension is a fit to this growth, over the nets with at least 8 points and at most <i>n</i>/8. It reads low. More points raise it: 64,000 points give 1.84 for the square. In the cube nine tenths of the points are in the net after three halvings, and no fit is possible.</p>
+    </div>
+    <figcaption>Grey dots: the data. Dark dots: the net of the level shown. Open circles: the net points whose distance to the query has been computed, larger for a coarser level. Filled circles: the candidates kept at the level shown. Dashed circle: the limit for candidates. Red: the query. Ochre: the nearest point found so far. The cube is drawn by two of its eight coordinates. The pointer moves these two coordinates of the query, the other six stay at ½, and the limit is not drawn. In the cube a typical point is less than four times as far from the query as the nearest one, so the search drops little. The mean is over 300 new points drawn like the data. The plot repeats it for the first 125, 250, … points of the set. Its dashed line is the full scan.</figcaption>
+  </figure>
+  <div class="exhibit-more typeset">
+    <h3>Nets at every scale</h3>
+    <p>A <em>metric space</em> is a set of points with a distance between any two of them. An <em><i>r</i>-net</em> of it is a subset whose points are more than <i>r</i> apart, such that every point is within <i>r</i> of one of them. The figure makes a net for each radius <i>r</i>, <i>r</i>/2, <i>r</i>/4, …, each inside the next, until the net is the whole set. A point that is new at the radius <i>r</i>/2 gets one link, to a net point of radius <i>r</i> at most <i>r</i> away. So every point below a net point of radius <i>r</i> is within <i>r</i> + <i>r</i>/2 + … = 2<i>r</i> of it.</p>
+    <p>Let <i>b</i> be the smallest distance found so far. A net point farther than <i>b</i> + 2<i>r</i> from the query has no point below it nearer than <i>b</i>. The search drops it, so the answer stays exact.</p>
+    <h3>Why few candidates survive</h3>
+    <p>A metric space is <em>doubling</em> with constant λ if every ball can be covered by λ balls of half the radius. Its <em>doubling dimension</em> is log<sub>2</sub> of the smallest such λ. Halve <i>k</i> times: λ<sup><i>k</i></sup> balls of radius <i>R</i>/2<sup><i>k</i></sup> cover a ball of radius <i>R</i>. A ball of radius below <i>r</i>/2 holds at most one point of an <i>r</i>-net. So a ball of radius 5<i>r</i> holds at most a fixed power of λ net points, whatever <i>n</i> is. The candidates lie in such a ball while <i>r</i> exceeds the distance to the nearest point.</p>
+    <div class="theorem not-typeset"><b>Navigating nets.</b> Let <i>S</i> be <i>n</i> points of a metric space, with doubling dimension <i>d</i>. Let Δ be its largest distance between two points, divided by its smallest. A structure of nets and links of size 2<sup>O(<i>d</i>)</sup> <i>n</i> finds the point of <i>S</i> nearest to any query in time <span class="nowrap">2<sup>O(<i>d</i>)</sup> (log Δ + <i>N</i>).</span> Here <i>N</i> is the number of points of <i>S</i> within a fixed multiple of the nearest distance. <span class="who">Krauthgamer and Lee (2004), an extended abstract. It only sketches one step of the proof.</span></div>
+    <p>The <a href="/zoom/#two-scales">Assouad dimension</a> asks for <i>N</i> ≤ <i>C</i> (<i>R</i>/<i>r</i>)<sup><i>s</i></sup> with one constant <i>C</i>. With balls in place of mesh squares, halving gives <i>C</i> = λ and <i>s</i> = log<sub>2</sub> λ. So the Assouad dimension is at most the doubling dimension, and a space is doubling exactly when its Assouad dimension is finite (Clarkson, 2006). The data of the figure are finite sets, of Assouad dimension 0. Gupta, Krauthgamer and Lee (2003) call the doubling dimension very similar to a notion of <a href="/zoom/#embedding">Assouad</a> (1983).</p>
+    <p class="aside not-typeset"><b>Where the method fails.</b> Choose the circle and press <b>Query at the centre</b>. All points are equally far away, and the search computes all <i>n</i> distances: <i>N</i> = <i>n</i>. Krauthgamer and Lee give a doubling set for which every exact method that uses only distances must compute, for some query, a number of them proportional to <i>n</i>.</p>
+    <p class="aside not-typeset"><b>Cover trees.</b> The structure of the figure is a <em>cover tree</em> (Beygelzimer, Kakade and Langford, 2006). Its authors stated a query time of O(<i>c</i><sup>12</sup> log <i>n</i>) under a growth condition of Karger and Ruhl (2002) with constant <i>c</i>. Elkin and Kurlin (2022) built data sets on which a step of the proof fails. In 2023 they proved time bounds for a variant, the compressed cover tree.</p>
+    <p class="aside not-typeset"><b>In use.</b> The libraries mlpack and FNN offer cover trees. The manual of mlpack calls them useful in low to moderate dimensions, and often not as fast as another of its trees. Most methods of Faiss, a library for search among vectors, trade search quality against speed and memory. One is HNSW, a hierarchy of graphs (Malkov and Yashunin, 2020).</p>
+  </div>
+</section>
+
+    <section class="chapter exhibit" id="attractor" data-short="Dimension from one record">
+  <div class="exhibit-lead typeset">
+    <h2><span class="cell-no">2</span>The dimension of an attractor from one record</h2>
+    <p>An experiment often gives one number at each time, such as a temperature. Such a list is a <em>record</em>. Suppose that the system behind the record moves on a <a href="/work/#lorenz">strange attractor</a>. Grassberger and Procaccia (1983) introduced a method that estimates a dimension of the attractor from the record alone.</p>
+    <p>The figure runs the method. It makes points from the record: a value and the values a little later are the coordinates of one point. The slider sets the number <i>m</i> of coordinates. The figure counts the pairs of points that are closer than <i>r</i>. On the plot, the slope of the fitted line estimates the dimension.</p>
+    <p>Move the slider for <i>m</i>. For the Hénon map and the Lorenz system the slope stops growing. For <em>white noise</em>, a list of independent random numbers, it grows with <i>m</i>. Then choose the random walk and count the pairs that are close in time. The slope stops growing, but there is no attractor.</p>
+  </div>
+  <figure class="exhibit-figure not-typeset" id="fig-attractor">
+    <div class="figure-label">
+      <span class="tile-switch" role="group" aria-label="Record"><span>Record</span><button data-record="henon" aria-pressed="true">Hénon map</button><button data-record="lorenz" aria-pressed="false">Lorenz system</button><button data-record="noise" aria-pressed="false">White noise</button><button data-record="walk" aria-pressed="false">Random walk</button></span>
+      <span class="exhibit-actions"><button id="attractor-new" class="subtle-button">New record ↻</button></span>
+    </div>
+    <p id="attractor-what"></p>
+    <div class="figure-label" id="attractor-close">
+      <span class="tile-switch" role="group" aria-label="Pairs of points that are close in time"><span>Pairs close in time</span><button data-close="out" aria-pressed="true">Left out</button><button data-close="in" aria-pressed="false">Counted</button></span>
+      <span id="attractor-close-note"></span>
+    </div>
+    <div class="exhibit-body">
+      <canvas id="attractor-canvas" width="610" height="752" role="img" aria-label="Top: the first values of the record. Below: the points made from the record, with the value at one time across and the value one delay later upward. Squares mark the smallest and the largest distance of the fit around one point."></canvas>
+      <div class="exhibit-side">
+        <div class="figure-label"><label for="attractor-m">Coordinates of a point, <i>m</i></label><output id="attractor-m-value" for="attractor-m"></output></div>
+        <input id="attractor-m" type="range" min="1" max="6" step="1" value="2" data-play="6">
+        <div class="figure-label"><label for="attractor-n">Number of points, <i>N</i></label><output id="attractor-n-value" for="attractor-n"></output></div>
+        <input id="attractor-n" type="range" min="1000" max="8000" step="1000" value="4000">
+        <svg id="attractor-plot" viewBox="0 0 300 210" role="img" aria-label="Plot of log C(r) against log r for m from 1 to 6, with the line that is fitted for the chosen m"></svg>
+        <table class="data-table" id="attractor-slopes">
+          <thead><tr><th scope="col"><i>m</i></th><th scope="col" data-col="1">1</th><th scope="col" data-col="2">2</th><th scope="col" data-col="3">3</th><th scope="col" data-col="4">4</th><th scope="col" data-col="5">5</th><th scope="col" data-col="6">6</th></tr></thead>
+          <tbody><tr><th scope="row">Slope</th><td data-m="1"></td><td data-m="2"></td><td data-m="3"></td><td data-m="4"></td><td data-m="5"></td><td data-m="6"></td></tr></tbody>
+        </table>
+        <dl class="readings">
+          <div><dt id="attractor-slope-label">Slope of the fitted line</dt><dd id="attractor-slope"></dd></div>
+          <div><dt id="attractor-known-label"></dt><dd id="attractor-known"></dd></div>
+          <div><dt>Pairs of points counted</dt><dd id="attractor-pairs"></dd></div>
+          <div><dt>Largest slope that <i>N</i> points can show</dt><dd id="attractor-bound"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <figcaption>Top: the record, or its start. The ochre dots are the <i>m</i> values that make one point. Below: every point, with its first coordinate across and its second coordinate upward. The distance between two points is the largest difference between their coordinates. So the points closer than <i>r</i> to the marked point lie in a square. The two squares are for the smallest and the largest <i>r</i> of the fit. Ochre points are closer than the largest <i>r</i> in all <i>m</i> coordinates. On the plot, each grey curve is one <i>m</i>, from <i>m</i> = 1 at the top. The ochre dots are the chosen <i>m</i>. The blue line is fitted to the dots between the dashed lines. Here <i>r</i> is a fraction of the difference between the largest and the smallest value of the record. A dash means too few close pairs for a fit. The last reading is the bound of Eckmann and Ruelle.</figcaption>
+  </figure>
+  <div class="exhibit-more typeset">
+    <h3>The correlation dimension</h3>
+    <p>Take <i>N</i> points of one orbit. The <em>correlation sum</em> <i>C</i>(<i>r</i>) is the fraction of the pairs of points that are closer than <i>r</i>. Suppose that for small <i>r</i></p>
+    <p class="display-math not-typeset"><i>C</i>(<i>r</i>) ≈ constant × <i>r</i><sup><i>D</i></sup>.</p>
+    <p>Then <i>D</i> is the <em>correlation dimension</em>: the slope of log <i>C</i> against log <i>r</i>. It is at most the <a href="/work/#measure">box-counting dimension</a>. Box counting ignores how often the orbit visits each part. The correlation sum does not.</p>
+    <h3>Points from one record</h3>
+    <p>The record <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, … gives one coordinate of the system. The method uses <em>delay vectors</em> (<i>x</i><sub><i>t</i></sub>, <i>x</i><sub><i>t</i>+τ</sub>, …, <i>x</i><sub><i>t</i>+(<i>m</i>−1)τ</sub>). Here <i>m</i> is the <em>embedding dimension</em> and τ is the <em>delay</em>.</p>
+    <div class="theorem not-typeset"><b>Delay embedding.</b> Let <i>X</i> be a compact set in <i>n</i>-dimensional space with box-counting dimension <i>d</i>. Let <i>T</i> map <i>X</i> into <i>X</i>, one-to-one and Lipschitz: <i>T</i> stretches no distance by more than a fixed factor. Take a whole number <i>k</i> &gt; 2<i>d</i>. Suppose that for each <i>p</i> &lt; <i>k</i> only finitely many points have <i>T</i><sup><i>p</i></sup><i>x</i> = <i>x</i>. Let <i>h</i> be a Lipschitz function on the space. Add to <i>h</i> a polynomial of degree at most 2<i>k</i>. Then for almost every choice of its coefficients, different points <i>x</i> of <i>X</i> give different lists <i>h</i>(<i>x</i>), <i>h</i>(<i>Tx</i>), …, <i>h</i>(<i>T</i><sup><i>k</i>−1</sup><i>x</i>). <span class="who">A special case of a theorem of Sauer, Yorke and Casdagli (1991), in the form of Robinson (2011), as Barański, Gutman and Śpiewak (2020) state it. Takens (1981) proved the original theorem, for smooth maps on a manifold.</span></div>
+    <p>So enough delays give a copy of the attractor with no two states merged. The slope needs fewer. Ding, Grebogi, Ott, Sauer and Yorke (1993) report a rigorous result. With enough data, the slope stops growing when <i>m</i> first exceeds the correlation dimension.</p>
+    <h3>What the slope does not show</h3>
+    <p>A slope that stops growing is necessary for an attractor of low dimension. It is not sufficient.</p>
+    <p class="aside not-typeset"><b>Neighbours in time.</b> Two values measured shortly after each other are close. Theiler (1986) showed that such pairs can give a false dimension, and proposed to leave them out. This is the <em>Theiler correction</em>. Osborne and Provenzale (1989) found that the method gives the finite value 2/(α − 1) for noise with a power spectrum that falls like <i>f</i><sup>−α</sup>, 1 &lt; α &lt; 3. A random walk has α = 2. In the figure, with 4,000 points, its slopes stay below 3 when every pair is counted. With the correction they grow as for white noise.</p>
+    <p class="aside not-typeset"><b>Too few points.</b> Eckmann and Ruelle (1992) argue that <i>N</i> points cannot show a dimension above 2 log <i>N</i> / log(1/ρ). The fit ends at the fraction ρ of the diameter of the attractor. For 1,000 points and ρ = 0.1 the bound is 6. A slope near the bound says nothing about the system.</p>
+    <p class="aside not-typeset"><b>Measured, not proved.</b> Sprott and Rowlands (2001) measured 1.220 ± 0.036 for the Hénon map and 2.049 ± 0.096 for the Lorenz system. Later sources quote Grassberger and Procaccia (1983) with 1.21 ± 0.01 or 1.25 ± 0.02 for the Hénon map, and 2.05 ± 0.01 for the Lorenz system. Galias and Tucker (2015) ask whether the attractor of the Hénon map is strange, or a stable periodic orbit. They found such orbits for parameters extremely close to 1.4 and 0.3.</p>
+    <h3>Where it is used</h3>
+    <p>Malraison, Atten, Bergé and Dubois (1983) reconstructed orbits from records of two convection experiments and reported attractors of low dimension. Theiler and Rapp (1996) examined records of the electrical activity of the brain for which the method had given a low dimension. Their analysis suggests that the result came from neighbours in time. Grassberger (2007) judges that a large part of this literature is questionable. In economics, Brock, Scheinkman, Dechert and LeBaron (1996) based a test for independence on the correlation dimension.</p>
+  </div>
+</section>
+
+    <section class="chapter exhibit" id="roughness" data-short="The roughness of a record">
+  <div class="exhibit-lead typeset">
+    <h2><span class="cell-no">3</span>The roughness of a record</h2>
+    <p>The exhibit <a href="/work/#terrain">Mountains from one number</a> makes a rough surface from a chosen <em>Hurst exponent</em> <i>H</i>. Here the direction is reversed. You have a list of measurements, called a <em>record</em>, and you want its exponent.</p>
+    <p>The record in the figure is <em>fractional Gaussian noise</em>. Its values are the steps of a fractional Brownian motion, so their <em>running sum</em> is that motion. For <i>H</i> = ½ the values are independent, and the running sum is a <a href="/chance/#brownian">Brownian motion</a>. For a larger <i>H</i> a high value tends to follow a high value, and the running sum wanders far. For a smaller <i>H</i> a high value tends to follow a low one.</p>
+    <p>Move <i>H</i>, or press play. The table gives three estimates of <i>H</i> that use only the record. Then spoil the record: add a trend, shuffle the values, or keep only 512 of them. Watch which estimate goes wrong.</p>
+  </div>
+  <figure class="exhibit-figure not-typeset" id="fig-roughness">
+    <div class="figure-label">
+      <span class="tile-switch" role="group" aria-label="Length of the record"><span>Record</span><button data-length="4096" aria-pressed="true">4,096 values</button><button data-length="512" aria-pressed="false">512 values</button></span>
+      <span class="tile-switch" role="group" aria-label="Trend added to the record"><span>Trend</span><button data-trend="none" aria-pressed="true">None</button><button data-trend="linear" aria-pressed="false">Line</button><button data-trend="sine" aria-pressed="false">Wave</button></span>
+      <span class="tile-switch" role="group" aria-label="Order of the values"><span>Order</span><button data-shuffle="no" aria-pressed="true">As made</button><button data-shuffle="yes" aria-pressed="false">Shuffled</button></span>
+      <span class="exhibit-actions"><button id="roughness-new" class="subtle-button">New record ↻</button></span>
+    </div>
+    <div class="exhibit-body">
+      <canvas id="roughness-canvas" width="720" height="760" role="img" aria-label="Top: the record. Bottom: its running sum, with the line or parabola that is fitted to it in each window."></canvas>
+      <div class="exhibit-side">
+        <div class="figure-label"><label for="roughness-h">Hurst exponent <i>H</i> of the model</label><output id="roughness-h-value" for="roughness-h"></output></div>
+        <input id="roughness-h" type="range" min="0.1" max="0.9" step="0.01" value="0.7" data-play="6">
+        <div class="figure-label"><label for="roughness-window">Window length <i>n</i></label><output id="roughness-window-value" for="roughness-window"></output></div>
+        <input id="roughness-window" type="range" min="0" max="14" step="1" value="10">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Curve fitted in each window"><span>Fit in each window</span><button data-order="1" aria-pressed="true">Line</button><button data-order="2" aria-pressed="false">Parabola</button></span></div>
+        <svg id="roughness-plot" viewBox="0 0 300 200" role="img" aria-label="Plot of F(n) and of R/S against the window length n, on logarithmic axes, with the fitted lines"></svg>
+        <dl class="readings">
+          <div><dt>Windows of this length</dt><dd id="roughness-windows"></dd></div>
+          <div><dt><i>F</i>(<i>n</i>) at this length</dt><dd id="roughness-f"></dd></div>
+          <div><dt>Dimension of the graph, 2 − <i>H</i></dt><dd id="roughness-dim"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="figure-label" id="roughness-table-label"><span>Estimates of <i>H</i>. The model has <i>H</i> = <b id="roughness-chosen"></b>.</span><span class="exhibit-actions"><button id="roughness-many" class="primary-button">Measure 100 records</button></span></div>
+    <table class="data-table" id="roughness-table">
+      <thead><tr><th scope="col">Method</th><th scope="col">This record</th><th scope="col" id="roughness-count">Mean of 100 records</th><th scope="col">Their standard deviation</th></tr></thead>
+      <tbody>
+        <tr data-row="dfa1"><th scope="row">Detrended fluctuation analysis, lines</th><td id="roughness-dfa1"></td><td id="roughness-dfa1-mean">—</td><td id="roughness-dfa1-sd">—</td></tr>
+        <tr data-row="dfa2"><th scope="row">Detrended fluctuation analysis, parabolas</th><td id="roughness-dfa2"></td><td id="roughness-dfa2-mean">—</td><td id="roughness-dfa2-sd">—</td></tr>
+        <tr data-row="rs"><th scope="row">Rescaled range <i>R</i>/<i>S</i></th><td id="roughness-rs"></td><td id="roughness-rs-mean">—</td><td id="roughness-rs-sd">—</td></tr>
+      </tbody>
+    </table>
+    <figcaption>Top: the record. A trend is red. Bottom: the running sum of the record (dark) and the pieces that are fitted to it in windows of <i>n</i> values (blue). On the plot, blue is <i>F</i>(<i>n</i>) for the chosen fit and ochre is <i>R</i>/<i>S</i>. Each solid line is fitted to all dots of its colour, and its slope is the estimate of <i>H</i>. The dashed curve is the expected <i>R</i>/<i>S</i> of independent values. The grey line marks the window length of the picture. The axes of the plot are logarithmic, as for <a href="/work/#measure">box counting</a>, and stay fixed. The same random numbers serve every <i>H</i>, so you watch one record change. The dimension is that of the model. The figure does not measure it. The button measures 100 more records with the same settings and adds them to the mean.</figcaption>
+  </figure>
+  <div class="exhibit-more typeset">
+    <h3>The model</h3>
+    <p>The values have mean 0 and variance 1. Two values <i>k</i> places apart have the covariance</p>
+    <p class="display-math not-typeset">γ(<i>k</i>) = ½ ( |<i>k</i> + 1|<sup>2<i>H</i></sup> − 2 |<i>k</i>|<sup>2<i>H</i></sup> + |<i>k</i> − 1|<sup>2<i>H</i></sup> )</p>
+    <p>For <i>H</i> = ½ this is zero for every <i>k</i> ≥ 1. For <i>H</i> above ½ it falls like <i>k</i><sup>2<i>H</i>−2</sup>, and the sum of all covariances is infinite (Dieker, 2004). Such a record has <em>long memory</em>.</p>
+    <div class="theorem not-typeset"><b>The graph of the running sum.</b> With probability one, the graph of a fractional Brownian motion with Hurst exponent <i>H</i> has Hausdorff dimension 2 − <i>H</i>. <span class="who">Adler (1977), quoted from Schied and Zhang (2026).</span></div>
+    <h3>Two ways to read <i>H</i></h3>
+    <p><em>Detrended fluctuation analysis</em> (Peng and co-authors, 1994). Cut the running sum into windows of <i>n</i> values. In each window fit a straight line by least squares and subtract it. <i>F</i>(<i>n</i>) is the root of the mean square of the rest. For this model <i>F</i>(<i>n</i>) grows like <i>n</i><sup><i>H</i></sup>, and the slope of log <i>F</i> against log <i>n</i> converges to <i>H</i> (Bardet and Kammoun, 2008). A parabola can take the place of the line.</p>
+    <p><em>Rescaled range</em> (Hurst, 1951). In each window subtract the mean and form the running sum. <i>R</i> is its largest value minus its smallest, and <i>S</i> is the standard deviation of the window. For long windows <i>R</i>/<i>S</i> grows like <i>n</i><sup><i>H</i></sup>.</p>
+    <h3>What goes wrong</h3>
+    <p><b>Short windows.</b> For <i>H</i> = 0.5, <i>R</i>/<i>S</i> reads about 0.55. That is the slope of the dashed curve, the exact expected <i>R</i>/<i>S</i> of independent normal values (Anis and Lloyd, 1976). Hu and co-authors (2001) report the rule: at short windows <i>R</i>/<i>S</i> reads too high when <i>H</i> is below about 0.7 and too low above.</p>
+    <p><b>A trend.</b> The <b>Line</b> rises by 4 standard deviations over the record. Its running sum is a parabola. With straight pieces the trend alone gives an <i>F</i>(<i>n</i>) that grows like <i>n</i><sup>2</sup> (Hu and co-authors). The estimates with lines and with <i>R</i>/<i>S</i> are too high. Parabolas remove this trend completely. They do not remove the <b>Wave</b>, and all three estimates are wrong. A known cycle, such as the seasons in a record of temperature, must be removed first (Kantelhardt and co-authors, 2001).</p>
+    <p><b>A shuffle</b> keeps every value and destroys the order. Memory and trend are gone, and the estimates fall to those of independent values.</p>
+    <p><b>A short record.</b> Press <b>Measure 100 records</b>. With 512 values the standard deviation of each estimate is about twice that with 4,096.</p>
+    <h3>Where it is used</h3>
+    <p>Hurst (1951) worked on the control of the Nile. <i>R</i>/<i>S</i> stands for the height of a dam that evens out the flow over <i>n</i> years. In 690 records of river levels, rainfall and other quantities his exponent was 0.72 on average. His method was not the fit of today (Graves and co-authors, 2017).</p>
+    <p>Leland and co-authors (1993) counted the bytes on an Ethernet network every 10 milliseconds. Three methods gave <i>H</i> near 0.8. Almost all traffic models of that time gave ½.</p>
+    <p>Peng and co-authors (1992) reported long memory in DNA sequences with non-coding parts. Karlin and Brendel (1993) answered that patches of different composition fully account for it. Detrended fluctuation analysis (1994) was made to tell the two apart, and its authors concluded that patches are not sufficient. Four of them applied it to the heartbeat in 1995.</p>
+    <p>Lo (1991) made <i>R</i>/<i>S</i> robust to dependence over short times. He found no evidence of long memory in the returns of stock indexes.</p>
+    <p class="aside not-typeset"><b>An exact record.</b> <em>Circulant embedding</em> (Davies and Harte, 1987) turns independent normal numbers into a record with exactly these covariances.</p>
+  </div>
+</section>
+
+    <section class="chapter exhibit" id="spectrum" data-short="Many dimensions in one measure">
+  <div class="exhibit-lead typeset">
+    <h2><span class="cell-no">4</span>Many dimensions in one measure</h2>
+    <p>Spread the mass 1 evenly over the interval [0, 1]. Split the interval into two halves. Give the left half the fraction <i>p</i> of the mass and the right half the rest. Do the same in each half, and repeat. This process is a <em>multiplicative cascade</em>. Its limit is the <em>binomial measure</em> μ. After <i>n</i> steps an interval that was reached by <i>k</i> turns to the left holds the mass <span class="nowrap"><i>p</i><sup><i>k</i></sup>(1 − <i>p</i>)<sup><i>n</i>−<i>k</i></sup>.</span> For <i>p</i> ≠ ½ the mass is very uneven, and μ has no density.</p>
+    <p>The upper bars show the cascade. Move <i>n</i>, or press play, to watch it form. The lower bars show how much each interval <i>I</i> adds to the sum <span class="nowrap"><i>Z</i><sub><i>n</i></sub>(<i>q</i>) = Σ μ(<i>I</i>)<sup><i>q</i></sup>.</span> A large <i>q</i> selects the densest places, and a negative <i>q</i> the thinnest. From these sums the figure measures a curve of dimensions, the <em>multifractal spectrum</em>, and compares it with the exact curve.</p>
+  </div>
+  <figure class="exhibit-figure not-typeset" id="fig-spectrum">
+    <div class="figure-label"><span class="tile-switch" role="group" aria-label="Kind of cascade"><button data-cascade="fixed" aria-pressed="true">Fixed order</button><button data-cascade="order" aria-pressed="false">Random order</button><button data-cascade="multiplier" aria-pressed="false">Random multiplier</button></span><span class="exhibit-actions"><button id="spectrum-new" class="subtle-button" hidden>New sample ↻</button></span></div>
+    <div class="exhibit-body">
+      <div id="spectrum-stage">
+        <div class="figure-label"><span id="spectrum-mass-title">Density of the mass</span><span class="tile-switch" role="group" aria-label="Scale of the bars"><button data-bars="linear" aria-pressed="true">Linear</button><button data-bars="log" aria-pressed="false">Logarithmic</button></span></div>
+        <canvas id="spectrum-mass" width="1024" height="640" role="img" aria-label="The mass of the cascade as bars, one for each interval. Ochre bars are denser than an even spread, and blue bars are thinner."></canvas>
+        <div class="figure-label"><span>Share of each interval in <i>Z</i>(<i>q</i>)</span><output id="spectrum-half" for="spectrum-q"></output></div>
+        <canvas id="spectrum-share" width="1024" height="320" role="img" aria-label="The share of each interval in the sum Z(q), as bars."></canvas>
+        <div class="figure-label"><label for="spectrum-p">Weight <i>p</i></label><output id="spectrum-p-value" for="spectrum-p"></output></div>
+        <input id="spectrum-p" type="range" min="0.5" max="0.95" step="0.01" value="0.7">
+        <div class="figure-label"><label for="spectrum-n">Steps <i>n</i></label><output id="spectrum-n-value" for="spectrum-n"></output></div>
+        <input id="spectrum-n" type="range" min="1" max="12" step="1" value="8" data-play="6">
+      </div>
+      <div class="exhibit-side">
+        <div class="figure-label"><span>Dimension <i>f</i>(α)</span><span>curve and measured points</span></div>
+        <svg id="spectrum-plot" viewBox="0 0 300 210" role="img" aria-label="Plot of the dimension f against the exponent α: the curve, the measured points and the point that q selects"></svg>
+        <div class="figure-label"><label for="spectrum-q">Order <i>q</i></label><output id="spectrum-q-value" for="spectrum-q"></output></div>
+        <input id="spectrum-q" type="range" min="-5" max="5" step="0.25" value="2">
+        <dl class="readings">
+          <div><dt>Exponent α(<i>q</i>)</dt><dd id="spectrum-alpha"></dd></div>
+          <div><dt>Dimension <i>f</i>(α(<i>q</i>))</dt><dd id="spectrum-f"></dd></div>
+          <div><dt><i>D</i><sub>0</sub>, support</dt><dd id="spectrum-d0"></dd></div>
+          <div><dt><i>D</i><sub>1</sub>, information</dt><dd id="spectrum-d1"></dd></div>
+          <div><dt><i>D</i><sub>2</sub>, correlation</dt><dd id="spectrum-d2"></dd></div>
+        </dl>
+        <p class="micro" id="spectrum-note" role="status"></p>
+      </div>
+    </div>
+    <figcaption>Ochre bars are denser than an even spread: their exponent log μ(<i>I</i>) / log |<i>I</i>| is below 1. Blue bars are thinner: their exponent is above 1. The curve has the same colours. The dashed line in the upper picture is the density 1 of an even spread. Each reading gives the measured value first. Dark dots: measured from the masses shown, for <i>q</i> = −5, −4.5, …, 5. Red dot: the measured point for the chosen <i>q</i>. Red ring: the point of the curve. The dashed line on the plot is the tangent there, with slope <i>q</i>. It meets the vertical axis at −τ(<i>q</i>). From 11 steps on, a column of pixels holds several intervals and shows the extreme ones.</figcaption>
+  </figure>
+  <div class="exhibit-more typeset">
+    <h3>One exponent for each point</h3>
+    <p>Let <i>I</i><sub><i>n</i></sub>(<i>x</i>) be the interval of step <i>n</i> that holds the point <i>x</i>. Its mass is about a power of its length:</p>
+    <p class="display-math not-typeset">α(<i>x</i>) = lim log μ(<i>I</i><sub><i>n</i></sub>(<i>x</i>)) / log 2<sup>−<i>n</i></sup></p>
+    <p>This exponent is the <em>local dimension</em> of μ at <i>x</i>. A left turn is a binary digit 0 of <i>x</i>. If the share of zeros among the digits tends to <i>t</i>, then <span class="nowrap">α = −<i>t</i> log<sub>2</sub> <i>p</i> − (1 − <i>t</i>) log<sub>2</sub>(1 − <i>p</i>).</span></p>
+    <p>The numbers with the share <i>t</i> of zeros form a set of <a href="/ifs/#moran">Hausdorff dimension</a> <span class="nowrap"><i>H</i>(<i>t</i>) = −<i>t</i> log<sub>2</sub> <i>t</i> − (1 − <i>t</i>) log<sub>2</sub>(1 − <i>t</i>).</span> Besicovitch (1934) proved this formula for the numbers whose share of ones is, in the long run, at most <i>t</i> &lt; ½. Eggleston (1949) proved it for the digits of other bases. So one measure carries a curve of dimensions, <span class="nowrap"><i>f</i>(α) = <i>H</i>(<i>t</i>):</span> the multifractal spectrum. At <i>t</i> = <i>p</i>, where almost all of the mass lies, <span class="nowrap"><i>f</i>(α) = α.</span></p>
+    <h3>The spectrum from sums</h3>
+    <p>Data give masses of intervals, not limits at points. Here <span class="nowrap"><i>Z</i><sub><i>n</i></sub>(<i>q</i>) = 2<sup>−<i>n</i>τ(<i>q</i>)</sup></span> with <span class="nowrap">τ(<i>q</i>) = −log<sub>2</sub>(<i>p</i><sup><i>q</i></sup> + (1 − <i>p</i>)<sup><i>q</i></sup>).</span> Halsey and four co-authors (1986) proposed to read the spectrum from τ by a <em>Legendre transform</em>:</p>
+    <p class="display-math not-typeset">α = τ′(<i>q</i>),&emsp;<i>f</i>(α) = <i>q</i>α − τ(<i>q</i>)</p>
+    <p>The figure fits a line to log<sub>2</sub> <i>Z</i><sub><i>k</i></sub>(<i>q</i>) against <i>k</i> for the steps 0 to <i>n</i>. The slope is −τ(<i>q</i>). A difference of two near values of <i>q</i> gives τ′. The numbers <span class="nowrap"><i>D</i><sub><i>q</i></sub> = τ(<i>q</i>) / (<i>q</i> − 1)</span> are the <em>generalised dimensions</em> of Hentschel and Procaccia (1983). <i>D</i><sub>2</sub> is the correlation dimension of <a href="/data/#attractor">the second exhibit</a>.</p>
+    <div class="theorem not-typeset"><b>The multifractal formalism.</b> Let similarity maps with ratios <i>r</i><sub><i>i</i></sub> satisfy the <a href="/ifs/#moran">open set condition</a>, and let μ be their <a href="/ifs/#chaos">invariant measure</a> for weights <i>p</i><sub><i>i</i></sub> &gt; 0 with sum 1. Define τ(<i>q</i>) by <span class="nowrap">Σ <i>p</i><sub><i>i</i></sub><sup><i>q</i></sup> <i>r</i><sub><i>i</i></sub><sup>−τ(<i>q</i>)</sup> = 1.</span> Then the points with the exponent α, if there are any, form a set of Hausdorff dimension <span class="nowrap">inf<sub><i>q</i></sub> (<i>q</i>α − τ(<i>q</i>)).</span> <span class="who">Cawley and Mauldin (1992); Arbeiter and Patzschke (1996); as stated by Mijović and Olsen (2017). The exponent is taken with balls around the point. The cascade has two maps of ratio ½.</span></div>
+    <h3>What one sample can show</h3>
+    <p>With <b>Random order</b> a coin decides at each split which half gets the fraction <i>p</i>. The same masses occur, in other places. So no sum changes.</p>
+    <p>With <b>Random multiplier</b> the left half gets a fraction <i>W</i> of the mass, drawn evenly between <span class="nowrap">1 − <i>p</i></span> and <i>p</i>. The mean of <i>Z</i><sub><i>n</i></sub>(<i>q</i>) over all samples is an exact power, and its exponent gives the curve. Near its ends the curve is below 0. There the expected number of intervals with such an exponent is at most <span class="nowrap">2<sup><i>n</i> <i>f</i>(α)</sup>,</span> less than 1. So the measured points of one sample stop before it. Set <i>p</i> to 0.9 and <i>q</i> to −5: one or two intervals carry half of the sum.</p>
+    <p>For independent multipliers of mean 1, under conditions on their moments, Ossiander and Waymire (2000) proved that the sums of one sample have the exponent of the mean only between two critical values of <i>q</i>. The cascade of the figure differs: its two halves share one draw.</p>
+    <h3>Where it is used</h3>
+    <p>Mandelbrot (1974) analysed random cascades as models of turbulence. Meneveau and Sreenivasan (1987) fitted the binomial cascade to measured exponents of the dissipation of energy. Their weights are in the ratio of about 7 to 3: <i>p</i> = 0.7.</p>
+    <p>Mandelbrot, Fisher and Calvet (1997, preprint) proposed a model of asset prices in which trading time is the mass that a cascade has laid down.</p>
+    <p>The <a href="/work/#growth">cluster grown by diffusion</a> has a harmonic measure: the chance that the next particle lands at each place. Jensen and three co-authors (2002) computed its spectrum and found <i>D</i><sub><i>q</i></sub> infinite for <i>q</i> below about −0.2.</p>
+  </div>
+</section>
+
+    <section class="chapter exhibit" id="interpolate" data-short="A rough curve through data points">
+  <div class="exhibit-lead typeset">
+    <h2><span class="cell-no">5</span>A curve through the data that stays rough</h2>
+    <p>You have a few points of a profile and want a curve through them. The polygon joins the points with straight pieces. A <em>cubic spline</em> joins them with pieces of cubic curves and has no corners. But the profile of a mountain ridge is not smooth at any scale. Barnsley (1986) gave a curve of a third kind, the <em>fractal interpolation function</em>. Its graph passes through every data point. Each piece of the graph between two neighbouring data points is a copy of the whole graph, squeezed and slanted.</p>
+    <p>Drag a data point up or down. Then move the <em>vertical scaling factor</em> <i>d</i>, which sets the height of each copy. With <i>d</i> = 0 the curve is the polygon. Press play to build the curve stage by stage. The readings give the dimension of the graph by a formula and by a measurement. The last data set is a rough record, and the figure fits a function to it.</p>
+  </div>
+  <figure class="exhibit-figure not-typeset" id="fig-interpolate">
+    <div class="figure-label">
+      <span class="tile-switch" role="group" aria-label="Data"><span>Data</span><button data-preset="five" aria-pressed="true">Five points</button><button data-preset="takagi" aria-pressed="false">Takagi</button><button data-preset="zero" aria-pressed="false">Two factors zero</button><button data-preset="record" aria-pressed="false">A rough record</button></span>
+      <span class="tile-switch" role="group" aria-label="Comparison"><span>Compare with</span><button id="interpolate-spline" aria-pressed="false">Cubic spline</button></span>
+    </div>
+    <div class="exhibit-body">
+      <canvas id="interpolate-canvas" width="735" height="309" tabindex="0" role="img" aria-label="The fractal interpolation function through the data points. Drag a data point up or down. With the keyboard: the left and right arrow keys choose a data point, and the up and down arrow keys move it."></canvas>
+      <div class="exhibit-side">
+        <div id="interpolate-controls">
+          <div class="figure-label"><label for="interpolate-stage">Stage of the construction</label><output id="interpolate-stage-value" for="interpolate-stage"></output></div>
+          <input id="interpolate-stage" type="range" min="0" max="7" step="1" value="7" data-play="6">
+          <div class="figure-label"><label for="interpolate-interval">The factor belongs to</label><output id="interpolate-interval-value" for="interpolate-interval"></output></div>
+          <input id="interpolate-interval" type="range" min="0" max="4" step="1" value="0">
+          <div class="figure-label"><label for="interpolate-d">Vertical scaling factor <i>d</i></label><output id="interpolate-d-value" for="interpolate-d"></output></div>
+          <input id="interpolate-d" type="range" min="-0.9" max="0.9" step="0.01" value="0.5">
+          <p class="micro" id="interpolate-hint">Drag a data point up or down. Click between two data points to choose that interval. Its piece of the graph turns ochre, and the slider sets its factor alone.</p>
+          <div id="interpolate-record" hidden>
+            <div class="figure-label"><label for="interpolate-n">Data points taken from the record</label><output id="interpolate-n-value" for="interpolate-n"></output></div>
+            <input id="interpolate-n" type="range" min="2" max="5" step="1" value="3">
+            <div class="figure-label"><span class="exhibit-actions"><button id="interpolate-fit" class="primary-button">Fit the factors</button><button id="interpolate-new" class="subtle-button">New record ↻</button></span></div>
+            <dl class="readings" id="interpolate-errors">
+              <div><dt>The factors are</dt><dd id="interpolate-how"></dd></div>
+              <div><dt>Error of the drawn stage</dt><dd id="interpolate-error"></dd></div>
+              <div><dt>Error of the polygon</dt><dd id="interpolate-error-polygon"></dd></div>
+              <div><dt>Error of the cubic spline</dt><dd id="interpolate-error-spline"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <div id="interpolate-numbers">
+          <svg id="interpolate-plot" viewBox="0 0 300 144" role="img" aria-label="Box counts of the drawn stage: the mean number of boxes in one column against the number of columns, on logarithmic axes, with the fitted line and a line with the slope of the formula"></svg>
+          <dl class="readings">
+            <div><dt>Sum of the moduli, Σ |<i>d</i><sub><i>i</i></sub>|</dt><dd id="interpolate-sum"></dd></div>
+            <div><dt>Dimension by the formula</dt><dd id="interpolate-formula"></dd></div>
+            <div><dt>Measured on the drawn stage</dt><dd id="interpolate-measured"></dd></div>
+            <div><dt>Numbers stored / points drawn</dt><dd id="interpolate-stored"></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <figcaption>Blue: the drawn stage. Circles: the data points. Under each interval stands its factor. Ochre: the piece over the chosen interval. Grey: the cubic spline. Dark: the record. The plot counts boxes on a grid of 1,024 × 1,024 cells over the drawn stage. The dots of a smooth curve lie level. The blue line is fitted to the filled dots, which are boxes of 4 to 64 cells. Its slope plus 1 is the measured dimension. The dashed line has the slope of the formula. The measurement belongs to a polygon, not to the limit function. With equal factors in the first two data sets, the last stage reads within 0.13 of the formula: too low for the roughest graphs, too high where <span class="nowrap">Σ |<i>d</i><sub><i>i</i></sub>|</span> is near 1. An error is the root of the mean square difference in height at the samples of the record.</figcaption>
+  </figure>
+  <div class="exhibit-more typeset">
+    <h3>The maps</h3>
+    <p>Let the data points be (<i>x</i><sub>0</sub>, <i>y</i><sub>0</sub>), …, (<i>x</i><sub><i>N</i></sub>, <i>y</i><sub><i>N</i></sub>), from left to right, with <i>N</i> ≥ 2. Interval <i>i</i>, between the points <i>i</i> − 1 and <i>i</i>, gets the map</p>
+    <p class="display-math not-typeset"><i>w</i><sub><i>i</i></sub>(<i>x</i>, <i>y</i>) = (<i>a</i><sub><i>i</i></sub><i>x</i> + <i>e</i><sub><i>i</i></sub>, <i>c</i><sub><i>i</i></sub><i>x</i> + <i>d</i><sub><i>i</i></sub><i>y</i> + <i>f</i><sub><i>i</i></sub>)</p>
+    <p>You choose the factor <i>d</i><sub><i>i</i></sub> between −1 and 1. Two conditions fix the other four numbers: <i>w</i><sub><i>i</i></sub> sends the first data point to point <i>i</i> − 1, and the last data point to point <i>i</i>. So <i>a</i><sub><i>i</i></sub> is the share of interval <i>i</i> in the whole width. Barnsley (1986) proved that this <a href="/ifs/#hutchinson">iterated function system</a> has exactly one <a href="/ifs/#attractor">attractor</a>: the graph of a continuous function through all data points.</p>
+    <p>The figure starts with the polygon and applies all maps again and again. From one stage to the next, the largest change in height shrinks by the factor <span class="nowrap">max |<i>d</i><sub><i>i</i></sub>|</span>.</p>
+    <h3>The dimension of the graph</h3>
+    <div class="theorem not-typeset"><b>Box-counting dimension.</b> Suppose that the data points are not on one line and that <span class="nowrap">Σ |<i>d</i><sub><i>i</i></sub>| &gt; 1</span>. Then the <a href="/work/#measure">box-counting dimension</a> <i>D</i> of the graph solves <span class="nowrap">Σ |<i>d</i><sub><i>i</i></sub>| <i>a</i><sub><i>i</i></sub><sup><i>D</i>−1</sup> = 1</span>. In every other case <i>D</i> = 1. <span class="who">Hardin and Massopust (1986) for equal intervals, where <i>D</i> = 1 + log(Σ |<i>d</i><sub><i>i</i></sub>|) / log <i>N</i>. Barnsley, Elton, Hardin and Massopust (1989) for any intervals, quoted here from Jiang and Ruan (2023).</span></div>
+    <p>The <a href="/ifs/#moran">Hausdorff dimension</a> is harder. Barnsley (1986) gave bounds. From a theorem of Bárány, Hochman and Rapaport (2019), Bárány, Rams and Simon (2021) derive that it equals <i>D</i> in this case: the data lie over the interval from 0 to 1, <span class="nowrap">Σ |<i>d</i><sub><i>i</i></sub>| &gt; 1</span>, no factor is 0, and the numbers <span class="nowrap"><i>c</i><sub><i>i</i></sub> / (<i>a</i><sub><i>i</i></sub> − <i>d</i><sub><i>i</i></sub>)</span> are not all equal. A preprint of Małysz (2026) claims equality whenever all factors are positive, and gives examples in which the two dimensions differ. <b>Two factors zero</b> is one. Its graph consists of countably many straight pieces and of points on the base line, so its Hausdorff dimension is 1. The formula gives 1.29.</p>
+    <p><b>Takagi</b> has the data points (0, 0), (½, ½), (1, 0). With both factors equal to <i>a</i>, the function is the Takagi function: the sum of the waves <i>a</i><sup><i>j</i></sup> φ(2<sup><i>j</i></sup><i>x</i>) for <i>j</i> = 0, 1, 2, …, where φ(<i>x</i>) is the distance from <i>x</i> to the nearest whole number. For <i>a</i> = ¼ it is the parabola 2<i>x</i>(1 − <i>x</i>). For <i>a</i> above ½ the topic <a href="/open/#graphs">Open problems</a> asks for the Assouad dimension of its graph.</p>
+    <h3>Fitting a record</h3>
+    <p>Mazel and Hayes (1992) used iterated function systems as models of sequences of data. Manousopoulos, Drakopoulos and Theoharis (2008) describe their algorithm. It takes the factors that minimise the sum of the squared distances between the original and the reconstructed points. The figure has a rule of this kind. For each interval it lays the squeezed copy of the whole record over the record, as in a <a href="/ifs/#collage">collage</a>. It takes the factor with the least sum of squared differences in height.</p>
+    <p>The <b>rough record</b> has 257 samples. It is not measured: <a href="/work/#terrain">midpoint displacement</a> and two waves make it. With 9 data points the function takes 26 numbers, and its error is 0.031. The polygon through the same points has 0.038, and the cubic spline 0.035. Over 12 such records, each with 5, 9, 17 and 33 data points, the error was 0.42 to 1.05 times that of the polygon, and 0.73 times on average. So the fit often helps and sometimes does not. It is not a copy of the record: the record is not made of copies of itself.</p>
+    <h3>Where it is used</h3>
+    <p>Barnsley (1986) had the profiles of mountain ranges and of cloud tops in mind. Manousopoulos, Drakopoulos and Theoharis (2008) fit the coastlines of Greek islands, each of several thousand points, from every 10th to 100th point. Cochran, Hart and Flynn (1998) fit the boundary of a maple leaf. Craciunescu and co-authors (2001) rebuild the blood flow in a tumour in three dimensions from magnetic resonance images of slices. They report that fractal interpolation keeps the fractal structure of the data better than linear, spline or polynomial interpolation.</p>
+  </div>
+</section>
+
+    <section class="chapter exhibit" id="subdivide" data-short="Smooth curves from the same maps">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">6</span>Smooth curves from the same maps</h2>
+        <p>A design program draws a curve from a few <em>control points</em>. One method is <em>subdivision</em>: a rule replaces the polygon through the points by a polygon with twice as many points, again and again. The limit is the curve.</p>
+        <p>The figure runs two rules on a closed polygon. <em>Corner cutting</em> (Chaikin, 1974) puts two new points on each side, at one quarter and at three quarters of its length, and drops the old points. The <em>four-point scheme</em> (Dubuc, 1986; Dyn, Levin and Gregory, 1987) keeps the old points and adds one new point between each two neighbours. Its <em>tension parameter</em> <i>w</i> sets how far the new point lies from the middle of the side.</p>
+        <p>Drag the control points and run the steps. Then choose <b>Four points</b> and raise <i>w</i>. A small <i>w</i> gives a smooth curve. With a large <i>w</i> the polygons keep sharp turns. <b>Show the two maps</b> shows why both belong in a book on fractals.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-subdivide">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Rule of subdivision"><button data-scheme="corner" aria-pressed="true">Corner cutting</button><button data-scheme="four" aria-pressed="false">Four points</button></span><span class="exhibit-actions"><span class="tile-switch" role="group" aria-label="One piece of the curve and its two maps"><button id="subdivide-maps" aria-pressed="false">Show the two maps</button></span><button id="subdivide-reset" class="subtle-button">Reset the points ↻</button></span></div>
+        <div class="exhibit-body">
+          <canvas id="subdivide-canvas" width="640" height="640" tabindex="0" role="img" aria-label="A closed control polygon with seven points, and the polygon that the rule makes from it after the chosen number of steps. Drag a point to move it. With the keyboard: the arrow keys move the selected point, and the space bar selects the next point."></canvas>
+          <div class="exhibit-side">
+            <div class="figure-label"><label for="subdivide-steps">Steps</label><output id="subdivide-steps-value" for="subdivide-steps"></output></div>
+            <input id="subdivide-steps" type="range" min="0" max="7" step="1" value="4" data-play="6">
+            <div id="subdivide-w-row" hidden>
+              <div class="figure-label"><label for="subdivide-w">Tension <i>w</i></label><output id="subdivide-w-value" for="subdivide-w"></output></div>
+              <input id="subdivide-w" type="range" min="0" max="0.3" step="0.0025" value="0.0625" data-play="9">
+              <div id="subdivide-marks" aria-hidden="true"><span style="--at: .20833">1/16</span><span style="--at: .64243"><i>w</i>* ≈ 0.193</span></div>
+            </div>
+            <div class="figure-label"><span>Largest turn of the polygon</span><span>steps 0 to 12</span></div>
+            <svg id="subdivide-plot" viewBox="0 0 300 170" role="img" aria-label="Plot of the largest turn of the polygon, in degrees, against the number of steps"></svg>
+            <dl class="readings">
+              <div><dt>Points of the polygon</dt><dd id="subdivide-points"></dd></div>
+              <div><dt>Largest turn</dt><dd id="subdivide-turn"></dd></div>
+              <div><dt>Length against the step before</dt><dd id="subdivide-ratio"></dd></div>
+              <div><dt>Box-counting slope, measured</dt><dd id="subdivide-box"></dd></div>
+              <div><dt>Derivative, proved</dt><dd id="subdivide-theorem"></dd></div>
+            </dl>
+            <p class="micro" id="subdivide-note" role="status"></p>
+          </div>
+        </div>
+        <figcaption>Circles are the control points, and the dashed line joins them. The blue line is the polygon after the chosen number of steps. A ring marks the selected point: when the picture has the focus, the arrow keys move it and the space bar selects the next point. On the plot, the ochre dot is the step in the picture, and hollow dots are steps that are computed but not drawn. With the two maps shown, one piece of the limit curve is blue in one half and ochre in the other. For corner cutting the picture is enlarged, and the shaded triangles are images of the dark triangle around the piece. For four points, filled circles are the six control points of the piece. The blue line joins the six points of its blue half, and the dashed ochre line joins those of its ochre half. The <a href="/work/#measure">box-counting</a> slope is measured on the polygon of step 12, with boxes from 1/16 to 1/512 of its width. It is not a proved dimension.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>A parabola made of two smaller parabolas</h3>
+        <p>Three control points in a row, <i>A</i>, <i>B</i> and <i>C</i>, fix one piece of the corner-cutting curve. It joins the midpoints of <i>AB</i> and <i>BC</i>. One step puts four points on these two sides. Three of them fix each half of the piece:</p>
+        <p class="display-math not-typeset" id="subdivide-rules">(<i>A</i>, <i>B</i>, <i>C</i>) ↦ (¾<i>A</i> + ¼<i>B</i>, ¼<i>A</i> + ¾<i>B</i>, ¾<i>B</i> + ¼<i>C</i>)<br>(<i>A</i>, <i>B</i>, <i>C</i>) ↦ (¼<i>A</i> + ¾<i>B</i>, ¾<i>B</i> + ¼<i>C</i>, ¼<i>B</i> + ¾<i>C</i>)</p>
+        <p>If <i>A</i>, <i>B</i> and <i>C</i> are not on one line, each rule fixes an affine map of the plane. The piece is the union of its two images: it is the <a href="/ifs/#attractor">attractor</a> of the two maps. Both are <a href="/ifs/#contraction">contractions</a> with the ratio ½ when distance is measured along <i>AB</i> and <i>BC</i>. The piece is an arc of a parabola, because corner cutting tends to the quadratic B-spline of the control polygon (Riesenfeld, 1975).</p>
+        <p>De Rham (1947) cut the corners of a square at one third of each side. He proved that the limit curve has a continuous tangent, but no analytic arc. Micchelli and Prautzsch (1989) analysed such rules by two matrices. Schaefer, Levin and Goldman (2005) showed that the curves of every convergent rule that is the same at every step are attractors of iterated function systems. For a four-point piece, with six control points, the plane curve is a projection of an attractor in a higher dimension.</p>
+        <h3>Where the smooth range ends</h3>
+        <p>The four-point scheme puts the new point between <i>P</i><sub><i>i</i></sub> and <i>P</i><sub><i>i</i>+1</sub> at</p>
+        <p class="display-math not-typeset" id="subdivide-rule-four">(½ + <i>w</i>)(<i>P</i><sub><i>i</i></sub> + <i>P</i><sub><i>i</i>+1</sub>) − <i>w</i>(<i>P</i><sub><i>i</i>−1</sub> + <i>P</i><sub><i>i</i>+2</sub>)</p>
+        <p>With <i>w</i> = 0 this is the midpoint, and the polygon keeps its shape. With <i>w</i> = 1/16 the scheme reproduces cubic polynomials. For every <i>w</i> on the slider the limit is a continuous curve, because two steps shorten the longest side by a fixed factor.</p>
+        <div class="theorem not-typeset"><b>The smooth range.</b> The limit curve of the four-point scheme has a continuous derivative for every control polygon if and only if 0 &lt; <i>w</i> &lt; <i>w</i>*, where <i>w</i>* ≈ 0.19273 is the real solution of 32<i>w</i><sup>3</sup> + 4<i>w</i> − 1 = 0. <span class="who">Hechler, Mößner and Reif (2009). The derivative is taken with one unit of time for each side of the control polygon.</span></div>
+        <p>The <em>turn</em> of a polygon at a point is the change of its direction there. If the derivative is continuous and never zero, the largest turn tends to 0. After 7 steps of the polygon at the start it is 106° with <i>w</i> = 0.19 and 118° with <i>w</i> = 0.195, on the two sides of <i>w</i>*. The figure cannot find <i>w</i>*. With <i>w</i> = 0.3 the length still grows by 11% at step 21 of a computation for this page. That is measured, not proved.</p>
+        <p class="aside not-typeset"><b>A relative.</b> The <a href="/open/#graphs">Takagi function</a> adds the tents <i>a</i><sup><i>j</i></sup> φ(2<sup><i>j</i></sup><i>x</i>). Its graph from <i>x</i> = 0 to <i>x</i> = 1 is the attractor of (<i>x</i>, <i>y</i>) ↦ (<i>x</i>/2, <i>ay</i> + <i>x</i>/2) and (<i>x</i>, <i>y</i>) ↦ ((<i>x</i> + 1)/2, <i>ay</i> + (1 − <i>x</i>)/2). With <i>a</i> = ¼ these are the two maps of this exhibit, and the graph is a parabola. With <i>a</i> above ½ it is rough. <a href="/data/#interpolate">The exhibit before this one</a> calls <i>a</i> the vertical scaling factor.</p>
+        <h3>Where it is used</h3>
+        <p>A TrueType font stores an outline as quadratic curves with control points off the curve. Where two arcs join midway between two such points, the font can leave the joining point out (Apple's TrueType Reference Manual). A closed outline of off-curve points only is their corner-cutting curve.</p>
+        <p>Pixar used a variant of the surface rule of Catmull and Clark (1978) for the skin and the clothing of Geri in the film <i>Geri's Game</i> (DeRose, Kass and Truong, 1998). Sweldens and Schröder (1996) predict samples in wavelet transforms by the four-point rule with <i>w</i> = 1/16. De Rham reports that makers of hammers shaped the handles by two or three such cuts and a file.</p>
+      </div>
+    </section>
+
+    <section class="chapter coda coda-grid" id="more" data-short="To the research topics, and further reading">
+      <div class="coda-text typeset">
+        <h2>From data to the research topics</h2>
+        <p>The methods of this topic are in daily use. The mathematics behind them is not finished. Four lines lead from here into the second part of the book.</p>
+        <p>The doubling dimension of <a href="#search">the first exhibit</a> is a close relative of the Assouad dimension. <a href="/zoom/#two-scales">Zooming in</a> defines the Assouad dimension and computes it for several families of sets. Its chapter on <a href="/zoom/#embedding">embeddings</a> asks when a doubling space fits into a space with finitely many coordinates.</p>
+        <p>The correlation dimension of <a href="#attractor">the second exhibit</a> and the numbers <i>D</i><sub><i>q</i></sub> of <a href="#spectrum">the fourth</a> are dimensions of a measure, not of a set. <a href="/overlaps/">Overlaps</a> studies the dimension of measures that are made by maps whose images overlap.</p>
+        <p>For the graphs of <a href="#roughness">the third</a> and <a href="#interpolate">the fifth exhibit</a> a formula gives the dimension. For the Takagi graphs, which belong to the fifth exhibit, the Assouad dimension is not known in general. <a href="/open/#graphs">Open problems</a> gives what this book has proved about it.</p>
+        <p>The shadows of such graphs belong to <a href="/projections/#frontier">Projections</a>. Its list of results names a preprint of 2026 on every linear image of the graph of a fractal interpolation function.</p>
+        <p class="next-topic not-typeset"><a href="/zoom/">Next, the research topics: Zooming in →</a></p>
+      </div>
+      <div class="coda-side typeset">
+        <h3>Further reading</h3>
+        <ul class="sources">
+          <li>R. Krauthgamer and J. R. Lee, <i>Navigating nets: simple algorithms for proximity search</i>, Proceedings of the 15th ACM-SIAM Symposium on Discrete Algorithms (2004). An extended abstract. Theorems 2.1 and 2.4 give the size and the time for exact search. The proof of Theorem 2.4 uses Theorem 2.3, which has only a sketch of a proof. Theorem 2.2, with a full proof, is the bound for approximate search. Lemma 3.1, also with a sketch, is the set that forces a number of distances proportional to <i>n</i>.</li>
+          <li>A. Gupta, R. Krauthgamer and J. R. Lee, <i>Bounded geometries, fractals, and low-distortion embeddings</i>, Proceedings of the 44th IEEE Symposium on Foundations of Computer Science (2003). The doubling constant and the doubling dimension.</li>
+          <li>P. Assouad, <i>Plongements lipschitziens dans <b>R</b><sup><i>n</i></sup></i>, Bulletin de la Société Mathématique de France 111 (1983). Gupta, Krauthgamer and Lee and the survey of Clarkson name this paper for the notion. It was not read for this page.</li>
+          <li>K. L. Clarkson, <i>Nearest-neighbor searching and metric space dimensions</i>, in <i>Nearest-Neighbor Methods in Learning and Vision: Theory and Practice</i>, MIT Press (2006). A survey. The author's manuscript of 23 October 2005 was read. It relates the Assouad dimension to the doubling dimension, and it says that a finite set has dimension zero for the first.</li>
+          <li>A. Beygelzimer, S. Kakade and J. Langford, <i>Cover trees for nearest neighbor</i>, Proceedings of the 23rd International Conference on Machine Learning (2006). The longer version on the page of the third author was read.</li>
+          <li>D. R. Karger and M. Ruhl, <i>Finding nearest neighbors in growth-restricted metrics</i>, Proceedings of the 34th ACM Symposium on Theory of Computing (2002). The growth condition: a ball of twice the radius holds at most <i>c</i> times as many points.</li>
+          <li>Y. Elkin and V. Kurlin, <i>Counterexamples expose gaps in the proof of time complexity for cover trees introduced in 2006</i>, IEEE Workshop on Topological Data Analysis and Visualization (2022); arXiv:2208.09447. The counterexamples are to proofs of running times, not to the answers of a search. The paper says that Section 5.3 of the thesis of R. R. Curtin, <i>Improving dual-tree algorithms</i>, Georgia Institute of Technology (2015), first pointed out the error. The thesis was not read for this page.</li>
+          <li>Y. Elkin and V. Kurlin, <i>A new near-linear time algorithm for k-nearest neighbor search using a compressed cover tree</i>, Proceedings of the 40th International Conference on Machine Learning, PMLR 202 (2023).</li>
+          <li>Yu. A. Malkov and D. A. Yashunin, <i>Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs</i>, IEEE Transactions on Pattern Analysis and Machine Intelligence 42 (2020).</li>
+          <li>mlpack, a library for machine learning in C++, the page <i>CoverTree</i> of its documentation at mlpack.org (read on 2 December 2026).</li>
+          <li>S. Li and others, <i>FNN: Fast Nearest Neighbor Search Algorithms and Applications</i>, a package for R, version 1.1.4.1 (2024). Its manual lists the cover tree among its search methods.</li>
+          <li>Faiss, a library for similarity search and clustering of dense vectors, the file README.md of its repository at github.com/facebookresearch/faiss (read on 2 December 2026).</li>
+          <li>P. Grassberger and I. Procaccia, <i>Characterization of strange attractors</i>, Physical Review Letters 50 (1983). Only the abstract was read for this page.</li>
+          <li>P. Grassberger and I. Procaccia, <i>Measuring the strangeness of strange attractors</i>, Physica D 9 (1983). The values for the Hénon map and the Lorenz system are known here through Sprott (1997) and MathWorld. It was not read for this page.</li>
+          <li>P. Grassberger, <i>Grassberger–Procaccia algorithm</i>, Scholarpedia 2(5):3043 (2007). The correlation sum, the Theiler correction and the judgement on the literature.</li>
+          <li>J. C. Sprott, <i>Henon map correlation dimension</i>, web page of the University of Wisconsin (1997). It quotes 1.21 ± 0.01 from Grassberger and Procaccia.</li>
+          <li>E. W. Weisstein, <i>q-Dimension</i>, <i>Correlation Exponent</i>, <i>Hénon Map</i> and <i>Lorenz Attractor</i>, MathWorld. The order of the dimensions, and the values 1.25 ± 0.02 and 2.05 ± 0.01 quoted from Grassberger and Procaccia.</li>
+          <li>J. C. Sprott and G. Rowlands, <i>Improved correlation dimension calculation</i>, International Journal of Bifurcation and Chaos 11 (2001).</li>
+          <li>F. Takens, <i>Detecting strange attractors in turbulence</i>, in Dynamical Systems and Turbulence, Warwick 1980, Lecture Notes in Mathematics 898, Springer (1981). Known here through Barański, Gutman and Śpiewak. It was not read for this page.</li>
+          <li>T. Sauer, J. A. Yorke and M. Casdagli, <i>Embedology</i>, Journal of Statistical Physics 65 (1991). Known here through Barański, Gutman and Śpiewak. It was not read for this page.</li>
+          <li>J. C. Robinson, <i>Dimensions, Embeddings, and Attractors</i>, Cambridge University Press (2011). Its Theorem 14.5 is known here through Barański, Gutman and Śpiewak. It was not read for this page.</li>
+          <li>K. Barański, Y. Gutman and A. Śpiewak, <i>A probabilistic Takens theorem</i>, Nonlinearity 33 (2020). The delay embedding theorem as it is stated on this page.</li>
+          <li>M. Ding, C. Grebogi, E. Ott, T. Sauer and J. A. Yorke, <i>Plateau onset for correlation dimension: when does it occur?</i>, Physical Review Letters 70 (1993). Only the abstract was read for this page.</li>
+          <li>J. Theiler, <i>Spurious dimension from correlation algorithms applied to limited time-series data</i>, Physical Review A 34 (1986). Only the abstract was read for this page.</li>
+          <li>A. R. Osborne and A. Provenzale, <i>Finite correlation dimension for stochastic systems with power-law spectra</i>, Physica D 35 (1989). Known here through Theiler (1991). It was not read for this page.</li>
+          <li>J. Theiler, <i>Some comments on the correlation dimension of 1/f<sup>α</sup> noise</i>, Physics Letters A 155 (1991). The result of Osborne and Provenzale, and the random walk.</li>
+          <li>J.-P. Eckmann and D. Ruelle, <i>Fundamental limitations for estimating dimensions and Lyapunov exponents in dynamical systems</i>, Physica D 56 (1992).</li>
+          <li>Z. Galias and W. Tucker, <i>Is the Hénon attractor chaotic?</i>, Chaos 25 (2015). Only the abstract was read for this page.</li>
+          <li>B. Malraison, P. Atten, P. Bergé and M. Dubois, <i>Dimension of strange attractors: an experimental determination for the chaotic regime of two convective systems</i>, Journal de Physique Lettres 44 (1983). Only the abstract was read for this page. It does not say how the authors estimate the dimension.</li>
+          <li>J. Theiler and P. E. Rapp, <i>Re-examination of the evidence for low-dimensional, nonlinear structure in the human electroencephalogram</i>, Electroencephalography and Clinical Neurophysiology 98 (1996). Only the abstract was read for this page.</li>
+          <li>W. A. Brock, J. A. Scheinkman, W. D. Dechert and B. LeBaron, <i>A test for independence based on the correlation dimension</i>, Econometric Reviews 15 (1996). The journal prints the first name as Broock. Only the abstract was read for this page.</li>
+          <li>T. Dieker, <i>Simulation of fractional Brownian motion</i>, master's thesis of 2002, University of Twente, revised 2004. The model, its covariance, the growth of <i>R</i>/<i>S</i> and circulant embedding.</li>
+          <li>R. B. Davies and D. S. Harte, <i>Tests for Hurst effect</i>, Biometrika 74 (1987). Dieker names this paper for circulant embedding. It was not read for this page.</li>
+          <li>R. J. Adler, <i>Hausdorff dimension and Gaussian fields</i>, Annals of Probability 5 (1977). Schied and Zhang name its Theorem 1 for the dimension of the graph. It was not read for this page.</li>
+          <li>A. Schied and Z. Zhang, <i>Sample path properties of the fractional Wiener–Weierstrass bridge</i>, Bernoulli 32 (2026).</li>
+          <li>C.-K. Peng, S. V. Buldyrev, S. Havlin, M. Simons, H. E. Stanley and A. L. Goldberger, <i>Mosaic organization of DNA nucleotides</i>, Physical Review E 49 (1994). Detrended fluctuation analysis. Only the abstract was read for this page.</li>
+          <li>J.-M. Bardet and I. Kammoun, <i>Asymptotic properties of the detrended fluctuation analysis of long-range-dependent processes</i>, IEEE Transactions on Information Theory 54 (2008). Only the abstract was read for this page.</li>
+          <li>K. Hu, P. Ch. Ivanov, Z. Chen, P. Carpena and H. E. Stanley, <i>Effect of trends on detrended fluctuation analysis</i>, Physical Review E 64 (2001).</li>
+          <li>J. W. Kantelhardt, E. Koscielny-Bunde, H. H. A. Rego, S. Havlin and A. Bunde, <i>Detecting long-range correlations with detrended fluctuation analysis</i>, Physica A 295 (2001).</li>
+          <li>H. E. Hurst, <i>Long-term storage capacity of reservoirs</i>, Transactions of the American Society of Civil Engineers 116 (1951). Known here through Graves and co-authors. It was not read for this page.</li>
+          <li>T. Graves, R. Gramacy, N. Watkins and C. Franzke, <i>A brief history of long memory: Hurst, Mandelbrot and the road to ARFIMA, 1951–1980</i>, Entropy 19 (2017).</li>
+          <li>A. A. Anis and E. H. Lloyd, <i>The expected value of the adjusted rescaled Hurst range of independent normal summands</i>, Biometrika 63 (1976). The formula is taken from Weron. The paper was not read for this page.</li>
+          <li>R. Weron, <i>Estimating long-range dependence: finite sample properties and confidence intervals</i>, Physica A 312 (2002).</li>
+          <li>W. E. Leland, M. S. Taqqu, W. Willinger and D. V. Wilson, <i>On the self-similar nature of Ethernet traffic</i>, Proceedings of ACM SIGCOMM '93 (1993).</li>
+          <li>C.-K. Peng, S. V. Buldyrev, A. L. Goldberger, S. Havlin, F. Sciortino, M. Simons and H. E. Stanley, <i>Long-range correlations in nucleotide sequences</i>, Nature 356 (1992). Only the abstract was read for this page.</li>
+          <li>S. Karlin and V. Brendel, <i>Patchiness and correlations in DNA sequences</i>, Science 259 (1993). Only the abstract was read for this page.</li>
+          <li>C.-K. Peng, S. Havlin, H. E. Stanley and A. L. Goldberger, <i>Quantification of scaling exponents and crossover phenomena in nonstationary heartbeat time series</i>, Chaos 5 (1995). Only the abstract was read for this page.</li>
+          <li>A. W. Lo, <i>Long-term memory in stock market prices</i>, Econometrica 59 (1991). Only the abstract was read for this page.</li>
+          <li>A. S. Besicovitch, <i>On the sum of digits of real numbers represented in the dyadic system</i>, Mathematische Annalen 110 (1934). The record of the publisher gives the year 1935. The theorem is about the numbers whose share of ones is, in the long run, at most a bound below ½.</li>
+          <li>H. G. Eggleston, <i>The fractional dimension of a set defined by decimal properties</i>, Quarterly Journal of Mathematics 20 (1949). It was not read for this page. Airey and Mance state its theorem.</li>
+          <li>D. Airey and B. Mance, <i>Unexpected distribution phenomenon resulting from Cantor series expansions</i>, Advances in Mathematics 279 (2015). It states the theorem on the frequencies of digits. It names Besicovitch for base 2 and Eggleston for all other bases.</li>
+          <li>T. C. Halsey, M. H. Jensen, L. P. Kadanoff, I. Procaccia and B. I. Shraiman, <i>Fractal measures and their singularities: the characterization of strange sets</i>, Physical Review A 33 (1986).</li>
+          <li>H. G. E. Hentschel and I. Procaccia, <i>The infinite number of generalized dimensions of fractals and strange attractors</i>, Physica D 8 (1983). It was not read for this page. Shivamoggi and his co-authors name it for these dimensions.</li>
+          <li>B. Shivamoggi, M. Undieme, Z. Barbeau and A. Colbert, <i>Generalized fractal dimension for a dissipative multi-fractal cascade model for fully developed turbulence</i>, Physica A 607 (2022). It gives the generalised dimensions of the binomial cascade and the value <i>p</i> = 0.7.</li>
+          <li>R. Cawley and R. D. Mauldin, <i>Multifractal decompositions of Moran fractals</i>, Advances in Mathematics 92 (1992). It was not read for this page. Mijović and Olsen state its result.</li>
+          <li>M. Arbeiter and N. Patzschke, <i>Random self-similar multifractals</i>, Mathematische Nachrichten 181 (1996). Only the abstract was read for this page.</li>
+          <li>V. Mijović and L. Olsen, <i>Multifractal spectra and multifractal zeta-functions</i>, Aequationes Mathematicae 91 (2017). The statement in the theorem box follows this paper.</li>
+          <li>M. Ossiander and E. C. Waymire, <i>Statistical estimation for multiplicative cascades</i>, Annals of Statistics 28 (2000). Only the abstract was read for this page. Bacry and his co-authors state its theorem.</li>
+          <li>E. Bacry, A. Gloter, M. Hoffmann and J. F. Muzy, <i>Multifractal analysis in a mixed asymptotic framework</i>, Annals of Applied Probability 20 (2010). It states the theorem of Ossiander and Waymire with its conditions.</li>
+          <li>B. B. Mandelbrot, <i>Intermittent turbulence in self-similar cascades: divergence of high moments and dimension of the carrier</i>, Journal of Fluid Mechanics 62 (1974).</li>
+          <li>C. Meneveau and K. R. Sreenivasan, <i>Simple multifractal cascade model for fully developed turbulence</i>, Physical Review Letters 59 (1987).</li>
+          <li>B. B. Mandelbrot, A. Fisher and L. Calvet, <i>A multifractal model of asset returns</i>, Cowles Foundation Discussion Paper 1164, Yale University (1997). Preprint. It also describes the binomial measure and the cascade with a random order.</li>
+          <li>M. H. Jensen, A. Levermann, J. Mathiesen and I. Procaccia, <i>Multifractal structure of the harmonic measure of diffusion-limited aggregates</i>, Physical Review E 65 (2002).</li>
+          <li>M. F. Barnsley, <i>Fractal functions and interpolation</i>, Constructive Approximation 2 (1986). The abstract and the first two pages were read for this page.</li>
+          <li>D. P. Hardin and P. R. Massopust, <i>The capacity for a class of fractal functions</i>, Communications in Mathematical Physics 105 (1986). The box-counting dimension of the graph for equal intervals.</li>
+          <li>M. F. Barnsley, J. Elton, D. Hardin and P. Massopust, <i>Hidden variable fractal interpolation functions</i>, SIAM Journal on Mathematical Analysis 20 (1989). Jiang and Ruan name this paper for the dimension formula with unequal intervals. Only its abstract was read for this page.</li>
+          <li>L. Jiang and H.-J. Ruan, <i>Box dimension of generalized affine fractal interpolation functions</i>, Journal of Fractal Geometry 10 (2023). Read in the version arXiv:2208.04126.</li>
+          <li>B. Bárány, M. Rams and K. Simon, <i>Dimension theory of some non-Markovian repellers, part II: dynamically defined function graphs</i>, in Topological Dynamics and Topological Data Analysis, Springer (2021). Read in the version arXiv:1901.04037. A survey that states when the Hausdorff dimension of the graph equals the box-counting dimension.</li>
+          <li>B. Bárány, M. Hochman and A. Rapaport, <i>Hausdorff dimension of planar self-affine sets and measures</i>, Inventiones Mathematicae 216 (2019). The survey above derives its statement from this paper. It was not read for this page.</li>
+          <li>R. Małysz, <i>Dimensions of graphs of vector-valued affine fractal interpolation functions and of their linear images</i>, arXiv:2611.33516 (2026). Preprint. The data set with two factors zero is its second example.</li>
+          <li>D. S. Mazel and M. H. Hayes, <i>Using iterated function systems to model discrete sequences</i>, IEEE Transactions on Signal Processing 40 (1992). Only the abstract was read for this page.</li>
+          <li>P. Manousopoulos, V. Drakopoulos and T. Theoharis, <i>Curve fitting by fractal interpolation</i>, in Transactions on Computational Science I, Springer (2008). Coastlines of Greek islands, with a short description of the method of Mazel and Hayes.</li>
+          <li>W. O. Cochran, J. C. Hart and P. J. Flynn, <i>On approximating rough curves with fractal functions</i>, Proceedings of Graphics Interface (1998).</li>
+          <li>O. I. Craciunescu, S. K. Das, J. M. Poulson and T. V. Samulski, <i>Three-dimensional tumor perfusion reconstruction using fractal interpolation functions</i>, IEEE Transactions on Biomedical Engineering 48 (2001). Only the abstract was read for this page.</li>
+          <li>G. M. Chaikin, <i>An algorithm for high-speed curve generation</i>, Computer Graphics and Image Processing 3 (1974). Known here through the notes of Joy. It was not read for this page.</li>
+          <li>R. F. Riesenfeld, <i>On Chaikin's algorithm</i>, Computer Graphics and Image Processing 4 (1975). The notes of Joy name this paper for the fact that the limit is a quadratic B-spline. It was not read for this page. A test of this book checks the fact.</li>
+          <li>K. I. Joy, <i>Chaikin's algorithms for curves</i>, On-Line Geometric Modeling Notes, University of California, Davis (1999). The rule of corner cutting and its limit.</li>
+          <li>G. de Rham, <i>Un peu de mathématiques à propos d'une courbe plane</i>, Elemente der Mathematik 2 (1947). Corner cutting at one third of each side: the tangent, the arcs that are not analytic, and the handles of hammers.</li>
+          <li>S. Dubuc, <i>Interpolation through an iterative scheme</i>, Journal of Mathematical Analysis and Applications 114 (1986). Hechler, Mößner and Reif name this paper for the four-point scheme with <i>w</i> = 1/16. It was not read for this page.</li>
+          <li>N. Dyn, D. Levin and J. A. Gregory, <i>A 4-point interpolatory subdivision scheme for curve design</i>, Computer Aided Geometric Design 4 (1987). Hechler, Mößner and Reif name this paper for the tension parameter. It was not read for this page.</li>
+          <li>J. Hechler, B. Mößner and U. Reif, <i>C<sup>1</sup>-continuity of the generalized four-point scheme</i>, Linear Algebra and its Applications 430 (2009). The exact range of <i>w</i> with a continuous derivative.</li>
+          <li>C. A. Micchelli and H. Prautzsch, <i>Uniform refinement of curves</i>, Linear Algebra and its Applications 114–115 (1989). Hechler, Mößner and Reif name this paper for the analysis with two matrices. Only the abstract was read for this page.</li>
+          <li>S. Schaefer, D. Levin and R. Goldman, <i>Subdivision schemes and attractors</i>, Eurographics Symposium on Geometry Processing (2005). Subdivision curves as attractors of iterated function systems, with the lift to a higher dimension.</li>
+          <li>Apple, <i>TrueType Reference Manual</i>, chapter 1, “Digitizing letterform designs”, developer.apple.com. The quadratic curves of an outline and the points that a font can leave out.</li>
+          <li>E. Catmull and J. Clark, <i>Recursively generated B-spline surfaces on arbitrary topological meshes</i>, Computer-Aided Design 10 (1978). DeRose, Kass and Truong name this paper for the surface rule that they vary. It was not read for this page.</li>
+          <li>T. DeRose, M. Kass and T. Truong, <i>Subdivision surfaces in character animation</i>, Proceedings of SIGGRAPH 98 (1998). Read in the course notes <i>Subdivision for Modeling and Animation</i> of the same conference.</li>
+          <li>W. Sweldens and P. Schröder, <i>Building your own wavelets at home</i>, in Wavelets in Computer Graphics, ACM SIGGRAPH Course Notes (1996). The four-point rule as a prediction step.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer"><a href="/">Self-similarity · overview of the book</a><a href="#top">Back to top ↑</a></footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="noscript">The exhibits need JavaScript. You can read the text without it.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
