@@ -1,7 +1,8 @@
 # A bound for the Assouad dimension of the Takagi graph, checked by Lean
 
 These files support *Open problems* (`/open/`) and its research notes. They are
-written for Lean 4.35.0 with Mathlib. Nobody has refereed them.
+written for Lean 4.35.0 with Mathlib. Nobody has refereed them. To compile them, see
+[How to check](#how-to-check): `lake exe cache get`, then `lake build`.
 
 On 15 November 2026 all 15 modules were rebuilt from the current sources in a fresh
 directory on `ubuntu@linuxbox`. See
@@ -179,18 +180,27 @@ quasi-Assouad dimension, the spectrum, the density form).
 
 ## How to check
 
-Lean and Mathlib must be available. `check.sh` copies this folder to a machine that has
-them and compiles the files there in the order given:
+The folder is a Lake project. It names its Lean version in `lean-toolchain` (4.35.0) and its
+Mathlib revision in `lake-manifest.json` (the tag `v4.35.0`). With
+[elan](https://leanprover-community.github.io/install/) installed:
 
 ```sh
-./check.sh main Fractals/Takagi.lean Fractals/Slices.lean Fractals/Assouad.lean \
-  Fractals/Certificate.lean Fractals/CertData.lean Fractals/Main.lean \
-  Fractals/Copies.lean Fractals/LevelSet.lean Fractals/AssouadLower.lean Fractals/Gap.lean \
-  Fractals/LevelDim.lean Fractals/FormulaCover.lean Fractals/Formula.lean Fractals/Porous.lean
+cd lean
+lake exe cache get     # download the compiled Mathlib; a few minutes
+lake build             # compile all 25 modules of Fractals/
+lake build Audit       # print the axioms that each main theorem depends on
 ```
 
-The script expects, on that machine, a folder `~/fractals-work/lean` with `build.sh` (a
-copy of `remote-build.sh`) and `env.sh` (which sets `LEAN_PATH` to a built Mathlib). Set
-`LEAN_HOST` to choose the machine. Prefer `replay.sh` for a fresh isolated build; the older
-`check.sh` uses a shared remote source directory. With a local Lean project that depends
-on Mathlib, the files can be compiled in dependency order with `lake env lean`.
+`Fractals.lean` lists the modules in the order in which they depend on each other. `Audit.lean`
+holds one `#print axioms` line for each main theorem. The expected answer is `propext`,
+`Classical.choice` and `Quot.sound`; the two theorems on a = 7/10 show one more entry, the run of
+the checker as compiled code.
+
+On 2 December 2026 both commands passed on a machine with 32 threads. The record, with the
+SHA-256 hash of every source file, is `../research/2026-12-02-lake/lake-build.log`. The workflow
+`.github/workflows/lean.yml` runs the same two builds on GitHub when files in `lean/` change;
+it has not yet run there.
+
+The older scripts `check.sh`, `remote-build.sh` and `replay.sh` compiled the files one by one
+against a Mathlib build on another machine. That build no longer exists, so these scripts are
+kept only as a record of how the logs of November 2026 were made.

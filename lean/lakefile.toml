@@ -1,0 +1,16 @@
+name = "fractals"
+version = "0.1.0"
+defaultTargets = ["Fractals"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+# The formal proofs. `lake build` compiles all of them.
+[[lean_lib]]
+name = "Fractals"
+
+# `lake build Audit` prints the axioms that each main theorem depends on.
+[[lean_lib]]
+name = "Audit"

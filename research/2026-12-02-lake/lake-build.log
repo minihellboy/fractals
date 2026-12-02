@@ -1,0 +1,125 @@
+Lake build of 2 December 2026 on ubuntu@linuxbox: Lean 4.35.0, Mathlib v4.35.0 (revisions in lean/lake-manifest.json).
+Commands: lake update; lake exe cache get; lake build; lake build Audit
+
+SHA-256 of the sources that were built:
+62137c604e3c9bf5e809d575d9668948357fd17fa9be252560a8948d42c9d0e9  lakefile.toml
+ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
+efe0edd6f18c28d6eb8491e53e3ca81ac4845116b17beb9b38a29c96254282a5  lake-manifest.json
+03f7927f5690ff70a4f8755daea0a7dce95b76f42d7fbcdc055bb7a050855867  Fractals.lean
+4d8bfb7e7378dae3d8e3b506b32cec5627be5c70bbe9396a8cc3e2daaf34974f  Audit.lean
+03d08691296ac6d1a1ef9f656af575bc2868f7d062a4f8e3a9d25265187865c9  Fractals/Assouad.lean
+e8229c0ea46ebc0b60031e86a0a661df0a0f5006c9fe69bcbe3c1a330643e49c  Fractals/AssouadLower.lean
+0e452133c389d82c5c06a166d06608c35747f33816f982b132efe9f68ada6f05  Fractals/CertData.lean
+f736e45e1e0f55801fe26ab9647edaf3361d2738316212c0ca24d1034a338e6f  Fractals/Certificate.lean
+624939760083cdeee023abe8816547ff63297f7145b9556bfc447d968ef21c95  Fractals/Copies.lean
+687c5e2874375929dcfb1502c24a4d634cf9c16fbe93852e68fb5608a4a73235  Fractals/ExpSums.lean
+62ffba060faf79fb9d2781a0de111cc14939ee2cf325a1536dcdc353138b1053  Fractals/FormulaCover.lean
+ef6fc264fad8d10013a9cdccd760437a0a1e2e34042b935783c16108a530c798  Fractals/Formula.lean
+bdaa61cc8fe89414c3710408adbebc5ba2e716f93af0ed5077cb71c271c36361  Fractals/Gap.lean
+707ba82bf7fdaf86e77396f0f98458153e9c402f00cff201387de67aacab29a6  Fractals/LevelDim.lean
+49f782be28f31dc1ea000e5c65c5c0b20a4a840228e3a305055185d8f874fab1  Fractals/LevelSet.lean
+3007d4a4df2e6319f3988ef8c471a61c2c2312f30fa3be5bd88ac1e27f5d5fd1  Fractals/Main.lean
+470f4e689dd23d007e47135004ad5c44f93f4bd9f5b4851c63316e1086e4a0eb  Fractals/Porous.lean
+487023681545210100bf42f2634103f0c2a7f1c98afcaff1cd207dc95e6c4d59  Fractals/Shadows.lean
+e7c47ea969c0078b15a25e3b186593c089645e5ed61f89f672e61e71912e97df  Fractals/Slices.lean
+f0b90b396eaed345c0e498cb96cca718954441387c51fb089fa6de39248b248c  Fractals/Takagi.lean
+2e9530e179071ee07e67c87b9852bcd698578c25153cd43f2dd56dceae94c148  Fractals/TenTransitions.lean
+bd0df09ae0f7210a0eab3f32364630bb8af9016bd405abef5e34d96e94a03a2c  Fractals/TwoMap.lean
+ff7f47d104cf7fa8f867086fc28e06d6788a51e81a8e2205b701c8d7c0d919b1  Fractals/Profile/Blocks.lean
+4639f107fead71888e9232578d83f4b7611c1a0ee7f3addede2b55340657d1e0  Fractals/Profile/Cantor.lean
+b176f024ad4680a586c159ed0656a7478eda57012726435ee6534e497519be34  Fractals/Profile/Classification.lean
+b4d1728d6b128c6f08fbcc4906873b1b40b078404409032ab40d2eedc016f107  Fractals/Profile/Gauge.lean
+28c176edbc0812bc152ec069a345d2fc2281d069e453f84cb06a31d95c0299d0  Fractals/Profile/Main.lean
+9a3be15c38a7acc7d5b27c9dc00a6da685d18e2042703ce5ab0c516ca534cff1  Fractals/Profile/OpenSys.lean
+7f7e6b49fc6f026b2552d3c39af2293e90c9f32a8850d80521e6bbe053cd6b49  Fractals/Profile/Positive.lean
+
+Output (warnings about the module system of Mathlib removed):
+info: Fractals/ExpSums.lean:572:0: 'Fractals.expSum_zeros_encard_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:573:0: 'Fractals.expSum_zeros_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:574:0: 'Fractals.expSum_zeros_ncard_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:575:0: 'Fractals.psiTwo_psiThree_crossings_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:576:0: 'Fractals.psiTwo_psiThree_crossings_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:577:0: 'Fractals.psiTwo_psiThree_crossings_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9052/9073] Built Fractals.TwoMap (7.9s)
+info: Fractals/TwoMap.lean:358:0: 'Fractals.twoMap_crossings_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9053/9073] Built Fractals.Slices (7.5s)
+⚠ [9054/9073] Built Fractals.Copies (7.8s)
+✔ [9055/9073] Built Fractals.CertData (6.4s)
+⚠ [9056/9073] Built Fractals.LevelSet (4.3s)
+⚠ [9057/9073] Built Fractals.Assouad (13s)
+⚠ [9058/9073] Built Fractals.Shadows (5.8s)
+info: Fractals/Shadows.lean:235:0: 'Fractals.isGδ_setOf_shadow_assouadDim_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9059/9073] Built Fractals.Porous (6.9s)
+⚠ [9060/9073] Built Fractals.Profile.Gauge (8.4s)
+⚠ [9061/9073] Built Fractals.AssouadLower (8.7s)
+⚠ [9062/9073] Built Fractals.Gap (4.6s)
+ℹ [9063/9073] Built Fractals.Main (13s)
+info: Fractals/Main.lean:115:0: 'Fractals.exists_rate_fattestSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Main.lean:117:0: 'Fractals.rate_le_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Main.lean:119:0: 'Fractals.assouadDimLE_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Main.lean:121:0: 'Fractals.assouadDimLE_takagi_seven_tenths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ takagiCert_check._native.native_decide.ax_1_1]
+⚠ [9064/9073] Built Fractals.LevelDim (5.1s)
+⚠ [9065/9073] Built Fractals.Profile.Cantor (5.6s)
+⚠ [9066/9073] Built Fractals.FormulaCover (5.7s)
+⚠ [9067/9073] Built Fractals.Formula (6.4s)
+⚠ [9068/9073] Built Fractals.Profile.Blocks (11s)
+⚠ [9069/9073] Built Fractals.Profile.Main (6.2s)
+info: Fractals/Profile/Main.lean:431:0: 'Fractals.exists_compact_countable_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9070/9073] Built Fractals.Profile.Classification (4.3s)
+info: Fractals/Profile/Classification.lean:61:0: 'Fractals.isProfile_iff_isGδ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Profile/Classification.lean:62:0: 'Fractals.exists_compact_countable_isProfile_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9071/9073] Built Fractals.Profile.Positive (4.4s)
+info: Fractals/Profile/Positive.lean:68:0: 'Fractals.assouadDimLE_of_coordinate_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Profile/Positive.lean:69:0: 'Fractals.assouadDimLE_of_zero_coordinate_shadows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Profile/Positive.lean:70:0: 'Fractals.no_positive_dimension_with_two_zero_shadows' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9072/9073] Built Fractals (3.0s)
+Build completed successfully (9073 jobs).
+BUILD EXIT 0
+ takagiCert_check._native.native_decide.ax_1_1]
+info: Fractals/Shadows.lean:235:0: 'Fractals.isGδ_setOf_shadow_assouadDim_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Profile/Main.lean:431:0: 'Fractals.exists_compact_countable_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Profile/Classification.lean:61:0: 'Fractals.isProfile_iff_isGδ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Profile/Classification.lean:62:0: 'Fractals.exists_compact_countable_isProfile_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9068/9074] Replayed Fractals.Profile.Positive
+info: Fractals/Profile/Positive.lean:68:0: 'Fractals.assouadDimLE_of_coordinate_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Profile/Positive.lean:69:0: 'Fractals.assouadDimLE_of_zero_coordinate_shadows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Profile/Positive.lean:70:0: 'Fractals.no_positive_dimension_with_two_zero_shadows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/TenTransitions.lean:119:0: 'Fractals.exists_four_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:571:0: 'Fractals.encard_zeros_le_of_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:572:0: 'Fractals.expSum_zeros_encard_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:573:0: 'Fractals.expSum_zeros_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:574:0: 'Fractals.expSum_zeros_ncard_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:575:0: 'Fractals.psiTwo_psiThree_crossings_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:576:0: 'Fractals.psiTwo_psiThree_crossings_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:577:0: 'Fractals.psiTwo_psiThree_crossings_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/TwoMap.lean:358:0: 'Fractals.twoMap_crossings_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9073/9074] Built Audit (3.8s)
+info: Audit.lean:12:0: 'Fractals.assouadDimLE_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:13:0: 'Fractals.exists_rate_fattestSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:14:0: 'Fractals.rate_le_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:15:0: 'Fractals.assouadDimLE_takagi_seven_tenths_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Fractals.takagiCert_check._native.native_decide.ax_1_1]
+info: Audit.lean:16:0: 'Fractals.assouadDimLE_takagi_seven_tenths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Fractals.takagiCert_check._native.native_decide.ax_1_1]
+info: Audit.lean:17:0: 'Fractals.assouadDim_takagi_eq_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:18:0: 'Fractals.exists_takagi_assouad_gt_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:19:0: 'Fractals.exists_takagi_fat_levelSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:20:0: 'Fractals.assouadDimLE_levelSet_of_holder_countHolder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:23:0: 'Fractals.isGδ_setOf_shadow_assouadDim_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:24:0: 'Fractals.exists_compact_countable_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:25:0: 'Fractals.isProfile_iff_isGδ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:26:0: 'Fractals.assouadDimLE_of_coordinate_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:27:0: 'Fractals.no_positive_dimension_with_two_zero_shadows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:30:0: 'Fractals.exists_four_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:31:0: 'Fractals.expSum_zeros_ncard_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:32:0: 'Fractals.psiTwo_psiThree_crossings_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:33:0: 'Fractals.twoMap_crossings_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9074 jobs).
+AUDIT EXIT 0
