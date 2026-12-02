@@ -1,7 +1,71 @@
 # A bound for the Assouad dimension of the Takagi graph, checked by Lean
 
-These files belong to chapters 5 and 6 of the topic *Open problems* (`/open/`). They are
+These files support *Open problems* (`/open/`) and its research notes. They are
 written for Lean 4.35.0 with Mathlib. Nobody has refereed them.
+
+On 15 November 2026 all 15 modules were rebuilt from the current sources in a fresh
+directory on `ubuntu@linuxbox`. See
+[`../research/2026-11-15-contributions/lean-replay.log`](../research/2026-11-15-contributions/lean-replay.log)
+for source hashes and printed axiom dependencies. Run `bash lean/replay.sh` from the
+repository root to reproduce the isolated replay (or set `LEAN_HOST`). This uses the
+remote Mathlib environment in `~/fractals-work/lean/env.sh`, but reuses no project oleans.
+
+Added on 15 November 2026 (note `/open/research/deeper/`), then independently replayed
+with fresh project dependencies; log in `../research/2026-11-15-deeper/lean-build.log`.
+The later `Fractals/Profile/Positive.lean` was compiled against those fresh dependencies.
+The packager verifies all 13 source hashes against this combined log:
+
+```lean
+/-- Every function on the directions whose upper level sets are G_δ is the projection profile
+of a compact countable set of Assouad dimension 0. -/
+theorem exists_compact_countable_profile (φ : ℝ → ℝ) (h01 : ∀ θ, 0 ≤ φ θ ∧ φ θ ≤ 1)
+    (hper : ∀ θ, φ (θ + Real.pi) = φ θ) (hG : ∀ s : ℝ, IsGδ {θ : ℝ | s ≤ φ θ}) :
+    ∃ F : Set (ℝ × ℝ), IsCompact F ∧ F.Countable ∧ (∀ ε > 0, AssouadDimLE F ε) ∧
+      ∀ θ : ℝ, (∀ t, φ θ < t → AssouadDimLE (shadow θ '' F) t) ∧
+               (∀ t, t < φ θ → ¬ AssouadDimLE (shadow θ '' F) t)
+
+/-- Two different pressures of two-map columns agree at no more than two points t > 0. -/
+theorem twoMap_crossings_le_two ...
+
+/-- Descartes' rule of signs for sums of exponentials. -/
+theorem expSum_zeros_ncard_le (L : List (ℝ × ℝ)) (hne : L ≠ [])
+    (hr : L.Pairwise fun p q => p.1 < q.1) (hc : ∀ p ∈ L, p.2 ≠ 0) :
+    {t | expSum L t = 0}.ncard ≤ signChanges (L.map Prod.snd)
+
+/-- The two column pressures of the six-map carpet are equal at exactly four points t > 0. -/
+theorem psiTwo_psiThree_crossings_pos : {t : ℝ | 0 < t ∧ psiTwo t = psiThree t}.ncard = 4
+```
+
+Together with `isGδ_setOf_shadow_assouadDim_ge` this is a complete formal classification of
+the projection profiles; `Fractals/Profile/Classification.lean` states it as one equivalence:
+
+```lean
+theorem isProfile_iff_isGδ (φ : ℝ → ℝ) (h01 : ∀ θ, 0 ≤ φ θ ∧ φ θ ≤ 1)
+    (hper : ∀ θ, φ (θ + Real.pi) = φ θ) :
+    (∃ F : Set (ℝ × ℝ), IsProfile F φ) ↔ ∀ s : ℝ, IsGδ {θ : ℝ | s ≤ φ θ}
+```
+
+Compile with
+
+```
+./check.sh <tag> Fractals/Takagi.lean Fractals/Assouad.lean Fractals/Shadows.lean \
+  Fractals/Profile/Gauge.lean Fractals/Profile/Cantor.lean Fractals/Profile/Blocks.lean \
+  Fractals/Profile/OpenSys.lean Fractals/Profile/Main.lean Fractals/Profile/Classification.lean \
+  Fractals/Profile/Positive.lean \
+  Fractals/TenTransitions.lean Fractals/ExpSums.lean Fractals/TwoMap.lean
+```
+
+`Fractals/Shadows.lean` now contains a complete proof with no placeholders: for every
+planar set F and threshold s, the directions with no Assouad covering estimate at an
+exponent below s form a Gδ set. The proof includes openness of finite strict witnesses,
+both packing/covering implications and rational reduction. It depends only on the three
+standard axioms. The older Gδ argument in Fraser–Miao–Troscheit §6.4 is credited; this
+is not a claim that the method is new. The category counterexample and the carpet
+transition bounds in the new research note are written proofs, not formalized here.
+
+The strongest certified bound at a = 0.7 is
+`1 + Real.logb 2 (14882 / 10000)`, approximately 1.573568424. The 1.58 theorem
+below is its rounded consequence.
 
 ## What is proved
 
@@ -44,6 +108,17 @@ theorem rate_le_of_cert (c : Cert) (h : c.check = true) {L : ℝ}
 
 | File | Lines | What it holds |
 |---|---|---|
+| `Fractals/Shadows.lean` | — | Strict finite projection witnesses, both packing/covering implications, and the Gδ necessary condition for directional profiles. No placeholders. |
+| `Fractals/Profile/Gauge.lean` | 522 | Covering bounds with a logarithmic factor ("gauges"): subsets, unions, bi-Lipschitz images, and the gluing lemma for sets in rings about one point. |
+| `Fractals/Profile/Cantor.lean` | 334 | Finite Cantor sets of a given dimension: separation and the covering bound. |
+| `Fractals/Profile/Blocks.lean` | 575 | The blocks: the shadow of a block has the right covering bound in every direction, is a full Cantor set in aligned directions, and is lacunary far from them. |
+| `Fractals/Profile/OpenSys.lean` | 260 | The system of open sets of directions that is monotone in the level and in the value, and the countable choice of blocks. |
+| `Fractals/Profile/Main.lean` | 433 | The set, its compactness and dimension 0, the upper and lower bound, and `exists_compact_countable_profile`. |
+| `Fractals/Profile/Classification.lean` | 64 | `IsProfile`, and the classification as one equivalence, `isProfile_iff_isGδ`. |
+| `Fractals/Profile/Positive.lean` | — | Product covering bound for coordinate images; two zero-dimensional orthogonal shadows exclude positive ambient dimension. The general-direction change of coordinates and the new realization constructions remain written proofs. |
+| `Fractals/TenTransitions.lean` | 119 | The column pressure; the difference of the two pressures has alternating signs at five sample points (`exists_four_changes`), hence at least four crossings. |
+| `Fractals/ExpSums.lean` | 577 | Descartes' rule of signs for sums of exponentials, a Rolle counting lemma, and: the two pressures are equal at exactly four points t > 0. |
+| `Fractals/TwoMap.lean` | 358 | The entropy ratio lemma and `twoMap_crossings_le_two`. |
 | `Fractals/Takagi.lean` | 494 | The function, its two halves, the columns, the count of columns on a slice and the rule that takes the count from one level to the next. |
 | `Fractals/Slices.lean` | 195 | The fattest slice. It is submultiplicative, so `log (fattestSlice a n) / n` has a limit, which is also its infimum. A bound `C * ρ ^ n` on every slice bounds the limit by `log ρ`. |
 | `Fractals/Certificate.lean` | 818 | The checker for a table, and the proof that a table which passes bounds the count at every level. |
@@ -116,5 +191,6 @@ them and compiles the files there in the order given:
 
 The script expects, on that machine, a folder `~/fractals-work/lean` with `build.sh` (a
 copy of `remote-build.sh`) and `env.sh` (which sets `LEAN_PATH` to a built Mathlib). Set
-`LEAN_HOST` to choose the machine. With a local Lean project that depends on Mathlib, the
-six files can be compiled in the same order with `lake env lean`.
+`LEAN_HOST` to choose the machine. Prefer `replay.sh` for a fresh isolated build; the older
+`check.sh` uses a shared remote source directory. With a local Lean project that depends
+on Mathlib, the files can be compiled in dependency order with `lake env lean`.
