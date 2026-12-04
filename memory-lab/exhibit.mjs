@@ -1,5 +1,5 @@
 // Figures that belong to one section of a page. Shared by every topic laid out as exhibits.
-import {$, PAPER, BLUE, reducedMotion} from './book.mjs';
+import {$, reducedMotion} from './book.mjs';
 
 export const INK = [32, 38, 42], MUTED = '#55606a', LINE = '#d9d8d0';
 export const pressed = (buttons, test) => buttons.forEach(b => b.setAttribute('aria-pressed', test(b)));
@@ -37,14 +37,14 @@ export function plot(svg, points, {fit = null, guide = null, xlabel = '', ylabel
   const px = x => L + (x - x0) / (x1 - x0 || 1) * (W - L - R), py = y => H - B - (y - y0) / (y1 - y0 || 1) * (H - T - B);
   const clip = `clip-path="url(#${svg.id}-clip)"`;
   const line = (m, c, colour, dash) => `<line x1="${px(x0)}" y1="${py(m * x0 + c)}" x2="${px(x1)}" y2="${py(m * x1 + c)}" stroke="${colour}" stroke-width="1.5" ${dash ? 'stroke-dasharray="5 4"' : ''} ${clip}/>`;
-  const text = (x, y, anchor, label) => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="11" fill="${MUTED}" font-family="Geist, sans-serif">${label}</text>`;
+  const text = (x, y, anchor, label) => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="11" fill="var(--muted)" font-family="Geist, sans-serif">${label}</text>`;
   svg.innerHTML = `<defs><clipPath id="${svg.id}-clip"><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}"/></clipPath></defs>
-    <path d="M${L} ${T}V${H - B}H${W - R}" fill="none" stroke="${LINE}"/>
-    ${xticks.map(t => `<path d="M${px(t.at)} ${H - B}v4" stroke="${LINE}"/>${text(px(t.at), H - B + 15, 'middle', t.label)}`).join('')}
-    ${yticks.map(t => `<path d="M${L} ${py(t.at)}h-4" stroke="${LINE}"/>${text(L - 6, py(t.at) + 3.5, 'end', t.label)}`).join('')}
-    ${guide ? line(guide.slope, guide.intercept, MUTED, true) : ''}${fit ? line(fit.slope, fit.intercept, BLUE, false) : ''}
-    ${curves.map(c => `<polyline points="${c.points.map(([x, y]) => `${px(x).toFixed(1)},${py(y).toFixed(1)}`).join(' ')}" fill="none" stroke="${c.colour || BLUE}" stroke-width="${c.width || 1.6}" ${c.dash ? 'stroke-dasharray="5 4"' : ''} ${clip}/>`).join('')}
-    ${points.map(p => `<circle cx="${px(p.x)}" cy="${py(p.y)}" r="${p.small ? 1.3 : 3.2}" fill="${p.used === false ? PAPER : p.colour || BLUE}" stroke="${p.colour || BLUE}" stroke-width="${p.small ? 0 : 1.2}"/>`).join('')}
+    <path d="M${L} ${T}V${H - B}H${W - R}" fill="none" stroke="var(--line)"/>
+    ${xticks.map(t => `<path d="M${px(t.at)} ${H - B}v4" stroke="var(--line)"/>${text(px(t.at), H - B + 15, 'middle', t.label)}`).join('')}
+    ${yticks.map(t => `<path d="M${L} ${py(t.at)}h-4" stroke="var(--line)"/>${text(L - 6, py(t.at) + 3.5, 'end', t.label)}`).join('')}
+    ${guide ? line(guide.slope, guide.intercept, "var(--muted)", true) : ''}${fit ? line(fit.slope, fit.intercept, "var(--blue)", false) : ''}
+    ${curves.map(c => `<polyline points="${c.points.map(([x, y]) => `${px(x).toFixed(1)},${py(y).toFixed(1)}`).join(' ')}" fill="none" stroke="${c.colour || "var(--blue)"}" stroke-width="${c.width || 1.6}" ${c.dash ? 'stroke-dasharray="5 4"' : ''} ${clip}/>`).join('')}
+    ${points.map(p => `<circle cx="${px(p.x)}" cy="${py(p.y)}" r="${p.small ? 1.3 : 3.2}" fill="${p.used === false ? "var(--paper)" : p.colour || "var(--blue)"}" stroke="${p.colour || "var(--blue)"}" stroke-width="${p.small ? 0 : 1.2}"/>`).join('')}
     ${text(W - R, xticks.length ? H - 3 : H - 9, 'end', xlabel)}${text(L + 6, T + 9, 'start', ylabel)}`;
 }
 

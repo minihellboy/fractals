@@ -23,7 +23,7 @@ try {
   assert.match(await page.locator('#part-b .theorem ol > li').nth(5).textContent(), /local profile/);
   assert.match(await page.locator('#part-b .theorem ol > li').nth(7).textContent(), /arbitrary real cross-ratios/);
   // every link of the page leads to a page and an anchor that exist
-  const links = await page.locator('main a[href], .proof-nav a[href]').evaluateAll(list => [...new Set(list.map(a => a.getAttribute('href')))]);
+  const links = await page.locator('main a[href], .masthead a[href]').evaluateAll(list => [...new Set(list.map(a => a.getAttribute('href')))]);
   assert.ok(links.length >= 14, `${links.length} links`);
   for (const href of links) {
     const target = new URL(href, page.url()), res = await page.request.get(target.href);

@@ -43,7 +43,7 @@ try {
   await page.setViewportSize({width: 1300, height: 1000});
   await page.pdf({path: 'research/2026-11-15-deeper/deeper-note.pdf', format: 'A4', printBackground: true, margin: {top: '14mm', bottom: '14mm', left: '12mm', right: '12mm'}});
   await copyFile('research/2026-11-15-deeper/deeper-note.pdf', 'memory-lab/open/research/deeper/deeper-note.pdf');
-  const links = await page.locator('main a, .proof-nav a').evaluateAll(as => [...new Set(as.map(a => a.getAttribute('href')).filter(h => !h.startsWith('http')))]);
+  const links = await page.locator('main a, .masthead a').evaluateAll(as => [...new Set(as.map(a => a.getAttribute('href')).filter(h => !h.startsWith('http')))]);
   for (const href of links) { const u = new URL(href, url), r = await page.request.get(u.href); assert.equal(r.status(), 200, href); if (u.hash) assert.ok((await r.text()).includes(`id="${u.hash.slice(1)}"`), href); }
   const cert = await (await page.request.get(url + 'ten-transition-certificate.json')).json();
   assert.deepEqual(cert.carpets.map(c => c.transitions), [10, 12]); assert.deepEqual(cert.carpets[0].sample_signs, [-1, 1, -1, 1, -1]);

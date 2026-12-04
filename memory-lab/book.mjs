@@ -59,11 +59,6 @@ export function trackReading(passages, onChange = () => {}) {
     e.preventDefault(); target.scrollIntoView({behavior: reducedMotion ? 'instant' : 'smooth', block: 'start'});
   });
   window.addEventListener('scroll', track, {passive: true}); window.addEventListener('resize', track);
-  // On a narrow screen the topic bar scrolls sideways: start it at the current topic.
-  // The label of a part of the book stays with the first topic after it. Widths change when the fonts arrive.
-  const topics = $('.topics'), here = $('.topics [aria-current]');
-  const showTopic = () => { const first = here.previousElementSibling?.classList.contains('topics-part') ? here.previousElementSibling : here; topics.scrollLeft = first.offsetLeft - topics.offsetLeft - 16; };
-  if (topics && here) { showTopic(); document.fonts?.ready.then(showTopic); }
   check();
   return {get active() { return active; }, refresh: track};
 }

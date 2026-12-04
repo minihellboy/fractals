@@ -1,0 +1,1268 @@
+[
+  {
+    "title": "Overview",
+    "url": "/"
+  },
+  {
+    "title": "IFS",
+    "url": "/ifs/"
+  },
+  {
+    "title": "A map that shrinks",
+    "url": "/ifs/#contraction",
+    "topic": "IFS",
+    "terms": "A map that shrinks"
+  },
+  {
+    "title": "Several maps at once",
+    "url": "/ifs/#hutchinson",
+    "topic": "IFS",
+    "terms": "Several maps at once"
+  },
+  {
+    "title": "One limit, any start",
+    "url": "/ifs/#attractor",
+    "topic": "IFS",
+    "terms": "One limit, any start"
+  },
+  {
+    "title": "Every point has an address",
+    "url": "/ifs/#addresses",
+    "topic": "IFS",
+    "terms": "Every point has an address"
+  },
+  {
+    "title": "The chaos game",
+    "url": "/ifs/#chaos",
+    "topic": "IFS",
+    "terms": "The chaos game"
+  },
+  {
+    "title": "Dimension from the ratios",
+    "url": "/ifs/#moran",
+    "topic": "IFS",
+    "terms": "Dimension from the ratios"
+  },
+  {
+    "title": "Design by collage",
+    "url": "/ifs/#collage",
+    "topic": "IFS",
+    "terms": "Design by collage"
+  },
+  {
+    "title": "Your own system",
+    "url": "/ifs/#lab",
+    "topic": "IFS",
+    "terms": "Your own system"
+  },
+  {
+    "title": "Next and further reading",
+    "url": "/ifs/#next",
+    "topic": "IFS",
+    "terms": "Where this goes next"
+  },
+  {
+    "title": "IFS with memory",
+    "url": "/memory/"
+  },
+  {
+    "title": "Every place has a name",
+    "url": "/memory/#addresses",
+    "topic": "IFS with memory",
+    "terms": "Every place has a name"
+  },
+  {
+    "title": "One forbidden word",
+    "url": "/memory/#forbidden",
+    "topic": "IFS with memory",
+    "terms": "One forbidden word"
+  },
+  {
+    "title": "The rule is a graph",
+    "url": "/memory/#transitions",
+    "topic": "IFS with memory",
+    "terms": "The rule is a graph"
+  },
+  {
+    "title": "From counting to dimension",
+    "url": "/memory/#counting",
+    "topic": "IFS with memory",
+    "terms": "From counting to dimension"
+  },
+  {
+    "title": "A longer memory",
+    "url": "/memory/#memory",
+    "topic": "IFS with memory",
+    "terms": "A longer memory"
+  },
+  {
+    "title": "All roads lead to Rome",
+    "url": "/memory/#rome",
+    "topic": "IFS with memory",
+    "terms": "All roads lead to Rome"
+  },
+  {
+    "title": "Rare or impossible?",
+    "url": "/memory/#chance",
+    "topic": "IFS with memory",
+    "terms": "Rare or impossible?"
+  },
+  {
+    "title": "The hole detective",
+    "url": "/memory/#detective",
+    "topic": "IFS with memory",
+    "terms": "The hole detective"
+  },
+  {
+    "title": "Your own rules",
+    "url": "/memory/#lab",
+    "topic": "IFS with memory",
+    "terms": "Your own rules"
+  },
+  {
+    "title": "The film",
+    "url": "/memory/#film",
+    "topic": "IFS with memory",
+    "terms": "A short film"
+  },
+  {
+    "title": "Julia & Mandelbrot",
+    "url": "/julia/"
+  },
+  {
+    "title": "One map, iterated",
+    "url": "/julia/#orbit",
+    "topic": "Julia & Mandelbrot",
+    "terms": "One map, iterated"
+  },
+  {
+    "title": "The set that stays",
+    "url": "/julia/#filled",
+    "topic": "Julia & Mandelbrot",
+    "terms": "The set that stays"
+  },
+  {
+    "title": "An attractor in disguise",
+    "url": "/julia/#inverse",
+    "topic": "Julia & Mandelbrot",
+    "terms": "An attractor in disguise"
+  },
+  {
+    "title": "A complex ratio",
+    "url": "/julia/#similar",
+    "topic": "Julia & Mandelbrot",
+    "terms": "A complex ratio"
+  },
+  {
+    "title": "One piece or dust",
+    "url": "/julia/#dichotomy",
+    "topic": "Julia & Mandelbrot",
+    "terms": "One piece or dust"
+  },
+  {
+    "title": "Inside the Mandelbrot set",
+    "url": "/julia/#inside",
+    "topic": "Julia & Mandelbrot",
+    "terms": "Inside the Mandelbrot set"
+  },
+  {
+    "title": "Where the two sets look alike",
+    "url": "/julia/#alike",
+    "topic": "Julia & Mandelbrot",
+    "terms": "Where the two sets look alike"
+  },
+  {
+    "title": "Your own parameter",
+    "url": "/julia/#lab",
+    "topic": "Julia & Mandelbrot",
+    "terms": "Your own parameter"
+  },
+  {
+    "title": "Next and further reading",
+    "url": "/julia/#next",
+    "topic": "Julia & Mandelbrot",
+    "terms": "Where this goes next"
+  },
+  {
+    "title": "In space",
+    "url": "/space/"
+  },
+  {
+    "title": "The same theorem, one dimension up",
+    "url": "/space/#theorem",
+    "topic": "In space",
+    "terms": "The same theorem, one dimension up"
+  },
+  {
+    "title": "A shadow that fills a square",
+    "url": "/space/#shadow",
+    "topic": "In space",
+    "terms": "A shadow that fills a square"
+  },
+  {
+    "title": "The Menger sponge",
+    "url": "/space/#menger",
+    "topic": "In space",
+    "terms": "The Menger sponge"
+  },
+  {
+    "title": "Dimension in space",
+    "url": "/space/#moran",
+    "topic": "In space",
+    "terms": "Dimension in space"
+  },
+  {
+    "title": "Shadows and slices",
+    "url": "/space/#marstrand",
+    "topic": "In space",
+    "terms": "Shadows and slices"
+  },
+  {
+    "title": "Drawing without points",
+    "url": "/space/#solid",
+    "topic": "In space",
+    "terms": "Drawing without points"
+  },
+  {
+    "title": "Beyond affine maps",
+    "url": "/space/#bulb",
+    "topic": "In space",
+    "terms": "Beyond affine maps: the Mandelbulb"
+  },
+  {
+    "title": "Your own view",
+    "url": "/space/#lab",
+    "topic": "In space",
+    "terms": "Your own view"
+  },
+  {
+    "title": "Next and further reading",
+    "url": "/space/#next",
+    "topic": "In space",
+    "terms": "Where this goes next"
+  },
+  {
+    "title": "At work",
+    "url": "/work/"
+  },
+  {
+    "title": "How long is a coast?",
+    "url": "/work/#measure",
+    "topic": "At work",
+    "terms": "How long is a coast?"
+  },
+  {
+    "title": "Growth by diffusion",
+    "url": "/work/#growth",
+    "topic": "At work",
+    "terms": "Growth by diffusion"
+  },
+  {
+    "title": "Percolation at the threshold",
+    "url": "/work/#percolation",
+    "topic": "At work",
+    "terms": "Percolation at the threshold"
+  },
+  {
+    "title": "A strange attractor",
+    "url": "/work/#lorenz",
+    "topic": "At work",
+    "terms": "A strange attractor"
+  },
+  {
+    "title": "Pictures stored as maps",
+    "url": "/work/#compression",
+    "topic": "At work",
+    "terms": "Pictures stored as maps"
+  },
+  {
+    "title": "An order for the plane",
+    "url": "/work/#hilbert",
+    "topic": "At work",
+    "terms": "An order for the plane"
+  },
+  {
+    "title": "Mountains from one number",
+    "url": "/work/#terrain",
+    "topic": "At work",
+    "terms": "Mountains from one number"
+  },
+  {
+    "title": "Elsewhere and further reading",
+    "url": "/work/#more",
+    "topic": "At work",
+    "terms": "Elsewhere"
+  },
+  {
+    "title": "With data",
+    "url": "/data/"
+  },
+  {
+    "title": "Finding the nearest point",
+    "url": "/data/#search",
+    "topic": "With data",
+    "terms": "Finding the nearest point"
+  },
+  {
+    "title": "Dimension from one record",
+    "url": "/data/#attractor",
+    "topic": "With data",
+    "terms": "The dimension of an attractor from one record"
+  },
+  {
+    "title": "The roughness of a record",
+    "url": "/data/#roughness",
+    "topic": "With data",
+    "terms": "The roughness of a record"
+  },
+  {
+    "title": "Many dimensions in one measure",
+    "url": "/data/#spectrum",
+    "topic": "With data",
+    "terms": "Many dimensions in one measure"
+  },
+  {
+    "title": "A rough curve through data points",
+    "url": "/data/#interpolate",
+    "topic": "With data",
+    "terms": "A curve through the data that stays rough"
+  },
+  {
+    "title": "Smooth curves from the same maps",
+    "url": "/data/#subdivide",
+    "topic": "With data",
+    "terms": "Smooth curves from the same maps"
+  },
+  {
+    "title": "To the research topics, and further reading",
+    "url": "/data/#more",
+    "topic": "With data",
+    "terms": "From data to the research topics"
+  },
+  {
+    "title": "Zooming in",
+    "url": "/zoom/"
+  },
+  {
+    "title": "Two scales",
+    "url": "/zoom/#two-scales",
+    "topic": "Zooming in",
+    "terms": "Two scales"
+  },
+  {
+    "title": "A sequence that hides a line",
+    "url": "/zoom/#sequence",
+    "topic": "Zooming in",
+    "terms": "A sequence that hides a line"
+  },
+  {
+    "title": "Tangents",
+    "url": "/zoom/#tangents",
+    "topic": "Zooming in",
+    "terms": "Tangents"
+  },
+  {
+    "title": "Carpets",
+    "url": "/zoom/#carpets",
+    "topic": "Zooming in",
+    "terms": "Carpets"
+  },
+  {
+    "title": "The spectrum",
+    "url": "/zoom/#spectrum",
+    "topic": "Zooming in",
+    "terms": "The spectrum"
+  },
+  {
+    "title": "Overlaps",
+    "url": "/zoom/#overlaps",
+    "topic": "Zooming in",
+    "terms": "Overlaps"
+  },
+  {
+    "title": "Why Assouad asked",
+    "url": "/zoom/#embedding",
+    "topic": "Zooming in",
+    "terms": "Why Assouad asked"
+  },
+  {
+    "title": "A space that does not fit",
+    "url": "/zoom/#heisenberg",
+    "topic": "Zooming in",
+    "terms": "A space that does not fit"
+  },
+  {
+    "title": "The frontier",
+    "url": "/zoom/#frontier",
+    "topic": "Zooming in",
+    "terms": "The frontier"
+  },
+  {
+    "title": "Overlaps",
+    "url": "/overlaps/"
+  },
+  {
+    "title": "Two maps, one parameter",
+    "url": "/overlaps/#bernoulli",
+    "topic": "Overlaps",
+    "terms": "Two maps, one parameter"
+  },
+  {
+    "title": "Two words, one point",
+    "url": "/overlaps/#golden",
+    "topic": "Overlaps",
+    "terms": "Two words, one point"
+  },
+  {
+    "title": "Shadows of a gasket",
+    "url": "/overlaps/#gasket",
+    "topic": "Overlaps",
+    "terms": "Shadows of a gasket"
+  },
+  {
+    "title": "How close can two pieces come?",
+    "url": "/overlaps/#separation",
+    "topic": "Overlaps",
+    "terms": "How close can two pieces come?"
+  },
+  {
+    "title": "A fat gasket",
+    "url": "/overlaps/#plane",
+    "topic": "Overlaps",
+    "terms": "A fat gasket"
+  },
+  {
+    "title": "What is proved, what is open",
+    "url": "/overlaps/#frontier",
+    "topic": "Overlaps",
+    "terms": "What is proved, and what is open"
+  },
+  {
+    "title": "Projections",
+    "url": "/projections/"
+  },
+  {
+    "title": "Shadows in almost every direction",
+    "url": "/projections/#marstrand",
+    "topic": "Projections",
+    "terms": "Shadows in almost every direction"
+  },
+  {
+    "title": "A shadow that fades",
+    "url": "/projections/#favard",
+    "topic": "Projections",
+    "terms": "A shadow that fades"
+  },
+  {
+    "title": "Sums of Cantor sets",
+    "url": "/projections/#sums",
+    "topic": "Projections",
+    "terms": "Sums of Cantor sets"
+  },
+  {
+    "title": "Slices by every line",
+    "url": "/projections/#slices",
+    "topic": "Projections",
+    "terms": "Slices by every line"
+  },
+  {
+    "title": "Needles in every direction",
+    "url": "/projections/#kakeya",
+    "topic": "Projections",
+    "terms": "Needles in every direction"
+  },
+  {
+    "title": "How many directions can be special?",
+    "url": "/projections/#furstenberg",
+    "topic": "Projections",
+    "terms": "How many directions can be special?"
+  },
+  {
+    "title": "What is proved, and what is open",
+    "url": "/projections/#frontier",
+    "topic": "Projections",
+    "terms": "What is proved, and what is open"
+  },
+  {
+    "title": "By chance",
+    "url": "/chance/"
+  },
+  {
+    "title": "Brownian motion",
+    "url": "/chance/#brownian",
+    "topic": "By chance",
+    "terms": "Brownian motion"
+  },
+  {
+    "title": "The outer boundary",
+    "url": "/chance/#hull",
+    "topic": "By chance",
+    "terms": "The outer boundary"
+  },
+  {
+    "title": "Erasing loops",
+    "url": "/chance/#loops",
+    "topic": "By chance",
+    "terms": "Erasing loops"
+  },
+  {
+    "title": "Schramm's curves",
+    "url": "/chance/#sle",
+    "topic": "By chance",
+    "terms": "Schramm's curves"
+  },
+  {
+    "title": "A percolation interface",
+    "url": "/chance/#interface",
+    "topic": "By chance",
+    "terms": "A percolation interface"
+  },
+  {
+    "title": "Random Cantor sets",
+    "url": "/chance/#cantor",
+    "topic": "By chance",
+    "terms": "Random Cantor sets"
+  },
+  {
+    "title": "What is proved, what is open",
+    "url": "/chance/#frontier",
+    "topic": "By chance",
+    "terms": "What is proved, and what is open"
+  },
+  {
+    "title": "Open problems",
+    "url": "/open/"
+  },
+  {
+    "title": "Rough graphs",
+    "url": "/open/#graphs",
+    "topic": "Open problems",
+    "terms": "Rough graphs"
+  },
+  {
+    "title": "A formula",
+    "url": "/open/#formula",
+    "topic": "Open problems",
+    "terms": "A formula"
+  },
+  {
+    "title": "The spectrum",
+    "url": "/open/#spectrum",
+    "topic": "Open problems",
+    "terms": "The spectrum"
+  },
+  {
+    "title": "Where the graph spends its time",
+    "url": "/open/#density",
+    "topic": "Open problems",
+    "terms": "Where the graph spends its time"
+  },
+  {
+    "title": "A count on a grid",
+    "url": "/open/#grid",
+    "topic": "Open problems",
+    "terms": "A count on a grid"
+  },
+  {
+    "title": "Where the two dimensions differ",
+    "url": "/open/#gap",
+    "topic": "Open problems",
+    "terms": "Where the two dimensions differ"
+  },
+  {
+    "title": "Shadows",
+    "url": "/open/#shadows",
+    "topic": "Open problems",
+    "terms": "Shadows"
+  },
+  {
+    "title": "Overlaps beyond the line",
+    "url": "/open/#beyond",
+    "topic": "Open problems",
+    "terms": "Overlaps beyond the line"
+  },
+  {
+    "title": "Proofs written by machines",
+    "url": "/open/#machines",
+    "topic": "Open problems",
+    "terms": "Proofs written by machines"
+  },
+  {
+    "title": "Work to do",
+    "url": "/open/#frontier",
+    "topic": "Open problems",
+    "terms": "Work to do"
+  },
+  {
+    "title": "Research guide",
+    "url": "/open/research/"
+  },
+  {
+    "title": "One function. Three regimes.",
+    "url": "/open/research/#parameter-map",
+    "topic": "Research guide",
+    "terms": "One function. Three regimes."
+  },
+  {
+    "title": "One nice curve is not every zoom.",
+    "url": "/open/research/#uniformity",
+    "topic": "Research guide",
+    "terms": "One nice curve is not every zoom."
+  },
+  {
+    "title": "A straight line tests a new theorem.",
+    "url": "/open/research/#claim-audit",
+    "topic": "Research guide",
+    "terms": "A straight line tests a new theorem."
+  },
+  {
+    "title": "Follow a question.",
+    "url": "/open/research/#catalogue",
+    "topic": "Research guide",
+    "terms": "Follow a question."
+  },
+  {
+    "title": "How crowded can a rough graph become?",
+    "url": "/open/research/#rough",
+    "topic": "Research guide",
+    "terms": "How crowded can a rough graph become?"
+  },
+  {
+    "title": "The classical Takagi boundary is settled in a preprint",
+    "url": "/open/research/#boundary",
+    "topic": "Research guide",
+    "terms": "The classical Takagi boundary is settled in a preprint"
+  },
+  {
+    "title": "Can one level set determine the answer?",
+    "url": "/open/research/#slices",
+    "topic": "Research guide",
+    "terms": "Can one level set determine the answer?"
+  },
+  {
+    "title": "One density estimate for every zoom",
+    "url": "/open/research/#density",
+    "topic": "Research guide",
+    "terms": "One density estimate for every zoom"
+  },
+  {
+    "title": "A base-2 example where the dimensions differ",
+    "url": "/open/research/#gap",
+    "topic": "Research guide",
+    "terms": "A base-2 example where the dimensions differ"
+  },
+  {
+    "title": "Changing the frequencies changes the problem",
+    "url": "/open/research/#frequencies",
+    "topic": "Research guide",
+    "terms": "Changing the frequencies changes the problem"
+  },
+  {
+    "title": "How many directions lose dimension?",
+    "url": "/open/research/#exceptional",
+    "topic": "Research guide",
+    "terms": "How many directions lose dimension?"
+  },
+  {
+    "title": "Do almost all shadows have the same spectrum?",
+    "url": "/open/research/#projection-spectrum",
+    "topic": "Research guide",
+    "terms": "Do almost all shadows have the same spectrum?"
+  },
+  {
+    "title": "Two thin sets can have locally thick sums",
+    "url": "/open/research/#sumsets",
+    "topic": "Research guide",
+    "terms": "Two thin sets can have locally thick sums"
+  },
+  {
+    "title": "Which functions of direction can occur?",
+    "url": "/open/research/#shadow-functions",
+    "topic": "Research guide",
+    "terms": "Which functions of direction can occur?"
+  },
+  {
+    "title": "Exact overlaps on the line",
+    "url": "/open/research/#overlaps",
+    "topic": "Research guide",
+    "terms": "Exact overlaps on the line"
+  },
+  {
+    "title": "What changes when the map choices have memory?",
+    "url": "/open/research/#markov",
+    "topic": "Research guide",
+    "terms": "What changes when the map choices have memory?"
+  },
+  {
+    "title": "Does every self-affine set have a box dimension?",
+    "url": "/open/research/#affine",
+    "topic": "Research guide",
+    "terms": "Does every self-affine set have a box dimension?"
+  },
+  {
+    "title": "Does mild zooming ignore near-overlaps?",
+    "url": "/open/research/#quasi",
+    "topic": "Research guide",
+    "terms": "Does mild zooming ignore near-overlaps?"
+  },
+  {
+    "title": "How many changes of scaling can a carpet have?",
+    "url": "/open/research/#carpets",
+    "topic": "Research guide",
+    "terms": "How many changes of scaling can a carpet have?"
+  },
+  {
+    "title": "Dimension one does not mean a density",
+    "url": "/open/research/#bernoulli",
+    "topic": "Research guide",
+    "terms": "Dimension one does not mean a density"
+  },
+  {
+    "title": "How fast does a Cantor shadow disappear?",
+    "url": "/open/research/#favard",
+    "topic": "Research guide",
+    "terms": "How fast does a Cantor shadow disappear?"
+  },
+  {
+    "title": "Different lattices, the same critical geometry?",
+    "url": "/open/research/#percolation",
+    "topic": "Research guide",
+    "terms": "Different lattices, the same critical geometry?"
+  },
+  {
+    "title": "The shape of a long self-avoiding walk",
+    "url": "/open/research/#walks",
+    "topic": "Research guide",
+    "terms": "The shape of a long self-avoiding walk"
+  },
+  {
+    "title": "Why does diffusion-limited growth look fractal?",
+    "url": "/open/research/#dla",
+    "topic": "Research guide",
+    "terms": "Why does diffusion-limited growth look fractal?"
+  },
+  {
+    "title": "The dimension of a random metric surface",
+    "url": "/open/research/#lqg",
+    "topic": "Research guide",
+    "terms": "The dimension of a random metric surface"
+  },
+  {
+    "title": "Can the Mandelbrot set be understood locally?",
+    "url": "/open/research/#mlc",
+    "topic": "Research guide",
+    "terms": "Can the Mandelbrot set be understood locally?"
+  },
+  {
+    "title": "Kakeya: a needle in every direction",
+    "url": "/open/research/#kakeya",
+    "topic": "Research guide",
+    "terms": "Kakeya: a needle in every direction"
+  },
+  {
+    "title": "Can a doubling Hilbert subset fit in finite dimensions?",
+    "url": "/open/research/#embedding",
+    "topic": "Research guide",
+    "terms": "Can a doubling Hilbert subset fit in finite dimensions?"
+  },
+  {
+    "title": "Do sufficiently large fractals determine many distances?",
+    "url": "/open/research/#distances",
+    "topic": "Research guide",
+    "terms": "Do sufficiently large fractals determine many distances?"
+  },
+  {
+    "title": "Research overview",
+    "url": "/open/research/overview/"
+  },
+  {
+    "title": "The main mathematical contributions",
+    "url": "/open/research/overview/#inventory",
+    "topic": "Research overview",
+    "terms": "The main mathematical contributions"
+  },
+  {
+    "title": "1. Every admissible projection profile is realizable",
+    "url": "/open/research/overview/#profiles",
+    "topic": "Research overview",
+    "terms": "1. Every admissible projection profile is realizable"
+  },
+  {
+    "title": "2. Finiteness, quantitative bounds and sharp small cases for carpets",
+    "url": "/open/research/overview/#carpets",
+    "topic": "Research overview",
+    "terms": "2. Finiteness, quantitative bounds and sharp small cases for carpets"
+  },
+  {
+    "title": "3. Exact corner and two-map-column maxima",
+    "url": "/open/research/overview/#restricted",
+    "topic": "Research overview",
+    "terms": "3. Exact corner and two-map-column maxima"
+  },
+  {
+    "title": "4. Four crossings and more transitions with small map budgets",
+    "url": "/open/research/overview/#examples",
+    "topic": "Research overview",
+    "terms": "4. Four crossings and more transitions with small map budgets"
+  },
+  {
+    "title": "5. An improved lower bound for every map count",
+    "url": "/open/research/overview/#growth",
+    "topic": "Research overview",
+    "terms": "5. An improved lower bound for every map count"
+  },
+  {
+    "title": "What fixing the ambient dimension adds",
+    "url": "/open/research/overview/#fixed",
+    "topic": "Research overview",
+    "terms": "What fixing the ambient dimension adds"
+  },
+  {
+    "title": "Earlier project work that remains relevant",
+    "url": "/open/research/overview/#earlier",
+    "topic": "Research overview",
+    "terms": "Earlier project work that remains relevant"
+  },
+  {
+    "title": "The work and tools built so far",
+    "url": "/open/research/overview/#built",
+    "topic": "Research overview",
+    "terms": "The work and tools built so far"
+  },
+  {
+    "title": "What can I verify?",
+    "url": "/open/research/overview/#verify-results",
+    "topic": "Research overview",
+    "terms": "What can I verify?"
+  },
+  {
+    "title": "What the verification establishes",
+    "url": "/open/research/overview/#evidence",
+    "topic": "Research overview",
+    "terms": "What the verification establishes"
+  },
+  {
+    "title": "The questions still open here",
+    "url": "/open/research/overview/#open",
+    "topic": "Research overview",
+    "terms": "The questions still open here"
+  },
+  {
+    "title": "Where to read the full work",
+    "url": "/open/research/overview/#map",
+    "topic": "Research overview",
+    "terms": "Where to read the full work"
+  },
+  {
+    "title": "Problem list",
+    "url": "/open/research/problems/"
+  },
+  {
+    "title": "Notation",
+    "url": "/open/research/problems/#notation",
+    "topic": "Problem list",
+    "terms": "Notation"
+  },
+  {
+    "title": "Part A. Rough graphs",
+    "url": "/open/research/problems/#part-a",
+    "topic": "Problem list",
+    "terms": "Part A. Rough graphs"
+  },
+  {
+    "title": "Part B. Shadows",
+    "url": "/open/research/problems/#part-b",
+    "topic": "Problem list",
+    "terms": "Part B. Shadows"
+  },
+  {
+    "title": "Part C. Carpets",
+    "url": "/open/research/problems/#part-c",
+    "topic": "Problem list",
+    "terms": "Part C. Carpets"
+  },
+  {
+    "title": "Part D. Overlaps",
+    "url": "/open/research/problems/#part-d",
+    "topic": "Problem list",
+    "terms": "Part D. Overlaps"
+  },
+  {
+    "title": "Part E. Other problems that the book states",
+    "url": "/open/research/problems/#part-e",
+    "topic": "Problem list",
+    "terms": "Part E. Other problems that the book states"
+  },
+  {
+    "title": "Part F. Claimed in 2026 and not yet refereed",
+    "url": "/open/research/problems/#part-f",
+    "topic": "Problem list",
+    "terms": "Part F. Claimed in 2026 and not yet refereed"
+  },
+  {
+    "title": "Part G. Formal proofs that are missing",
+    "url": "/open/research/problems/#part-g",
+    "topic": "Problem list",
+    "terms": "Part G. Formal proofs that are missing"
+  },
+  {
+    "title": "Projection profiles and carpet bounds",
+    "url": "/open/research/deeper/"
+  },
+  {
+    "title": "Three results",
+    "url": "/open/research/deeper/#results",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "Three results"
+  },
+  {
+    "title": "Review of the structural note",
+    "url": "/open/research/deeper/#review",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "Review of the structural note"
+  },
+  {
+    "title": "Part I. Projection profiles",
+    "url": "/open/research/deeper/#part-i",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "Part I. Projection profiles"
+  },
+  {
+    "title": "I.1 Statement",
+    "url": "/open/research/deeper/#i-1-statement",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "I.1 Statement"
+  },
+  {
+    "title": "I.2 Proof of 3 ⇔ 4",
+    "url": "/open/research/deeper/#i-2-proof-of-3-4",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "I.2 Proof of 3 ⇔ 4"
+  },
+  {
+    "title": "I.3 Proof of 3 ⇒ 2",
+    "url": "/open/research/deeper/#i-3-proof-of-3-2",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "I.3 Proof of 3 ⇒ 2"
+  },
+  {
+    "title": "I.4 Remarks",
+    "url": "/open/research/deeper/#i-4-remarks",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "I.4 Remarks"
+  },
+  {
+    "title": "I.5 The dimension of the set itself",
+    "url": "/open/research/deeper/#i-5-the-dimension-of-the-set-itself",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "I.5 The dimension of the set itself"
+  },
+  {
+    "title": "Part II. Carpets",
+    "url": "/open/research/deeper/#part-ii",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "Part II. Carpets"
+  },
+  {
+    "title": "II.1 Descartes' rule for exponential sums",
+    "url": "/open/research/deeper/#ii-1-descartes-rule-for-exponential-sums",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "II.1 Descartes' rule for exponential sums"
+  },
+  {
+    "title": "II.2 A two-map column and a three-map column can change four times",
+    "url": "/open/research/deeper/#ii-2-a-two-map-column-and-a-three-map-column-can-change-four-times",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "II.2 A two-map column and a three-map column can change four times"
+  },
+  {
+    "title": "II.3 Several two-map columns around one three-map column: f(N) ≥ 3N − 9",
+    "url": "/open/research/deeper/#ii-3-several-two-map-columns-around-one-three-map-column-f-n-3n-9",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "II.3 Several two-map columns around one three-map column: f(N) ≥ 3N − 9"
+  },
+  {
+    "title": "II.4 Evidence that four is the maximum for this pair, so that f(6) = 10",
+    "url": "/open/research/deeper/#ii-4-evidence-that-four-is-the-maximum-for-this-pair-so-that-f-6-10",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "II.4 Evidence that four is the maximum for this pair, so that f(6) = 10"
+  },
+  {
+    "title": "Part III. What is still open",
+    "url": "/open/research/deeper/#part-iii",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "Part III. What is still open"
+  },
+  {
+    "title": "Part IV. Review and extensions: prescribing the ambient dimension",
+    "url": "/open/research/deeper/#part-iv",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "Part IV. Review and extensions: prescribing the ambient dimension"
+  },
+  {
+    "title": "IV.1 Two projections control the original set",
+    "url": "/open/research/deeper/#iv-1-two-projections-control-the-original-set",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "IV.1 Two projections control the original set"
+  },
+  {
+    "title": "IV.2 Exact answer when one shadow has dimension zero",
+    "url": "/open/research/deeper/#iv-2-exact-answer-when-one-shadow-has-dimension-zero",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "IV.2 Exact answer when one shadow has dimension zero"
+  },
+  {
+    "title": "IV.3 Exact answer with at most one exceptional direction",
+    "url": "/open/research/deeper/#iv-3-exact-answer-with-at-most-one-exceptional-direction",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "IV.3 Exact answer with at most one exceptional direction"
+  },
+  {
+    "title": "IV.4 Two exceptional directions when the ambient dimension is at least one",
+    "url": "/open/research/deeper/#iv-4-two-exceptional-directions-when-the-ambient-dimension-is-at-least-one",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "IV.4 Two exceptional directions when the ambient dimension is at least one"
+  },
+  {
+    "title": "IV.5 A tight pair of shadows forces every third shadow to be larger",
+    "url": "/open/research/deeper/#iv-5-a-tight-pair-of-shadows-forces-every-third-shadow-to-be-larger",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "IV.5 A tight pair of shadows forces every third shadow to be larger"
+  },
+  {
+    "title": "IV.6 Exact answer with at most three special directions",
+    "url": "/open/research/deeper/#iv-6-exact-answer-with-at-most-three-special-directions",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "IV.6 Exact answer with at most three special directions"
+  },
+  {
+    "title": "IV.7 What is open for profiles after Theorem 10",
+    "url": "/open/research/deeper/#iv-7-what-is-open-for-profiles-after-theorem-10",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "IV.7 What is open for profiles after Theorem 10"
+  },
+  {
+    "title": "IV.8 Scope of the review of 15 November",
+    "url": "/open/research/deeper/#iv-8-scope-of-the-review-of-15-november",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "IV.8 Scope of the review of 15 November"
+  },
+  {
+    "title": "Part V. Local profiles and arithmetic projections",
+    "url": "/open/research/deeper/#part-v",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "Part V. Local profiles and arithmetic projections"
+  },
+  {
+    "title": "V.1 The local profile",
+    "url": "/open/research/deeper/#v-1-the-local-profile",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "V.1 The local profile"
+  },
+  {
+    "title": "V.2 A dictionary between finite sets and local profiles",
+    "url": "/open/research/deeper/#v-2-a-dictionary-between-finite-sets-and-local-profiles",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "V.2 A dictionary between finite sets and local profiles"
+  },
+  {
+    "title": "V.3 Sums and differences",
+    "url": "/open/research/deeper/#v-3-sums-and-differences",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "V.3 Sums and differences"
+  },
+  {
+    "title": "V.4 Any finite number of special directions with algebraic cross-ratios",
+    "url": "/open/research/deeper/#v-4-any-finite-number-of-special-directions-with-algebraic-cross-ratios",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "V.4 Any finite number of special directions with algebraic cross-ratios"
+  },
+  {
+    "title": "V.5 A transcendental cross-ratio and the uniform exponent",
+    "url": "/open/research/deeper/#v-5-a-transcendental-cross-ratio-and-the-uniform-exponent",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "V.5 A transcendental cross-ratio and the uniform exponent"
+  },
+  {
+    "title": "V.6 Theorem 9 is a statement about the local profile",
+    "url": "/open/research/deeper/#v-6-theorem-9-is-a-statement-about-the-local-profile",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "V.6 Theorem 9 is a statement about the local profile"
+  },
+  {
+    "title": "V.7 What is open after Part V",
+    "url": "/open/research/deeper/#v-7-what-is-open-after-part-v",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "V.7 What is open after Part V"
+  },
+  {
+    "title": "Part VI. Finite directions, a gap at half dimension, and six-map carpets",
+    "url": "/open/research/deeper/#part-vi",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "Part VI. Finite directions, a gap at half dimension, and six-map carpets"
+  },
+  {
+    "title": "VI.1 Rescaling copies of a finite alphabet",
+    "url": "/open/research/deeper/#vi-1-rescaling-copies-of-a-finite-alphabet",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "VI.1 Rescaling copies of a finite alphabet"
+  },
+  {
+    "title": "VI.2 A uniform gap for a fixed set",
+    "url": "/open/research/deeper/#vi-2-a-uniform-gap-for-a-fixed-set",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "VI.2 A uniform gap for a fixed set"
+  },
+  {
+    "title": "VI.3 A rectangle of the six-map problem",
+    "url": "/open/research/deeper/#vi-3-a-rectangle-of-the-six-map-problem",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "VI.3 A rectangle of the six-map problem"
+  },
+  {
+    "title": "VI.4 An unbounded region with at most two pressure intersections",
+    "url": "/open/research/deeper/#vi-4-an-unbounded-region-with-at-most-two-pressure-intersections",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "VI.4 An unbounded region with at most two pressure intersections"
+  },
+  {
+    "title": "VI.5 The sharp sums–differences constant at fixed dimension",
+    "url": "/open/research/deeper/#vi-5-the-sharp-sums-differences-constant-at-fixed-dimension",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "VI.5 The sharp sums–differences constant at fixed dimension"
+  },
+  {
+    "title": "Part VII. Fixed-dimension constants, purely local cores and the six-map maximum",
+    "url": "/open/research/deeper/#part-vii",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "Part VII. Fixed-dimension constants, purely local cores and the six-map maximum"
+  },
+  {
+    "title": "VII.1 The exact dependence of the sums–differences constant on ambient dimension",
+    "url": "/open/research/deeper/#vii-1-the-exact-dependence-of-the-sums-differences-constant-on-ambient-dimension",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "VII.1 The exact dependence of the sums–differences constant on ambient dimension"
+  },
+  {
+    "title": "VII.2 Purely local cores with finitely many algebraic exceptional directions",
+    "url": "/open/research/deeper/#vii-2-purely-local-cores-with-finitely-many-algebraic-exceptional-directions",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "VII.2 Purely local cores with finitely many algebraic exceptional directions"
+  },
+  {
+    "title": "VII.3 Four pressure intersections and the exact six-map maximum",
+    "url": "/open/research/deeper/#vii-3-four-pressure-intersections-and-the-exact-six-map-maximum",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "VII.3 Four pressure intersections and the exact six-map maximum"
+  },
+  {
+    "title": "VII.4 No finite sums–differences witness attains the numerical optimum",
+    "url": "/open/research/deeper/#vii-4-no-finite-sums-differences-witness-attains-the-numerical-optimum",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "VII.4 No finite sums–differences witness attains the numerical optimum"
+  },
+  {
+    "title": "VII.5 A product obstruction for the first open core case",
+    "url": "/open/research/deeper/#vii-5-a-product-obstruction-for-the-first-open-core-case",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "VII.5 A product obstruction for the first open core case"
+  },
+  {
+    "title": "What is checked, and by what",
+    "url": "/open/research/deeper/#checked",
+    "topic": "Projection profiles and carpet bounds",
+    "terms": "What is checked, and by what"
+  },
+  {
+    "title": "Structural proofs",
+    "url": "/open/research/structural/"
+  },
+  {
+    "title": "Three advances",
+    "url": "/open/research/structural/#results",
+    "topic": "Structural proofs",
+    "terms": "Three advances"
+  },
+  {
+    "title": "A. Every Gδ high-direction set can be realized",
+    "url": "/open/research/structural/#binary",
+    "topic": "Structural proofs",
+    "terms": "A. Every Gδ high-direction set can be realized"
+  },
+  {
+    "title": "The uniform gluing estimate",
+    "url": "/open/research/structural/#gluing",
+    "topic": "Structural proofs",
+    "terms": "The uniform gluing estimate"
+  },
+  {
+    "title": "B. An exact maximum for two-map active columns",
+    "url": "/open/research/structural/#carpets",
+    "topic": "Structural proofs",
+    "terms": "B. An exact maximum for two-map active columns"
+  },
+  {
+    "title": "C. Eight transitions with six maps",
+    "url": "/open/research/structural/#six",
+    "topic": "Structural proofs",
+    "terms": "C. Eight transitions with six maps"
+  },
+  {
+    "title": "What these results leave open",
+    "url": "/open/research/structural/#open",
+    "topic": "Structural proofs",
+    "terms": "What these results leave open"
+  },
+  {
+    "title": "Earlier contributions",
+    "url": "/open/research/contributions/"
+  },
+  {
+    "title": "What the arguments establish",
+    "url": "/open/research/contributions/#results",
+    "topic": "Earlier contributions",
+    "terms": "What the arguments establish"
+  },
+  {
+    "title": "A finite budget for changes of controlling column",
+    "url": "/open/research/contributions/#carpets",
+    "topic": "Earlier contributions",
+    "terms": "A finite budget for changes of controlling column"
+  },
+  {
+    "title": "The corner bound is sharp",
+    "url": "/open/research/contributions/#sharp",
+    "topic": "Earlier contributions",
+    "terms": "The corner bound is sharp"
+  },
+  {
+    "title": "Which directional profiles are impossible?",
+    "url": "/open/research/contributions/#shadows",
+    "topic": "Earlier contributions",
+    "terms": "Which directional profiles are impossible?"
+  },
+  {
+    "title": "What belongs to the project",
+    "url": "/open/research/contributions/#audit",
+    "topic": "Earlier contributions",
+    "terms": "What belongs to the project"
+  },
+  {
+    "title": "What is still open",
+    "url": "/open/research/contributions/#next",
+    "topic": "Earlier contributions",
+    "terms": "What is still open"
+  },
+  {
+    "title": "Why six maps give ten transitions",
+    "url": "/notes/six-maps/"
+  },
+  {
+    "title": "Carpet designer",
+    "url": "/experiments/carpet/"
+  },
+  {
+    "title": "Two shadows of one set",
+    "url": "/experiments/shadows/"
+  }
+]

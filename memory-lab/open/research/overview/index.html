@@ -2,9 +2,16 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Research overview — Self-similarity</title>
 <meta name="description" content="The project's mathematical contributions, completed work, verification evidence and open problems: projection profiles, carpet transitions and rough graphs.">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="../contributions/page.css"><link rel="stylesheet" href="page.css"></head>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="../contributions/page.css"><link rel="stylesheet" href="page.css"><script src="/theme.js"></script>
+<link rel="stylesheet" href="/navigation.css">
+</head>
 <body><a class="skip-link" href="#inventory">Skip to the contributions</a>
-<header class="proof-nav"><a href="/">Self-similarity</a><nav aria-label="Research navigation"><a href="../">Research frontier</a><a href="../deeper/">Latest proofs</a><a href="/open/">Open-problems chapter</a></nav></header>
+<header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity overview"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <details class="browse"><summary>Browse</summary><nav class="topics" aria-label="Book pages"><div><strong>Theory</strong><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><a href="/data/">With data</a></div><div><strong>Research</strong><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a><a href="/open/research/">Research guide</a><a href="/open/research/overview/" aria-current="page">Research overview</a><a href="/open/research/problems/">Problem list</a><a href="/open/research/deeper/">Projection profiles and carpet bounds</a><a href="/open/research/structural/">Structural proofs</a><a href="/open/research/contributions/">Earlier contributions</a><a href="/notes/six-maps/">Why six maps give ten transitions</a></div><div><strong>Experiments</strong><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a></div></nav></details>
+    <span class="page-name">Research overview</span>
+    <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </header>
 <main>
 <header class="opening"><p class="eyebrow">Project inventory · 15 November 2026</p>
 <h1>What we have proved.<br>What remains.</h1>
@@ -12,7 +19,7 @@
 <p class="note"><b>“Potentially novel” has a precise limit here.</b> The recorded literature searches found no competing full classification or general carpet bounds. Those searches were incomplete, and nobody outside the project has refereed the proofs. The strongest candidates for original mathematical contributions are identified below; classical tools, corollaries and formalizations receive separate credit.</p>
 <p><a href="overview.pdf" download>Download the full overview</a> · <a href="../deeper/deeper-note.pdf">Latest proof manuscript</a> · <a href="../deeper/review.json">Detailed review record</a></p>
 </header>
-<nav class="contents" aria-label="On this page"><a href="#inventory">Main contributions</a><a href="#fixed">Fixed dimension</a><a href="#earlier">Earlier work</a><a href="#built">What is built</a><a href="#evidence">Verification</a><a href="#open">Open questions</a><a href="#map">Page map</a></nav>
+<nav class="contents" aria-label="On this page"><a href="#inventory">Main contributions</a><a href="#fixed">Fixed dimension</a><a href="#earlier">Earlier work</a><a href="#built">What is built</a><a href="#verify-results">What can I verify?</a><a href="#evidence">Verification record</a><a href="#open">Open questions</a><a href="#map">Page map</a></nav>
 
 <section id="inventory"><h2>The main mathematical contributions</h2>
 <p>The inventory groups consequences with their parent result. A new proof or formalization of a classical ingredient is useful work, but does not establish a new mathematical theorem.</p>
@@ -105,6 +112,30 @@
 <p>The solver's interval-wide zero tolerance was repaired after it lost crossings at large dynamic ranges. A regression reproduces the old failure and verifies the repair. This remains a numerical tool; the rigorous transition claims use exact certificates and written proofs.</p>
 </section>
 
+<section id="verify-results"><h2>What can I verify?</h2><div class="table-wrap"><table><thead><tr><th>Result</th><th>Argument</th><th>Evidence to inspect</th></tr></thead><tbody>
+<tr><td>Projection profile classification</td><td><a href="../deeper/#part-i">Read the argument</a></td><td><a href="../deeper/Profile/Classification.lean">Both directions in Lean</a></td></tr>
+<tr><td>Two-map pressure crossing bound</td><td><a href="../deeper/#part-ii">Read the argument</a></td><td><a href="../deeper/TwoMap.lean">Lean theorem</a></td></tr>
+<tr><td>Six maps attain ten transitions</td><td><a href="/notes/six-maps/">Read the argument</a></td><td><a href="../deeper/ten-transition-certificate.json">Exact example certificate</a></td></tr>
+<tr><td>Ten is the six-map maximum</td><td><a href="../deeper/#vii-3-four-pressure-intersections-and-the-exact-six-map-maximum">Read the argument</a></td><td><a href="../deeper/six_map_upper.py">Exact upper-bound computation</a></td></tr>
+<tr><td>Eight- and nine-map lower bounds</td><td><a href="../deeper/#part-ii">Read the argument</a></td><td><a href="../deeper/sixteen-transition-certificate.json">Exact construction certificates</a></td></tr>
+<tr><td>Lower bound with larger map budgets</td><td><a href="../deeper/#ii-3-several-two-map-columns-around-one-three-map-column-f-n-3n-9">Read the argument</a></td><td><a href="../deeper/chain-model.json">Finite chain examples</a></td></tr>
+<tr><td>Coordinate obstruction at fixed dimension</td><td><a href="../deeper/#iv-1-two-projections-control-the-original-set">Read the argument</a></td><td><a href="../deeper/Profile/Positive.lean">Coordinate case in Lean</a></td></tr>
+<tr><td>Fifteen-point sums–differences witness</td><td><a href="../deeper/#vii-4-no-finite-sums-differences-witness-attains-the-numerical-optimum">Read the argument</a></td><td><a href="../deeper/entropy_witness.py">Exact witness computation</a></td></tr>
+<tr><td>General finiteness of carpet transitions</td><td><a href="../contributions/#carpets">Read the argument</a></td><td><a href="../contributions/validation.txt">Numerical cross-checks</a></td></tr>
+<tr><td>Sharp corner maxima</td><td><a href="../contributions/#sharp">Read the argument</a></td><td><a href="../contributions/symbolic-checks.txt">Symbolic checks</a></td></tr>
+<tr><td>Sharp two-map-column family</td><td><a href="../structural/#carpets">Read the argument</a></td><td><a href="../structural/sharp-family-examples.json">Construction examples</a></td></tr>
+<tr><td>Seven maps attain twelve transitions</td><td><a href="../deeper/#part-ii">Read the argument</a></td><td><a href="../deeper/ten-transition-certificate.json">Exact example certificate</a></td></tr>
+<tr><td>Profiles with a zero or few exceptional directions</td><td><a href="../deeper/#part-iv">Read the argument</a></td><td><a href="../deeper/proofs.md">Written realization proofs</a></td></tr>
+<tr><td>Finite exceptional directions and arbitrary real slopes</td><td><a href="../deeper/#vi-1-rescaling-copies-of-a-finite-alphabet">Read the argument</a></td><td><a href="../deeper/amplified_digits.py">Finite alphabet checks</a></td></tr>
+<tr><td>Uniform projection gap for a fixed set</td><td><a href="../deeper/#vi-2-a-uniform-gap-for-a-fixed-set">Read the argument</a></td><td><a href="../deeper/proofs.md">Written proof</a></td></tr>
+<tr><td>Optimal sums–differences constant at fixed dimension</td><td><a href="../deeper/#vii-1-the-exact-dependence-of-the-sums-differences-constant-on-ambient-dimension">Read the argument</a></td><td><a href="../deeper/proofs.md">Written proof</a></td></tr>
+<tr><td>Purely local cores with algebraic exceptions</td><td><a href="../deeper/#vii-2-purely-local-cores-with-finitely-many-algebraic-exceptional-directions">Read the argument</a></td><td><a href="../deeper/proofs.md">Written proof</a></td></tr>
+<tr><td>Strict Takagi dimension gap and fat level set</td><td><a href="/open/#gap">Read the argument</a></td><td><a href="../contributions/lean-sources.zip">Lean source archive</a></td></tr>
+<tr><td>Takagi upper bound at amplitude 0.7</td><td><a href="/open/#grid">Read the argument</a></td><td><a href="../contributions/lean-sources.zip">Lean certificate and checker</a></td></tr>
+<tr><td>Porosity under two oscillation hypotheses</td><td><a href="/open/#formula">Read the argument</a></td><td><a href="../contributions/lean-sources.zip">Lean theorem in source archive</a></td></tr>
+<tr><td>Flat interpolation counterexample</td><td><a href="../#claim-audit">Read the argument</a></td><td><a href="../#claim-audit">Interactive parameter check</a></td></tr>
+<tr><td>Takagi slice-growth formula</td><td><a href="/open/#formula">Read the argument</a></td><td><a href="../contributions/lean-replay.log">Recorded Lean build</a></td></tr>
+</tbody></table></div></section>
 <section id="evidence"><h2>What the verification establishes</h2>
 <div class="table-wrap"><table><thead><tr><th>Check</th><th>Recorded result</th><th>Limit</th></tr></thead><tbody>
 <tr><td>Latest Lean development</td><td>13 relevant project modules compiled; exported theorem dependencies use propext, Classical.choice and Quot.sound.</td><td>The fixed-dimension realization constructions and full carpet spectrum formula are not formalized.</td></tr>

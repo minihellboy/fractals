@@ -1,13 +1,13 @@
 """Build the readable, offline research index from its reviewed catalogue."""
 from pathlib import Path
-import html, json, re
+from build_navigation import with_navigation
+import html, json
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'memory-lab/open/research'
 questions = json.loads((DEST / 'catalogue.json').read_text())
 escape = html.escape
-header = re.search(r'<header class="masthead">.*?</header>', (ROOT / 'memory-lab/open/index.html').read_text(), re.S)[0]
-header = re.sub(r'\s*<nav class="progress".*?</nav>', '', header, flags=re.S)
+header = '<!-- book header -->'
 
 cards = []
 for q in questions:
@@ -85,5 +85,5 @@ __CARDS__</section><footer><p>Research checked 15 November 2026. Relevant theore
 '''
 for key, value in {'HEADER': header, 'COUNT': str(len(questions)), 'TOPICS': options('topic'), 'STATUSES': options('status'), 'CARDS': '\n'.join(cards)}.items():
     template = template.replace('__' + key + '__', value)
-(DEST / 'index.html').write_text(template)
+(DEST / 'index.html').write_text(with_navigation(template, "/open/research/"))
 print(f'Built {len(questions)} questions and {len(list((DEST / "papers").glob("*.pdf")))} offline papers')

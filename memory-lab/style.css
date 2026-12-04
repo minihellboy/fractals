@@ -42,22 +42,13 @@
   button:disabled { opacity: .45; cursor: not-allowed; }
   :is(button, a, input, canvas, summary):focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-  .skip-link { position: absolute; top: -80px; left: 20px; padding: 10px 14px; background: var(--blue); color: white; z-index: 40; }
+  .skip-link { position: absolute; top: -80px; left: 20px; padding: 10px 14px; background: var(--blue); color: var(--on-accent, white); z-index: 40; }
   .skip-link:focus { top: 8px; }
 
   /* One slim bar: the book, its topics, and where you are in this topic. */
   .masthead { position: sticky; top: 0; z-index: 30; height: var(--nav-h); display: flex; align-items: stretch; gap: 26px; padding-inline: max(24px, (100% - 1720px) / 2); background: var(--bg); border-bottom: 1px solid var(--line); }
   .brand { display: flex; align-items: center; gap: 9px; font: 18px/1 var(--serif); letter-spacing: -.2px; white-space: nowrap; }
   .brand svg { width: 19px; height: 19px; color: var(--blue); }
-  .topics { display: flex; align-items: stretch; gap: 18px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-  .topics::-webkit-scrollbar { display: none; }
-  .topics a { white-space: nowrap; flex: none; }
-  .topics a:hover { color: var(--blue); }
-  .topics a { display: flex; align-items: center; padding: 0 2px; font-size: 13px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-  .topics a[aria-current=page] { color: var(--blue); border-bottom-color: var(--blue); }
-  /* The second part of the book: topics that report current research. */
-  .topics-part { flex: none; align-self: center; padding-left: 16px; border-left: 1px solid var(--line-strong); font: 500 10.5px/18px var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-  /* The ticks never shrink: when the bar is too full, the topics scroll sideways instead. */
   .progress { margin-left: auto; flex: none; display: flex; align-items: center; gap: 14px; }
   .progress-label { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .progress-label b { font: 12px var(--mono); color: var(--ink); margin-right: 8px; }
@@ -104,15 +95,15 @@
 
   /* Every printed address is a place on the plate. */
   .addr { display: inline-block; font: .84em/1.35 var(--mono); padding: 0 .34em; color: var(--blue); background: var(--blue-wash); border: 0; border-bottom: 1px solid currentColor; border-radius: 2px 2px 0 0; vertical-align: baseline; }
-  .addr:hover, .addr:focus-visible { background: var(--blue); color: white; }
+  .addr:hover, .addr:focus-visible { background: var(--blue); color: var(--on-accent, white); }
   .addr.is-forbidden { color: var(--red); background: var(--red-wash); }
-  .addr.is-forbidden:hover, .addr.is-forbidden:focus-visible { background: var(--red); color: white; }
+  .addr.is-forbidden:hover, .addr.is-forbidden:focus-visible { background: var(--red); color: var(--on-accent, white); }
   .addr.is-pinned { box-shadow: 0 0 0 1px currentColor; }
   /* Inline actions change the plate without leaving the sentence. */
   .act { display: inline-block; font: 500 .78em/1.5 var(--sans); padding: .08em .62em .08em .5em; color: var(--blue); background: transparent; border: 1px solid color-mix(in oklab, var(--blue) 45%, transparent); border-radius: 2px; vertical-align: .08em; }
   .act::before { content: '▸ '; }
   .act:hover { background: var(--blue-wash); border-color: var(--blue); }
-  .act[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: white; }
+  .act[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: var(--on-accent, white); }
 
   /* Figures inside the reading column. */
   .figure { margin: 1.5em 0 0; padding: 16px 18px; background: var(--paper); border: 1px solid var(--line); }
@@ -125,7 +116,7 @@
   .figure-note { font: 13px/1.5 var(--sans); color: var(--muted); margin-top: 8px; }
   .aside { margin-top: 1.25em; padding-left: 13px; border-left: 2px solid var(--line-strong); font: 13px/1.6 var(--sans); color: var(--muted); }
   .aside b { color: var(--ink); font-weight: 500; }
-  .primary-button { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--blue); background: var(--blue); color: white; padding: 8px 15px; font: 500 13px/1.4 var(--sans); white-space: nowrap; border-radius: 2px; }
+  .primary-button { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--blue); background: var(--blue); color: var(--on-accent, white); padding: 8px 15px; font: 500 13px/1.4 var(--sans); white-space: nowrap; border-radius: 2px; }
   .primary-button:hover { background: var(--blue-deep); }
   .subtle-button, .text-button { background: none; border: 0; padding: 5px 0; color: var(--blue); font: 13px/1.4 var(--sans); }
   .subtle-button:hover, .text-button:hover { text-decoration: underline; }
@@ -135,11 +126,11 @@
   .display-math { font: 22px/1.4 var(--serif); }
   .display-math sub { font-size: .7em; }
   .symbol-key { display: grid; grid-template-columns: repeat(2, 76px); gap: 3px; }
-  .key-cell { display: grid; justify-items: center; align-content: center; height: 58px; padding: 0; border: 0; border-radius: 0; background: var(--blue); color: white; }
+  .key-cell { display: grid; justify-items: center; align-content: center; height: 58px; padding: 0; border: 0; border-radius: 0; background: var(--blue); color: var(--on-accent, white); }
   .key-cell b { font: 500 18px/1.1 var(--mono); }
   .key-cell small { font: 11px/1.3 var(--mono); opacity: .82; }
   .key-cell:hover, .key-cell:focus-visible { background: var(--blue-deep); }
-  .key-cell.is-forbidden { background: var(--red); color: white; }
+  .key-cell.is-forbidden { background: var(--red); color: var(--on-accent, white); }
 
   .address-entry { display: flex; gap: 14px; margin-top: 8px; }
   .address-entry input { width: 100%; min-width: 0; background: transparent; border: 0; border-bottom: 1px solid var(--blue); color: var(--blue); font: 27px var(--mono); letter-spacing: 5px; padding: 2px 0; border-radius: 0; }
@@ -176,7 +167,7 @@
 
   .memory-visual { display: grid; gap: 14px; }
   .history-row { display: flex; align-items: center; gap: 10px; }
-  .history-digit { display: grid; place-items: center; width: 44px; height: 50px; border-bottom: 2px solid #9aa9bd; background: #e9edf3; color: var(--blue); font: 25px var(--mono); }
+  .history-digit { display: grid; place-items: center; width: 44px; height: 50px; border-bottom: 2px solid #9aa9bd; background: var(--blue-wash); color: var(--blue); font: 25px var(--mono); }
   .history-arrow { font: 26px var(--serif); color: var(--muted); padding: 0 4px; }
   .forbidden-digit { color: var(--red); background: var(--red-wash); border-color: var(--red); }
   .allowed-digit { background: var(--blue-wash); border-color: var(--blue); }
@@ -429,11 +420,11 @@
   /* Runs the slider beside it through its range. */
   .play-button { flex: none; margin: 0 auto 0 8px; padding: 0 6px; min-width: 24px; border: 1px solid color-mix(in oklab, var(--blue) 45%, transparent); border-radius: 2px; background: transparent; color: var(--blue); font: 11px/16px var(--sans); }
   .play-button:hover { background: var(--blue-wash); border-color: var(--blue); }
-  .play-button[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: white; }
+  .play-button[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: var(--on-accent, white); }
   .tile-switch { display: inline-flex; align-items: center; gap: 0; }
   .tile-switch > span { margin-right: 7px; }
   .tile-switch button { min-width: 22px; padding: 1px 5px; border: 1px solid var(--line-strong); margin-left: -1px; background: transparent; font: 12px/1.4 var(--mono); color: var(--muted); border-radius: 0; }
-  .tile-switch button[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: white; position: relative; }
+  .tile-switch button[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: var(--on-accent, white); position: relative; }
   .dimension-number { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; }
   .dimension-number > #dimension { font: 34px/1 var(--serif); color: var(--blue); letter-spacing: -.8px; font-variant-numeric: tabular-nums; }
   .dimension-note { font: italic 13.5px/1.3 var(--serif); color: var(--muted); }
@@ -462,18 +453,14 @@
     #rule-form { max-width: none; }
   }
 
-  .toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 15px); background: var(--ink); color: white; padding: 11px 20px; opacity: 0; pointer-events: none; max-width: 90%; font-size: 13px; transition: .2s; z-index: 50; }
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 15px); background: var(--ink); color: var(--on-accent, white); padding: 11px 20px; opacity: 0; pointer-events: none; max-width: 90%; font-size: 13px; transition: .2s; z-index: 50; }
   .toast.visible { opacity: 1; transform: translate(-50%, 0); }
   .noscript { padding: 20px; color: var(--red); }
 
-  /* Nine topics fill the bar: the chapter label gives way first, then the wordmark. */
   @media (max-width: 1540px) { .progress-label { display: none; } }
-  @media (max-width: 1265px) { .brand span { display: none; } }
   /* Between these widths the plate's tool row is too full for the shortcut; the text keeps its own Grow action. */
   @media (max-width: 1340px) { #grow { display: none; } }
   @media (max-width: 1180px) {
-    /* The topics scroll sideways from here down: both ends fade to show that there is more. */
-    .topics { mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent); padding-inline: 12px; margin-inline: -12px; }
     .book { grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); }
     .legend { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 10px; }
     .legend-dimension { grid-column: 1 / -1; display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 14px; border-top: 1px solid var(--line); padding-top: 7px; }
@@ -493,11 +480,9 @@
     .masthead { padding-inline: 14px; gap: 14px; }
     .brand { font-size: 16px; gap: 7px; }
     .brand svg { width: 17px; height: 17px; }
-    .topics a { font-size: 12px; white-space: nowrap; }
     .progress-label { display: none; }
     .progress li a { width: 13px; }
     .progress li a i { width: 7px; height: 7px; }
-    .topics { gap: 16px; }
     .book { display: flex; flex-direction: column; align-items: stretch; }
     .exhibit { grid-template-columns: minmax(0, 1fr); grid-template-areas: "lead" "figure" "more"; grid-template-rows: auto; }
     .coda-grid { grid-template-columns: minmax(0, 1fr); }
@@ -553,12 +538,10 @@
     .address-entry input { font-size: 23px; }
     .footer { margin-top: 44px; }
   }
-  /* Two topics and nine ticks do not fit a phone: the ticks give way, then the wordmark. */
   @media (max-width: 720px) { .progress { display: none; } }
   /* On a phone a status mark sits above its statement, which then has the full width. */
   @media (max-width: 560px) { .frontier li { grid-template-columns: minmax(0, 1fr); row-gap: 5px; } }
   @media (max-width: 380px) {
-    .brand span { display: none; }
     .mode-tabs { gap: 10px; }
     .presets { grid-template-columns: 1fr; }
     .symbol-key { grid-template-columns: repeat(2, 68px); }

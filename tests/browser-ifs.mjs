@@ -92,8 +92,8 @@ try {
  assert.equal(await text('#stage-title'),'Your own system');assert.equal(await text('#dimension'),'1.0000');assert.match(await text('#amount-value'),/n = 3 · 8 pieces/);assert.match(await text('#stage-detail'),/seed: disc/);
  await page.goto(base+'/ifs/#maps=9,9&mode=x');await page.reload();await page.waitForSelector('html[data-ready="true"]');assert.notEqual(await text('#stage-title'),'Your own system');assert.match(await text('#dimension'),/^\d\.\d{4}$/);
  // The two topics lead to each other.
- await page.locator('.topics a',{hasText:'IFS with memory'}).click();await page.waitForSelector('html[data-ready="true"]');assert.equal(await text('h1'),'IFS with memory');assert.equal(await text('#dimension'),'1.9000');
- await page.locator('.topics a',{hasText:/^IFS$/}).click();await page.waitForFunction(()=>document.querySelector('h1')?.textContent==='Iterated function systems');
+ await page.locator('.browse summary').click();await page.locator('.topics a',{hasText:'IFS with memory'}).click();await page.waitForSelector('html[data-ready="true"]');assert.equal(await text('h1'),'IFS with memory');assert.equal(await text('#dimension'),'1.9000');
+ await page.locator('.browse summary').click();await page.locator('.topics a',{hasText:/^IFS$/}).click();await page.waitForFunction(()=>document.querySelector('h1')?.textContent==='Iterated function systems');
  assert.deepEqual(errors,[]);
  console.log('PASS (IFS): scenes for all eight chapters, orbit start and orbit step by step, Hutchinson steps and the play button, seeds and error bound, an address built map by map, addresses in text and under the pointer, chaos game, Moran equation and the overlap case, collage and map editing, the fern in the wind, lab memory, pinning, keyboard tabs, export, phone layout, link restoration, topic navigation, and runtime errors.');
 } finally {await browser.close();}

@@ -62,3 +62,16 @@
   }
   @media print { .feed-tools { display: none; } }
 }
+.overview-routes { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 24px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.overview-routes a, .reading-routes summary { color: var(--blue); cursor: pointer; }
+.overview-routes a:hover { text-decoration: underline; }
+.reading-routes[open] { width: 100%; }
+.routes-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(230px,100%),1fr)); gap: 16px; padding-block: 16px; }
+.routes-grid h2 { font: 22px var(--serif); margin-bottom: 6px; }
+.routes-grid ol { padding-left: 1.4em; }
+.idea-search { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.idea-search input { font: inherit; max-width: 100%; width: 15ch; padding: 5px 8px; background: var(--paper); color: var(--ink); border: 1px solid var(--line-strong); }
+.idea-results { width: 100%; }
+.idea-results ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(250px,100%),1fr)); gap: 6px 16px; }
+.idea-results p { color: var(--muted); margin: 4px 0; }
+@media (max-width:620px) { .idea-search { margin-left: 0; } }

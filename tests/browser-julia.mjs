@@ -120,8 +120,8 @@ try {
  assert.equal(await text('#fate'),'period 2');assert.equal(await text('#iter-value'),'400');assert.equal(await page.locator('[data-mode="mandel"]').getAttribute('aria-selected'),'true');assert.match(await text('#stage-detail'),/^×2$/);
  await page.goto(base+'/julia/#c=99,1&d=7');await page.reload();await page.waitForSelector('html[data-ready="true"]');assert.match(await text('#fate'),/period|bounded|escapes/);assert.match(await text('#stage-detail'),/^×/);
  // The top bar leads to the other topics.
- await page.locator('.topics a',{hasText:/^IFS$/}).click();await page.waitForFunction(()=>document.querySelector('h1')?.textContent==='Iterated function systems');
- await page.locator('.topics a',{hasText:'Julia'}).click();await page.waitForFunction(()=>document.querySelector('h1')?.textContent==='Julia and Mandelbrot sets');
+ await page.locator('.browse summary').click();await page.locator('.topics a',{hasText:/^IFS$/}).click();await page.waitForFunction(()=>document.querySelector('h1')?.textContent==='Iterated function systems');
+ await page.locator('.browse summary').click();await page.locator('.topics a',{hasText:'Julia'}).click();await page.waitForFunction(()=>document.querySelector('h1')?.textContent==='Julia and Mandelbrot sets');
  assert.deepEqual(errors,[]);
  console.log('PASS (Julia): scenes for all eight chapters, corner view, orbits and stepping through one, presets, backward-orbit chaos game, magnifying by λ at β and α, the dichotomy slider and its play button, picking c on the Mandelbrot set, choosing the multiplier of α, components and periods, the linked view at c = i, kept views, wheel only after a click, keyboard, exponent, typed c, export, pinning, phone layout, link restoration, topic navigation, and runtime errors.');
 } finally {await browser.close();}

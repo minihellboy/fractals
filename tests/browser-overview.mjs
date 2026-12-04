@@ -11,7 +11,7 @@ await mkdir('artifacts',{recursive:true});
 try {
  // With reduced motion every tile shows one finished picture and nothing moves.
  let page=await open({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
- assert.equal(await page.locator('h1').textContent(),'Self-similarity');assert.equal(await page.locator('.topics a').count(),11);assert.equal(await page.locator('.topics [aria-current]').count(),0);
+ assert.equal(await page.locator('h1').textContent(),'Self-similarity');assert.equal(await page.locator('.topics [aria-current]').count(),0);
  assert.equal(await page.locator('.brand').getAttribute('aria-current'),'page');
  const tiles=await page.locator('.feed .tile').count(),pictures=await page.locator('canvas[data-anim]').count(),films=await page.locator('.tile video').count();
  assert.ok(tiles>=38,`${tiles} tiles`);assert.equal(pictures+films,tiles-3,'every tile but the three notes has a picture or a film');assert.equal(films,3);

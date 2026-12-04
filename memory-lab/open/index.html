@@ -9,13 +9,17 @@
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/typeset.css">
   <link rel="stylesheet" href="page.css">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/navigation.css">
 </head>
 <body class="topic-open">
   <a class="skip-link" href="#graphs">Skip to the first exhibit</a>
   <header class="masthead">
-    <a class="brand" href="/" aria-label="Self-similarity: overview of the book" title="Overview of the book"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
-    <nav class="topics" aria-label="Book topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><a href="/data/">With data</a><span class="topics-part">Research</span><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/" aria-current="page">Open problems</a></nav>
+    <a class="brand" href="/" aria-label="Self-similarity overview"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <details class="browse"><summary>Browse</summary><nav class="topics" aria-label="Book pages"><div><strong>Theory</strong><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><a href="/data/">With data</a></div><div><strong>Research</strong><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/" aria-current="page">Open problems</a><a href="/open/research/">Research guide</a><a href="/open/research/overview/">Research overview</a><a href="/open/research/problems/">Problem list</a><a href="/open/research/deeper/">Projection profiles and carpet bounds</a><a href="/open/research/structural/">Structural proofs</a><a href="/open/research/contributions/">Earlier contributions</a><a href="/notes/six-maps/">Why six maps give ten transitions</a></div><div><strong>Experiments</strong><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a></div></nav></details>
+    <span class="page-name">Open problems</span>
     <nav class="progress" aria-label="Exhibits of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+    <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
   </header>
 
   <main class="atlas" id="top">
@@ -331,7 +335,7 @@
       <div class="exhibit-more typeset">
         <h3>What the grid loses</h3>
         <p>A cell holds many pairs of tilt and height. For each half, the step takes the largest entry near the image of the cell. So the step counts as if the slice could move a little at every level, by a fixed part of the height of the columns of that level. Such moving slices meet more columns than a straight one. The loss shrinks with the cells:</p>
-        <table class="data-table not-typeset" id="grid-table">
+        <div class="scroll-table"><table class="data-table not-typeset" id="grid-table">
           <thead><tr><th scope="col">Cells of tilt × cells of height, <i>a</i> = 0.7</th><th scope="col">Rate at most</th><th scope="col">Assouad dimension at most</th><th scope="col">Above the box dimension by</th></tr></thead>
           <tbody>
             <tr><th scope="row">200 × 400</th><td>1.5278</td><td>1.612</td><td>0.126</td></tr>
@@ -340,11 +344,11 @@
             <tr><th scope="row">12,800 × 25,600</th><td>1.4231</td><td>1.509</td><td>0.024</td></tr>
             <tr><th scope="row">25,600 × 51,200</th><td>1.4171</td><td>1.503</td><td>0.018</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <p>The rate of an average slice is 2<i>a</i> = 1.4. Each doubling of the grid removes about a quarter of the distance to it. For <i>a</i> near ½ the loss shrinks more slowly, and for <i>a</i> from 0.8 on it is small already. This fits chapter 4. Where the density of the heights is smooth, a small move of the slice changes the count little.</p>
         <h3>Numbers</h3>
         <p><span class="status status-ours">Ours</span> The Takagi function with <i>b</i> = 2, on a grid of 6,400 cells of tilt and 12,800 cells of height. For <i>a</i> = 0.7 the grid is the finest of the table above.</p>
-        <table class="data-table not-typeset" id="grid-takagi">
+        <div class="scroll-table"><table class="data-table not-typeset" id="grid-takagi">
           <thead><tr><th scope="col"><i>a</i></th><th scope="col">Box dimension</th><th scope="col">Assouad dimension at most</th><th scope="col">Above the box dimension by</th><th scope="col">2 − α/2</th><th scope="col">Chapter 2 gave</th></tr></thead>
           <tbody>
             <tr><th scope="row">0.55</th><td>1.138</td><td>1.384</td><td>0.247</td><td>1.569</td><td>1.565</td></tr>
@@ -355,9 +359,9 @@
             <tr><th scope="row">0.95</th><td>1.926</td><td>1.927</td><td>0.001</td><td>1.963</td><td>–</td></tr>
             <tr><th scope="row">0.98</th><td>1.971</td><td>1.973</td><td>0.002</td><td>1.985</td><td>–</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <p>The Weierstrass function with <i>b</i> = 2. For the cosine a zoomed column is more than a tilt, so a cell of the grid holds more. It fixes the last ten digits of the address of the column. These digits give the first ten terms of the smooth part exactly. What remains is a slope, which gets its own cells, and a bend, which is added to the margins. For <i>a</i> = 0.7 the bend is smaller than 0.0004. The grid has 1,024 words of digits, 200 cells of slope and 4,000 cells of height. For <i>a</i> = 0.65 it has 400 cells of slope and for <i>a</i> = 0.6 it has 800, because the slopes reach further there.</p>
-        <table class="data-table not-typeset" id="grid-weier">
+        <div class="scroll-table"><table class="data-table not-typeset" id="grid-weier">
           <thead><tr><th scope="col"><i>a</i></th><th scope="col">Box dimension</th><th scope="col">Assouad dimension at most</th><th scope="col">Above the box dimension by</th><th scope="col">2 − α/2</th></tr></thead>
           <tbody>
             <tr><th scope="row">0.6</th><td>1.263</td><td>1.433</td><td>0.170</td><td>1.632</td></tr>
@@ -369,7 +373,7 @@
             <tr><th scope="row">0.9</th><td>1.848</td><td>1.851</td><td>0.003</td><td>1.924</td></tr>
             <tr><th scope="row">0.95</th><td>1.926</td><td>1.929</td><td>0.003</td><td>1.963</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <p>The preprint of August 2026 proves that the dimension is below 2 for every whole number <i>b</i>. For the cosine it gives a number when <i>a</i><i>b</i> ≥ π + 1 (its Theorem 12), which needs <i>b</i> ≥ 5. For the Takagi function it gives a number when <i>a</i><i>b</i> ≥ 3 (its Theorem 13). So for <i>b</i> = 2 no number was known for the cosine, as far as this book knows. Where the preprint gives a number, the grid can be compared with it. For <i>b</i> = 5 and <i>a</i> = 0.9 the formula of the preprint gives 1.9990. The grid, with words of five digits, gives 1.9355. The box dimension is 1.9345.</p>
         <h3>Every ratio at once</h3>
         <p><span class="status status-ours">Ours</span> One run can serve a short interval of <i>a</i>: every image of a cell is taken over the whole interval. The interval from 0.52 to 0.98 was cut into 1,840 pieces of width 0.00025, and each piece got one run.</p>
@@ -447,7 +451,7 @@
         <h3>Which ratios</h3>
         <p><span class="status status-ours">Ours</span> For the box dimension to lose, 2<i>a</i> must be a root between 1 and 2<sup>1/<i>k</i></sup>. A root that close to 1 needs many terms. For up to 12 terms the roots were counted with exact arithmetic: none for 2 to 6 terms and for 8 terms, one for 7, seven for 9, three for 10, 35 for 11, three for 12. For 9 terms and more, <i>a</i> is below 2<sup>1/9</sup>/2 = 0.5401. So the largest ratio is the one with 7 terms.</p>
         <p>One family has a simple form. Take <i>m</i> + 1 digits 1 and then <i>m</i> digits 0. The signed sum vanishes when <i>x</i><sup>2<i>m</i> + 1</sup> − 2<i>x</i><sup><i>m</i> + 1</sup> + 1 = 0. For every <i>m</i> ≥ 3 this has a root with <i>x</i><sup>2<i>m</i> + 1</sup> &lt; 2: at the root, <i>v</i> = <i>x</i><sup><i>m</i> + 1</sup> solves <i>v</i><sup>1/(<i>m</i> + 1)</sup> = <i>v</i>²/(2<i>v</i> − 1), and the left side is below the right at <i>v</i> = 3/2 exactly when <i>m</i> ≥ 3. So there is one such ratio for every <i>m</i> ≥ 3, and they fall to ½. The case <i>m</i> = 3 is the one above.</p>
-        <table class="data-table not-typeset" id="gap-table">
+        <div class="scroll-table"><table class="data-table not-typeset" id="gap-table">
           <thead><tr><th scope="col">Terms <i>k</i></th><th scope="col">Digits of the column</th><th scope="col"><i>a</i></th><th scope="col">Box dimension</th><th scope="col">Assouad dimension at least</th></tr></thead>
           <tbody>
             <tr><th scope="row">7</th><td>1111000</td><td>0.54314</td><td>1.1194</td><td>1.1429</td></tr>
@@ -455,7 +459,7 @@
             <tr><th scope="row">11</th><td>11111100000</td><td>0.51690</td><td>1.0480</td><td>1.0909</td></tr>
             <tr><th scope="row">14</th><td>00011101111000</td><td>0.50699</td><td>1.0200</td><td>1.0714</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <p>The last row has the largest distance between the two numbers that the search found, 0.051.</p>
         <h3>Checks</h3>
         <p><span class="status status-ours">Ours</span> In the number field of the root, every column of level up to 21 was listed with its tilt and its height, in exact arithmetic. For 7 terms the columns without tilt are exactly the 2, 4 and 8 copies of levels 7, 14 and 21, and no other group of identical columns shares a height. A second search looked for pairs of identical columns at one height that are not mirror images, in any zoomed column and up to level 12. It found none with (2<i>a</i>)<sup><i>k</i></sup> &lt; 2. Such pairs do exist for larger ratios, for example at the golden ratio 2<i>a</i> = 1.618, but there they double the count only every third level, far less than an average slice grows.</p>

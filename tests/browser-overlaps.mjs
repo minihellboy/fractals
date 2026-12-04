@@ -18,7 +18,7 @@ await mkdir('artifacts',{recursive:true});
 try {
  await page.goto(base+'/overlaps/');await page.waitForSelector('html[data-ready="true"]');await page.evaluate(()=>document.fonts.ready);
  assert.equal(await text('h1'),'When the pieces overlap');assert.equal(await page.locator('.topics a[aria-current="page"]').textContent(),'Overlaps');
- assert.equal(await page.locator('#progress-ticks li').count(),6);assert.equal(await page.locator('.topics a').count(),11);
+ assert.equal(await page.locator('#progress-ticks li').count(),6);
  assert.equal(await page.locator('.status-key .status').count(),3);assert.ok(await page.locator('a[href="/ifs/#moran"]').count()>=1);
 
  // 1. Bernoulli convolutions: the histogram has the variance of the sum, special values are recognised, the sum can be cut short.

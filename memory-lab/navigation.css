@@ -1,0 +1,61 @@
+.masthead { align-items: center; gap: clamp(8px, 1.5vw, 23px); color: var(--ink); }
+.masthead .brand, .masthead summary { color: var(--ink); }
+.masthead .brand span { display: inline; }
+.masthead .page-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); min-width: 0; }
+.masthead .browse { flex: none; padding: 0; border: 0; }
+.browse summary { font: 500 14px/42px var(--sans); cursor: pointer; }
+.browse summary::marker { color: var(--blue); }
+.masthead .topics { position: absolute; inset: 100% auto auto max(12px, (100% - 1720px)/2);
+  width: min(680px, calc(100% - 24px)); max-height: calc(100dvh - var(--nav-h) - 12px);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
+  overflow: auto; overscroll-behavior: contain;
+  padding: 18px; margin: 0; background: var(--paper); border: 1px solid var(--line-strong); box-shadow: 0 8px 22px #0002; }
+.browse:not([open]) .topics { display: none; }
+.masthead .topics strong { display: block; color: var(--muted); font: 500 12px var(--sans); margin: 4px 8px 8px; }
+.masthead .topics a { display: block; color: var(--ink); white-space: normal; font: 14px/1.35 var(--sans); padding: 7px 8px; margin: 0; border: 0; }
+.masthead .topics a:hover, .masthead .topics a[aria-current] { color: var(--blue); background: var(--blue-wash); }
+.theme-choice { margin-left: auto; flex: none; }
+.masthead .progress + .theme-choice { margin-left: 0; }
+.theme-choice select { color: var(--ink); font: 13px var(--sans); background: var(--paper); border: 1px solid var(--line-strong); padding: 4px; }
+@media (max-width: 720px) {
+  .masthead .brand span { display: none; }
+  .masthead .page-name { flex: 1; }
+  .masthead .topics { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .masthead .topics a { padding-block: 9px; }
+}
+@media print { .masthead { display: none !important; } }
+
+@media screen {
+  :root[data-theme=dark] {
+    color-scheme: dark;
+    --bg: #151a21; --paper: #1c232d; --wash: #252e39; --ink: #edf0f3;
+    --muted: #b6c1cb; --line: #405060; --line-strong: #718397;
+    --blue: #9dc0ff; --blue-deep: #ccddff; --blue-wash: #283952;
+    --red: #ffaba2; --red-wash: #462e32; --ochre: #f2bd84; --on-accent: #161c24;
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #151a21; --paper: #1c232d; --wash: #252e39; --ink: #edf0f3;
+    --muted: #b6c1cb; --line: #405060; --line-strong: #718397;
+    --blue: #9dc0ff; --blue-deep: #ccddff; --blue-wash: #283952;
+    --red: #ffaba2; --red-wash: #462e32; --ochre: #f2bd84; --on-accent: #161c24;
+  }
+}
+
+/* Raster plates and WebGL scenes are authored on light paper, including offscreen buffers.
+   Apply the display palette after compositing so paused views and PNG exports keep their state. */
+@media screen {
+  :root[data-theme=dark] canvas:not([data-palette]) {
+    background-color: #fffefa;
+    filter: url("/assets/dark-figure.svg#paper-to-slate");
+  }
+}
+svg [fill="#55606a"] { fill: var(--muted); }
+svg [stroke="#d9d8d0"] { stroke: var(--line); }
+svg [stroke="#8d969f"] { stroke: var(--line-strong); }
+svg [stroke="#315eb4"] { stroke: var(--blue); }
+svg [fill="#315eb4"] { fill: var(--blue); }
+svg [fill="#fffefa"] { fill: var(--paper); }

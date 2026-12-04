@@ -48,3 +48,5 @@
   .inset-caption { margin: 8px 0 8px; font: 12.5px/1.55 var(--sans); color: var(--muted); }
   #grid-table th[scope=row], #grid-takagi th[scope=row], #grid-weier th[scope=row] { font-family: var(--mono); }
 }
+
+.scroll-table { max-width: 100%; overflow-x: auto; }

@@ -1,0 +1,28 @@
+{
+  "Theory": {
+    "/ifs/": "IFS",
+    "/memory/": "IFS with memory",
+    "/julia/": "Julia & Mandelbrot",
+    "/space/": "In space",
+    "/work/": "At work",
+    "/data/": "With data"
+  },
+  "Research": {
+    "/zoom/": "Zooming in",
+    "/overlaps/": "Overlaps",
+    "/projections/": "Projections",
+    "/chance/": "By chance",
+    "/open/": "Open problems",
+    "/open/research/": "Research guide",
+    "/open/research/overview/": "Research overview",
+    "/open/research/problems/": "Problem list",
+    "/open/research/deeper/": "Projection profiles and carpet bounds",
+    "/open/research/structural/": "Structural proofs",
+    "/open/research/contributions/": "Earlier contributions",
+    "/notes/six-maps/": "Why six maps give ten transitions"
+  },
+  "Experiments": {
+    "/experiments/carpet/": "Carpet designer",
+    "/experiments/shadows/": "Two shadows of one set"
+  }
+}

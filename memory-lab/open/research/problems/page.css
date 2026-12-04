@@ -1,6 +1,6 @@
 /* The problem list: a mark in front of each problem, and the links to the chapters of the book. */
-h4.problem{margin-top:44px;padding-top:14px;border-top:1px solid #d8d2c4;font-size:1.12rem;scroll-margin-top:24px}
-p.where{font-family:var(--sans,system-ui,sans-serif);font-size:.86rem;color:#6b665c;margin:-6px 0 18px}
+h4.problem{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-size:1.12rem;scroll-margin-top:24px}
+p.where{font-family:var(--sans,system-ui,sans-serif);font-size:.86rem;color:var(--muted);margin:-6px 0 18px}
 p.where{display:flex;flex-wrap:wrap;gap:2px 14px}
 p.where a{white-space:nowrap}
 main table td:first-child{white-space:nowrap}

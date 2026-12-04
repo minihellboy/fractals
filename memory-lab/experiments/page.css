@@ -1,0 +1,23 @@
+.studio { width: min(940px, calc(100% - 32px)); margin: clamp(24px, 5vw, 64px) auto 80px; }
+.studio h1 { font: 400 clamp(36px, 5vw, 64px)/1.04 var(--serif); letter-spacing: -.035em; }
+.studio h2 { font: 400 26px/1.2 var(--serif); margin: 30px 0 12px; }
+.studio p, .studio figcaption { max-width: 66ch; font: 18px/1.55 var(--serif); margin: 12px 0; }
+.studio a { color: var(--blue); text-decoration: underline; text-underline-offset: .15em; }
+.studio .bench { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; padding: 20px; margin: 24px 0; background: var(--paper); border: 1px solid var(--line); }
+.studio canvas { width: 100%; height: auto; display: block; background: var(--paper); }
+.studio .cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; max-width: 240px; }
+.cells button { min-height: 36px; border: 1px solid var(--line-strong); background: var(--wash); }
+.cells button[aria-pressed=true] { background: var(--blue); color: var(--on-accent, white); }
+.studio .measurements { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--line); }
+.measurements div { padding: 14px 6px; }
+.measurements dt { color: var(--muted); }
+.measurements dd { font: 24px var(--mono); }
+.studio label { display: block; font-weight: 500; margin: 8px 0; }
+.studio input[type=range] { width: 100%; accent-color: var(--blue); }
+.studio .angle { font: 18px var(--mono); }
+.studio .proof-links { padding-left: 20px; line-height: 1.9; }
+.studio .plot { border-block: 1px solid var(--line); margin-top: 24px; padding-block: 12px; }
+@media (max-width: 620px) {
+  .studio .bench { grid-template-columns: 1fr; gap: 12px; padding: 14px; }
+  .studio .measurements { grid-template-columns: 1fr 1fr; }
+}

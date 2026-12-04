@@ -186,6 +186,28 @@ shows one idea of the book and leads to its chapter.
 "IFS with memory" was at `/` before the overview existed. A link to `/` that carries a
 saved state, such as `/#rules=41&depth=8`, is passed on to `/memory/`.
 
+### Navigation, appearance, and standalone pages
+
+**Browse** lists every page under Theory, Research, or Experiments. The overview
+also offers three question-led reading routes and a local chapter search. The
+color selector follows the system by default and remembers an explicit Light
+or Dark choice. Print uses the light palette. Older raster and WebGL plates
+change their display colors after drawing, preserving their current frame and
+export pixels. Standalone figures read the palette directly.
+
+To add a page, create `memory-lab/<route>/index.html`. Use the shared
+`/style.css`, a skip link, and `<!-- book header -->` where the navigation
+belongs. Add the route and title to `memory-lab/pages.json`, then run
+`python scripts/build_navigation.py`. This writes the static menus and
+`overview/search-index.json`. Run it again after changing chapter headings.
+Sections with an ID and heading are searchable. Each page chooses its own
+layout and can import the book's mathematical engines directly.
+
+Examples are `/experiments/carpet/` for an editable workbench,
+`/experiments/shadows/` for a comparison, and `/notes/six-maps/` for a short
+illustrated proof note. The research overview links individual claims to
+their written arguments, executable certificates, or Lean source.
+
 ## IFS with memory
 
 The page is two panes. On the left, eight chapters build the idea in order:

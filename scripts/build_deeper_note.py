@@ -72,7 +72,14 @@ def inline(text):
             kept.append(f'<span class="m">{math(body)}</span>')
         return f'\x00{len(kept) - 1}\x00'
 
-    t = html.escape(re.sub(r'`([^`]+)`', keep, text), quote=False)
+    def link(match):
+        label, url = match.groups()
+        label = re.sub(r"\x00(\d+)\x00", lambda token: kept[int(token[1])], html.escape(label))
+        kept.append(f'<a href="{html.escape(url, quote=True)}">{label}</a>')
+        return f'\x00{len(kept) - 1}\x00'
+
+    t = re.sub(r'`([^`]+)`', keep, text)
+    t = html.escape(re.sub(r'\[([^\[\]]+)\]\((https?://[^\s()]+)\)', link, t), quote=False)
     t = re.sub(r'\*\*([^*]+)\*\*', r'<b>\1</b>', t)
     t = re.sub(r'\*([^*]+)\*', r'<i>\1</i>', t)
     return re.sub(r'\x00(\d+)\x00', lambda m: kept[int(m.group(1))], t)

@@ -46,7 +46,7 @@ try {
   for (const name of ['index.html', 'page.css', 'overview.pdf']) {
     hashes[name] = createHash('sha256').update(await readFile(`${dest}/${name}`)).digest('hex');
   }
-  const report = {date: '2026-11-15', passed: true, script: 'scripts/build_research_overview.mjs',
+  const report = {date: new Date().toISOString().slice(0, 10), passed: true, script: 'scripts/build_research_overview.mjs',
     scope: 'Static page without JavaScript, local links and anchors, PDF downloads, three viewport widths and PDF export. Mathematical verification is recorded separately in the linked proof notes.',
     internal_links: checked, artifacts: hashes};
   await writeFile(`${audit}/verification.json`, JSON.stringify(report, null, 2) + '\n');
