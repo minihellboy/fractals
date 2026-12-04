@@ -41,8 +41,7 @@ try {
   for (const width of [390, 768, 1300]) { await page.setViewportSize({width, height: 900}); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, `overflow ${width}`); }
   await page.setViewportSize({width: 390, height: 844}); await page.locator('#results').scrollIntoViewIfNeeded(); await page.screenshot({path: 'artifacts/deeper-mobile.png'});
   await page.setViewportSize({width: 1300, height: 1000});
-  await page.pdf({path: 'research/2026-11-15-deeper/deeper-note.pdf', format: 'A4', printBackground: true, margin: {top: '14mm', bottom: '14mm', left: '12mm', right: '12mm'}});
-  await copyFile('research/2026-11-15-deeper/deeper-note.pdf', 'memory-lab/open/research/deeper/deeper-note.pdf');
+  await page.pdf({path: 'artifacts/deeper-note.pdf', format: 'A4', printBackground: true, margin: {top: '14mm', bottom: '14mm', left: '12mm', right: '12mm'}});
   const links = await page.locator('main a, .masthead a').evaluateAll(as => [...new Set(as.map(a => a.getAttribute('href')).filter(h => !h.startsWith('http')))]);
   for (const href of links) { const u = new URL(href, url), r = await page.request.get(u.href); assert.equal(r.status(), 200, href); if (u.hash) assert.ok((await r.text()).includes(`id="${u.hash.slice(1)}"`), href); }
   const cert = await (await page.request.get(url + 'ten-transition-certificate.json')).json();
@@ -75,5 +74,9 @@ try {
   for (const needle of ['Theorem 1 (classification)', 'Lemma B (blocks)', 'Lemma G (gluing)', 'at most one element', 'Lemma D.', 'Theorem 2.', 'Theorem 3 (certified carpets)', 'Theorem 4 (every number of maps)', 'Lemma M (from a model to carpets)', 'Lemma K (a chain with', 'A scan is not a proof', 'Proposition E (the model gives no more than', 'Theorem 9 (three shadows)', 'Theorem H', 'Lemma P', 'Theorem 10', 'IV.7 What is open for profiles', 'Proposition 11 (first properties)', 'Lemma Q (digit sets of real numbers)', 'Theorem 12 (dictionary)', 'Corollary 13 (four directions)', 'Lemma R (a product with several small sums)', 'Theorem 14 (finitely many special directions)', 'Proposition 15 (one transcendental cross-ratio)', 'Theorem 16 (three shadows, local form)', 'V.7 What is open after Part V'])
     assert.ok(text.includes(needle), needle);
   await plain.close(); assert.deepEqual(errors, []);
+  if (process.argv.includes('--export-pdf')) {
+    await copyFile('artifacts/deeper-note.pdf', 'research/2026-11-15-deeper/deeper-note.pdf');
+    await copyFile('artifacts/deeper-note.pdf', 'memory-lab/open/research/deeper/deeper-note.pdf');
+  }
   console.log('PASS: deeper note — figures, bounds, links, certificate, responsive layout, proofs without scripts, PDF export');
 } finally { await browser.close(); }

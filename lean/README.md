@@ -7,9 +7,8 @@ written for Lean 4.35.0 with Mathlib. Nobody has refereed them. To compile them,
 On 15 November 2026 all 15 modules were rebuilt from the current sources in a fresh
 directory on `ubuntu@linuxbox`. See
 [`../research/2026-11-15-contributions/lean-replay.log`](../research/2026-11-15-contributions/lean-replay.log)
-for source hashes and printed axiom dependencies. Run `bash lean/replay.sh` from the
-repository root to reproduce the isolated replay (or set `LEAN_HOST`). This uses the
-remote Mathlib environment in `~/fractals-work/lean/env.sh`, but reuses no project oleans.
+for source hashes and printed axiom dependencies. The November source archive includes
+the audit and replay script used with the remote Mathlib installation at the time.
 
 Added on 15 November 2026 (note `/open/research/deeper/`), then independently replayed
 with fresh project dependencies; log in `../research/2026-11-15-deeper/lean-build.log`.
@@ -46,15 +45,8 @@ theorem isProfile_iff_isGδ (φ : ℝ → ℝ) (h01 : ∀ θ, 0 ≤ φ θ ∧ φ
     (∃ F : Set (ℝ × ℝ), IsProfile F φ) ↔ ∀ s : ℝ, IsGδ {θ : ℝ | s ≤ φ θ}
 ```
 
-Compile with
-
-```
-./check.sh <tag> Fractals/Takagi.lean Fractals/Assouad.lean Fractals/Shadows.lean \
-  Fractals/Profile/Gauge.lean Fractals/Profile/Cantor.lean Fractals/Profile/Blocks.lean \
-  Fractals/Profile/OpenSys.lean Fractals/Profile/Main.lean Fractals/Profile/Classification.lean \
-  Fractals/Profile/Positive.lean \
-  Fractals/TenTransitions.lean Fractals/ExpSums.lean Fractals/TwoMap.lean
-```
+Run `lake build Fractals Audit` in this directory to compile the modules and print
+the axiom dependencies.
 
 `Fractals/Shadows.lean` now contains a complete proof with no placeholders: for every
 planar set F and threshold s, the directions with no Assouad covering estimate at an

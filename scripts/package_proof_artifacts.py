@@ -20,12 +20,15 @@ def sha(path):
 log = (AUDIT / 'lean-replay.log').read_text()
 assert 'REPLAY COMPLETE' in log and not any(x in log for x in ['sorryAx', 'error:', 'FAILED'])
 replayed = {}
+sources = {}
 for line in log.splitlines():
     if '  src/' in line:
         expected, name = line.split('  src/')
-        source = ROOT / 'lean' / name
+        # The Lake project's Audit.lean covers later theorems as well.
+        source = AUDIT / name if name == 'Audit.lean' else ROOT / 'lean' / name
         assert sha(source) == expected, f'Changed since replay: {name}'
         replayed[name] = expected
+        sources[name] = source
 assert len(replayed) == 16  # 15 modules and Audit.lean
 checks = (AUDIT / 'validation.txt').read_text()
 assert checks.count('direct minimization agrees') == 30
@@ -40,9 +43,10 @@ for source, name in [(ROOT/'lean/Fractals/Shadows.lean', 'Shadows.lean'),
 if (AUDIT/'proof-note.pdf').exists():
     shutil.copyfile(AUDIT/'proof-note.pdf', DEST/'proof-note.pdf')
 with zipfile.ZipFile(DEST/'lean-sources.zip', 'w', compression=zipfile.ZIP_DEFLATED) as archive:
-    for source in sorted((ROOT/'lean').rglob('*')):
-        if source.is_file() and source.suffix in {'.lean', '.md', '.sh'}:
-            archive.write(source, source.relative_to(ROOT))
+    for name, source in sorted(sources.items()):
+        archive.write(source, 'lean/' + name)
+    for source in sorted((ROOT/'lean').glob('*.sh')):
+        archive.write(source, source.relative_to(ROOT))
 manifest = {
     'date': '2026-11-15',
     'proof_scope': {

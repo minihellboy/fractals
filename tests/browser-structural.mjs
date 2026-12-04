@@ -30,8 +30,7 @@ try{
  for(const width of [390,768,1300]){await page.setViewportSize({width,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,`overflow ${width}`);}
  await page.setViewportSize({width:390,height:844});await page.locator('#results').scrollIntoViewIfNeeded();await page.screenshot({path:'artifacts/structural-mobile.png'});
  await page.setViewportSize({width:1300,height:1000});
- await page.pdf({path:'research/2026-11-15-structural/structural-note.pdf',format:'A4',printBackground:true,margin:{top:'14mm',bottom:'14mm',left:'12mm',right:'12mm'}});
- await copyFile('research/2026-11-15-structural/structural-note.pdf','memory-lab/open/research/structural/structural-note.pdf');
+ await page.pdf({path:'artifacts/structural-note.pdf',format:'A4',printBackground:true,margin:{top:'14mm',bottom:'14mm',left:'12mm',right:'12mm'}});
  const links=await page.locator('main a').evaluateAll(as=>[...new Set(as.map(a=>a.getAttribute('href')).filter(h=>!h.startsWith('http')))]);
  for(const href of links){const u=new URL(href,url),r=await page.request.get(u.href);assert.equal(r.status(),200,href);if(u.hash)assert.ok((await r.text()).includes(`id="${u.hash.slice(1)}"`),href);}
  const cert=await (await page.request.get(url+'six-map-certificate.json')).json();assert.deepEqual(cert.sample_signs,[1,-1,1,-1]);assert.equal(cert.crossing_upper_certificate.K_prime_terms.length,4);
@@ -41,5 +40,9 @@ try{
   else assert.ok((await p.locator('#'+id).textContent()).includes(text));
  }
  await plain.close();assert.deepEqual(errors,[]);
+ if (process.argv.includes('--export-pdf')) {
+   await copyFile('artifacts/structural-note.pdf', 'research/2026-11-15-structural/structural-note.pdf');
+   await copyFile('artifacts/structural-note.pdf', 'memory-lab/open/research/structural/structural-note.pdf');
+ }
  console.log('PASS: structural proof links, exact certificate, interactive blocks and dents, animation controls, responsive layout, no-JS proofs and PDF export');
 }finally{await browser.close();}

@@ -747,10 +747,14 @@ plate rides at the top of the screen above the text and its legend folds behind
 ```sh
 npm install
 npm test
-uv run python -m unittest discover -s tests -p 'test_*.py'
+uv run --with pytest python -m pytest tests
 # With the local server running on port 8765 (runs every topic):
 npm run test:browser
 ```
+
+Browser tests save screenshots and proof PDFs in `artifacts/`. To refresh a research
+PDF for packaging, run its browser test with `--export-pdf`, for example
+`node tests/browser-deeper.mjs --export-pdf`.
 
 `node tests/browser-data.mjs <key>` checks one exhibit of the data topic on its
 development page. Browser checks use local Google Chrome at `/usr/bin/google-chrome`; set

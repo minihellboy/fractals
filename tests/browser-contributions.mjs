@@ -1,6 +1,6 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
-import {mkdir} from 'node:fs/promises';
+import {mkdir, copyFile} from 'node:fs/promises';
 const base=process.env.LAB_URL||'http://127.0.0.1:8765';
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
 const page=await browser.newPage({viewport:{width:1300,height:1000},reducedMotion:'reduce'}),errors=[];
@@ -26,6 +26,10 @@ try{
  await page.setViewportSize({width:390,height:844});await page.locator('#sharp').scrollIntoViewIfNeeded();await page.screenshot({path:'artifacts/contributions-mobile.png'});
  const plain=await browser.newContext({javaScriptEnabled:false});const p=await plain.newPage();await p.goto(url);assert.match(await p.locator('#carpets').textContent(),/Exponential zero lemma/);assert.match(await p.locator('#shadows').textContent(),/countable intersection/);await plain.close();
  await page.setViewportSize({width:1300,height:1000});await page.evaluate(()=>document.querySelectorAll('main details').forEach(d=>d.open=true));
- await page.pdf({path:'research/2026-11-15-contributions/proof-note.pdf',format:'A4',printBackground:true,margin:{top:'14mm',bottom:'14mm',left:'12mm',right:'12mm'}});
- assert.deepEqual(errors,[]);console.log('PASS: contribution controls, proof downloads, source audit, links, mobile layout, no-JS text and PDF export');
+ await page.pdf({path:'artifacts/proof-note.pdf',format:'A4',printBackground:true,margin:{top:'14mm',bottom:'14mm',left:'12mm',right:'12mm'}});
+ assert.deepEqual(errors,[]);
+ if (process.argv.includes('--export-pdf')) {
+   await copyFile('artifacts/proof-note.pdf', 'research/2026-11-15-contributions/proof-note.pdf');
+ }
+ console.log('PASS: contribution controls, proof downloads, source audit, links, mobile layout, no-JS text and PDF export');
 }finally{await browser.close();}
