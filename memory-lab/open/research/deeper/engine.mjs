@@ -83,7 +83,10 @@ export function bounds(n) {
   if (!Number.isInteger(n) || n < 3) throw new RangeError('N must be an integer at least 3');
   const m = n - 1;
   const lower = n >= 6 ? 3 * n - (n % 2 ? 9 : 8) : n === 5 ? 6 : 2;
-  return {lower, upper: m * m - 3 * m + (m % 3 === 2 ? 4 : 2)};
+  // Corollary 24a minimizes the pair-count correction over the active columns.
+  const smallCorrections = {2: -2, 4: 0, 5: 2, 8: 4};
+  const correction = smallCorrections[m] ?? 4 * (m % 3);
+  return {lower, upper: m * m - 3 * m + 2 - correction};
 }
 
 /** A block of 2^n points: a finite Cantor set of dimension s in one coordinate and heights

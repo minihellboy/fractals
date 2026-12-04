@@ -10,12 +10,34 @@
     "seven_map_carpet": "Exact rational arithmetic (certify_ten.py) and the solver gl.py; not in Lean",
     "eight_and_nine_map_carpets": "Exact rational arithmetic (certify_sixteen.py): at least 16 and 18 points; the solver gl.py finds exactly 16 and 18; not in Lean",
     "general_lower_bound": "Written proof (Theorem 4: Lemma M, Lemma K); the model of Lemma K is computed exactly for k = 1..8 (chain_model.py); no explicit carpet for N >= 10; not in Lean",
-    "four_is_maximal": "Numerical evidence only (entropy_ratio_scan.py); a conjecture"
+    "four_is_maximal": "Numerical evidence only (entropy_ratio_scan.py); a conjecture",
+    "three_shadows": "Added 2026-12-03. Written proof (Part IV.5, Theorem 9): a tight pair of shadows with dimensions strictly between 0 and 1 forces every third shadow to be larger. Tool: Theorem 2.8 of Hochman, arXiv:1212.1873 (Annals of Mathematics 180 (2014)), read in the source of the paper. Not formalized. Internal referee (a second project agent, 2026-12-03): every step recomputed, no error reported in Theorem 9, Lemma N, Lemma P or Theorem 10; one false remark in IV.7 was corrected. Not checked: the proof of Hochman's theorem; novelty.",
+    "three_special_directions": "Added 2026-12-03. Written proofs (Part IV.6: Lemma N, Lemma P, Theorem 10): the exact criterion for profiles that differ from 1 in at most three directions. Not formalized.",
+    "model_maximum": "Added 2026-12-03. Written proof (Part II.3, Proposition E): the model of Lemma M has at most 3k + 2 parts. Numerical test for k = 1..6 (envelope_search.py). Not in Lean.",
+    "local_profile": "Added 2026-12-03 (Part V). Written proofs: Proposition 11 (first properties of the local profile), Lemma Q, Theorem 12 (dictionary between inequalities for the local profile and for the projections of finite subsets of Z^2), Corollary 13 (from Theorem 1.1 of Katz and Tao, arXiv:math/9906097), Lemma R, Theorem 14 (any finite number of special directions with algebraic cross-ratios), Proposition 15 (a transcendental cross-ratio, under a condition on the uniform exponent), Theorem 16 (local form of Theorem 9). Internal referee (a third project agent, 2026-12-03): every step checked, brute-force checks of Lemma Q, of the constants of Theorem 12, of the facts of Lemma R for Q(2^(1/3)) and of the information inequality of Theorem 16; no mathematical error reported; ten points of wording were corrected. Numerical test: arithmetic_shadows.py. Not formalized. Not checked: the cited theorems (Katz-Tao, Hochman, Davenport-Schmidt, Bugeaud, Poels) beyond their statements; novelty."
+  },
+  "part_vi": {
+    "scope": "Theorems 17 and 18 answer B2 and B7. Corollary 18a gives the local gap. Propositions 19 and 20 prove regional bounds for C1. Proposition 21 and Corollary 21a transfer sharpness in B6 to fixed ambient dimensions below half the unrestricted optimal constant.",
+    "verification": "Project proofs. Exact finite gap example, rational interval certificate and analytical sector proof. Independent review and Lean formalization remain outstanding."
+  },
+  "part_vii": {
+    "scope": "Theorems 22–24 determine the fixed-dimension sums–differences constant, construct purely local cores for finite exceptional directions with algebraic cross-ratios at dimension at least one, and prove f(6)=10. Corollary 24a improves larger-budget upper bounds. Corollary 22a gives the fixed-dimension arithmetic Kakeya equivalence. Proposition 25 and Corollary 25a give nonattainment and a 15-point lower witness. Proposition 26 and Corollary 26a give product and weak-tangent obstructions.",
+    "six_map_upper": {
+      "initial_triangles": 30,
+      "variance_leaves": 120,
+      "pressure_leaves": 2,
+      "pressure_histories": 11,
+      "maximum_depth": 10,
+      "normalized_area": "1"
+    },
+    "entropy_lower": "1.7789888414206935498051938874772894751100085774683103512618163097637",
+    "verification": "Exact polynomial certificate replayed in the package with standard-library integer arithmetic. The same algorithm has also been replayed with FLINT. Corollary 25a uses correctly rounded logarithms with rational interval endpoints. Part VII awaits external review and Lean formalization."
   },
   "unresolved": [
-    "f(6) is 10, 12 or 14",
-    "The growth of f(N): 3N - 9 <= f(N) <= N^2 - 5N + 8",
-    "Profiles of sets of positive dimension beyond the special cases of Theorems 6–8, and in higher dimensions",
+    "The exact seven-map maximum (12 <= f(7) <= 20) and growth at larger budgets",
+    "Profiles of sets of positive dimension beyond the special cases of Theorems 6–8, 10 and 17 (two small shadows with the usual value below one; general infinite profiles subject to Theorem 18), and in higher dimensions",
+    "Existence of purely local cores at a prescribed dimension in general",
+    "The numerical value of the best constant in Corollary 13 (the sums-differences problem of Katz and Tao)",
     "Review outside this project and publication priority"
   ],
   "lean_source_hashes": {
@@ -38,6 +60,14 @@
     "python scripts/research/carpets/certify_sixteen.py",
     "python scripts/research/carpets/chain_model.py",
     "uv run --with numpy --with mpmath python scripts/research/carpets/entropy_ratio_scan.py",
+    "python scripts/research/carpets/envelope_search.py",
+    "python scripts/research/shadows/arithmetic_shadows.py",
+    "python scripts/research/shadows/amplified_digits.py",
+    "python scripts/research/shadows/entropy_witness.py",
+    "python scripts/research/shadows/projection_windows.py",
+    "python scripts/research/carpets/variance_region.py --radius 1/250",
+    "python scripts/research/carpets/six_map_upper.py",
+    "uv run --no-project --with python-flint python scripts/research/carpets/six_map_upper.py --backend flint",
     "cd lean && ./check.sh <tag> Fractals/Takagi.lean Fractals/Assouad.lean Fractals/Shadows.lean Fractals/Profile/Gauge.lean Fractals/Profile/Cantor.lean Fractals/Profile/Blocks.lean Fractals/Profile/OpenSys.lean Fractals/Profile/Main.lean Fractals/Profile/Classification.lean Fractals/Profile/Positive.lean Fractals/TenTransitions.lean Fractals/ExpSums.lean Fractals/TwoMap.lean",
     "bash research/2026-11-15-review/replay.sh",
     "uv run --with mpmath python research/2026-11-15-review/solver_regression.py",
@@ -67,11 +97,78 @@
     {
       "url": "https://arxiv.org/abs/1205.1015",
       "scope": "Koiran–Portier–Tavenas, Corollary 16: the bound 62 is weaker in this case"
+    },
+    {
+      "url": "https://arxiv.org/abs/1212.1873",
+      "scope": "Hochman, Theorem 2.8 (inverse theorem for entropy on the line): the tool of Theorem 9"
+    },
+    {
+      "url": "https://arxiv.org/abs/1802.03324",
+      "scope": "Fraser–Howroyd–Yu, Corollary 2.4: dim_A(F + F) > dim_A F for 0 < dim_A F < 1; the case of a product A × A of Theorem 9"
+    },
+    {
+      "url": "https://arxiv.org/abs/math/9906097",
+      "scope": "Katz–Tao, Theorem 1.1: the bounds 11/6 and 7/4 for sums and differences; used in Corollary 13"
+    },
+    {
+      "url": "https://arxiv.org/abs/1712.02108",
+      "scope": "Green–Ruzsa, Conjecture 3: the arithmetic Kakeya conjecture in the form used in V.3"
+    },
+    {
+      "url": "https://arxiv.org/abs/1404.3745",
+      "scope": "Lemm, Theorem 2.1: the lower bound 1.77898 for three slopes"
+    },
+    {
+      "url": "https://arxiv.org/abs/2511.15135",
+      "scope": "Tao, Theorem 1.3: the best constant for a fourth rational slope (entropy form)"
+    },
+    {
+      "url": "https://arxiv.org/abs/math/0406064",
+      "scope": "Bugeaud–Laurent: definition of the uniform exponent; Theorems 2.3 and 2.5 quote the facts used in V.5"
+    },
+    {
+      "url": "https://arxiv.org/abs/2405.07219",
+      "scope": "Poëls: the bound 2d − 2 for d ≥ 4, and the open question for d ≥ 3"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.20412",
+      "scope": "Fraser, Theorem 2.5: its proof has the local covering inequality; nearest earlier work to Proposition 11"
+    },
+    {
+      "url": "https://arxiv.org/abs/2212.10128",
+      "scope": "Conlon–Lim, Theorem 1.1: sums of transcendental dilates; the digit sets of Konyagin and Łaba"
+    },
+    {
+      "url": "https://arxiv.org/abs/1609.07802",
+      "scope": "Shmerkin, Theorem 1.11 on dynamically driven convolutions, used in Theorem 23"
+    },
+    {
+      "url": "https://arxiv.org/abs/1404.1016",
+      "scope": "Fraser–Henderson–Olson–Robinson on failure of weak separation, used in Proposition 26"
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.26119",
+      "scope": "Anttila–Fraser, Theorem 2.1 on multiplicatively independent ratios, used in Proposition 26"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.19594",
+      "scope": "Farnamfar, arithmetic upper bound for the numerical constant in B6"
     }
   ],
   "literature_search": {
     "date": "2026-11-15",
     "finding": "No paper with the classification of profiles or with bounds for f(N) was found (arXiv searches, the papers that cite the sources as far as they could be reached, Fraser's list). Absence is not proof of priority."
+  },
+  "literature_search_2026_12_03": {
+    "date": "2026-12-03",
+    "finding": "No statement of Theorem 9 or Theorem 10, and no condition on three or more directions for the Assouad dimension, was found. Nearest: Fraser–Howroyd–Yu, arXiv:1802.03324, Corollary 2.4 (F + F) and Theorem 2.1 (two sets, upper box dimension); the three-direction step of Bourgain's discretized projection theorem as described in Orponen, arXiv:1504.07189 (one scale, regular sets, exponent 1/2). The pair bound of Proposition 5 is known (Falconer, arXiv:2602.22002).",
+    "searched": "arXiv metadata searches; every title of the 278 arXiv records that mention \"Assouad\"; zbMATH Open and OpenAlex keyword searches; the papers that cite Fraser–Käenmäki, Fraser–Howroyd–Yu, Orponen 2021 and Fraser–Orponen, by title",
+    "not_checked": "Bourgain 2010 and Dyatlov–Zahl in the original; MathSciNet and Google Scholar; full text across arXiv; journal versions. Absence is not proof of priority."
+  },
+  "literature_search_local_profile": {
+    "date": "2026-12-03",
+    "finding": "No definition of the local profile, no statement of Theorem 12, and no paper that connects the Assouad dimension with sums-differences, the arithmetic Kakeya conjecture or sums of dilates was found. Nothing was found on four projections or on dim_A(A + tA) that uses algebraic or Diophantine properties of t. Nearest: the proofs of Fraser–Orponen (arXiv:1509.01128) and of Fraser, arXiv:2605.20412, Theorem 2.5, which bound the shadow of the part of the set in a ball; Cowen-Breen and co-authors, arXiv:2011.07056 (arithmetic Kakeya with box and packing dimensions of sets that contain progressions).",
+    "not_checked": "Davenport–Schmidt 1969, Bugeaud 2000 and Roy 2004 in the original (their statements are taken from Bugeaud–Laurent and Poëls); the proofs of the preprints arXiv:2611.19594 and arXiv:2511.15135; whether the proofs of Orponen 2021 and Wu give bounds for the local profile. Absence is not proof of priority."
   },
   "artifacts": {
     "ExpSums.lean": "687c5e2874375929dcfb1502c24a4d634cf9c16fbe93852e68fb5608a4a73235",
@@ -84,24 +181,33 @@
     "Profile/Positive.lean": "7f7e6b49fc6f026b2552d3c39af2293e90c9f32a8850d80521e6bbe053cd6b49",
     "TenTransitions.lean": "2e9530e179071ee07e67c87b9852bcd698578c25153cd43f2dd56dceae94c148",
     "TwoMap.lean": "bd0df09ae0f7210a0eab3f32364630bb8af9016bd405abef5e34d96e94a03a2c",
-    "app.mjs": "22b42f2c9a5c544eda623e072f854531773981250bf3f84e342d92981fea6afa",
+    "amplified_digits.py": "33fc22a31ae7cb7b6b334da620c21eae51b3fe8640118da9b84b747920a01bb5",
+    "app.mjs": "a44a788560f549c0742cd0cf090ead404a8c1d0726f641695c57c903dbeaff94",
+    "arithmetic-shadows.txt": "cc53baaf97d0f8d2d0510952a4fed1cf478051d56380acd80c2545a6567d68c2",
+    "arithmetic_shadows.py": "e90fe1933efe47c66956aca6fe4cbafc14c609bb2f22cba79d63bc1fb2e34f0d",
     "certify_six.py": "3d86a5da8d1fcd012459262f7e6fab9451984478b3b92b856fa320160e178ed8",
     "certify_sixteen.py": "f28ac4780d1a074f4f252af28040829a2e11fcd2968f01f03fb7f491439fbd69",
     "certify_ten.py": "44ed2c57358910328876c62613be7e60e37bc7202172a7f14d00c98f5fa086aa",
     "chain-model.json": "81b2f490a984f7c6dd6c6310d0c8514f62993a32bb89f5ac5a81442d69e09bec",
     "chain_model.py": "028c30e2700155c3e8eda928c0e5dade264fcf906553534e5c104b9edd0419f3",
-    "deeper-note.pdf": "e93a1821c8190475ce15c7a844f2678ab64fdcdcc8f4f302a51f1f322640c66b",
-    "engine.mjs": "616513e59e208e270514d017be091cb18edc4bd6817866623a570a0abdd83a1a",
+    "deeper-note.pdf": "609b9bd55254de670f293e749786b16240b30807a174503e4619051dea0938d2",
+    "engine.mjs": "ffc043359f56b91b269c159edb1bb9ae8fb5a45d6a0feb8add3cce5988daf634",
     "entropy-ratio-scan.txt": "f2b1bc40a1d6cc24fb2417d00dddfab8edc15c9c9f94d207325707c8551344d9",
     "entropy_ratio_scan.py": "6a30bf51303e2bc2ac0b965c7883d73c68b5f4a9c53d86193b51e3a7fcd0118e",
-    "index.html": "f9163c907868e9e664da1afd0b47b6d5fbd11e20c9b6e59077a5271841a9c848",
+    "entropy_witness.py": "de0e601262b158d9f7ed6b4ad4d7a1e6d43e6ed406e3e5d7e6e6f289930757ea",
+    "envelope-search.txt": "455ede6a3765602cfa21c6f23d0c0a53abd39e3858d4ea2c3caf1be3d887cb95",
+    "envelope_search.py": "5f9f6136b9aeef1bc636a89d764406e62193f809273e92e0e02f314c473c40ea",
+    "index.html": "166af2d8441fdae3668b991796adb749ac5ab9deba338eb417af15f478d634d9",
     "lean-build.log": "aebb53673044fc54fa8c796b1eb0037d2dbe91c79c3b9d33ca4134c25919bba9",
     "page.css": "4e3808b4412f5c4d035be6180a1db0fdcfdb35df9139411151e6cf8cf9a2aa05",
-    "proofs.md": "214cd482429ef82f9965adcf4474a80755ed38791482640e1d82ab3ecfc73b31",
-    "reproduction-sources.zip": "d4ac5b96d39f4d1b3306ac6a18edef918009a26009216715ebad9d3776c17532",
+    "projection_windows.py": "ecbcb656cc8ea2e630a0f07215f3d05e699bc06960346e364b7afec6df7fe232",
+    "proofs.md": "fd2b838c4570eddcaad80c48eebf5612972a1951d97522c98fc56beac21c7b7d",
+    "reproduction-sources.zip": "929230399a543383436d0a573441533fadf4372a9a6b8cd9ef26bbf6fb4f17aa",
     "review.json": "968af654fac3e94104ac50a85e60437d2d9419e3b0caa770c1a5c1f471070476",
+    "six_map_upper.py": "51e88a9212a070d91cd436f049305f445c82e8091684a627e6ea81d40ea8cb38",
     "sixteen-transition-certificate.json": "9dde7a88216cc78bb3bcee72ad62bc17459fff1bfcd8bffee13af474e75c0884",
-    "template.html": "b3fba58414ddd40b2865eeb2289a0eb54b3fa895dbecb67cf9753759016e3947",
-    "ten-transition-certificate.json": "239cbf7f2c9428791e1b71e53641ba960666293284940033e79a4719b7ff36a9"
+    "template.html": "7b5f367a3eea7e697bd18f2c14779264be202c37e83890c16b410757d3732d06",
+    "ten-transition-certificate.json": "239cbf7f2c9428791e1b71e53641ba960666293284940033e79a4719b7ff36a9",
+    "variance_region.py": "e9d2a93f96de9fae2cecb18be40d1d21ac71a0703db11e8986d343e459ddd157"
   }
 }

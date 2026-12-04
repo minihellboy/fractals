@@ -46,10 +46,10 @@
 <tr><td>3</td><td>2</td><td>2</td><td>Exact maximum by construction and upper bound</td></tr>
 <tr><td>4</td><td>2</td><td>2</td><td>Exact maximum by construction and upper bound</td></tr>
 <tr><td>5</td><td>6</td><td>6</td><td>Published example plus local matching upper bound</td></tr>
-<tr><td>6</td><td>10</td><td>14</td><td>The exhibited carpet has exactly 10</td></tr>
+<tr><td>6</td><td>10</td><td>10</td><td>The exhibited carpet attains the <a href="../deeper/#part-vii">certified maximum</a></td></tr>
 <tr><td>7</td><td>12</td><td>20</td><td>The exhibited carpet has exactly 12</td></tr>
-<tr><td>8</td><td>16</td><td>30</td><td>The exhibited carpet has at least 16</td></tr>
-<tr><td>9</td><td>18</td><td>44</td><td>The exhibited carpet has at least 18</td></tr>
+<tr><td>8</td><td>16</td><td>26</td><td>The exhibited carpet has at least 16</td></tr>
+<tr><td>9</td><td>18</td><td>38</td><td>The exhibited carpet has at least 18</td></tr>
 </tbody></table></div>
 <p>Exact counts for particular carpets are not exact values of f(N). Numerical calculations find exactly 16 and 18 in the eight- and nine-map examples, but their rational certificates establish the lower bounds only. The earlier six-map/eight-transition example remains valid and is superseded as a lower bound.</p>
 <p><a href="../deeper/#part-ii">Proofs and crossing visualization</a> · <a href="../deeper/ten-transition-certificate.json">10/12 certificate</a> · <a href="../deeper/sixteen-transition-certificate.json">16/18 certificate</a></p></article>
@@ -57,7 +57,7 @@
 <article id="growth"><p class="kind">Candidate contribution · general written construction</p><h3>5. An improved lower bound for every map count</h3>
 <p class="equation">f(N) ≥ 3N − 8 for even N ≥ 6;<br>f(N) ≥ 3N − 9 for odd N ≥ 7.</p>
 <p>The construction unfolds a fourth-order contact between two-map and three-map pressures. A chain of quartic models gives 3k + 2 lower-envelope pieces; a realization lemma transfers these to genuine carpets. Adding another map produces the odd-N family.</p>
-<p>The infinite family has a written existence proof. Exact model checks cover k = 1,…,8; they support the construction but do not replace that proof. There is no explicit certified carpet for every N ≥ 10. The model maximum is between 3k + 2 and 4k for k ≥ 2, exactly 8 at k = 2.</p>
+<p>The infinite family has a written existence proof. Exact model checks cover k = 1,…,8; they support the construction but do not replace that proof. There is no explicit certified carpet for every N ≥ 10. The model maximum is exactly 3k + 2 for every k (<a href="../deeper/#proposition-e-the-model-gives-no-more-than-3k-2-parts">Proposition E</a>, 3 December 2026; a written proof and a numerical test). So this model cannot give more than 3N − 8 points.</p>
 <p><a href="../deeper/#ii-3-several-two-map-columns-around-one-three-map-column-f-n-3n-9">The construction</a> · <a href="../deeper/chain-model.json">Exact finite model checks</a></p></article>
 </section>
 
@@ -68,8 +68,13 @@
 <tr><td>A zero at θ<sub>0</sub></td><td>Precisely the ambient dimensions 0 ≤ a ≤ inf<sub>θ ≠ θ₀</sub> φ(θ) occur.</td><td>Written Theorem 6</td></tr>
 <tr><td>At most one exception</td><td>Realizable at a exactly when φ(θ) ≥ max(0,a−1) everywhere.</td><td>Written Theorem 7</td></tr>
 <tr><td>a ≥ 1, at most two exceptions</td><td>Realizable at a exactly when every pair of distinct values has sum at least a.</td><td>Written Theorem 8</td></tr>
+<tr><td>At most three exceptions, value 1 elsewhere, 0 &lt; a &lt; 2 (added 3 December 2026)</td><td>With the values 0 &lt; b ≤ c ≤ d: realizable at a exactly when b + c ≥ a and, if b + c = a and c &lt; 1, also d &gt; c.</td><td>Written Theorems 9 and 10</td></tr>
+<tr><td>Accumulation at half dimension</td><td>For a fixed set of dimension 0 &lt; a &lt; 2, at most two projections have dimension at most a/2 + ε for some ε &gt; 0 depending on the set.</td><td><a href="../deeper/#part-vi">Written Theorem 18</a></td></tr>
+<tr><td>Any finite number of exceptions with arbitrary real cross-ratios, value 1 elsewhere, 0 &lt; a &lt; 2 (added 3 December 2026)</td><td>With the values 0 &lt; v<sub>1</sub> ≤ v<sub>2</sub> ≤ v<sub>3</sub> ≤ …: realizable at a exactly when v<sub>1</sub> + v<sub>2</sub> ≥ a and, if v<sub>1</sub> + v<sub>2</sub> = a and v<sub>2</sub> &lt; 1, also v<sub>3</sub> &gt; v<sub>2</sub>.</td><td><a href="../deeper/#part-vi">Written Theorem 17</a></td></tr>
 <tr><td>One lower value, 0 &lt; b &lt; a &lt; 1</td><td>An a-Ahlfors regular Cantor graph has projection dimension b in the selected direction and a in every other direction.</td><td>Explicit graph construction within Theorem 7</td></tr>
 </tbody></table></div>
+<div class="theorem"><p><b>Added on 3 December 2026: a condition on three directions.</b> If φ(θ<sub>1</sub>) + φ(θ<sub>2</sub>) = a and both values are strictly between 0 and 1, then every third shadow is strictly larger than both (Theorem 9).</p><p>So G<sub>δ</sub> upper levels, Wu countability and all two-projection inequalities together are not sufficient. Example: three directions of value 1/2 and the value 1 elsewhere, with a = 1, is impossible. The proof uses the inverse theorem for entropy of Hochman. It is written, not formal, and not refereed outside the project. A literature search found no earlier statement; that does not establish priority.</p></div>
+<div class="theorem"><p><b>Added later on 3 December 2026: the local profile.</b> Let ψ<sub>F</sub>(θ) be the dimension of the shadow of the part of F in one ball, for all balls together (the exact definition is in <a href="../deeper/#v-1-the-local-profile">V.1</a>). Then ψ<sub>F</sub> ≤ φ<sub>F</sub>, and the pair bound and Theorem 9 hold for ψ<sub>F</sub> (Theorem 16).</p><p class="equation">ψ<sub>F</sub>(x − y) ≤ (11/6) · max{ψ<sub>F</sub>(x), ψ<sub>F</sub>(y), ψ<sub>F</sub>(x + y)}</p><p>This follows from a dictionary (Theorem 12): for directions with rational slopes, ψ obeys exactly the inequalities of the projections of finite sets of lattice points, here the theorem of Katz and Tao on sums and differences. The profile φ obeys no such inequality. The best constant in place of 11/6 is a known open problem, and the arithmetic Kakeya conjecture becomes a statement about ψ. These are written proofs, refereed by a project agent only. A literature search found no earlier definition of ψ and no earlier link; that does not establish priority.</p></div>
 <p><b>Construction principle:</b> build a compact set E of dimension a whose shadows do not exceed the target, then adjoin the classification's dimension-zero realizer F<sub>0</sub>. The union has ambient dimension a and every shadow has exactly the requested dimension.</p>
 <p>The coordinate product-covering inequality and the two-zero obstruction are Lean-checked. Arbitrary coordinate changes and the new realization constructions have written proofs.</p>
 <p><a href="../deeper/#part-iv">Complete arguments</a> · <a href="../deeper/Profile/Positive.lean">Coordinate obstruction in Lean</a> · <a href="https://arxiv.org/abs/2503.21923v2">Wu's countability theorem</a></p>
@@ -110,16 +115,16 @@
 <tr><td>Literature and refereeing</td><td>Targeted primary-source checks and internal reviews completed.</td><td>Incomplete citation coverage; no outside peer review or certified priority.</td></tr>
 </tbody></table></div>
 <p><a href="../deeper/lean-build.log">Latest source-bound Lean log</a> · <a href="../contributions/lean-replay.log">Earlier replay log</a> · <a href="../deeper/provenance.json">Latest artifact manifest</a> · <a href="../deeper/reproduction-sources.zip">Reproduction sources</a></p>
-<p><b>Corrections retained in the current account:</b> five alternating sample signs mean four crossings; the integer coefficient list represents (50/9)E; the eight- and nine-map exact certificates give lower bounds; and two internal review agents are not outside referees. For the fewnomial comparison, Li–Rojas–Wang already gives 14 where the cited Koiran–Portier–Tavenas formula gives 62. The pressure-specific bound is 6.</p>
+<p><b>Corrections retained in the current account:</b> five alternating sample signs mean four crossings; the integer coefficient list represents (50/9)E; the eight- and nine-map exact certificates give lower bounds; and two internal review agents are not outside referees. For the fewnomial comparison, Li–Rojas–Wang already gives 14 where the cited Koiran–Portier–Tavenas formula gives 62. Theorem 24 gives the sharp pressure-specific bound of four binary–ternary intersections.</p>
 <p><a href="https://arxiv.org/html/math/0212178">Li–Rojas–Wang, Theorem 1(a)</a> · <a href="https://arxiv.org/html/1205.1015v3">Koiran–Portier–Tavenas, Corollary 16</a></p>
 </section>
 
 <section id="open"><h2>The questions still open here</h2>
 <ol>
-<li><b>Determine f(6).</b> The remaining possibilities are 10, 12 or 14. An entropy-ratio bound of at most two critical points would prove f(6) = 10. Numerical scans support it; no uniform proof exists here.</li>
+<li><b>Determine f(7).</b> The certified range is 12 to 20. Six maps have exact maximum ten by Theorem 24. A uniform entropy-ratio bound in the remaining thin parameter sector is still open.</li>
 <li><b>Determine the growth of f(N).</b> The current gap is linear versus quadratic: 3N − 9 ≤ f(N) ≤ N² − 5N + 8 for N ≥ 6. Is f linear? What are the sharp bounds for larger active columns?</li>
-<li><b>Sharper pressure geometry.</b> Prove or refute the proposed n<sub>1</sub> + n<sub>2</sub> − 1 pairwise crossing bound; classify attainable higher contacts and transition orders; determine the quartic-model maximum for k ≥ 3.</li>
-<li><b>General prescribed ambient dimension.</b> Beyond Theorems 6–8, do G<sub>δ</sub> upper levels, Wu countability and every two-projection inequality suffice? Two or more exceptions with a &lt; 1, and more than two with a ≥ 1, remain unresolved in general.</li>
+<li><b>Sharper pressure geometry.</b> Prove or refute the proposed n<sub>1</sub> + n<sub>2</sub> − 1 pairwise crossing bound; classify attainable higher contacts and transition orders. The quartic-model maximum is now known: 3k + 2. A better lower bound for f(N) needs columns of another kind.</li>
+<li><b>General prescribed ambient dimension.</b> G<sub>δ</sub> upper levels, Wu countability and every two-projection inequality do not suffice (Theorem 9). Open: two small shadows when the usual value is a &lt; 1 (first case a = 1/2 with two shadows of dimension 1/4); infinite profiles satisfying the gap of Theorem 18; all profiles; the unrestricted numerical sums–differences constant. Theorem 22 determines its dependence on ambient dimension. Theorem 23 gives purely local cores at dimension at least one for finitely many projectively algebraic exceptional directions. The <a href="../problems/#part-b">problem list</a> states these exactly.</li>
 <li><b>Projection extensions.</b> Higher-dimensional sources and k-plane targets, quasi-Assouad profiles, and projection theorems for the Assouad spectrum of bounded planar sets.</li>
 <li><b>Broader carpet classes.</b> Lower spectra, Barański carpets and higher-dimensional sponges require separate arguments.</li>
 <li><b>Rough graphs.</b> Evaluate the Takagi slice-growth rate; improve exact certificates; locate more strict gaps; audit uniform density/spectrum arguments and extensions beyond base 2.</li>
@@ -130,9 +135,10 @@
 
 <section id="map"><h2>Where to read the full work</h2>
 <div class="table-wrap"><table><thead><tr><th>Page</th><th>Purpose</th></tr></thead><tbody>
-<tr><td><a href="/">Book overview</a></td><td>Animated entrance to all ten topics.</td></tr>
+<tr><td><a href="/">Book overview</a></td><td>Animated entrance to all eleven topics.</td></tr>
 <tr><td><a href="../">Research frontier</a></td><td>25 source-backed questions, experiments and offline reading.</td></tr>
-<tr><td><a href="../deeper/">Every profile, ten transitions</a></td><td>Current classification, improved constructions, fixed-dimension proofs and exact verification scope.</td></tr>
+<tr><td><a href="../deeper/">Every profile, ten transitions</a></td><td>Current classification, improved constructions, fixed-dimension proofs, the condition on three directions and the local profile (3 December 2026), and exact verification scope.</td></tr>
+<tr><td><a href="../problems/">The open problems, stated exactly</a></td><td>Nineteen open problems as mathematical statements, with what is known and the first open case (3 December 2026).</td></tr>
 <tr><td><a href="../structural/">Prescribing shadows, counting transitions</a></td><td>Earlier zero–one construction, sharp 4k − 2 theorem and eight-transition certificate.</td></tr>
 <tr><td><a href="../contributions/">From experiments to proofs</a></td><td>General upper bound, sharp corners, projection necessity and earlier contribution audit.</td></tr>
 <tr><td><a href="/open/">Open-problems chapter</a></td><td>Detailed rough-graph arguments and the wider research context.</td></tr>

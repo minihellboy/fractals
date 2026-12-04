@@ -59,23 +59,23 @@ def math(src):
 
 
 def inline(text):
-    parts = re.split(r'(`[^`]*`)', text)
-    out = []
-    for part in parts:
-        if part.startswith('`') and part.endswith('`') and len(part) >= 2:
-            body = part[1:-1]
-            # a file name or a Lean/Python identifier (long, with an underscore) is code; the rest is mathematics
-            if re.fullmatch(r'[A-Za-z][A-Za-z0-9_./δ-]*', body) and (
-                    re.search(r'\.(py|lean|md|mjs|txt|json)$', body) or (len(body) >= 8 and '_' in body)):
-                out.append(f'<code>{html.escape(body)}</code>')
-            else:
-                out.append(f'<span class="m">{math(body)}</span>')
+    # mathematics and code first, kept aside, so that bold and italic text can hold a formula
+    kept = []
+
+    def keep(m):
+        body = m.group(1)
+        # a file name or a Lean/Python identifier (long, with an underscore) is code; the rest is mathematics
+        if re.fullmatch(r'[A-Za-z][A-Za-z0-9_./δ-]*', body) and (
+                re.search(r'\.(py|lean|md|mjs|txt|json)$', body) or (len(body) >= 8 and '_' in body)):
+            kept.append(f'<code>{html.escape(body)}</code>')
         else:
-            t = html.escape(part, quote=False)
-            t = re.sub(r'\*\*([^*]+)\*\*', r'<b>\1</b>', t)
-            t = re.sub(r'\*([^*]+)\*', r'<i>\1</i>', t)
-            out.append(t)
-    return ''.join(out)
+            kept.append(f'<span class="m">{math(body)}</span>')
+        return f'\x00{len(kept) - 1}\x00'
+
+    t = html.escape(re.sub(r'`([^`]+)`', keep, text), quote=False)
+    t = re.sub(r'\*\*([^*]+)\*\*', r'<b>\1</b>', t)
+    t = re.sub(r'\*([^*]+)\*', r'<i>\1</i>', t)
+    return re.sub(r'\x00(\d+)\x00', lambda m: kept[int(m.group(1))], t)
 
 
 def slug(text):

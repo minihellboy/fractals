@@ -18,12 +18,12 @@ transitions", 15 November 2026). It reviews the structural note and goes further
   profile θ ↦ dim_A π_θF of a planar set if and only if every set {φ ≥ s} is Gδ. Both
   directions are checked by Lean (`lean/Fractals/Shadows.lean`, `lean/Fractals/Profile/`).
   This answers Bonus question 1 of Fraser's list.
-- **Fixed ambient dimension.** Part IV adds the necessary inequality
+- **Fixed ambient dimension.** Part IV starts from the known necessary inequality
   dim_A F ≤ φ(θ) + φ(ψ) for distinct directions. It gives exact realization criteria for
   profiles with a zero, with at most one exceptional direction, and with at most two
   exceptional directions when dim_A F ≥ 1. The coordinate obstruction is Lean-checked;
   the new realization constructions have written proofs.
-- **Carpets.** A six-map carpet with exactly ten transitions (10 ≤ f(6) ≤ 14), certified
+- **Carpets.** A six-map carpet with exactly ten transitions (the matching upper bound is Theorem 24), certified
   carpets with f(7) ≥ 12, f(8) ≥ 16, f(9) ≥ 18, and f(N) ≥ 3N − 9 for every N ≥ 6 (written
   proof). Lean checks the two-crossing bound for two-map columns, Descartes' rule for sums of
   exponentials, and the exact number of crossings in the six-map example.
@@ -32,13 +32,56 @@ transitions", 15 November 2026). It reviews the structural note and goes further
   `python scripts/package_deeper_artifacts.py` to rebuild the page from
   `research/2026-11-15-deeper/proofs.md`.
 - Not done: nobody outside the project has refereed this; the spectrum formula of the carpet
-  paper is not formalized; f(6) is 10, 12 or 14.
+  paper is not formalized. Theorem 24 gives f(6) = 10 by an exact computational proof.
+
+Additions of 3 December 2026 to the same note (`research/2026-11-15-deeper/proofs.md`):
+
+- **A condition on three directions (Theorem 9).** If φ(θ₁) + φ(θ₂) = dim_A F and both values
+  are strictly between 0 and 1, then every third shadow is strictly larger than both. The
+  proof uses Hochman's inverse theorem for entropy (arXiv:1212.1873, Theorem 2.8). So the
+  three necessary conditions known before (Gδ level sets, countably many exceptions, pair
+  sums) are not sufficient. **Theorem 10** gives the exact criterion for profiles that differ
+  from 1 in at most three directions. Written proofs; not in Lean.
+- **A limit of the carpet model (Proposition E).** The model behind f(N) ≥ 3N − 9 has at most
+  3k + 2 parts, so it cannot give more than 3N − 8 points.
+  `python scripts/research/carpets/envelope_search.py` is a numerical test.
+- **The open problems, stated exactly:** `/open/research/problems/`, built by
+  `python scripts/build_problems_page.py` from `research/2026-12-03-problems/problems.md`.
+  Nineteen problems in four groups (rough graphs, shadows, carpets, overlaps), each with the
+  objects, the question, what is known and the first open case, and three tables (other
+  problems of the book, claims of 2026 that are not refereed, missing formal proofs).
+- **The local profile (Part V of the same note, later on 3 December 2026).** ψ_F(θ) is the
+  dimension of the shadow of the part of F in one ball. **Theorem 12:** for directions with
+  rational slopes, ψ obeys exactly the inequalities of the projections of finite subsets of
+  ℤ²; with Katz–Tao (arXiv:math/9906097) this gives ψ(x − y) ≤ (11/6) max{ψ(x), ψ(y), ψ(x + y)},
+  which is false for the profile φ. **Theorem 14:** the exact criterion for profiles that
+  differ from 1 in finitely many directions with algebraic cross-ratios (pair bound and
+  Theorem 9, nothing else); **Proposition 15:** the same for almost every transcendental
+  cross-ratio. **Theorem 16:** Theorem 9 holds for ψ. Written proofs, refereed by a project
+  agent; not in Lean. `python scripts/research/shadows/arithmetic_shadows.py` is a numerical
+  test (about two minutes).
+
+**Part VI, 3 December 2026.** Theorem 17 answers B2 for arbitrary finite real slopes.
+Theorem 18 answers B7. Every fixed planar set of dimension `0<a<2` has a positive gap
+above `a/2` outside at most two directions, also for the local profile. Proposition 21 and Corollary 21a preserve the sharp sums–differences constant at every ambient dimension below half that constant, including `a=0.88949`. Propositions 19 and 20 bound pressure
+intersections on a certified rectangle and an unbounded sector of C1. These written
+proofs await independent review. [Read Part VI](research/2026-11-15-deeper/proofs.md#part-vi-finite-directions-a-gap-at-half-dimension-and-six-map-carpets).
+
+**Part VII.** Theorem 22 gives `λ(a)=min{λ,2/a}`. Theorem 23 constructs purely local
+cores for finitely many projectively algebraic exceptional directions at `a≥1`.
+Theorem 24 proves `f(6)=10` and improves the bounds for larger map budgets.
+Corollary 22a extends the formula to any finite rational family with two independent inputs.
+Proposition 25 shows every finite sums–differences witness falls strictly below the numerical optimum.
+Corollary 25a certifies a 15-point improvement over the published 13-point witness with `python scripts/research/shadows/entropy_witness.py`.
+Proposition 26 rules out products of two non-singleton self-similar line sets for B1 below dimension one.
+Replay the upper bound with `python scripts/research/carpets/six_map_upper.py`.
+[Part VII proofs](research/2026-11-15-deeper/proofs.md#part-vii-fixed-dimension-constants-purely-local-cores-and-the-six-map-maximum).
 
 The structural note before it is at `/open/research/structural/`: a complete written
 classification of zero–one projection profiles by Gδ sets, the sharp 4k−2 transition
 maximum for k active two-map columns, and an exact rational certificate improving
 the six-map lower bound to eight. The later note above settles general profiles and
-improves that bound; the exact f(N) for N ≥ 6 remains open. The structural note's written
+improves that bound; the exact f(N) for N ≥ 7 remains open. The structural note's written
 arguments have not been externally reviewed.
 Run `python scripts/research/carpets/certify_six.py` for the exact certificate, and
 `uv run --with mpmath --with numpy python scripts/research/carpets/structural_checks.py`

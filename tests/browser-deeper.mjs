@@ -28,7 +28,7 @@ try {
   }
   await page.locator('[data-mode=certified]').click();
   // bounds
-  for (const [n, lo, hi] of [[5, 6, 6], [6, 10, 14], [7, 12, 20], [8, 16, 30], [9, 18, 44], [40, 112, 1406]]) {
+  for (const [n, lo, hi] of [[5, 6, 6], [6, 10, 10], [7, 12, 20], [8, 16, 26], [9, 18, 38], [40, 112, 1406]]) {
     await page.locator('#bound-n').fill(String(n));
     assert.equal(await page.locator('#bound-lower').textContent(), String(lo));
     assert.equal(await page.locator('#bound-upper').textContent(), String(hi));
@@ -51,10 +51,28 @@ try {
   assert.deepEqual(cert16.carpets.map(c => c.transitions_at_least), [16, 18]); assert.equal(cert16.carpets[0].lowest_column_at_samples.join(''), '12c2c1c1');
   const chain = await (await page.request.get(url + 'chain-model.json')).json();
   assert.deepEqual(chain.map(r => r.parts), [5, 8, 11, 14, 17, 20, 23, 26]);
+  assert.match(await (await page.request.get(url + 'envelope-search.txt')).text(), /No envelope with more than 3k \+ 2 parts was found\.\s*$/);
+  // the additions of 3 December 2026: a box in the results, no Markdown left in the proofs
+  assert.match(await page.locator('#december').textContent(), /every third shadow is strictly larger/);
+  // Part V: the box of results, its anchors, the result file of the numerical test
+  assert.match(await page.locator('#local').textContent(), /local profile[\s\S]*Theorem 12[\s\S]*Theorem 14[\s\S]*Theorem 16/);
+  for (const href of await page.locator('#local a[href^="#"]').evaluateAll(list => list.map(a => a.getAttribute('href'))))
+    assert.equal(await page.locator(href).count(), 1, href);
+  assert.match(await (await page.request.get(url + 'arithmetic-shadows.txt')).text(), /largest value 1\.6309; log 6 \/ log 3 = 1\.6309/);
+  assert.equal((await page.request.get(url + 'arithmetic_shadows.py')).status(), 200);
+  const partSix = await page.locator('#part-vi').innerText();
+  for (const result of ['Theorem 17', 'Theorem 18', 'Corollary 18a', 'Proposition 19', 'Proposition 20', 'Proposition 21', 'Corollary 21a'])
+    assert.ok(partSix.includes(result), result);
+  const partSeven = await page.locator('#part-vii').innerText();
+  for (const result of ['Theorem 22', 'Corollary 22a', 'Theorem 23', 'Theorem 24', 'Corollary 24a', 'Proposition 25', 'Corollary 25a', 'Proposition 26', 'Corollary 26a'])
+    assert.ok(partSeven.includes(result), result);
+  const proofsText = await page.locator('#part-ii').innerText() + await page.locator('#part-iv').innerText() + await page.locator('#part-v').innerText();
+  assert.ok(!/\*[A-Z][^*]*\*/.test(proofsText), 'italic marks are left in the proofs');
+  assert.ok(!/`|\*\*|<<|^#+ /m.test(await page.locator('#part-v').innerText()), 'Markdown marks are left in Part V');
   // the proofs are readable without scripts
   const plain = await browser.newContext({javaScriptEnabled: false}); const p = await plain.newPage(); await p.goto(url);
   const text = await p.locator('main').textContent();
-  for (const needle of ['Theorem 1 (classification)', 'Lemma B (blocks)', 'Lemma G (gluing)', 'at most one element', 'Lemma D.', 'Theorem 2.', 'Theorem 3 (certified carpets)', 'Theorem 4 (every number of maps)', 'Lemma M (from a model to carpets)', 'Lemma K (a chain with', 'A scan is not a proof'])
+  for (const needle of ['Theorem 1 (classification)', 'Lemma B (blocks)', 'Lemma G (gluing)', 'at most one element', 'Lemma D.', 'Theorem 2.', 'Theorem 3 (certified carpets)', 'Theorem 4 (every number of maps)', 'Lemma M (from a model to carpets)', 'Lemma K (a chain with', 'A scan is not a proof', 'Proposition E (the model gives no more than', 'Theorem 9 (three shadows)', 'Theorem H', 'Lemma P', 'Theorem 10', 'IV.7 What is open for profiles', 'Proposition 11 (first properties)', 'Lemma Q (digit sets of real numbers)', 'Theorem 12 (dictionary)', 'Corollary 13 (four directions)', 'Lemma R (a product with several small sums)', 'Theorem 14 (finitely many special directions)', 'Proposition 15 (one transcendental cross-ratio)', 'Theorem 16 (three shadows, local form)', 'V.7 What is open after Part V'])
     assert.ok(text.includes(needle), needle);
   await plain.close(); assert.deepEqual(errors, []);
   console.log('PASS: deeper note — figures, bounds, links, certificate, responsive layout, proofs without scripts, PDF export');

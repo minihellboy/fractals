@@ -1,0 +1,8 @@
+k  bound 3k+2  Lemma K  random sets  after changes  changes of Lemma K  word of the best
+1           5        5            5              5                   5  1 Z 1 Z 1
+2           8        8            8              8                   8  1 2 Z 2 Z 1 Z 1
+3          11       11           11             11                  11  1 Z 1 Z 3 Z 2 Z 2 3 1
+4          14       14           13             14                  14  4 1 2 Z 2 Z 1 Z 4 Z 3 Z 3 4
+5          17       17           15             15                  17  3 4 2 Z 2 Z 4 Z 3 Z 1 Z 5 Z 3
+6          20       20           17             17                  20  1 2 3 Z 3 Z 4 Z 5 Z 2 Z 1 Z 6 Z 1
+No envelope with more than 3k + 2 parts was found.

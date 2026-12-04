@@ -10,7 +10,7 @@ const url=base+'/open/research/contributions/';
 const txt=id=>page.locator('#'+id).textContent();
 try{
  await page.goto(url);await page.waitForSelector('html[data-ready=true]');
- for(const [n,lower,upper,corners] of [[3,2,2,1],[4,2,2,1],[5,6,6,2],[6,10,14,2],[7,12,20,3],[8,16,30,3],[40,112,1406,19]]){
+ for(const [n,lower,upper,corners] of [[3,2,2,1],[4,2,2,1],[5,6,6,2],[6,10,10,2],[7,12,20,3],[8,16,26,3],[40,112,1406,19]]){
   await page.locator('#map-count').fill(String(n));
   assert.equal(await txt('bound-lower'),String(lower));assert.equal(await txt('bound-upper'),String(upper));assert.equal(await txt('bound-corners'),String(corners));
  }

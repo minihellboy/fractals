@@ -25,11 +25,15 @@
     "../contributions/#sharp",
     "../structural/#carpets",
     "../deeper/TwoMap.lean",
+    "../deeper/#part-vii",
     "../deeper/#part-ii",
     "../deeper/ten-transition-certificate.json",
     "../deeper/sixteen-transition-certificate.json",
+    "../deeper/#proposition-e-the-model-gives-no-more-than-3k-2-parts",
     "../deeper/#ii-3-several-two-map-columns-around-one-three-map-column-f-n-3n-9",
     "../deeper/chain-model.json",
+    "../deeper/#part-vi",
+    "../deeper/#v-1-the-local-profile",
     "../deeper/#part-iv",
     "../deeper/Profile/Positive.lean",
     "/open/#formula",
@@ -41,12 +45,14 @@
     "../contributions/lean-replay.log",
     "../deeper/provenance.json",
     "../deeper/reproduction-sources.zip",
+    "../problems/#part-b",
+    "../problems/",
     "../structural/",
     "../contributions/"
   ],
   "artifacts": {
-    "index.html": "808f5a8399ef2a51dcc48b045e7d5d06e4fb94101220ff38ab0c11ba6a0f1256",
+    "index.html": "926fa45fcf97b11a5de548e7651ac66b5ba8fad88317940511e5bee48778ed51",
     "page.css": "3b563d027372faa322661bbf59dd7415669176b9db96def0820b0c30b41b6d2f",
-    "overview.pdf": "d0d22c6988a00f2dbc661287f5e7c75298947b92c55f2bcb07346361a021671e"
+    "overview.pdf": "1d178859779d3323275b91d82af345761e7fe168e39a43247c6c7c2f03346efd"
   }
 }

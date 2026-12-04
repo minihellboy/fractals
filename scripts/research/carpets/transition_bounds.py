@@ -13,7 +13,8 @@ def transition_bound(n):
     if not isinstance(n, int) or isinstance(n, bool) or n < 3:
         raise ValueError("N must be an integer at least 3")
     m = n - 1
-    return m * m - 3 * m + (4 if m % 3 == 2 else 2)
+    correction = {2: -2, 4: 0, 5: 2, 8: 4}.get(m, 4 * (m % 3))
+    return m * m - 3 * m + 2 - correction
 
 
 def partition_bound(sizes):
@@ -22,7 +23,8 @@ def partition_bound(sizes):
         return 0
     if any(not isinstance(x, int) or x < 2 for x in sizes):
         raise ValueError("Each active column needs at least two maps")
-    return 2 + 2 * sum(2 if a == b == 2 else a * b for a, b in combinations(sizes, 2))
+    bounds = {(2, 2): 2, (2, 3): 4}
+    return 2 + 2 * sum(bounds.get(tuple(sorted((a, b))), a*b) for a, b in combinations(sizes, 2))
 
 
 def derivative_numerator(A, B, C, D):
@@ -73,6 +75,6 @@ def validate():
 if __name__ == "__main__":
     validate()
     for n in range(3, 16):
-        lower = max(2*((n-1)//2), 6 if n >= 5 else 2)
+        lower = {3: 2, 4: 2, 5: 6}.get(n, 3*n - (9 if n % 2 else 8))
         print(f"N={n}: {lower} <= f(N) <= {transition_bound(n)}; "
               f"max corners={(n-1)//2}")

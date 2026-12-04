@@ -9,10 +9,10 @@
   },
   "superseded_by": {
     "page": "/open/research/deeper/",
-    "scope": "The later note proves the full profile classification in Lean, proves the two-map crossing lemma in Lean, and improves the six-map lower bound from 8 to 10. This earlier example still has exactly 8 transitions."
+    "scope": "The later note proves the full profile classification in Lean, proves the two-map crossing lemma in Lean, and proves ten is the exact six-map maximum. This earlier example still has exactly 8 transitions."
   },
   "unresolved": [
-    "Exact f(N) for N >= 6",
+    "Exact f(N) for N >= 7",
     "Sharp general growth of f(N)",
     "General fixed-ambient-dimension profiles beyond the later special cases",
     "External review and publication priority"
@@ -50,14 +50,14 @@
     "app.mjs": "fb172c5ed39f03b9e459a33f4b48cc0b5c0e049dc9938d5c951dc3d5fdd2a573",
     "certify_six.py": "3d86a5da8d1fcd012459262f7e6fab9451984478b3b92b856fa320160e178ed8",
     "engine.mjs": "288c1fc2239c5171fef7e3b1c68f4a0843a5b788c1aaca6c24ffaf6b049ebeae",
-    "index.html": "89ec769852c184b0813319f7eac6c398442710b44fe0cb5b70ca31d121677834",
+    "index.html": "70548375f1606b6fb31a33125eb29f2be22f4994399bf7aaade2003cd0a4fcc3",
     "page.css": "008bc782d54835a7e85594b6a9c5ff85f5c0d583ca37c7cb879c887d43a74b30",
     "pettie-ds.pdf": "087bcaa030043f2e7dfd3885435717b0bd2a75b7d89cfe710f19c5c82649728d",
-    "reproduction-sources.zip": "7369a99bd4a70934dfb0862f13556d0e6d000adfc41c92ffff448bd49d16bd63",
+    "reproduction-sources.zip": "32d9f3b18d91982bda632b39155b6b9987bca988836c45dd5987e4ca7d20a154",
     "sharp-family-examples.json": "6b846f058c41879389b8fc2ae366d6ac8f40c1c4978bdbfc670ae76fb3031067",
     "six-map-certificate.json": "22c9202aa7fe0fdbb5cba1ccb5fc49b2d614618adb2d62fefcd134cbbd8627a1",
     "six-map-verification.txt": "2d01120a06e930a470af0abdef9c993f6c1d7ae8d44b8f9eee0f8fe34c008c7c",
-    "structural-note.pdf": "506b2812f94e44e98998c855fc8fe907a7d43501ec8158dd7da65ae6ecc4a17c",
+    "structural-note.pdf": "1adf746238718ef0325e1315186b965a723d83fda59a0dd9550599343bc87961",
     "structural_checks.py": "161755f60fc6b66f4d8bda12103bdcda2eb4345dc65f30bbb6bace1a22f837bc",
     "verification.txt": "9c3168235cefc37440f15e9b9687ad3b5e019305f7e246a6d89ae99bc579a6aa"
   },

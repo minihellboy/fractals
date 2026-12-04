@@ -109,6 +109,100 @@ The complete written arguments and interactive illustrations are in
   and checks geometric realizations at high precision. These calculations support
   the written proof but are not interval certificates of floating roots.
 
+
+## Additions of 3 December 2026 to the proof note
+
+Theorem 9, Theorem 10 and Proposition E are in `research/2026-11-15-deeper/proofs.md`
+(IV.5, IV.6 and II.3). The problem list is `research/2026-12-03-problems/problems.md`.
+Sources checked for them, in the TeX source of the arXiv versions:
+
+- **Hochman**, [arXiv:1212.1873](https://arxiv.org/abs/1212.1873) (Annals of Mathematics 180
+  (2014), 773–822): Theorem 2.8, the inverse theorem for entropy on the line in the form "if
+  most components of μ are not (ε, m)-uniform and `H_n(ν) > ε`, then
+  `H_n(μ ∗ ν) ≥ H_n(μ) + δ`", and the definitions of components and of `H_n`. This is the
+  tool of Theorem 9.
+- **Fraser–Howroyd–Yu**, [arXiv:1802.03324](https://arxiv.org/abs/1802.03324) (Math. Z. 293
+  (2019)): Corollary 2.4 (`dim_A F < dim_A (F + F)` for `0 < dim_A F < 1`), which is Theorem 9
+  for a product `A × A`; Theorem 2.1 (two sets, upper box dimension).
+- **Wu**, [arXiv:2503.21923v2](https://arxiv.org/abs/2503.21923v2): Theorem 1.15 (at most
+  countably many exceptional directions).
+- **Falconer**, [arXiv:2602.22002](https://arxiv.org/abs/2602.22002) (survey): the sentence
+  that at most one direction has `dim_A` of the projection below half of `dim_A E`. So the
+  pair bound of Proposition 5 is known, and the pages do not call it ours.
+- **Fraser**, [arXiv:2605.20412](https://arxiv.org/abs/2605.20412), Section 4.1: the same fact
+  for the upper box dimension, called "a well-known folklore result".
+- **Orponen**, [arXiv:1504.07189](https://arxiv.org/abs/1504.07189), introduction: the
+  description of the three-direction step in Bourgain's discretized projection theorem, and
+  the four corners Cantor set with three small projections. Bourgain's paper was not read.
+- **Anttila–Fraser**, [arXiv:2610.26119](https://arxiv.org/abs/2610.26119), introduction: the
+  sentence that the only results on Assouad dimensions of sumsets known to the authors are
+  Corollary 2.4 above and the general projection theorems.
+
+Literature search of 3 December 2026: no statement of Theorem 9 or 10 and no condition on
+three or more directions for the Assouad dimension was found (arXiv metadata searches, every
+title of the 278 arXiv records that mention "Assouad", zbMATH Open, OpenAlex, and the papers
+that cite four of the sources above). Not checked: Bourgain 2010 and Dyatlov–Zahl in the
+original, MathSciNet, full text across arXiv. Absence is not proof of priority.
+
+The problem list quotes further sources. Their statements were read on the arXiv pages on
+2 and 3 December 2026: Banaji–Fraser–Kolossváry–Rutar, arXiv:2401.07168v4, Question 2.5;
+Falconer–Fraser–Käenmäki, arXiv:2606.28830, Question 2.12; Selmi, arXiv:2610.23295. The
+number 1.3402 in Problem A2 is a floating-point result of this project, not a proved bound.
+
+## Part V of the proof note (local profiles), 3 December 2026
+
+A project agent read these statements in the sources (arXiv TeX or PDF) on 3 December 2026.
+
+- **Katz–Tao**, [arXiv:math/9906097](https://arxiv.org/abs/math/9906097) (Math. Res. Lett. 6
+  (1999), 625–630): Theorem 1.1, the bounds `N^{2−1/6}` and, with `a + 2b`, `N^{2−1/4}`; the
+  example with digits in `{0, 1, 3}` that gives `log 6/log 3`. Used in Corollary 13.
+- **Katz–Tao**, [arXiv:math/0102135](https://arxiv.org/abs/math/0102135) (J. Anal. Math. 87
+  (2002)): Definition 3.1 of `SD(R, α)`; not used in a proof.
+- **Green–Ruzsa**, [arXiv:1712.02108](https://arxiv.org/abs/1712.02108) (Period. Math. Hungar.
+  78 (2019)): Conjecture 3 (the form of the arithmetic Kakeya conjecture in V.3); the
+  sentence of the abstract on Besicovitch sets; Theorem 1.1 lists five equivalent forms, none
+  with fractal sets.
+- **Lemm**, [arXiv:1404.3745](https://arxiv.org/abs/1404.3745) (Proc. AMS 143 (2015)):
+  Theorem 2.1, the lower bound 1.77898 (numerical).
+- **Tao**, [arXiv:2511.15135](https://arxiv.org/abs/2511.15135): Theorem 1.3 (entropy form;
+  a fourth rational slope). Preprint; proof not checked.
+- **Farnamfar**, [arXiv:2611.19594](https://arxiv.org/abs/2611.19594): claims an upper bound
+  near 1.8263 from a computer search. Preprint of 14 November 2026; not checked.
+- **Bugeaud–Laurent**, [arXiv:math/0406064](https://arxiv.org/abs/math/0406064) (Ann. Inst.
+  Fourier 55 (2005)): Definition 1.1 of `ŵ_n`; Theorems 2.3–2.5 (`ŵ_n = n` almost everywhere,
+  after Bugeaud 2000; `ŵ_n ≤ 2n − 1` for transcendental numbers, after Davenport–Schmidt 1969).
+  The two original papers were not read.
+- **Poëls**, [arXiv:2405.07219](https://arxiv.org/abs/2405.07219): Theorem 1.1
+  (`ŵ_n ≤ 2n − 2` for `n ≥ 4`), and the sentence that for `n ≥ 3` it is still open whether
+  `ŵ_n(ξ) > n` can occur.
+- **Fraser–Orponen**, [arXiv:1509.01128](https://arxiv.org/abs/1509.01128) (Proc. LMS 114
+  (2017)), and **Fraser**, [arXiv:2605.20412](https://arxiv.org/abs/2605.20412), Theorem 2.5:
+  their proofs bound the shadow of the part of the set in a ball. These are the nearest
+  earlier statements to Proposition 11.
+- **Cowen-Breen and co-authors**, [arXiv:2011.07056](https://arxiv.org/abs/2011.07056):
+  forms of the arithmetic Kakeya conjecture with box and packing dimensions of sets that
+  contain progressions.
+- **Conlon–Lim**, [arXiv:2212.10128](https://arxiv.org/abs/2212.10128) (Bull. LMS 55 (2023)):
+  Theorem 1.1; the sets of Konyagin and Łaba (Israel J. Math. 152 (2006)), which are the digit
+  sets of V.5.
+
+Literature search for Part V: no definition of the local profile, no statement of Theorem 12,
+no paper that connects the Assouad dimension with sums-differences, the arithmetic Kakeya
+conjecture or sums of dilates, and nothing on four projections that uses algebraic or
+Diophantine properties of the cross-ratio. Not checked: whether the proofs of Orponen (2021)
+and of Wu give bounds for the local profile; MathSciNet; full text across arXiv. Absence is
+not proof of priority.
+
+## Sources for Part VII of the proof note, 3 December 2026
+
+Theorem 23 applies Theorem 1.11 on dynamically driven convolutions. The proof checks the circle-rotation hypotheses and the required exponential separation for every direction outside the chosen number field. [Shmerkin](https://arxiv.org/abs/1609.07802)
+
+Corollary 26a uses Theorem 2.4 and Proposition 7.1 of Fraser and Orponen. Their Section 6 gives the earlier sparse-series construction underlying the commensurable case. [Fraser and Orponen](https://arxiv.org/abs/1509.01128)
+
+Proposition 26 uses the weak separation criterion on the line for commensurable homogeneous ratios and Theorem 2.1 on sums of self-similar sets for multiplicatively independent ratios. [Fraser, Henderson, Olson and Robinson](https://arxiv.org/abs/1404.1016) · [Anttila and Fraser](https://arxiv.org/abs/2610.26119)
+
+Theorem 24 uses the spectrum formula and the lower-envelope transition count from the original carpet paper. The binary–ternary upper bound is the project's computer-assisted argument in Part VII. [Banaji, Fraser, Kolossváry and Rutar](https://arxiv.org/abs/2401.07168)
+
 ## Research update — 2 December 2026
 
 Papers that appeared between 27 October and 2 December 2026, and what the pages now

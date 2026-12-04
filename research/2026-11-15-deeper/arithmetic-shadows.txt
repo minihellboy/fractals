@@ -1,0 +1,32 @@
+1. Algebraic t.  Ratios must tend to 1, and the largest b must tend to 1.
+sqrt 2 M=4             |D|=    16 |D+D|=     49 |D+tD|=     70  ratios 1.404 1.532  largest b 0.503
+sqrt 2 M=16            |D|=   256 |D+D|=    961 |D+tD|=   1426  ratios 1.239 1.310  largest b 0.625
+sqrt 2 M=64            |D|=  4096 |D+D|=  16129 |D+tD|=  24130  ratios 1.165 1.213  largest b 0.743
+golden ratio M=4       |D|=    16 |D+D|=     49 |D+tD|=     58  ratios 1.404 1.464  largest b 0.560
+golden ratio M=16      |D|=   256 |D+D|=    961 |D+tD|=   1186  ratios 1.239 1.276  largest b 0.693
+golden ratio M=64      |D|=  4096 |D+D|=  16129 |D+tD|=  20098  ratios 1.165 1.191  largest b 0.764
+1/sqrt 2 M=4           |D|=    16 |D+D|=     49 |D+tD|=     70  ratios 1.404 1.532  largest b 0.503
+1/sqrt 2 M=16          |D|=   256 |D+D|=    961 |D+tD|=   1426  ratios 1.239 1.310  largest b 0.625
+1/sqrt 2 M=64          |D|=  4096 |D+D|=  16129 |D+tD|=  24130  ratios 1.165 1.213  largest b 0.743
+cube root of 2 M=4     |D|=    64 |D+D|=    343 |D+tD|=    490  ratios 1.404 1.489  largest b 0.481
+cube root of 2 M=8     |D|=   512 |D+D|=   3375 |D+tD|=   4950  ratios 1.302 1.364  largest b 0.575
+cube root of 2 M=16    |D|=  4096 |D+D|=  29791 |D+tD|=  44206  ratios 1.239 1.286  largest b 0.642
+
+2. Transcendental t, digits of degree below d.  Second ratio tends to (d + 1)/d;
+   the largest b stays below d/(d + 1).
+pi d=2 M=8             |D|=    64 |D+D|=    225 |D+tD|=    960  ratios 1.302 1.651  largest b 0.504
+pi d=2 M=32            |D|=  1024 |D+D|=   3969 |D+tD|=  64512  ratios 1.195 1.598  largest b 0.529
+pi d=3 M=6             |D|=   216 |D+D|=   1331 |D+tD|=   4356  ratios 1.338 1.559  largest b 0.480
+pi d=3 M=12            |D|=  1728 |D+D|=  12167 |D+tD|=  76176  ratios 1.262 1.508  largest b 0.530
+pi d=4 M=5             |D|=   625 |D+D|=   6561 |D+tD|=  18225  ratios 1.365 1.524  largest b 0.499
+pi d=4 M=8             |D|=  4096 |D+D|=  50625 |D+tD|= 216000  ratios 1.302 1.477  largest b 0.523
+e d=2 M=8              |D|=    64 |D+D|=    225 |D+tD|=    960  ratios 1.302 1.651  largest b 0.476
+e d=2 M=32             |D|=  1024 |D+D|=   3969 |D+tD|=  64512  ratios 1.195 1.598  largest b 0.511
+e d=3 M=6              |D|=   216 |D+D|=   1331 |D+tD|=   4356  ratios 1.338 1.559  largest b 0.532
+e d=3 M=12             |D|=  1728 |D+D|=  12167 |D+tD|=  76176  ratios 1.262 1.508  largest b 0.552
+e d=4 M=5              |D|=   625 |D+D|=   6561 |D+tD|=  18225  ratios 1.365 1.524  largest b 0.500
+e d=4 M=8              |D|=  4096 |D+D|=  50625 |D+tD|= 216000  ratios 1.302 1.477  largest b 0.528
+
+3. Finite sets in {0,..,3}^2.
+largest value 1.6309; log 6 / log 3 = 1.6309
+one best set: [(0, 1), (0, 3), (1, 0), (1, 3), (3, 0), (3, 1)]

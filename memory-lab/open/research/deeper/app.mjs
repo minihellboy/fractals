@@ -74,7 +74,7 @@ function table() {
   $('bound-n-value').textContent = String(n);
   $('bound-lower').textContent = String(b.lower);
   $('bound-upper').textContent = String(b.upper);
-  $('bound-note').textContent = n <= 5 ? 'The two bounds agree: the value is known.' : n === 6 ? 'The value is 10, 12 or 14.' : `The gap is ${b.upper - b.lower}. The lower bound is ${n <= 9 ? 'certified by an explicit carpet' : 'from Theorem 4'}.`;
+  $('bound-note').textContent = b.lower === b.upper ? 'The two bounds agree. The value is known.' : `The gap is ${b.upper - b.lower}. The lower bound is ${n <= 9 ? 'certified by an explicit carpet' : 'from Theorem 4'}.`;
 }
 
 for (const id of ['block-s', 'block-n', 'block-tilt']) $(id).addEventListener('input', block);

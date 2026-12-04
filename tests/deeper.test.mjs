@@ -35,7 +35,7 @@ test('unfolding puts four simple zeros at the chosen places', () => {
 });
 
 test('bounds: 3N - 8 or 3N - 9 from six maps on, and the two engines agree', () => {
-  for (const [n, lo, hi] of [[3, 2, 2], [4, 2, 2], [5, 6, 6], [6, 10, 14], [7, 12, 20], [8, 16, 30], [9, 18, 44], [40, 112, 1406]]) {
+  for (const [n, lo, hi] of [[3, 2, 2], [4, 2, 2], [5, 6, 6], [6, 10, 10], [7, 12, 20], [8, 16, 26], [9, 18, 38], [40, 112, 1406]]) {
     assert.deepEqual(bounds(n), {lower: lo, upper: hi});
     const b = transitionBounds(n);
     assert.equal(b.lower, lo); assert.equal(b.upper, hi);

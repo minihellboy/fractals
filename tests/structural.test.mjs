@@ -34,7 +34,7 @@ test('separated tangent dents have the required unique winners and return to the
 });
 
 test('updated transition bounds retain exact small cases and a nonempty interval',()=>{
-  for(const [n,lo,hi] of [[3,2,2],[4,2,2],[5,6,6],[6,10,14],[7,12,20],[8,16,30],[40,112,1406]]){
+  for(const [n,lo,hi] of [[3,2,2],[4,2,2],[5,6,6],[6,10,10],[7,12,20],[8,16,26],[40,112,1406]]){
     const b=transitionBounds(n);assert.equal(b.lower,lo);assert.equal(b.upper,hi);
   }
   for(let n=3;n<=1000;n++){const b=transitionBounds(n);assert.ok(b.lower<=b.upper);assert.ok(b.corners<=b.lower);}
