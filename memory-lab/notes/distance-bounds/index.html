@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why distance estimates work, and where they break — Self-similarity</title>
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/experiments/page.css">
+  <style>
+    .proof-box { padding: 14px 18px; margin: 18px 0; border-left: 3px solid var(--blue); background: var(--wash); max-width: 66ch; }
+    .proof-box b { color: var(--ink); }
+    .studio ul:not(.proof-links) { max-width: 66ch; padding-left: 22px; }
+    .studio ul:not(.proof-links) li { font: 17.5px/1.55 var(--serif); margin: 8px 0; }
+    .eq { font: 17px/1.6 var(--serif); margin: 14px 0; padding: 10px 14px; background: var(--wash); border: 1px solid var(--line); max-width: 66ch; overflow-x: auto; }
+    .note-slider { max-width: 66ch; margin: 10px 0 4px; }
+    .note-slider .row { display: flex; justify-content: space-between; align-items: baseline; font: 500 14px var(--sans); }
+    .note-slider output { font: 14px var(--mono); color: var(--blue); }
+  </style>
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/navigation.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the proof note</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity overview"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <details class="browse"><summary>Browse</summary><nav class="topics" aria-label="Book pages"><div><strong>Theory</strong><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><a href="/data/">With data</a></div><div><strong>Research</strong><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a><a href="/open/research/">Research guide</a><a href="/open/research/overview/">Research overview</a><a href="/open/research/problems/">Problem list</a><a href="/open/research/deeper/">Projection profiles and carpet bounds</a><a href="/open/research/structural/">Structural proofs</a><a href="/open/research/contributions/">Earlier contributions</a><a href="/notes/six-maps/">Why six maps give ten transitions</a><a href="/notes/distance-bounds/" aria-current="page">Why distance estimates work</a></div><div><strong>Experiments</strong><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a><a href="/experiments/distance/">Distance to a fractal</a><a href="/experiments/quaternion/">Julia sets in four dimensions</a></div></nav></details>
+    <span class="page-name">Why distance estimates work</span>
+    <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </header>
+  <main class="studio" id="main">
+    <h1>Why distance estimates work, and where they break</h1>
+    <p>Fractal programs often need the distance from a point to a Julia set. A common estimate is <i>d</i> ≈ ½ |<i>z</i><sub><i>n</i></sub>| ln|<i>z</i><sub><i>n</i></sub>| / |<i>z</i><sub><i>n</i></sub>′|. Here <i>z</i><sub><i>n</i></sub> is the point after <i>n</i> steps of the map, and <i>z</i><sub><i>n</i></sub>′ is its derivative with respect to the start point. Programs often use this estimate as if it were a safe lower bound. In the plane, a slightly different formula is a proved lower bound. This note gives that proof. It then shows a simple set where the ½ formula is too large at every point that it tests. In four dimensions, it computes how quaternion squaring stretches space. It ends with a four-dimensional number system where a proved bound holds again.</p>
+    <p class="status-key"><span><span class="status status-proved">Proved</span>published, with a proof</span><span><span class="status status-preprint">Preprint</span>on arXiv, not yet checked by referees</span><span><span class="status status-ours">Ours</span>our own proof on this page, not refereed</span></p>
+
+    <h2 id="koebe-proof">1. A lower and an upper bound in the plane</h2>
+    <p>Let <i>K</i><sub><i>c</i></sub> be the filled Julia set of <i>f</i><sub><i>c</i></sub>(<i>z</i>) = <i>z</i><sup><i>d</i></sup> + <i>c</i>: the points whose orbits stay bounded. Outside <i>K</i><sub><i>c</i></sub>, the <em>Green's function</em> <i>G</i>(<i>z</i>) = lim <i>d</i><sup>−<i>n</i></sup> ln|<i>f</i><sub><i>c</i></sub><sup><i>n</i></sup>(<i>z</i>)| measures how fast the orbit escapes. It is positive outside <i>K</i><sub><i>c</i></sub> and tends to 0 at its edge. The length of its gradient, |∇<i>G</i>|, says how steeply it rises. For large <i>n</i>, <i>G</i>/|∇<i>G</i>| ≈ |<i>z</i><sub><i>n</i></sub>| ln|<i>z</i><sub><i>n</i></sub>| / |<i>z</i><sub><i>n</i></sub>′|, because the factors <i>d</i><sup><i>n</i></sup> cancel.</p>
+    <div class="proof-box">
+      <p><b>Theorem 1 (two-sided bound).</b> <span class="status status-proved">Proved</span> Suppose that <i>K</i><sub><i>c</i></sub> is connected. Then for every point <i>z</i> outside <i>K</i><sub><i>c</i></sub>,</p>
+      <p class="eq">(1 − e<sup>−2<i>G</i>(<i>z</i>)</sup>) / (4|∇<i>G</i>(<i>z</i>)|) &nbsp;≤&nbsp; dist(<i>z</i>, <i>K</i><sub><i>c</i></sub>) &nbsp;≤&nbsp; 2 sinh <i>G</i>(<i>z</i>) / |∇<i>G</i>(<i>z</i>)|.</p>
+      <p>The same bounds hold for a point <i>c</i> outside the Mandelbrot set <i>M</i>, with the Green's function of <i>M</i>.</p>
+    </div>
+    <p>The proof uses three tools. A map is <em>univalent</em> if it is holomorphic and one-to-one. <em>Böttcher's map</em> Φ<sub><i>c</i></sub> is a univalent map from the outside of <i>K</i><sub><i>c</i></sub> onto the outside of the closed unit disc, with |Φ<sub><i>c</i></sub>(<i>z</i>)| = e<sup><i>G</i>(<i>z</i>)</sup>. It exists on the whole outside only when <i>K</i><sub><i>c</i></sub> is connected. <em>Schwarz's lemma</em> says: a holomorphic map from a disc of radius <i>r</i> into the unit disc, which sends the centre to 0, has derivative at most 1/<i>r</i> at the centre. <em>Koebe's quarter theorem</em> says: the image of a disc of radius ρ under a univalent map <i>F</i> contains the disc of radius ¼ ρ |<i>F</i>′| around the image of the centre.</p>
+    <p><b>Proof.</b> Put <i>w</i> = Φ<sub><i>c</i></sub>(<i>z</i>). The map 1/Φ<sub><i>c</i></sub> sends the outside of <i>K</i><sub><i>c</i></sub>, with the point ∞, onto the open unit disc. Follow it with the Möbius map of the disc that moves 1/<i>w</i> to 0:</p>
+    <p class="eq"><i>T</i>(ζ) = (1/Φ<sub><i>c</i></sub>(ζ) − 1/<i>w</i>) / (1 − 1/(<i>w̄</i> Φ<sub><i>c</i></sub>(ζ))), &emsp; |<i>T</i>′(<i>z</i>)| = |∇<i>G</i>(<i>z</i>)| / (2 sinh <i>G</i>(<i>z</i>)).</p>
+    <p>Then <i>T</i> is univalent onto the unit disc, <i>T</i>(<i>z</i>) = 0 and <i>T</i>(∞) = −1/<i>w</i>. Let <i>r</i> = dist(<i>z</i>, <i>K</i><sub><i>c</i></sub>). The disc of radius <i>r</i> around <i>z</i> misses <i>K</i><sub><i>c</i></sub>, so Schwarz's lemma applies to <i>T</i> on it. It gives |<i>T</i>′(<i>z</i>)| ≤ 1/<i>r</i>. This is the upper bound. For the lower bound, take the inverse map <i>T</i><sup>−1</sup> on the disc of radius 1/|<i>w</i>| around 0. This disc does not contain −1/<i>w</i>, so <i>T</i><sup>−1</sup> sends it into the outside of <i>K</i><sub><i>c</i></sub> without passing through ∞. Koebe's theorem now gives <i>r</i> ≥ ¼ · (1/|<i>w</i>|) · |(<i>T</i><sup>−1</sup>)′(0)| = (1 − e<sup>−2<i>G</i></sup>)/(4|∇<i>G</i>|). ∎</p>
+    <p><b>Sources.</b> The left side equals sinh <i>G</i> / (2e<sup><i>G</i></sup>|∇<i>G</i>|). In this form, Hart, Sandin and Kauffman (1989, equation 7) give it as a lower bound on the distance, with a reference to Milnor. Brouillette, Parisé and Rochon (arXiv:1811.09697, Theorems 6 and 8) state both sides for <i>z</i><sup><i>p</i></sup> + <i>c</i> and for the set <i>M</i>. They credit the proof to Dang, Kauffman and Sandin (2002) and to Martineau (2004). We did not open those two sources. The proof above follows the summary in the preprint.</p>
+    <p>Near the set, <i>G</i> is small and (1 − e<sup>−2<i>G</i></sup>)/4 ≈ <i>G</i>/2. So the proved lower bound and the common estimate ½ <i>G</i>/|∇<i>G</i>| agree near the set. Away from the set, the lower bound is smaller.</p>
+
+    <h2 id="chebyshev-overshoot">2. A set where the ½ estimate is always too large</h2>
+    <p>Take <i>c</i> = −2. Its filled Julia set is the interval <i>K</i><sub>−2</sub> = [−2, 2]. The inverse of Böttcher's map is the Joukowsky map Ψ(<i>w</i>) = <i>w</i> + 1/<i>w</i>. On the real axis to the right of the interval, a point is <i>x</i> = 2 cosh <i>G</i> with <i>x</i> &gt; 2. Its true distance to the interval is <i>x</i> − 2 = 4 sinh<sup>2</sup>(<i>G</i>/2). A short computation gives <i>G</i>/|∇<i>G</i>| = 2<i>G</i> sinh <i>G</i>. Divide each estimate by the true distance:</p>
+    <p class="eq">(½ <i>G</i>/|∇<i>G</i>|) / dist = (<i>G</i>/2) / tanh(<i>G</i>/2) &gt; 1, &emsp; (lower bound of Theorem 1) / dist = (1 + e<sup>−<i>G</i></sup>)<sup>2</sup> / 4, a number between ¼ and 1.</p>
+    <p>So on this ray the ½ estimate is larger than the true distance at every point. An example: at <i>x</i> = 2.5 the true distance is 0.5 and <i>G</i> = ln 2. The ½ estimate gives ¾ ln 2 ≈ 0.5199, which is too large. The lower bound of Theorem 1 gives 9/32 = 0.28125, which is safe. As <i>x</i> moves towards 2, the lower bound tends to the true distance.</p>
+
+    <figure class="plot">
+      <div class="note-slider">
+        <div class="row"><label for="slit-x">Point <i>x</i> &gt; 2 on the real axis, for <i>c</i> = −2</label><output id="slit-x-val" for="slit-x">x = 2.500</output></div>
+        <input id="slit-x" type="range" min="2.02" max="4.00" step="0.01" value="2.50">
+      </div>
+      <canvas id="plot-chebyshev" data-palette width="760" height="300" aria-label="Ratio of two distance estimates to the true distance, for points x greater than 2 when c = -2"></canvas>
+      <figcaption id="chebyshev-cap">Each curve is an estimate divided by the true distance. Blue: the lower bound of Theorem 1, always between 0.25 and 1. Ochre: the estimate ½ G/|∇G|, always above 1, so always too large. Dashed line: ratio 1.</figcaption>
+    </figure>
+
+    <dl class="measurements">
+      <div><dt>True distance x − 2</dt><dd id="c-truth">—</dd></div>
+      <div><dt>Lower bound of Theorem 1</dt><dd id="c-koebe">—</dd></div>
+      <div><dt>Estimate ½ G/|∇G|</dt><dd id="c-half">—</dd></div>
+      <div><dt>Estimate divided by true distance</dt><dd id="c-ratio">—</dd></div>
+    </dl>
+
+    <h2 id="saddles">3. Where Theorem 1 does not apply: Cantor dust</h2>
+    <p>If <i>c</i> is outside <i>M</i>, the orbit of the critical point 0 escapes. Then <i>K</i><sub><i>c</i></sub> is a Cantor set (a "dust" of points), not a connected set. Böttcher's map exists only where <i>G</i> is larger than <i>G</i>(0), so the proof of Theorem 1 fails. The gradient of <i>G</i> is zero at 0 and at every preimage of 0. These points are saddle points of <i>G</i>. The preimages of 0 come arbitrarily close to the set. Near a saddle point, <i>G</i>/|∇<i>G</i>| becomes arbitrarily large, also close to the set. A step of that length can jump over a part of the set. A program must therefore limit the step length when the set is not connected.</p>
+
+    <h2 id="quaternion-jacobian">4. How quaternion squaring stretches space</h2>
+    <p>A quaternion <i>q</i> = <i>w</i> + <i>v</i> has a real part <i>w</i> = Re <i>q</i> and a vector part <i>v</i>. The map <i>q</i> ↦ <i>q</i><sup>2</sup> + <i>c</i> moves a small step <i>h</i> to <i>qh</i> + <i>hq</i>. This linear map <i>J</i><sub><i>q</i></sub> is the derivative of the map at <i>q</i>. It is a real 4 × 4 matrix. Its <em>singular values</em> are the factors by which it stretches lengths in four perpendicular directions.</p>
+    <div class="proof-box">
+      <p><b>Theorem 2.</b> <span class="status status-ours">Ours</span> (singular values) <span class="status status-preprint">Preprint</span> (symmetry) The singular values of <i>J</i><sub><i>q</i></sub> are 2|<i>q</i>|, 2|<i>q</i>|, 2|Re <i>q</i>| and 2|Re <i>q</i>|. Its determinant is 16|<i>q</i>|<sup>2</sup>(Re <i>q</i>)<sup>2</sup>. Every quaternion Julia set <i>K</i><sub><i>c</i></sub> of <i>q</i><sup>2</sup> + <i>c</i> is unchanged by the rotations <i>q</i> ↦ <i>uqu</i><sup>−1</sup>, where <i>u</i> is a unit quaternion that commutes with <i>c</i>.</p>
+    </div>
+    <p><b>Proof.</b> Assume <i>v</i> ≠ 0 (if <i>v</i> = 0, all four values are 2|<i>w</i>|). Split the quaternions into two perpendicular planes: <i>P</i> = span{1, <i>v</i>} and its perpendicular plane <i>Q</i>. A step <i>h</i> in <i>P</i> commutes with <i>q</i>, so <i>J</i><sub><i>q</i></sub>(<i>h</i>) = 2<i>qh</i>. This step stays in <i>P</i>, and its length grows by the factor 2|<i>q</i>|. A step <i>h</i> in <i>Q</i> is a vector perpendicular to <i>v</i>. Such vectors anticommute with <i>v</i>: <i>vh</i> + <i>hv</i> = 0. So <i>J</i><sub><i>q</i></sub>(<i>h</i>) = 2<i>wh</i>. This step stays in <i>Q</i>, and its length grows by the factor 2|<i>w</i>|. The two planes are perpendicular and each is mapped into itself. This gives the four singular values, and their product is the determinant.</p>
+    <p>For the symmetry, take <i>u</i> = cos(θ/2) + sin(θ/2) <i>n</i>, where <i>n</i> is the unit vector in the direction of the vector part of <i>c</i>. Then <i>u</i> commutes with <i>c</i>, so (<i>uqu</i><sup>−1</sup>)<sup>2</sup> + <i>c</i> = <i>u</i>(<i>q</i><sup>2</sup> + <i>c</i>)<i>u</i><sup>−1</sup>. The rotation therefore commutes with the map, and it sends bounded orbits to bounded orbits. It keeps every point of span{1, <i>c</i>} fixed and turns the perpendicular plane by the angle θ. ∎</p>
+    <p>We wrote the proof of the singular values ourselves. The computation is elementary, and it may also be in print. The symmetry is in Bogush, Gazizov, Kurochkin and Stosui (arXiv:nlin/0105060, 2001): they show that the vector part of the set is a plane Julia set turned about the axis of <i>c</i>. Three consequences:</p>
+    <ul>
+      <li><b>The map does not preserve angles.</b> If <i>v</i> ≠ 0 and Re <i>q</i> ≠ 0, the map stretches some directions more than others, by the ratio |<i>q</i>|/|Re <i>q</i>| &gt; 1. Liouville's theorem says that this must happen: in four dimensions, the only maps that preserve angles are Möbius maps. The determinant is zero on the whole three-dimensional space Re <i>q</i> = 0, not only at one point as in the plane.</li>
+      <li><b>One number is enough to bound the derivative.</b> The largest stretch factor is exactly 2|<i>q</i>|. By the chain rule, the derivative of the <i>n</i>-th step stretches lengths by at most the product of the numbers 2|<i>q</i><sub><i>k</i></sub>|. So the program line <code>md2 *= 4.0 * mz2</code> gives a true upper bound on the square of that stretch, without a 4 × 4 matrix. This does not make the distance estimate safe. In four dimensions there is no Koebe theorem for such maps. The quaternion distance estimate stays a rule of thumb.</li>
+      <li><b>The set is a solid of revolution.</b> Every quaternion Julia set of <i>q</i><sup>2</sup> + <i>c</i> is unchanged by turning about the plane span{1, <i>c</i>}. (If <i>c</i> is real, the set has even more rotations.)</li>
+    </ul>
+
+    <figure class="plot">
+      <div class="note-slider">
+        <div class="row"><label for="quat-angle">Angle θ between a unit quaternion <i>q</i> and the real axis (Re <i>q</i> = cos θ)</label><output id="quat-angle-val" for="quat-angle">θ = 60°</output></div>
+        <input id="quat-angle" type="range" min="0" max="88" step="1" value="60">
+      </div>
+      <canvas id="plot-jacobian" data-palette width="760" height="280" aria-label="Stretch factors of quaternion squaring at a unit quaternion, as the angle from the real axis changes"></canvas>
+      <figcaption id="jacobian-cap">Blue: the stretch factor 2|q| = 2 in the plane span{1, v}. Ochre: the stretch factor 2|Re q| = 2 cos θ in the perpendicular plane. It falls to 0 at θ = 90°, where Re q = 0. The ratio of the two factors, 1/cos θ, then grows without limit.</figcaption>
+    </figure>
+
+    <h2 id="bicomplex">5. Bicomplex numbers: a proved bound in four dimensions</h2>
+    <p>Frobenius proved that the quaternions are the only four-dimensional number system with division (more exactly, the only associative one over the real numbers). A four-dimensional system that gives up division can still be useful. The <em>bicomplex numbers</em> of Segre are 𝔹 = {<i>a</i> + <i>bi</i><sub>1</sub> + <i>ci</i><sub>2</sub> + <i>dj</i>}, with <i>i</i><sub>1</sub><sup>2</sup> = <i>i</i><sub>2</sub><sup>2</sup> = −1, <i>j</i> = <i>i</i><sub>1</sub><i>i</i><sub>2</sub> and <i>j</i><sup>2</sup> = +1. Their multiplication commutes. Some nonzero numbers have product zero, so not every number has an inverse.</p>
+    <p>The two numbers <i>e</i><sub>1,2</sub> = (1 ± <i>j</i>)/2 split every bicomplex number into two complex numbers: ζ<sub>1</sub> = (<i>a</i> + <i>d</i>) + (<i>b</i> − <i>c</i>)<i>i</i><sub>1</sub> and ζ<sub>2</sub> = (<i>a</i> − <i>d</i>) + (<i>b</i> + <i>c</i>)<i>i</i><sub>1</sub>. Lengths obey |ζ<sub>1</sub>|<sup>2</sup> + |ζ<sub>2</sub>|<sup>2</sup> = 2|<i>q</i>|<sup>2</sup>. So the split changes all distances by the same factor √2. Under the split, <i>q</i><sup>2</sup> + <i>c</i> becomes two separate complex maps, ζ<sub>1</sub><sup>2</sup> + <i>c</i><sub>1</sub> and ζ<sub>2</sub><sup>2</sup> + <i>c</i><sub>2</sub>. So the bicomplex filled Julia set is the product <i>K</i><sub><i>c</i><sub>1</sub></sub> × <i>K</i><sub><i>c</i><sub>2</sub></sub>, scaled by 1/√2. The distance to a product of two sets is the square root of the sum of the squared distances to each factor.</p>
+    <div class="proof-box">
+      <p><b>Corollary 3.</b> <span class="status status-preprint">Preprint</span> Suppose that <i>c</i><sub>1</sub> and <i>c</i><sub>2</sub> are both in <i>M</i>. Let <i>d</i><sub>lo</sub>(ζ<sub><i>i</i></sub>) be the lower bound of Theorem 1 for ζ<sub><i>i</i></sub> and <i>K</i><sub><i>c</i><sub><i>i</i></sub></sub> (and 0 if ζ<sub><i>i</i></sub> is in that set). Then the distance from <i>q</i> to the bicomplex filled Julia set is at least (1/√2) √(<i>d</i><sub>lo</sub>(ζ<sub>1</sub>)<sup>2</sup> + <i>d</i><sub>lo</sub>(ζ<sub>2</sub>)<sup>2</sup>).</p>
+    </div>
+    <p>The proof is the paragraph above together with Theorem 1. If <i>c</i><sub>1</sub> or <i>c</i><sub>2</sub> is outside <i>M</i>, Theorem 1 does not apply to that factor, and the bound is not proved. Rochon (2000) showed that the bicomplex filled Julia set is such a product. Brouillette, Parisé and Rochon (arXiv:1811.09697, Theorem 10) prove the same distance formula for products in eight dimensions, and they write that Martineau and Rochon (2005) did the bicomplex case. We did not open the papers of 2000 and 2005.</p>
+
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>J. C. Hart, D. J. Sandin and L. H. Kauffman, <i>Ray tracing deterministic 3-D fractals</i>, Computer Graphics 23(3) (SIGGRAPH 1989), 289–296.</li>
+      <li>G. Brouillette, P.-O. Parisé and D. Rochon, <i>Tricomplex distance estimation for filled-in Julia sets and Multibrot sets</i>, arXiv:1811.09697 (2019).</li>
+      <li>Y. Dang, L. H. Kauffman and D. Sandin, <i>Hypercomplex Iterations: Distance Estimation and Higher Dimensional Fractals</i>, World Scientific (2002). Not opened.</li>
+      <li>A. A. Bogush, A. Z. Gazizov, Yu. A. Kurochkin and V. T. Stosui, <i>On symmetry properties of quaternionic analogs of Julia sets</i>, arXiv:nlin/0105060 (2001).</li>
+      <li>D. Rochon, <i>A generalized Mandelbrot set for bicomplex numbers</i>, Fractals 8 (2000), 355–368. Not opened.</li>
+      <li>C. Segre, <i>Le rappresentazioni reali delle forme complesse e gli enti iperalgebrici</i>, Mathematische Annalen 40 (1892), 413–467.</li>
+      <li>P. L. Duren, <i>Univalent Functions</i>, Springer (1983), for Koebe's quarter theorem.</li>
+    </ul>
+
+    <ul class="proof-links">
+      <li><a href="/experiments/distance/">Try the bounds of Theorem 1, the c = −2 example and Cantor dust in the plane</a></li>
+      <li><a href="/experiments/quaternion/">Compare quaternion and bicomplex Julia sets in four dimensions</a></li>
+      <li><a href="/julia/#distance">Back to Julia &amp; Mandelbrot: thin branches on a pixel grid</a></li>
+      <li><a href="/space/#quaternions">Back to In space: quaternions</a></li>
+      <li><a href="/work/#fields">Back to At work: geometry by distance</a></li>
+    </ul>
+  </main>
+  <noscript><p class="noscript">Turn on JavaScript to see the two plots.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

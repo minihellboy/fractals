@@ -40,10 +40,16 @@ export function escapeStep(z0, c, maxIter = 1000, d = 2) {
 
 // One pixel of an escape-time picture, mirrored exactly by the fragment shader in app.mjs.
 // mode 'julia': the pixel is z₀ and c is fixed.  mode 'mandel': the pixel is c and z₀ = 0.
-// Returns the smooth escape count nu and a distance estimate de = |z| ln|z| / |dz|, where dz is the
-// derivative of zₙ with respect to the pixel. This is G / |G′| for the Green's function G of the set. Near a
-// connected set, Koebe's quarter theorem puts the true distance between about half and twice this value.
+// Returns the smooth escape count nu, the Hubbard–Douady distance estimate de = |z| ln|z| / |dz| = G / |∇G|,
+// the Douady–Hubbard Green's potential G and gradient norm |∇G|, and the strict Koebe–Schwarz bounds
+// (1 − e^(−2G)) / (4|∇G|) ≤ dist(z, K) ≤ 2 sinh(G) / |∇G| that hold globally outside any connected set.
 export const BAILOUT = 1e6; // on |z|²
+export function koebeBoundsFromPotential(de, G) {
+  if (!(de > 0) || !Number.isFinite(de)) return {koebeLo: 0, deHalf: 0, koebeHi: 0};
+  const loRatio = G > 1e-8 ? -Math.expm1(-2 * G) / (4 * G) : .5 * (1 - G);
+  const hiRatio = G > 1e-6 ? 2 * Math.sinh(G) / G : 2 + G * G / 3;
+  return {koebeLo: de * loRatio, deHalf: .5 * de, koebeHi: de * hiRatio};
+}
 export function sample(p, {mode = 'julia', c = [0, 0], d = 2, maxIter = 300} = {}) {
   const mandel = mode === 'mandel';
   let zx = mandel ? 0 : p[0], zy = mandel ? 0 : p[1], dx = mandel ? 0 : 1, dy = 0;
@@ -55,20 +61,79 @@ export function sample(p, {mode = 'julia', c = [0, 0], d = 2, maxIter = 300} = {
     const nzx = px * zx - py * zy + cx; zy = px * zy + py * zx + cy; zx = nzx;
     const r2 = zx * zx + zy * zy;
     if (r2 > BAILOUT) {
-      const nu = n + 1 - Math.log(.5 * Math.log(r2) / Math.log(1000)) / Math.log(d), dd = dx * dx + dy * dy;
-      return {escaped: true, n: n + 1, nu, de: dd > 1e30 || !(dd > 0) ? 0 : Math.sqrt(r2 / dd) * .5 * Math.log(r2)};
+      const steps = n + 1, logR = .5 * Math.log(r2), dd = dx * dx + dy * dy;
+      const nu = steps - Math.log(logR / Math.log(1000)) / Math.log(d);
+      const de = dd > 1e30 || !(dd > 0) ? 0 : Math.sqrt(r2 / dd) * logR;
+      const G = Math.exp(Math.log(logR) - steps * Math.log(d));
+      const gradG = de > 0 ? G / de : 0;
+      const {koebeLo, deHalf, koebeHi} = koebeBoundsFromPotential(de, G);
+      return {escaped: true, n: steps, nu, de, G, gradG, koebeLo, deHalf, koebeHi};
     }
   }
-  return {escaped: false, n: maxIter, nu: maxIter, de: 0};
+  return {escaped: false, n: maxIter, nu: maxIter, de: 0, G: 0, gradG: 0, koebeLo: 0, deHalf: 0, koebeHi: 0};
 }
-// Ink on paper: the bounded set is solid, the set's edge is a line of roughly 1.5 pixels,
-// and the outside carries a faint wash that deepens towards the set.
+// Ink on paper: the bounded set is solid, the set's edge is a line of roughly 1.5 pixels
+// (the Minkowski ε-neighborhood captured by the distance estimate), and the outside carries a wash.
+// With filter: false, the distance-based filament filter is switched off (naive point sampling).
 export const INK = [45, 87, 166], SHEET = [255, 254, 250];
-export function shade(s, pixel) {
+export function shade(s, pixel, {filter = true} = {}) {
   if (!s.escaped) return INK;
-  const wash = .24 * (1 - Math.exp(-.05 * s.nu)), t = Math.min(1, Math.max(0, s.de / (1.5 * pixel)));
+  const wash = .24 * (1 - Math.exp(-.05 * s.nu));
+  if (!filter) return SHEET.map((v, i) => v + (INK[i] - v) * wash);
+  const t = Math.min(1, Math.max(0, s.de / (1.5 * pixel)));
   const edge = 1 - t * t * (3 - 2 * t), k = wash + (1 - wash) * edge * .92;
   return SHEET.map((v, i) => v + (INK[i] - v) * k);
+}
+// Exact Euclidean distances for the two analytic benchmark Julia sets: c = 0 (unit disc) and c = −2 (interval [−2, 2]).
+export const exactUnitDiskDistance = ([x, y]) => Math.max(0, Math.hypot(x, y) - 1);
+export const exactChebyshevDistance = ([x, y]) => Math.hypot(x - Math.max(-2, Math.min(2, x)), y);
+// Analytic comparison along the real axis x > 2 of the Chebyshev slit c = −2, where x = 2 cosh G.
+// Proves that ½ G/|∇G| exceeds the true distance by the exact factor (G/2)/tanh(G/2) > 1 for every x > 2,
+// while the Koebe bound (1 − e^(−2G))/(4|∇G|) stays strictly below it by (1 + e^(−G))²/4 ∈ (¼, 1).
+export function exactChebyshevMetrics(x) {
+  const G = Math.acosh(Math.max(1, x / 2));
+  const truth = Math.max(0, x - 2);
+  const gradG = G > 0 ? 1 / (2 * Math.sinh(G)) : Infinity;
+  const de = G > 0 ? 2 * G * Math.sinh(G) : 0;
+  const {koebeLo, deHalf, koebeHi} = koebeBoundsFromPotential(de, G);
+  return {x, G, gradG, truth, de, koebeLo, deHalf, koebeHi,
+    koebeRatio: truth > 0 ? koebeLo / truth : 1,
+    halfRatio: truth > 0 ? deHalf / truth : 1,
+    schwarzRatio: truth > 0 ? koebeHi / truth : 4};
+}
+// Deterministic 2D sphere tracing along a ray p(t) = origin + t · dir using one of three step rules:
+// 'koebe' (strict lower bound), 'half' (textbook ½ G/|∇G|), or 'raw' (G/|∇G|).
+// Flags any step whose disk illegally penetrates the filled set (e.g. far-field overshoot or Cantor-dust saddles).
+export function sphereTrace2D(origin, dir, {mode = 'julia', c = [0, 0], d = 2, maxIter = 400, rule = 'koebe', maxSteps = 48, eps = 1e-3, maxDist = 8} = {}) {
+  const len = Math.hypot(dir[0], dir[1]) || 1;
+  const ux = Math.abs(dir[0] / len) < 1e-12 ? 0 : dir[0] / len;
+  const uy = Math.abs(dir[1] / len) < 1e-12 ? 0 : dir[1] / len;
+  const u = [ux, uy];
+  const exactKnown = mode === 'julia' && d === 2 && ((c[0] === -2 && c[1] === 0) || (c[0] === 0 && c[1] === 0));
+  const exactDist = p => (c[0] === -2 ? exactChebyshevDistance(p) : exactUnitDiskDistance(p));
+  const steps = [];
+  let t = 0, hit = false, overshot = false;
+  for (let i = 0; i < maxSteps && t < maxDist; i++) {
+    const p = [origin[0] + u[0] * t, origin[1] + u[1] * t];
+    const s = sample(p, {mode, c, d, maxIter});
+    if (!s.escaped) { overshot = i > 0; hit = true; steps.push({p, t, r: 0, G: 0, gradG: 0, penetrated: overshot}); break; }
+    const r = rule === 'koebe' ? s.koebeLo : rule === 'half' ? s.deHalf : s.de;
+    // Verify whether the claimed empty disk B(p, r) illegally penetrates K:
+    // check exact Euclidean distance where known, and sample 24 points along the ray chord for zero-area filaments.
+    let penetrated = exactKnown && r > exactDist(p) + 1e-5;
+    if (!penetrated && r > eps) {
+      for (let k = 1; k <= 24; k++) {
+        const q = [p[0] + u[0] * r * (k / 24), p[1] + u[1] * r * (k / 24)];
+        const sq = sample(q, {mode, c, d, maxIter});
+        if (!sq.escaped || (k < 24 && sq.koebeLo < Math.min(eps, r / 48))) { penetrated = true; break; }
+      }
+    }
+    if (penetrated) overshot = true;
+    steps.push({p, t, r, G: s.G, gradG: s.gradG, penetrated});
+    if (r < eps) { hit = true; break; }
+    t += r;
+  }
+  return {steps, hit, overshot, distance: t};
 }
 
 // ---------- Quadratic maps: z² + c ----------

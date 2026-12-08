@@ -453,3 +453,173 @@ export function testImage(side = 128, seed = 9) {
   }
   return image;
 }
+
+// ---------- Signed distance fields, sphere tracing, and Walk on Spheres (Muller 1956; Sawhney & Crane 2020) ----------
+export const sdCircle2D = ([x, y], [cx, cy], r) => Math.hypot(x - cx, y - cy) - r;
+export function sdBox2D([x, y], [cx, cy], [hx, hy]) {
+  const dx = Math.abs(x - cx) - hx, dy = Math.abs(y - cy) - hy;
+  return Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) + Math.min(Math.max(dx, dy), 0);
+}
+export function sminPoly(a, b, k = .12) {
+  const h = Math.max(k - Math.abs(a - b), 0) / k;
+  return Math.min(a, b) - h * h * k * .25;
+}
+// Exact symmetric centers for stages 1..3 of a 2D Sierpiński carpet's removed squares inside [−0.9, 0.9]²,
+// collapsed into the fundamental octant x ≥ y ≥ 0 so 73 squares evaluate as 13 exact box distances.
+const CARPET_PILLARS = (() => {
+  const out = [{c: [0, 0], h: .3}];
+  const step2 = .6, h2 = .1;
+  out.push({c: [step2, 0], h: h2}, {c: [step2, step2], h: h2});
+  const base3 = [-.6, 0, .6], sub3 = [-.2, 0, .2], h3 = 1 / 30;
+  const seen = new Set();
+  for (const bx of base3) for (const by of base3) {
+    if (bx === 0 && by === 0) continue;
+    for (const sx of sub3) for (const sy of sub3) {
+      if (sx === 0 && sy === 0) continue;
+      let cx = Math.abs(bx + sx), cy = Math.abs(by + sy);
+      if (cx < cy) [cx, cy] = [cy, cx];
+      const key = `${Math.round(cx * 1000)},${Math.round(cy * 1000)}`;
+      if (!seen.has(key)) { seen.add(key); out.push({c: [cx, cy], h: h3}); }
+    }
+  }
+  return out;
+})();
+
+// Strict Koebe lower bound to Douady's rabbit (c = −0.123 + 0.745i), scaled to fit inside the unit disc.
+function rabbitKoebeDE([x, y], scale = 1.65, maxIter = 80) {
+  let zx = x * scale, zy = y * scale, dx = 1, dy = 0, r2 = zx * zx + zy * zy;
+  const cx = -0.123, cy = 0.745;
+  for (let n = 0; n < maxIter; n++) {
+    const ndx = 2 * (zx * dx - zy * dy); dy = 2 * (zx * dy + zy * dx); dx = ndx;
+    const nzx = zx * zx - zy * zy + cx; zy = 2 * zx * zy + cy; zx = nzx;
+    r2 = zx * zx + zy * zy;
+    if (r2 > 1e6) {
+      const steps = n + 1, logR = .5 * Math.log(r2), dd = dx * dx + dy * dy;
+      const de = dd > 0 ? Math.sqrt(r2 / dd) * logR : 0;
+      const G = Math.exp(Math.log(logR) - steps * Math.LN2);
+      const ratio = G > 1e-8 ? -Math.expm1(-2 * G) / (4 * G) : .5 * (1 - G);
+      return de * ratio / scale;
+    }
+  }
+  return 0;
+}
+
+// Three 2D bounded domains Ω ⊂ [−1, 1]². Each oracle returns:
+//   d: safe positive distance to ∂Ω inside Ω (≤ 0 outside Ω or inside an obstacle),
+//   part: 'outer' or 'inner' indicating which boundary component is closest.
+export const fieldDomains = {
+  csg: {
+    name: 'CSG chamber',
+    note: 'A disc-shaped room with a square, a bar and a disc inside it, joined by a smooth minimum. The smooth minimum still never changes faster than the distance.',
+    sdf(p) {
+      const outer = .94 - Math.hypot(p[0], p[1]);
+      const dBox = sdBox2D(p, [-.28, .18], [.21, .21]);
+      const dCirc = sdCircle2D(p, [.32, -.18], .22);
+      const dBar = sdBox2D(p, [.12, .38], [.26, .07]);
+      const inner = sminPoly(dBox, Math.min(dCirc, dBar), .12);
+      return outer < inner ? {d: outer, part: 'outer'} : {d: inner, part: 'inner'};
+    }
+  },
+  carpet: {
+    name: 'Sierpiński carpet',
+    note: 'The first three stages of the Sierpiński carpet: 73 square holes. The symmetry of the square reduces them to 13 exact distances to boxes.',
+    sdf(p) {
+      const outer = .95 - Math.max(Math.abs(p[0]), Math.abs(p[1]));
+      let ax = Math.abs(p[0]), ay = Math.abs(p[1]);
+      if (ax < ay) [ax, ay] = [ay, ax];
+      let inner = Infinity;
+      for (const {c, h} of CARPET_PILLARS) {
+        const d = sdBox2D([ax, ay], c, [h, h]);
+        if (d < inner) inner = d;
+      }
+      return outer < inner ? {d: outer, part: 'outer'} : {d: inner, part: 'inner'};
+    }
+  },
+  julia: {
+    name: 'Douady’s rabbit',
+    note: 'The filled Julia set of Douady’s rabbit inside a disc. The step is the proved lower bound from Koebe’s quarter theorem.',
+    sdf(p) {
+      const outer = .95 - Math.hypot(p[0], p[1]);
+      const inner = rabbitKoebeDE(p);
+      return outer < inner ? {d: outer, part: 'outer'} : {d: inner, part: 'inner'};
+    }
+  }
+};
+
+// Deterministic 2D sphere tracing along a ray inside a bounded domain Ω.
+export function sphereTraceField(domainKey, origin, dir, {maxSteps = 48, eps = 2e-3, maxDist = 2.4} = {}) {
+  const oracle = fieldDomains[domainKey].sdf;
+  const len = Math.hypot(dir[0], dir[1]) || 1, u = [dir[0] / len, dir[1] / len];
+  const steps = [];
+  let t = 0, hit = false, part = 'outer';
+  for (let i = 0; i < maxSteps && t < maxDist; i++) {
+    const p = [origin[0] + u[0] * t, origin[1] + u[1] * t];
+    const q = oracle(p);
+    steps.push({p, t, r: Math.max(0, q.d), part: q.part});
+    if (q.d <= eps) { hit = true; part = q.part; break; }
+    t += q.d;
+  }
+  return {steps, hit, part, distance: t};
+}
+// Cone-traced soft shadow visibility (returns min_t clamp(k·d/t, 0, 1)) along a light ray.
+export function softShadowField(domainKey, origin, lightDir, {k = 8, maxSteps = 48, eps = 2e-3, maxDist = 2.0} = {}) {
+  const oracle = fieldDomains[domainKey].sdf;
+  const len = Math.hypot(lightDir[0], lightDir[1]) || 1, u = [lightDir[0] / len, lightDir[1] / len];
+  let t = .012, res = 1, ph = 1e9;
+  for (let i = 0; i < maxSteps && t < maxDist; i++) {
+    const q = oracle([origin[0] + u[0] * t, origin[1] + u[1] * t]);
+    if (q.part === 'outer') break; // escaped to sky
+    if (q.d < eps) return 0;
+    const y = q.d * q.d / (2 * ph), d = Math.sqrt(Math.max(0, q.d * q.d - y * y));
+    res = Math.min(res, k * d / Math.max(1e-5, t - y));
+    ph = q.d;
+    t += Math.max(.004, q.d);
+  }
+  return Math.max(0, Math.min(1, res));
+}
+// 5-tap normal-stepped porosity / ambient occlusion probe along unit direction n.
+export function porosityAOField(domainKey, p, n) {
+  const oracle = fieldDomains[domainKey].sdf;
+  let occ = 0, weight = 1;
+  for (let i = 0; i < 5; i++) {
+    const h = .02 + .04 * i;
+    const d = Math.max(0, oracle([p[0] + n[0] * h, p[1] + n[1] * h]).d);
+    occ += (h - d) * weight;
+    weight *= .7;
+  }
+  return Math.max(0, Math.min(1, 1 - 2.6 * occ));
+}
+// Walk on Spheres (Muller 1956; Sawhney & Crane 2020): solve Δu = 0 on Ω with zero mesh!
+// Each step queries the safe distance bound R = d(x, ∂Ω) and jumps straight to a uniform random point on ∂B(x, R).
+// boundaryMode: 'conductor' (u = 1 on inner fractal, u = 0 on outer wall) or 'linear' (exact harmonic u(x,y) = (x+1)/2).
+export function boundaryValue(p, part, boundaryMode = 'conductor') {
+  if (boundaryMode === 'linear') return .5 * (p[0] + 1);
+  return part === 'inner' ? 1 : 0;
+}
+export function walkOnSpheres(domainKey, start, random, {eps = 4e-3, maxSteps = 96, boundaryMode = 'conductor'} = {}) {
+  const oracle = fieldDomains[domainKey].sdf;
+  let p = [start[0], start[1]];
+  const path = [];
+  for (let i = 0; i < maxSteps; i++) {
+    const q = oracle(p);
+    const r = Math.max(0, q.d);
+    path.push({p: [p[0], p[1]], r, part: q.part});
+    if (r <= eps) return {path, value: boundaryValue(p, q.part, boundaryMode), part: q.part, steps: i + 1, converged: true};
+    const a = random() * 2 * Math.PI;
+    p = [p[0] + r * Math.cos(a), p[1] + r * Math.sin(a)];
+  }
+  const last = oracle(p);
+  return {path, value: boundaryValue(p, last.part, boundaryMode), part: last.part, steps: maxSteps, converged: false};
+}
+export function wosEstimate(domainKey, start, walks = 128, {seed = 2026, eps = 4e-3, maxSteps = 96, boundaryMode = 'conductor'} = {}) {
+  const random = seededRandom(seed);
+  let sum = 0, sum2 = 0, innerHits = 0, totalSteps = 0, sampleWalk = null;
+  for (let k = 0; k < walks; k++) {
+    const w = walkOnSpheres(domainKey, start, random, {eps, maxSteps, boundaryMode});
+    if (k === 0) sampleWalk = w;
+    sum += w.value; sum2 += w.value * w.value; totalSteps += w.steps;
+    if (w.part === 'inner') innerHits++;
+  }
+  const mean = sum / walks, variance = Math.max(0, sum2 / walks - mean * mean);
+  return {mean, stderr: Math.sqrt(variance / walks), innerFraction: innerHits / walks, meanSteps: totalSteps / walks, sampleWalk};
+}

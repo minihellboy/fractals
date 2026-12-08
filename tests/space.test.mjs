@@ -31,7 +31,7 @@ test('the copies keep less than all the volume exactly when the dimension is bel
  for(const p of presets){const s=similarityDimension3(p.maps);if(s!==null)assert.equal(volumeFactor(p.maps)<1-1e-12,s<3-1e-9,p.id);}
 });
 test('every preset in the unit cube stays in it, and maps counts are as stated',()=>{
- const counts={tetra:4,menger:20,dust:8,cross:7,pyramid:5,octa:6,cube:8,tree:5,bulb:0};
+ const counts={tetra:4,menger:20,dust:8,cross:7,pyramid:5,octa:6,cube:8,tree:5,bulb:0,quat:0};
  for(const p of presets){assert.equal(p.maps.length,counts[p.id],p.id);if(!p.maps.length||p.fit)continue;
   const {points}=chaosGame3(p.maps,3000);for(const v of points)assert.ok(v>=-1e-6&&v<=1+1e-6,`${p.id} leaves the cube: ${v}`);}
  assert.deepEqual(bounds3(maps('menger')),{centre:[.5,.5,.5],radius:Math.sqrt(3)/2});

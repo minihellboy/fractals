@@ -16,7 +16,7 @@
   <a class="skip-link" href="#measure">Skip to the first exhibit</a>
   <header class="masthead">
     <a class="brand" href="/" aria-label="Self-similarity overview"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
-    <details class="browse"><summary>Browse</summary><nav class="topics" aria-label="Book pages"><div><strong>Theory</strong><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/" aria-current="page">At work</a><a href="/data/">With data</a></div><div><strong>Research</strong><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a><a href="/open/research/">Research guide</a><a href="/open/research/overview/">Research overview</a><a href="/open/research/problems/">Problem list</a><a href="/open/research/deeper/">Projection profiles and carpet bounds</a><a href="/open/research/structural/">Structural proofs</a><a href="/open/research/contributions/">Earlier contributions</a><a href="/notes/six-maps/">Why six maps give ten transitions</a></div><div><strong>Experiments</strong><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a></div></nav></details>
+    <details class="browse"><summary>Browse</summary><nav class="topics" aria-label="Book pages"><div><strong>Theory</strong><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/" aria-current="page">At work</a><a href="/data/">With data</a></div><div><strong>Research</strong><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a><a href="/open/research/">Research guide</a><a href="/open/research/overview/">Research overview</a><a href="/open/research/problems/">Problem list</a><a href="/open/research/deeper/">Projection profiles and carpet bounds</a><a href="/open/research/structural/">Structural proofs</a><a href="/open/research/contributions/">Earlier contributions</a><a href="/notes/six-maps/">Why six maps give ten transitions</a><a href="/notes/distance-bounds/">Why distance estimates work</a></div><div><strong>Experiments</strong><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a><a href="/experiments/distance/">Distance to a fractal</a><a href="/experiments/quaternion/">Julia sets in four dimensions</a></div></nav></details>
     <span class="page-name">At work</span>
     <nav class="progress" aria-label="Exhibits of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
     <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
@@ -34,6 +34,7 @@
         <li><a href="#compression"><span class="cell-no">5</span>Pictures stored as maps</a></li>
         <li><a href="#hilbert"><span class="cell-no">6</span>An order for the plane</a></li>
         <li><a href="#terrain"><span class="cell-no">7</span>Mountains from one number</a></li>
+        <li><a href="#fields"><span class="cell-no">8</span>Geometry by distance</a></li>
       </ol></nav>
     </header>
 
@@ -277,6 +278,57 @@
       </div>
     </section>
 
+    <section class="chapter exhibit" id="fields" data-short="Geometry by distance">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">8</span>Geometry by distance</h2>
+        <p>A mesh of triangles cannot hold the endless detail of a fractal. There is another way to store a shape. Instead of triangles, store a function <i>d</i>(<i>x</i>) that gives a safe lower bound on the distance from any point <i>x</i> to the boundary ∂Ω of the shape. The exact distance, with a sign for inside and outside, is called the <em>signed distance field</em>. Its gradient has length 1 almost everywhere. A lower bound is enough if it never changes faster than the distance: |<i>d</i>(<i>x</i>) − <i>d</i>(<i>y</i>)| ≤ |<i>x</i> − <i>y</i>|. One such function drives two methods that need no mesh.</p>
+        <p><b>Sphere tracing</b> moves along a ray. At each point <i>x</i><sub><i>k</i></sub> it steps forward by <i>d</i>(<i>x</i><sub><i>k</i></sub>). The disc of that radius contains no part of the boundary, so the ray cannot jump over a thin wall. <b>Walk on spheres</b> uses the same discs at random. It solves Laplace's equation Δ<i>u</i> = 0 inside the shape, with given values of <i>u</i> on the boundary, without a mesh and without a system of equations. A Brownian path that starts at the centre of an empty disc leaves the disc at a uniformly random point of its rim. So the walker jumps straight to such a point. It repeats this until it is within ε of the boundary, and it then reads the boundary value there. The mean of many walks is an estimate of <i>u</i> at the start point. Muller introduced the method in 1956. Sawhney and Crane (2020) brought it to computer graphics. Click anywhere in the shape to move the start point.</p>
+      </div>
+      <figure class="exhibit-figure not-typeset" id="fig-fields">
+        <div class="figure-label">
+          <span class="tile-switch" role="group" aria-label="Domain geometry"><button data-domain="csg" aria-pressed="true">Built shape</button><button data-domain="carpet" aria-pressed="false">Carpet</button><button data-domain="julia" aria-pressed="false">Julia</button></span>
+          <span class="tile-switch" role="group" aria-label="Algorithm"><button data-field-mode="wos" aria-pressed="true">Walk on spheres</button><button data-field-mode="ray" aria-pressed="false">Sphere tracing</button></span>
+        </div>
+        <div class="exhibit-body">
+          <canvas id="fields-canvas" width="512" height="512" tabindex="0" role="img" aria-label="Level lines of the distance function, with the empty discs of walk on spheres or of sphere tracing. Click to move the start point."></canvas>
+          <div class="exhibit-side">
+            <div id="fields-wos-controls">
+              <div class="figure-label"><label for="fields-walks">Number of walks</label><output id="fields-walks-val" for="fields-walks">256</output></div>
+              <input id="fields-walks" type="range" min="32" max="1024" step="32" value="256">
+              <div class="figure-label"><span>Boundary values</span><span class="tile-switch" role="group" aria-label="Boundary values"><button data-bc="conductor" aria-pressed="true">Inner 1, outer 0</button><button data-bc="linear" aria-pressed="false">Test (x+1)/2</button></span></div>
+              <div class="exhibit-actions"><button id="fields-resample" class="subtle-button">Resample ↻</button></div>
+            </div>
+            <div id="fields-ray-controls" hidden>
+              <div class="figure-label"><label for="fields-angle">Ray angle</label><output id="fields-angle-val" for="fields-angle">25°</output></div>
+              <input id="fields-angle" type="range" min="0" max="360" step="1" value="25">
+            </div>
+            <dl class="readings">
+              <div><dt id="fields-m1-k">Estimate of <i>u</i>(<i>x</i><sub>0</sub>)</dt><dd id="fields-m1">—</dd></div>
+              <div><dt id="fields-m2-k">Exact value, or share of walks ending inside</dt><dd id="fields-m2">—</dd></div>
+              <div><dt id="fields-m3-k">Mean number of jumps</dt><dd id="fields-m3">—</dd></div>
+              <div><dt id="fields-m4-k">Lower bound on distance <i>d</i>(<i>x</i><sub>0</sub>)</dt><dd id="fields-m4">—</dd></div>
+            </dl>
+            <p class="micro" id="fields-note"></p>
+          </div>
+        </div>
+        <figcaption>The rings are level lines of <i>d</i>(<i>x</i>). In walk-on-spheres mode, the ochre circles show the jumps of one walk, and the blue dots mark where walks ended. These end points are samples of the <em>harmonic measure</em> seen from the start point. <a href="#growth">Exhibit 2</a> and the <a href="/julia/#inverse">Julia sets</a> use the harmonic measure seen from far away. Choose the test values (<i>x</i> + 1)/2: this function solves Laplace's equation, so the exact answer is (<i>x</i><sub>0</sub> + 1)/2 for every shape, and the readout compares the two.</figcaption>
+      </figure>
+      <div class="exhibit-more typeset">
+        <h3>Why fractals are hard for distance fields, and two more uses</h3>
+        <p>Every point near a smooth closed surface has a single nearest point on it. Federer called the largest distance where this holds the <em>reach</em> of the set. Smooth surfaces have positive reach. Fractals usually have reach zero: at every scale there are points with two or more nearest points. So a ray never meets the fractal itself. It stops where <i>d</i> = ε, on a surface at distance ε from the fractal. The same function gives soft shadows: along a ray towards the light, the smallest value of <i>k</i>·<i>d</i>/<i>t</i> says how nearly the ray grazes an object (Quilez). It also gives a measure of open space nearby: step out along the surface normal by heights <i>h</i><sub><i>i</i></sub> and add up <i>h</i><sub><i>i</i></sub> − <i>d</i>(<i>p</i> + <i>h</i><sub><i>i</i></sub><i>n</i>). This is related to <em>porosity</em>: a set in ℝ<sup><i>n</i></sup> is porous exactly when its Assouad dimension is less than <i>n</i> (see <a href="/zoom/">Zooming in</a>). Walk on spheres uses the same empty disc as the jump of a far walker in <a href="#growth">diffusion-limited aggregation</a>.</p>
+        <h3>Where distance fields are used</h3>
+        <div class="typeset-scroll"><table class="data-table prose-table"><thead><tr><th scope="col">Field</th><th scope="col">Software</th><th scope="col">How it uses distance fields</th></tr></thead><tbody>
+          <tr><th scope="row">Real-time lighting</th><td>Unreal Engine 5, Lumen</td><td>Merges the distance fields of single meshes into one global distance field. Lumen's software ray tracing steps through it for global illumination and reflections.</td></tr>
+          <tr><th scope="row">Film effects and sparse volumes</th><td>OpenVDB, NanoVDB</td><td>OpenVDB stores a level set only in a narrow band around the surface, in a sparse tree similar to a B+ tree. It is used for fluid and fracture simulation. NanoVDB is a GPU version with fixed structure, used for example in rendering and collision tests.</td></tr>
+          <tr><th scope="row">Text on screen</th><td><code>msdfgen</code> (MSDF, MTSDF)</td><td>Stores signed distances to edges of three colours in the red, green and blue channels. The median of the three keeps sharp corners that a one-channel distance field rounds off when it is interpolated. MTSDF adds a true distance field in the fourth channel.</td></tr>
+          <tr><th scope="row">Computer-aided design</th><td>nTop</td><td>Models parts with implicit functions instead of boundary representations, so that unions, offsets and rounding do not fail. The maker says this works across millions of lattice beams.</td></tr>
+          <tr><th scope="row">Robots</th><td>NVIDIA nvblox, cuRobo</td><td>nvblox builds distance maps on the GPU from depth cameras or lidar and answers billions of distance queries per second. cuRobo uses such maps to plan collision-free arm motions in about 50 ms on average.</td></tr>
+          <tr><th scope="row">Learned shapes and equations</th><td>IGR, SIREN; walk on spheres</td><td>IGR trains a neural network to be a distance function with the loss (|∇<i>f</i><sub>θ</sub>| − 1)<sup>2</sup>. SIREN uses a similar term without the square. Walk on spheres solves Laplace and Poisson equations on such shapes without a mesh.</td></tr>
+        </tbody></table></div>
+        <p>For distance bounds on Julia sets, see <a href="/experiments/distance/">Distance to a fractal</a>. For sphere tracing in four dimensions, see <a href="/experiments/quaternion/">Julia sets in four dimensions</a>.</p>
+      </div>
+    </section>
+
     <section class="chapter coda coda-grid" id="more" data-short="Elsewhere and further reading">
       <div class="coda-text typeset">
         <h2>Elsewhere</h2>
@@ -308,6 +360,10 @@
           <li>A. Fournier, D. Fussell and L. Carpenter, <i>Computer rendering of stochastic models</i>, Communications of the ACM 25 (1982).</li>
           <li>H.-O. Peitgen and D. Saupe (eds.), <i>The Science of Fractal Images</i>, Springer (1988). Terrain and fractional Brownian motion.</li>
           <li>M. L. Bates, A. P. Whitworth and O. D. Lomax, <i>Characterising lognormal fractional-Brownian-motion density fields with a convolutional neural network</i>, Monthly Notices of the Royal Astronomical Society (2020). States the power law of spectral synthesis and cuts a part out of a periodic field.</li>
+          <li>M. E. Muller, <i>Some continuous Monte Carlo methods for the Dirichlet problem</i>, Annals of Mathematical Statistics 27 (1956). Introduces Walk on Spheres.</li>
+          <li>J. C. Hart, <i>Sphere tracing: a geometric method for the antialiased ray tracing of implicit surfaces</i>, The Visual Computer 12 (1996).</li>
+          <li>R. Sawhney and K. Crane, <i>Monte Carlo geometry processing: a grid-free approach to PDE-based methods on volumetric domains</i>, ACM Transactions on Graphics 39 (SIGGRAPH 2020).</li>
+          <li>V. Chlumský, <i>Shape decomposition for multi-channel distance fields</i>, Master's thesis, Czech Technical University in Prague (2015).</li>
         </ul>
       </div>
     </section>

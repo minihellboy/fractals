@@ -92,8 +92,13 @@ try {
  await act('#bulb','"power":4').click();assert.equal(await text('#power-value'),'n = 4');await page.waitForTimeout(400);assert.ok(apart(await picture(),bulb8)>4,'power 4 and power 8 are different pictures');
  await page.locator('#power').fill('6.5');assert.equal(await text('#power-value'),'n = 6.5');
  await page.locator('#power-row .play-button').click();assert.equal(await text('#power-value'),'n = 12');await page.locator('#power').fill('8');
+ // Quaternion Julia in 4D: slice slider and preset.
+ await page.locator('#bulb [data-do*=\'"quat"\']').first().click();
+ assert.equal(await text('#stage-title'),'Quaternion Julia');assert.ok(await page.locator('#slice-row').isVisible());assert.equal(await text('#slice-value'),'w = +0.00');
+ const quat0=await picture();assert.ok(quat0.ink>.05&&quat0.ink<.8,`quaternion Julia should render on plate, got ${quat0.ink}`);
+ await page.locator('#slice').fill('0.28');assert.equal(await text('#slice-value'),'w = +0.28');await page.waitForTimeout(350);assert.ok(apart(await picture(),quat0)>2,'shifting 4D w-slice changes the 3D cross-section');
  // The lab keeps its system through a detour into the text; pinned, the plate ignores the text.
- await read('#lab');assert.equal(await page.locator('#presets .preset').count(),9);
+ await read('#lab');assert.equal(await page.locator('#presets .preset').count(),10);
  await page.locator('[data-preset="tree"]').click();assert.equal(await text('#stage-title'),'A tree');assert.equal(await text('#dimension'),'—');assert.equal(await text('#maps-kind'),'affine');assert.ok(await page.locator('[data-mode="solid"]').isDisabled());assert.ok((await picture()).ink>.03);
  await page.locator('[data-preset="octa"]').click();assert.equal(await text('#dimension'),'2.5850');
  await read('#theorem','#stage-title','Sierpiński tetrahedron');await read('#lab','#stage-title','Octahedron flake');

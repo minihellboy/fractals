@@ -1,5 +1,5 @@
 import {$, $$, fmt, trackReading, reducedMotion, PAPER, BLUE, OCHRE, hues, rgb} from '../book.mjs';
-import {boxCounts, boxDimension, slope, rasterPolyline, kochCurve, coastline, sampleAttractor, createDLA, SITE_THRESHOLD, percolationField, clusters, lorenzStep, hilbertPoint, orderings, runs, pagesTouched, averageOver, diamondSquare, spectralSurface, measuredHurst, prepareDomains, encodeRange, decodeStep, quadtreeStart, quadtreeAdvance, quadtreeCode, decodeQuadtreeStep, quadtreeBits, psnr, bitsPerBlock, testImage} from './engine.mjs';
+import {boxCounts, boxDimension, slope, rasterPolyline, kochCurve, coastline, sampleAttractor, createDLA, SITE_THRESHOLD, percolationField, clusters, lorenzStep, hilbertPoint, orderings, runs, pagesTouched, averageOver, diamondSquare, spectralSurface, measuredHurst, prepareDomains, encodeRange, decodeStep, quadtreeStart, quadtreeAdvance, quadtreeCode, decodeQuadtreeStep, quadtreeBits, psnr, bitsPerBlock, testImage, fieldDomains, sphereTraceField, softShadowField, porosityAOField, walkOnSpheres, wosEstimate} from './engine.mjs';
 import {presets, cornerDust} from '../ifs/presets.mjs';
 import {seededRandom} from '../engine.mjs';
 
@@ -344,6 +344,152 @@ exhibit('#fig-terrain', () => {
   $('#terrain-sea').addEventListener('input', e => { state.sea = Number(e.target.value); draw(); });
   $('#terrain-new').addEventListener('click', () => { state.seed++; build(); });
   build();
+});
+
+// ---------- 8. Geometry by distance: sphere tracing & Walk on Spheres ----------
+exhibit('#fig-fields', () => {
+  const canvas = $('#fields-canvas'), ctx = canvas.getContext('2d'), W = canvas.width;
+  const state = {domain: 'csg', mode: 'wos', bc: 'conductor', walks: 256, angle: 25, seed: 1, probe: [-0.02, -0.52]};
+  const defaults = {csg: [-0.02, -0.52], carpet: [0.46, 0.44], julia: [0.64, -0.18]};
+  const cache = new Map();
+  const toPx = ([x, y]) => [(x + 1) * .5 * W, (1 - y) * .5 * W];
+  const fromPx = (px, py) => [px / W * 2 - 1, 1 - py / W * 2];
+
+  // Pre-render topographic iso-distance field per domain for instant 60fps interaction.
+  function backdrop(key) {
+    if (cache.has(key)) return cache.get(key);
+    const off = document.createElement('canvas'); off.width = off.height = W;
+    const g = off.getContext('2d'), im = g.createImageData(W, W), oracle = fieldDomains[key].sdf;
+    const step = 2; // evaluate on 256x256 and fill 2x2 blocks for snappy startup even on Douady's rabbit
+    for (let j = 0; j < W; j += step) for (let i = 0; i < W; i += step) {
+      const p = fromPx(i + .5 * step, j + .5 * step), q = oracle(p);
+      let r, gr, b;
+      if (q.d <= 0) {
+        if (q.part === 'outer') { r = 243; gr = 242; b = 236; }
+        else { r = 45; gr = 87; b = 166; }
+      } else {
+        const ring = Math.abs(Math.sin(q.d * 38)) < .09 ? .12 : 0;
+        const tint = Math.min(.22, q.d * .28) + ring;
+        r = 255 - 110 * tint; gr = 254 - 88 * tint; b = 250 - 38 * tint;
+      }
+      for (let dj = 0; dj < step && j + dj < W; dj++) for (let di = 0; di < step && i + di < W; di++) {
+        const idx = 4 * ((j + dj) * W + (i + di));
+        im.data[idx] = r; im.data[idx + 1] = gr; im.data[idx + 2] = b; im.data[idx + 3] = 255;
+      }
+    }
+    g.putImageData(im, 0, 0);
+    cache.set(key, off);
+    return off;
+  }
+
+  function draw() {
+    ctx.drawImage(backdrop(state.domain), 0, 0);
+    const oracle = fieldDomains[state.domain].sdf;
+    const q0 = oracle(state.probe);
+    const [sx, sy] = toPx(state.probe);
+    const pxScale = W * .5;
+    $('#fields-wos-controls').hidden = state.mode !== 'wos';
+    $('#fields-ray-controls').hidden = state.mode !== 'ray';
+    $('#fields-walks-val').textContent = fmt(state.walks);
+    $('#fields-angle-val').textContent = `${state.angle}°`;
+    $('#fields-note').textContent = fieldDomains[state.domain].note;
+    pressed($$('[data-domain]'), b => b.dataset.domain === state.domain);
+    pressed($$('[data-field-mode]'), b => b.dataset.fieldMode === state.mode);
+    pressed($$('[data-bc]'), b => b.dataset.bc === state.bc);
+
+    if (state.mode === 'wos') {
+      const est = wosEstimate(state.domain, state.probe, state.walks, {seed: 2026 + state.seed * 97, boundaryMode: state.bc});
+      // Draw a representative cloud of 28 walks' hit endpoints + faint chords
+      const random = seededRandom(2026 + state.seed * 97);
+      const preview = Math.min(36, state.walks);
+      for (let k = 0; k < preview; k++) {
+        const w = walkOnSpheres(state.domain, state.probe, random, {boundaryMode: state.bc});
+        ctx.strokeStyle = w.part === 'inner' ? 'rgba(45,87,166,0.22)' : 'rgba(85,96,106,0.16)';
+        ctx.lineWidth = 1; ctx.beginPath();
+        w.path.forEach((pt, idx) => { const [x, y] = toPx(pt.p); if (idx) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+        ctx.stroke();
+        const end = w.path.at(-1), [ex, ey] = toPx(end.p);
+        ctx.fillStyle = w.part === 'inner' ? BLUE : '#6e7681';
+        ctx.beginPath(); ctx.arc(ex, ey, 3.2, 0, 2 * Math.PI); ctx.fill();
+      }
+      // Highlight the first walk with its maximal empty jumping spheres ∂B(x_k, d(x_k))
+      const hero = est.sampleWalk;
+      for (const s of hero.path) {
+        if (s.r <= 4e-3) continue;
+        const [cx, cy] = toPx(s.p);
+        ctx.fillStyle = 'rgba(161,76,35,0.08)'; ctx.strokeStyle = 'rgba(161,76,35,0.58)'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(cx, cy, s.r * pxScale, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      }
+      ctx.strokeStyle = OCHRE; ctx.lineWidth = 2; ctx.beginPath();
+      hero.path.forEach((s, i) => { const [x, y] = toPx(s.p); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+      ctx.stroke();
+      const [hx, hy] = toPx(hero.path.at(-1).p);
+      ctx.fillStyle = OCHRE; ctx.beginPath(); ctx.arc(hx, hy, 4.8, 0, 2 * Math.PI); ctx.fill();
+
+      $('#fields-m1-k').innerHTML = 'Estimate of <i>u</i>(<i>x</i><sub>0</sub>)';
+      $('#fields-m1').textContent = `${est.mean.toFixed(3)} ± ${est.stderr.toFixed(3)}`;
+      $('#fields-m2-k').textContent = state.bc === 'linear' ? 'Exact value (x₀ + 1)/2' : 'Share of walks ending on the inner part';
+      $('#fields-m2').textContent = state.bc === 'linear' ? `${(.5 * (state.probe[0] + 1)).toFixed(3)}` : `${(est.innerFraction * 100).toFixed(1)}%`;
+      $('#fields-m3-k').textContent = 'Mean number of jumps per walk';
+      $('#fields-m3').textContent = est.meanSteps.toFixed(1);
+      $('#fields-m4-k').innerHTML = 'Lower bound on distance <i>d</i>(<i>x</i><sub>0</sub>)';
+      $('#fields-m4').textContent = Math.max(0, q0.d).toFixed(4);
+    } else {
+      const rad = state.angle * Math.PI / 180, dir = [Math.cos(rad), Math.sin(rad)];
+      const trace = sphereTraceField(state.domain, state.probe, dir);
+      // Draw empty sphere-tracing circles along the ray
+      for (const s of trace.steps) {
+        if (s.r <= 2e-3) continue;
+        const [cx, cy] = toPx(s.p);
+        ctx.fillStyle = 'rgba(45,87,166,0.08)'; ctx.strokeStyle = 'rgba(45,87,166,0.52)'; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.arc(cx, cy, s.r * pxScale, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      }
+      const end = trace.steps.at(-1), [ex, ey] = toPx(end.p);
+      ctx.strokeStyle = OCHRE; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
+      for (const s of trace.steps) {
+        const [x, y] = toPx(s.p);
+        ctx.fillStyle = OCHRE; ctx.beginPath(); ctx.arc(x, y, 2.8, 0, 2 * Math.PI); ctx.fill();
+      }
+      // Compute surface normal at hit, cone soft shadow toward light (0.6, 0.8), and 5-tap porosity AO
+      const h = .004, p = end.p;
+      const nx = oracle([p[0] + h, p[1]]).d - oracle([p[0] - h, p[1]]).d;
+      const ny = oracle([p[0], p[1] + h]).d - oracle([p[0], p[1] - h]).d;
+      const nl = Math.hypot(nx, ny) || 1, n = [nx / nl, ny / nl];
+      const sh = softShadowField(state.domain, [p[0] + n[0] * .01, p[1] + n[1] * .01], [.65, .76]);
+      const ao = porosityAOField(state.domain, p, n);
+      ctx.strokeStyle = BLUE; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex + n[0] * 26, ey - n[1] * 26); ctx.stroke();
+      ctx.fillStyle = OCHRE; ctx.beginPath(); ctx.arc(ex, ey, 5.2, 0, 2 * Math.PI); ctx.fill();
+
+      $('#fields-m1-k').textContent = 'Steps of the ray';
+      $('#fields-m1').textContent = `${trace.steps.length} (${trace.part === 'inner' ? 'reached the inner part' : 'reached the outer wall'})`;
+      $('#fields-m2-k').textContent = 'Distance along the ray, t';
+      $('#fields-m2').textContent = trace.distance.toFixed(4);
+      $('#fields-m3-k').textContent = 'Soft shadow';
+      $('#fields-m3').textContent = `${(sh * 100).toFixed(0)}% lit`;
+      $('#fields-m4-k').textContent = 'Open space nearby (5 samples)';
+      $('#fields-m4').textContent = `${(ao * 100).toFixed(0)}% open`;
+    }
+    // Draw probe origin dot
+    ctx.fillStyle = OCHRE; ctx.strokeStyle = PAPER; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.arc(sx, sy, 6, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+  }
+
+  function moveProbe(e) {
+    const b = canvas.getBoundingClientRect();
+    const p = fromPx((e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * W);
+    if (fieldDomains[state.domain].sdf(p).d > .012) { state.probe = p; draw(); }
+  }
+  let dragging = false;
+  canvas.addEventListener('pointerdown', e => { dragging = true; canvas.setPointerCapture(e.pointerId); moveProbe(e); });
+  canvas.addEventListener('pointermove', e => { if (dragging) moveProbe(e); });
+  canvas.addEventListener('pointerup', () => { dragging = false; });
+  $$('[data-domain]').forEach(b => b.addEventListener('click', () => { state.domain = b.dataset.domain; state.probe = [...defaults[state.domain]]; draw(); }));
+  $$('[data-field-mode]').forEach(b => b.addEventListener('click', () => { state.mode = b.dataset.fieldMode; draw(); }));
+  $$('[data-bc]').forEach(b => b.addEventListener('click', () => { state.bc = b.dataset.bc; draw(); }));
+  $('#fields-walks').addEventListener('input', e => { state.walks = Number(e.target.value); draw(); });
+  $('#fields-angle').addEventListener('input', e => { state.angle = Number(e.target.value); draw(); });
+  $('#fields-resample').addEventListener('click', () => { state.seed++; draw(); });
+  draw();
 });
 
 // Sliders marked data-play get a button that runs them through their range.

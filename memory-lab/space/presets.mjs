@@ -50,7 +50,9 @@ export const presets = [
       branch(.66, 5, 47, [.5, .5, .36])
     ].map((m, i) => i === 0 ? m : recentre(m))},
   {id: 'bulb', name: 'Mandelbulb', subtitle: 'Not an IFS: xⁿ + c', solid: 'bulb', levels: 14, maps: [],
-    note: 'An expanding rule in spherical coordinates, drawn with a distance estimate.'}
+    note: 'An expanding rule in spherical coordinates, drawn with a distance estimate.'},
+  {id: 'quat', name: 'Quaternion Julia', subtitle: '4D slice: q² + c in ℍ', solid: 'quat', levels: 16, maps: [],
+    note: 'A 3D hyperplane slice of a 4D Julia set in Hamilton’s quaternions ℍ.'}
 ];
 // A branch map is written for a tree rooted at the origin; the tree in the cube is rooted at (½, ½, 0).
 function recentre(m) {

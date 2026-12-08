@@ -14,9 +14,9 @@
   .view-row .tile-switch button { font-family: var(--sans); padding: 2px 8px; }
   .view-row .zoom { margin-left: auto; }
   .view-row .zoom button { min-width: 26px; font: 14px/1.3 var(--mono); }
-  #cut-row, #power-row { margin-top: 8px; }
-  #cut-row[hidden], #power-row[hidden] { display: none; }
-  #cut-row input, #power-row input { margin: 9px 0 4px; }
+  #cut-row, #power-row, #slice-row { margin-top: 8px; }
+  #cut-row[hidden], #power-row[hidden], #slice-row[hidden] { display: none; }
+  #cut-row input, #power-row input, #slice-row input { margin: 9px 0 4px; }
   .maps-line { font: 13px/1.45 var(--sans); color: var(--ink); }
   .map-chips:empty { display: none; }
   .map-chips { margin-top: 6px; }
@@ -26,6 +26,8 @@
   .figure figcaption .act { font-size: 12px; }
   #corner-ratio { margin: 14px 0 12px; }
   .data-table td.bad, .data-table .muted { color: var(--muted); }
+  .prose-table th, .prose-table td { white-space: normal; text-align: left; vertical-align: top; }
+  .prose-table tbody td { font-family: var(--sans); font-size: 13px; }
   .preset-thumb { background: var(--paper); }
 
   /* A short pane gives its height to the figure. */
@@ -37,11 +39,11 @@
     .view-row { gap: 6px 12px; }
     /* On a narrow screen the camera buttons wait behind Controls; a drag still turns the figure. */
     .plate:not(.is-open) .view-row { display: none; }
-    .plate:not(.is-open) .mode-controls:not(:has(#cut-row:not([hidden]), #power-row:not([hidden]))) { display: none; }
+    .plate:not(.is-open) .mode-controls:not(:has(#cut-row:not([hidden]), #power-row:not([hidden]), #slice-row:not([hidden]))) { display: none; }
     .view-row .zoom { margin-left: 0; }
     .code { font-size: 11.5px; }
   }
   @media print {
-    .view-row, #cut-row, #power-row { display: none; }
+    .view-row, #cut-row, #power-row, #slice-row { display: none; }
   }
 }

@@ -76,8 +76,9 @@ precision mediump float;
 varying vec2 vScreen;
 uniform vec3 uCentre, uDir, uRight, uUp;   // camera frame; the eye is at uCentre + uDir · uDist
 uniform float uDist, uHalf, uOrtho, uRadius, uPixel;
-uniform int uShape, uLevels;               // 0 sponge, 1 tetrahedron, 2 Mandelbulb
-uniform float uPower, uCutOn, uCutAt;
+uniform int uShape, uLevels;               // 0 sponge, 1 tetrahedron, 2 Mandelbulb, 3 Quaternion Julia
+uniform float uPower, uCutOn, uCutAt, uSlice;
+uniform vec4 uQuatC;
 uniform vec3 uPaper, uInk, uDeep;
 const int STEPS = 110;
 const vec3 DIAGONAL = vec3(0.57735027);
@@ -124,10 +125,27 @@ float bulb(vec3 p) {
   }
   return 0.5 * log(max(r, 1.0001)) * r / dr / 2.4;
 }
+vec4 qSqr(vec4 q) {
+  return vec4(q.x * q.x - dot(q.yzw, q.yzw), 2.0 * q.x * q.yzw);
+}
+float quatJulia(vec3 p) {
+  vec4 q = vec4((p - 0.5) * 3.0, uSlice);
+  float mz2 = dot(q, q), md2 = 1.0;
+  for (int i = 0; i < 16; i++) {
+    if (i >= uLevels) break;
+    md2 *= 4.0 * mz2;
+    q = qSqr(q) + uQuatC;
+    mz2 = dot(q, q);
+    if (mz2 > 16.0) break;
+  }
+  if (mz2 <= 16.0) return 0.0;
+  return 0.25 * sqrt(mz2 / max(md2, 1e-12)) * log(mz2) / 3.0;
+}
 float shape(vec3 p) {
   if (uShape == 0) return sponge(p);
   if (uShape == 1) return tetrahedron(p);
-  return bulb(p);
+  if (uShape == 2) return bulb(p);
+  return quatJulia(p);
 }
 float cut(vec3 p) { return dot(p - uCentre, DIAGONAL) - uCutAt; }
 // The larger of two distance bounds is a bound for the distance to the intersection (Hart 1996, Theorem 3).
@@ -144,7 +162,7 @@ void main() {
   float b = dot(oc, ray), disc = b * b - dot(oc, oc) + uRadius * uRadius;
   vec3 colour = uPaper;
   if (disc > 0.0) {
-    float root = sqrt(disc), t = max(-b - root, 0.0), far = -b + root, safety = uShape == 2 ? 0.6 : 1.0;
+    float root = sqrt(disc), t = max(-b - root, 0.0), far = -b + root, safety = uShape == 2 ? 0.6 : uShape == 3 ? 0.78 : 1.0;
     float d = 0.0, steps = 0.0;
     bool hit = false;
     for (int i = 0; i < STEPS; i++) {

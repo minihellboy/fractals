@@ -214,6 +214,113 @@ export function bulbDE(p, n = 8, iterations = 10) {
   return r <= 2 ? 0 : .5 * Math.log(r) * r / dr / BULB_SCALE;
 }
 
+// ---------- Dimension four: Hamilton's quaternions ℍ and Segre's bicomplex numbers 𝔹 ----------
+// A quaternion q = (w, x, y, z) = w + x i + y j + z k has multiplicative norm |a b| = |a| |b|
+// but does not commute. Because v × v = 0, squaring stays compact: q² = (w² − |v|², 2 w v).
+export const qNorm2 = ([w, x, y, z]) => w * w + x * x + y * y + z * z;
+export const qConj = ([w, x, y, z]) => [w, -x, -y, -z];
+export const qMul = ([aw, ax, ay, az], [bw, bx, by, bz]) => [
+  aw * bw - ax * bx - ay * by - az * bz,
+  aw * bx + ax * bw + ay * bz - az * by,
+  aw * by - ax * bz + ay * bw + az * bx,
+  aw * bz + ax * by - ay * bx + az * bw
+];
+export const qSqr = ([w, x, y, z]) => [w * w - (x * x + y * y + z * z), 2 * w * x, 2 * w * y, 2 * w * z];
+
+// The exact 4 × 4 real Jacobian of q ↦ q² + c is the linear operator h ↦ q h + h q.
+// Columns are images of the basis (1, i, j, k). Because orthogonal pure quaternions anticommute,
+// its singular values are {2|q|, 2|q|, 2|Re q|, 2|Re q|}: operator norm 2|q|, det = 16|q|²(Re q)².
+export function quatJacobian4x4(q) {
+  const basis = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]];
+  const cols = basis.map(e => { const a = qMul(q, e), b = qMul(e, q); return [a[0] + b[0], a[1] + b[1], a[2] + b[2], a[3] + b[3]]; });
+  return [0, 1, 2, 3].map(r => [0, 1, 2, 3].map(c => cols[c][r]));
+}
+export function quatJacobianSingularValues(q) {
+  const r = Math.sqrt(qNorm2(q)), w = Math.abs(q[0]);
+  return [2 * r, 2 * r, 2 * w, 2 * w];
+}
+// Inner automorphism q ↦ u q u⁻¹ for a unit quaternion u = cos(θ/2) + sin(θ/2) v̂_c commuting with c.
+// Fixes c and rotates the 2-plane orthogonal to span{1, c} by θ, proving SO(2) symmetry of every K_c ⊂ ℍ.
+export function quatRotateAut(q, c, theta) {
+  const vLen = Math.hypot(c[1], c[2], c[3]);
+  const axis = vLen > 1e-12 ? [c[1] / vLen, c[2] / vLen, c[3] / vLen] : [1, 0, 0];
+  const half = theta / 2, cs = Math.cos(half), sn = Math.sin(half);
+  const u = [cs, sn * axis[0], sn * axis[1], sn * axis[2]];
+  return qMul(qMul(u, q), qConj(u));
+}
+
+// Map a 3D slice coordinate p into 4D according to the chosen hyperplane orientation:
+// 0: z-slice (p.x, p.y, p.z, wSlice)   1: real-slice (wSlice, p.x, p.y, p.z)   2: 45° tilted (w, z) hyperplane
+export function slicePoint4D([px, py, pz], wSlice = 0, sliceMode = 0) {
+  if (sliceMode === 1) return [wSlice, px, py, pz];
+  if (sliceMode === 2) {
+    const s = Math.SQRT1_2;
+    return [px * s - wSlice * s, py, pz, px * s + wSlice * s];
+  }
+  return [px, py, pz, wSlice];
+}
+export const QUAT_SCALE = 3.0;
+export const QUAT_DEFAULT_C = [-0.2, 0.6, 0.2, 0.2];
+// Raw world-space 4D quaternion Julia distance estimate (operator-norm squared bound md2 *= 4 * mz2).
+// Returns {d, trap} where trap = [min|q.x|, min|q.y|, min|q.z|, min|q|²].
+export function quatJuliaSDF(p, c = QUAT_DEFAULT_C, wSlice = 0, iterations = 16, sliceMode = 0) {
+  let q = slicePoint4D(p, wSlice, sliceMode);
+  let mz2 = qNorm2(q), md2 = 1;
+  let tx = Math.abs(q[0]), ty = Math.abs(q[1]), tz = Math.abs(q[2]), tw = mz2;
+  for (let i = 0; i < iterations; i++) {
+    md2 *= 4 * mz2;
+    const n = qSqr(q);
+    q = [n[0] + c[0], n[1] + c[1], n[2] + c[2], n[3] + c[3]];
+    mz2 = qNorm2(q);
+    if (Math.abs(q[0]) < tx) tx = Math.abs(q[0]);
+    if (Math.abs(q[1]) < ty) ty = Math.abs(q[1]);
+    if (Math.abs(q[2]) < tz) tz = Math.abs(q[2]);
+    if (mz2 < tw) tw = mz2;
+    if (mz2 > 16) break;
+  }
+  const d = mz2 <= 16 ? 0 : .25 * Math.sqrt(mz2 / Math.max(md2, 1e-18)) * Math.log(mz2);
+  return {d, trap: [tx, ty, tz, tw]};
+}
+// Unit-cube mirror of the /space/ fragment shader for uShape == 3.
+export function quatJuliaDE(p, c = QUAT_DEFAULT_C, wSlice = 0, iterations = 14) {
+  const world = p.map(v => (v - .5) * QUAT_SCALE);
+  return quatJuliaSDF(world, c, wSlice, iterations, 0).d / QUAT_SCALE;
+}
+
+// Segre's bicomplex numbers 𝔹 ≅ ℂ ⊕ ℂ: commutative with zero divisors, escaping Frobenius's theorem.
+// Idempotent coordinates (ζ₁, ζ₂) satisfy |ζ₁|² + |ζ₂|² = 2|q|² (a √2-similarity of ℝ⁴),
+// splitting q ↦ q² + c into two independent complex quadratic maps with a proved 4D Koebe lower bound.
+export const bicomplexToIdempotent = ([a, b, c, d]) => [[a + d, b - c], [a - d, b + c]];
+function complexKoebeDE([zx0, zy0], [cx, cy], iterations = 20) {
+  let zx = zx0, zy = zy0, dx = 1, dy = 0, r2 = zx * zx + zy * zy;
+  let minAbs = Math.sqrt(r2), minX = Math.abs(zx), minY = Math.abs(zy);
+  let escaped = false, steps = 0;
+  for (let i = 0; i < iterations; i++) {
+    const ndx = 2 * (zx * dx - zy * dy); dy = 2 * (zx * dy + zy * dx); dx = ndx;
+    const nzx = zx * zx - zy * zy + cx; zy = 2 * zx * zy + cy; zx = nzx;
+    r2 = zx * zx + zy * zy; steps = i + 1;
+    if (Math.abs(zx) < minX) minX = Math.abs(zx);
+    if (Math.abs(zy) < minY) minY = Math.abs(zy);
+    if (r2 < minAbs * minAbs) minAbs = Math.sqrt(r2);
+    if (r2 > 256) { escaped = true; break; }
+  }
+  if (!escaped) return {d: 0, trap: [minX, minY, minAbs * minAbs]};
+  const dd = dx * dx + dy * dy, logR = .5 * Math.log(r2);
+  const de = dd > 0 ? Math.sqrt(r2 / dd) * logR : 0;
+  const G = Math.exp(Math.log(logR) - steps * Math.LN2);
+  const ratio = G > 1e-8 ? -Math.expm1(-2 * G) / (4 * G) : .5 * (1 - G);
+  return {d: de * ratio, trap: [minX, minY, minAbs * minAbs]};
+}
+export function bicomplexJuliaSDF(p, c = QUAT_DEFAULT_C, wSlice = 0, iterations = 20, sliceMode = 0) {
+  const q = slicePoint4D(p, wSlice, sliceMode);
+  const [z1, z2] = bicomplexToIdempotent(q), [c1, c2] = bicomplexToIdempotent(c);
+  const a = complexKoebeDE(z1, c1, iterations), b = complexKoebeDE(z2, c2, iterations);
+  return {
+    d: Math.SQRT1_2 * Math.hypot(a.d, b.d),
+    trap: [Math.min(a.trap[0], b.trap[0]), Math.min(a.trap[1], b.trap[1]), Math.hypot(a.d, b.d), Math.min(a.trap[2], b.trap[2])]
+  };
+}
+
 // ---------- Camera ----------
 // The camera sits in direction `dir` from the centre, looking back at it. `right` never degenerates,
 // so looking straight down an axis is as well defined as any other view.

@@ -1,5 +1,5 @@
 import {$, $$, fmt, sub, notify, createReading, reducedMotion, canHover, hues} from '/book.mjs';
-import {ratio3, isSimilarity3, contractionRatio3, isContractive3, similarityDimension3, volumeFactor, chaosGame3, bounds3, mengerVolume, mengerArea, bulbDE, cameraBasis} from './engine.mjs';
+import {ratio3, isSimilarity3, contractionRatio3, isContractive3, similarityDimension3, volumeFactor, chaosGame3, bounds3, mengerVolume, mengerArea, bulbDE, quatJuliaDE, QUAT_DEFAULT_C, cameraBasis} from './engine.mjs';
 import {presets, cornerDust3} from './presets.mjs';
 import {pointsVertex, pointsFragment, linesVertex, linesFragment, solidVertex, solidFragment} from './shaders.mjs';
 import {playable} from '../exhibit.mjs';
@@ -10,8 +10,8 @@ const PAPER = unit([255, 254, 250]), INK = unit(hues[0]), DEEP = unit([20, 38, 8
 const palette = new Float32Array(hues.flatMap(unit));
 const pointSteps = [20000, 50000, 100000, 200000, 300000, 400000, 600000, 1000000];
 const views = {home: {yaw: -62, pitch: 22}, top: {yaw: -90, pitch: 90}, face: {yaw: -90, pitch: 0}, diagonal: {yaw: 45, pitch: Math.asin(1 / Math.sqrt(3)) * 180 / Math.PI}};
-const defaults = {mode: 'points', points: 300000, colour: false, frame: true, spin: false, yaw: views.home.yaw, pitch: views.home.pitch, zoom: 1.15, ortho: false, cut: false, cutAt: 0, power: 8, ratio: null};
-const defaultLevels = {menger: 5, tetra: 8, bulb: 10};
+const defaults = {mode: 'points', points: 300000, colour: false, frame: true, spin: false, yaw: views.home.yaw, pitch: views.home.pitch, zoom: 1.15, ortho: false, cut: false, cutAt: 0, power: 8, slice: 0, quatC: [...QUAT_DEFAULT_C], ratio: null};
+const defaultLevels = {menger: 5, tetra: 8, bulb: 10, quat: 14};
 
 const state = {preset: 'menger', levels: 5, ...defaults, pick: '', pinned: ''};
 let sys = null, flying = 0, spinFrame = 0, spinClock = 0, pending = 0, pendingQuality = 1, refineTimer = 0, cloudKey = '', cloudCount = 0, sliding = false, urlTimer = 0;
@@ -132,8 +132,9 @@ function drawSolid(cam) {
   gl.uniform3fv(u.uCentre, cam.centre); gl.uniform3fv(u.uDir, cam.dir); gl.uniform3fv(u.uRight, cam.right); gl.uniform3fv(u.uUp, cam.up);
   gl.uniform1f(u.uDist, cam.dist); gl.uniform1f(u.uHalf, cam.half); gl.uniform1f(u.uOrtho, state.ortho ? 1 : 0); gl.uniform1f(u.uRadius, cam.radius);
   gl.uniform1f(u.uPixel, 1.5 * cam.half / canvas.height);
-  gl.uniform1i(u.uShape, ['menger', 'tetra', 'bulb'].indexOf(sys.solid)); gl.uniform1i(u.uLevels, state.levels);
+  gl.uniform1i(u.uShape, ['menger', 'tetra', 'bulb', 'quat'].indexOf(sys.solid)); gl.uniform1i(u.uLevels, state.levels);
   gl.uniform1f(u.uPower, state.power); gl.uniform1f(u.uCutOn, state.cut ? 1 : 0); gl.uniform1f(u.uCutAt, state.cutAt);
+  gl.uniform1f(u.uSlice, state.slice); gl.uniform4fv(u.uQuatC, state.quatC);
   gl.uniform3fv(u.uPaper, PAPER); gl.uniform3fv(u.uInk, INK); gl.uniform3fv(u.uDeep, DEEP);
   gl.bindBuffer(gl.ARRAY_BUFFER, stage.corner); gl.enableVertexAttribArray(a('aCorner')); gl.vertexAttribPointer(a('aCorner'), 2, gl.FLOAT, false, 0, 0);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -194,7 +195,8 @@ function perform(patch, {instant = false} = {}) {
     else { state.preset = 'dust'; state.ratio = r; }
     state.mode = 'points'; state.pinned = '';
   }
-  for (const key of ['mode', 'points', 'colour', 'frame', 'spin', 'ortho', 'cut', 'cutAt', 'power', 'levels']) if (key in patch) state[key] = patch[key];
+  for (const key of ['mode', 'points', 'colour', 'frame', 'spin', 'ortho', 'cut', 'cutAt', 'power', 'slice', 'levels']) if (key in patch) state[key] = patch[key];
+  if (Array.isArray(patch.quatC) && patch.quatC.length === 4) state.quatC = [...patch.quatC];
   const target = {};
   if (patch.view) Object.assign(target, views[patch.view]);
   for (const key of ['yaw', 'pitch', 'zoom']) if (key in patch) target[key] = patch[key];
@@ -209,6 +211,7 @@ function matches(patch) {
     if (key === 'preset') return state.preset === value && state.ratio === null;
     if (key === 'ratio') return Math.abs((state.ratio ?? (state.preset === 'cube' ? .5 : state.preset === 'dust' ? 1 / 3 : -1)) - value) < 1.1e-3;
     if (key === 'yaw') return Math.abs((((state.yaw - value) % 360) + 540) % 360 - 180) < .6;
+    if (key === 'quatC') return Array.isArray(value) && value.every((v, i) => Math.abs(state.quatC[i] - v) < .011);
     if (typeof value === 'number') return Math.abs(state[key] - value) < .011;
     return state[key] === value;
   });
@@ -217,7 +220,7 @@ function update() {
   sys = describe();
   // A system without a distance estimate is drawn as points; the Mandelbulb has no points to draw.
   if (!sys.N) state.mode = 'solid'; else if (!sys.solid) state.mode = 'points';
-  if (sys.solid) state.levels = Math.min(sys.maxLevels, Math.max(sys.solid === 'bulb' ? 3 : 1, state.levels));
+  if (sys.solid) state.levels = Math.min(sys.maxLevels, Math.max(sys.solid === 'bulb' || sys.solid === 'quat' ? 3 : 1, state.levels));
   if (state.mode === 'solid') state.spin = false;
   if (state.pinned && ![...state.pinned].every(d => Number(d) <= sys.N)) state.pinned = '';
   sync(); requestRender(); syncTurning(); updateURL();
@@ -228,23 +231,23 @@ function sync() {
   $$('.mode-tabs button').forEach(b => {
     const available = b.dataset.mode === 'points' ? N > 0 : !!solid;
     b.setAttribute('aria-selected', b.dataset.mode === state.mode); b.tabIndex = b.dataset.mode === state.mode ? 0 : -1; b.disabled = !available;
-    b.title = available ? '' : b.dataset.mode === 'points' ? 'The Mandelbulb is not an iterated function system, so there is no chaos game to play.' : 'This system has no built-in distance estimate.';
+    b.title = available ? '' : b.dataset.mode === 'points' ? 'This escape-time solid is not an iterated function system, so there is no chaos game to play.' : 'This system has no built-in distance estimate.';
   });
   $('#stage-title').textContent = sys.title;
   $('#observation').textContent = state.ratio !== null ? `${cornerVerdict(state.ratio)[0].toUpperCase()}${cornerVerdict(state.ratio).slice(1)}.` : sys.preset.note;
-  $('#stage-detail').textContent = points ? `${fmt(state.points)} points` : solid === 'bulb' ? `power ${trim(state.power, 1)}` : `n = ${state.levels}`;
+  $('#stage-detail').textContent = points ? `${fmt(state.points)} points` : solid === 'bulb' ? `power ${trim(state.power, 1)}` : solid === 'quat' ? `w = ${state.slice >= 0 ? '+' : '−'}${Math.abs(state.slice).toFixed(2)}` : `n = ${state.levels}`;
 
   // Legend.
   $('#maps-kind').textContent = !N ? 'not an IFS' : !sys.contractive ? 'not contractive' : sys.similar ? 'similarities' : 'affine';
   const ratios = sys.maps.map(ratio3), equal = N > 0 && ratios.every(x => Math.abs(x - ratios[0]) < 1e-6);
-  $('#maps-line').textContent = !N ? 'The rule x ↦ xⁿ + c in spherical coordinates.' : equal ? `${N} maps of ratio ${fraction(ratios[0])}` : `${N} maps, ratios ${trim(Math.min(...ratios), 2)} to ${trim(Math.max(...ratios), 2)}`;
+  $('#maps-line').textContent = !N ? (solid === 'quat' ? 'The rule q ↦ q² + c in Hamilton’s quaternions ℍ.' : 'The rule x ↦ xⁿ + c in spherical coordinates.') : equal ? `${N} maps of ratio ${fraction(ratios[0])}` : `${N} maps, ratios ${trim(Math.min(...ratios), 2)} to ${trim(Math.max(...ratios), 2)}`;
   $('#maps-chips').replaceChildren(...(state.colour && points ? sys.maps.slice(0, 8).map((_, i) => {
     const chip = document.createElement('span'); chip.className = 'map-chip'; chip.innerHTML = `<i style="background:rgb(${hues[i].join(',')})"></i>${name(i)}`; return chip;
   }) : []));
   $('#maps-note').textContent = !N ? 'Drawn only as a solid, with a distance estimate.' : state.colour && points && N > 8 ? 'The colours repeat after eight maps.' : solid ? 'Points: the chaos game. Solid: sphere tracing.' : 'Drawn by the chaos game.';
   const slider = $('#amount');
   if (points) { $('#amount-label').textContent = 'Points'; slider.min = 0; slider.max = pointSteps.length - 1; slider.value = nearestStep(state.points); $('#amount-value').textContent = fmt(state.points); }
-  else { $('#amount-label').textContent = solid === 'bulb' ? 'Iterations' : 'Levels'; slider.min = solid === 'bulb' ? 3 : 1; slider.max = sys.maxLevels; slider.value = state.levels; $('#amount-value').textContent = `n = ${state.levels}`; }
+  else { $('#amount-label').textContent = solid === 'bulb' || solid === 'quat' ? 'Iterations' : 'Levels'; slider.min = solid === 'bulb' || solid === 'quat' ? 3 : 1; slider.max = sys.maxLevels; slider.value = state.levels; $('#amount-value').textContent = `n = ${state.levels}`; }
   $('#show-colour').checked = state.colour && points; $('#show-colour').disabled = !points;
   $('#show-frame').checked = state.frame && points && !sys.preset.fit; $('#show-frame').disabled = !points || !!sys.preset.fit;
   $('#show-cut').checked = state.cut;
@@ -252,6 +255,7 @@ function sync() {
   $('#show-ortho').checked = state.ortho;
   $('#cut-row').hidden = !state.cut; $('#cut-at').value = state.cutAt; $('#cut-value').textContent = `${state.cutAt >= 0 ? '+' : '−'}${Math.abs(state.cutAt).toFixed(2)} from the centre`;
   $('#power-row').hidden = solid !== 'bulb'; $('#power').value = state.power; $('#power-value').textContent = `n = ${trim(state.power, 1)}`;
+  $('#slice-row').hidden = solid !== 'quat'; $('#slice').value = state.slice; $('#slice-value').textContent = `w = ${state.slice >= 0 ? '+' : '−'}${Math.abs(state.slice).toFixed(2)}`;
   $$('[data-view]').forEach(b => b.setAttribute('aria-pressed', matches(views[b.dataset.view])));
   const s = sys.dimension;
   $('#dimension').textContent = s === null ? '—' : s.toFixed(4);
@@ -344,7 +348,12 @@ function thumbnail(p) {
       const u = ((i + .5) / grid * 2 - 1) * reach, v = (1 - (j + .5) / grid * 2) * reach;
       const origin = centre.map((w, k) => w + basis.right[k] * u + basis.up[k] * v + basis.dir[k] * 1.2);
       let t = 0, hit = -1;
-      for (let step = 0; step < 36 && t < 2.4; step++) { const d = bulbDE(origin.map((w, k) => w - basis.dir[k] * t), 8, 8); if (d < .006) { hit = step; break; } t += d * .7; }
+      for (let step = 0; step < 36 && t < 2.4; step++) {
+        const pt = origin.map((w, k) => w - basis.dir[k] * t);
+        const d = p.solid === 'quat' ? quatJuliaDE(pt, QUAT_DEFAULT_C, 0, 10) : bulbDE(pt, 8, 8);
+        if (d < .006) { hit = step; break; }
+        t += d * .75;
+      }
       if (hit >= 0) { c.fillStyle = mix(Math.min(.85, .12 + hit / 30 + .25 * (t - .6))); c.fillRect(i * cell, j * cell, cell + .5, cell + .5); }
     }
   }
@@ -377,6 +386,7 @@ $('#show-ortho').addEventListener('change', e => perform({ortho: e.target.checke
 const slide = handler => e => { sliding = true; try { handler(e); } finally { sliding = false; } clearTimeout(urlTimer); urlTimer = setTimeout(updateURL, 220); };
 $('#cut-at').addEventListener('input', slide(e => { state.cutAt = Number(e.target.value); sync(); requestRender(true); }));
 $('#power').addEventListener('input', slide(e => { state.power = Number(e.target.value); sync(); requestRender(true); }));
+$('#slice').addEventListener('input', slide(e => { state.slice = Number(e.target.value); sync(); requestRender(true); }));
 $('#corner-ratio').addEventListener('input', slide(e => perform({ratio: Number(e.target.value)})));
 $('#tilt').addEventListener('input', slide(e => { state.spin = false; perform({preset: 'tetra', mode: 'points', ortho: true, zoom: 1.5, cut: false, ...tiltView(Number(e.target.value))}, {instant: true}); }));
 $$('[data-view]').forEach(b => b.addEventListener('click', () => { state.spin = false; perform({view: b.dataset.view}); }));
@@ -444,7 +454,7 @@ $('#export').addEventListener('click', () => {
   const out = document.createElement('canvas'); out.width = 1280; out.height = 1420;
   const c = out.getContext('2d'); c.fillStyle = '#faf9f6'; c.fillRect(0, 0, 1280, 1420); c.imageSmoothingQuality = 'high'; c.drawImage(canvas, 80, 100, 1120, 1120);
   c.fillStyle = `rgb(${hues[0].join(',')})`; c.font = '22px GeistMono'; c.fillText('FRACTALS IN SPACE / SELF-SIMILARITY', 80, 60);
-  c.font = '19px GeistMono'; c.fillText(`${sys.title}   |   ${sys.N ? `${sys.N} maps` : `power ${trim(state.power, 1)}`}   |   similarity dimension ${sys.dimension === null ? 'not defined' : sys.dimension.toFixed(6)}`, 80, 1280);
+  c.font = '19px GeistMono'; c.fillText(`${sys.title}   |   ${sys.N ? `${sys.N} maps` : sys.solid === 'quat' ? `slice w = ${state.slice.toFixed(2)}` : `power ${trim(state.power, 1)}`}   |   similarity dimension ${sys.dimension === null ? 'not defined' : sys.dimension.toFixed(6)}`, 80, 1280);
   c.fillStyle = '#56616a'; c.font = '17px Geist';
   c.fillText(`${state.mode === 'points' ? `Chaos game, ${fmt(state.points)} points` : `Sphere tracing, n = ${state.levels}`}${state.cut ? `, cut ${state.cutAt.toFixed(2)} from the centre along the diagonal` : ''}`, 80, 1320);
   c.fillText(`${state.ortho ? 'Parallel rays' : 'Perspective'}, turned ${degrees(state.yaw)}, raised ${degrees(state.pitch)}`, 80, 1350);
@@ -456,6 +466,7 @@ $('#export').addEventListener('click', () => {
 function updateURL() {
   if (spinFrame || sliding) return;   // a turning figure or a moving slider does not rewrite the address bar sixty times a second
   const params = new URLSearchParams({sys: state.preset, mode: state.mode, points: state.points, levels: state.levels, yaw: trim(state.yaw, 1), pitch: trim(state.pitch, 1), zoom: trim(state.zoom, 2), ortho: +state.ortho, colour: +state.colour, cut: +state.cut, at: trim(state.cutAt, 3), power: trim(state.power, 1)});
+  if (state.preset === 'quat') params.set('w', trim(state.slice, 3));
   if (state.ratio !== null) params.set('r', trim(state.ratio, 4));
   history.replaceState(null, '', `${location.pathname}${location.search}#${params}`);
 }
@@ -467,7 +478,7 @@ function restoreURL() {
     state.preset = p.get('sys'); state.levels = defaultLevels[presets.find(q => q.id === state.preset).solid] || state.levels;
     if (['points', 'solid'].includes(p.get('mode'))) state.mode = p.get('mode');
     const r = number('r', .2, .5); if (r !== null && state.preset === 'dust') state.ratio = r;
-    for (const [key, field, lo, hi] of [['points', 'points', 1000, 1000000], ['levels', 'levels', 1, 14], ['yaw', 'yaw', -360, 360], ['pitch', 'pitch', -90, 90], ['zoom', 'zoom', .6, 6], ['at', 'cutAt', -.8, .8], ['power', 'power', 2, 12]]) { const v = number(key, lo, hi); if (v !== null) state[field] = key === 'points' || key === 'levels' ? Math.round(v) : v; }
+    for (const [key, field, lo, hi] of [['points', 'points', 1000, 1000000], ['levels', 'levels', 1, 16], ['yaw', 'yaw', -360, 360], ['pitch', 'pitch', -90, 90], ['zoom', 'zoom', .6, 6], ['at', 'cutAt', -.8, .8], ['power', 'power', 2, 12], ['w', 'slice', -.6, .6]]) { const v = number(key, lo, hi); if (v !== null) state[field] = key === 'points' || key === 'levels' ? Math.round(v) : v; }
     for (const [key, field] of [['ortho', 'ortho'], ['colour', 'colour'], ['cut', 'cut']]) if (p.has(key)) state[field] = p.get(key) === '1';
     return true;
   } catch { return false; }

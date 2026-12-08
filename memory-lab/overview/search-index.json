@@ -142,6 +142,12 @@
     "terms": "The set that stays"
   },
   {
+    "title": "Thin branches on a pixel grid",
+    "url": "/julia/#distance",
+    "topic": "Julia & Mandelbrot",
+    "terms": "Thin branches on a pixel grid"
+  },
+  {
     "title": "An attractor in disguise",
     "url": "/julia/#inverse",
     "topic": "Julia & Mandelbrot",
@@ -230,6 +236,12 @@
     "terms": "Beyond affine maps: the Mandelbulb"
   },
   {
+    "title": "Dimension four: Hamilton's quaternions",
+    "url": "/space/#quaternions",
+    "topic": "In space",
+    "terms": "Dimension four: Hamilton's quaternions"
+  },
+  {
     "title": "Your own view",
     "url": "/space/#lab",
     "topic": "In space",
@@ -286,6 +298,12 @@
     "url": "/work/#terrain",
     "topic": "At work",
     "terms": "Mountains from one number"
+  },
+  {
+    "title": "Geometry by distance",
+    "url": "/work/#fields",
+    "topic": "At work",
+    "terms": "Geometry by distance"
   },
   {
     "title": "Elsewhere and further reading",
@@ -1258,11 +1276,59 @@
     "url": "/notes/six-maps/"
   },
   {
+    "title": "Why distance estimates work",
+    "url": "/notes/distance-bounds/"
+  },
+  {
+    "title": "1. A lower and an upper bound in the plane",
+    "url": "/notes/distance-bounds/#koebe-proof",
+    "topic": "Why distance estimates work",
+    "terms": "1. A lower and an upper bound in the plane"
+  },
+  {
+    "title": "2. A set where the ½ estimate is always too large",
+    "url": "/notes/distance-bounds/#chebyshev-overshoot",
+    "topic": "Why distance estimates work",
+    "terms": "2. A set where the ½ estimate is always too large"
+  },
+  {
+    "title": "3. Where Theorem 1 does not apply: Cantor dust",
+    "url": "/notes/distance-bounds/#saddles",
+    "topic": "Why distance estimates work",
+    "terms": "3. Where Theorem 1 does not apply: Cantor dust"
+  },
+  {
+    "title": "4. How quaternion squaring stretches space",
+    "url": "/notes/distance-bounds/#quaternion-jacobian",
+    "topic": "Why distance estimates work",
+    "terms": "4. How quaternion squaring stretches space"
+  },
+  {
+    "title": "5. Bicomplex numbers: a proved bound in four dimensions",
+    "url": "/notes/distance-bounds/#bicomplex",
+    "topic": "Why distance estimates work",
+    "terms": "5. Bicomplex numbers: a proved bound in four dimensions"
+  },
+  {
+    "title": "Sources",
+    "url": "/notes/distance-bounds/#sources",
+    "topic": "Why distance estimates work",
+    "terms": "Sources"
+  },
+  {
     "title": "Carpet designer",
     "url": "/experiments/carpet/"
   },
   {
     "title": "Two shadows of one set",
     "url": "/experiments/shadows/"
+  },
+  {
+    "title": "Distance to a fractal",
+    "url": "/experiments/distance/"
+  },
+  {
+    "title": "Julia sets in four dimensions",
+    "url": "/experiments/quaternion/"
   }
 ]

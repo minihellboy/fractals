@@ -4,4 +4,7 @@
   #growth-walker { min-height: 3.2em; }
   /* Three actions in one row: they wrap as a group on a narrow figure. */
   .topic-work .exhibit-actions { flex-wrap: wrap; justify-content: flex-end; row-gap: 4px; }
+  .topic-work .prose-table th, .topic-work .prose-table td { white-space: normal; text-align: left; vertical-align: top; }
+  .topic-work .prose-table tbody td { font-family: var(--sans); font-size: 13px; }
+  #fields-canvas { cursor: crosshair; touch-action: none; }
 }

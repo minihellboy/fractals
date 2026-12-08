@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Distance to a fractal — Self-similarity</title>
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/experiments/page.css">
+  <link rel="stylesheet" href="page.css">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/navigation.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to distance to a fractal</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity overview"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <details class="browse"><summary>Browse</summary><nav class="topics" aria-label="Book pages"><div><strong>Theory</strong><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><a href="/data/">With data</a></div><div><strong>Research</strong><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a><a href="/open/research/">Research guide</a><a href="/open/research/overview/">Research overview</a><a href="/open/research/problems/">Problem list</a><a href="/open/research/deeper/">Projection profiles and carpet bounds</a><a href="/open/research/structural/">Structural proofs</a><a href="/open/research/contributions/">Earlier contributions</a><a href="/notes/six-maps/">Why six maps give ten transitions</a><a href="/notes/distance-bounds/">Why distance estimates work</a></div><div><strong>Experiments</strong><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a><a href="/experiments/distance/" aria-current="page">Distance to a fractal</a><a href="/experiments/quaternion/">Julia sets in four dimensions</a></div></nav></details>
+    <span class="page-name">Distance to a fractal</span>
+    <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </header>
+  <main class="studio studio-wide" id="main">
+    <h1>Distance to a fractal</h1>
+    <p>A usual escape-time picture tests one point at the centre of each pixel. Some Julia sets have branches of zero width. The centre of a pixel almost never lies on such a branch, so the picture loses most of the set and shows only scattered dots. A program can do better. Along with the orbit, it keeps track of one complex derivative. From the two, it estimates the distance from the pixel to the set. Then it colours every pixel that is closer to the set than about one pixel width. The same estimate tells a ray how far it can step without crossing the set. This method is called <em>sphere tracing</em>.</p>
+
+    <div class="bar" aria-label="Fractal presets">
+      <div class="pill-group" role="group" aria-label="Fractal set">
+        <button data-preset="dendrite" aria-pressed="true">Dendrite (c = i)</button>
+        <button data-preset="slit" aria-pressed="false">Interval (c = −2)</button>
+        <button data-preset="circle" aria-pressed="false">Unit disc (c = 0)</button>
+        <button data-preset="rabbit" aria-pressed="false">Douady’s rabbit</button>
+        <button data-preset="dust" aria-pressed="false">Cantor dust (c = 0.35)</button>
+        <button data-preset="mandel" aria-pressed="false">Mandelbrot set</button>
+      </div>
+    </div>
+
+    <div class="dist-grid">
+      <div class="dist-stage">
+        <canvas id="dist-canvas" data-palette width="640" height="500" tabindex="0" aria-label="Julia set with distance estimates. Move the pointer to read the estimates at a point. In split view, drag the divider. In sphere-tracing view, click and drag to aim a ray."></canvas>
+      </div>
+      <div class="dist-side">
+        <div class="control">
+          <div class="control-head"><span>View</span></div>
+          <div class="pill-group" role="group" aria-label="View" style="margin-top:6px">
+            <button data-view="split" aria-pressed="true">Split: plain and with distance</button>
+            <button data-view="potential" aria-pressed="false">Level lines of G</button>
+            <button data-view="trace" aria-pressed="false">Sphere tracing</button>
+          </div>
+        </div>
+
+        <div class="control" id="split-wrap">
+          <div class="control-head"><label for="split-pos">Divider (left: plain, right: with distance)</label><output id="split-val" for="split-pos">50%</output></div>
+          <input id="split-pos" type="range" min="0" max="100" step="1" value="50">
+        </div>
+
+        <div class="control" id="width-wrap">
+          <div class="control-head"><label for="filter-px">Edge width</label><output id="filter-px-val" for="filter-px">1.5 px</output></div>
+          <input id="filter-px" type="range" min="0.5" max="4.0" step="0.1" value="1.5">
+        </div>
+
+        <div class="control" id="rule-wrap" hidden>
+          <div class="control-head"><span>Step length of the ray</span></div>
+          <div class="pill-group" role="group" aria-label="Step length of the ray" style="margin-top:6px">
+            <button data-rule="koebe" aria-pressed="true">Proved lower bound</button>
+            <button data-rule="half" aria-pressed="false">½ G/|∇G|</button>
+            <button data-rule="raw" aria-pressed="false">G/|∇G|</button>
+          </div>
+          <div class="control-head" style="margin-top:10px"><label for="ray-angle">Ray direction</label><output id="ray-angle-val" for="ray-angle">180°</output></div>
+          <input id="ray-angle" type="range" min="0" max="360" step="1" value="180">
+        </div>
+
+        <div class="control">
+          <div class="control-head"><label for="max-iter">Most steps of the map</label><output id="max-iter-val" for="max-iter">240</output></div>
+          <input id="max-iter" type="range" min="60" max="500" step="20" value="240">
+        </div>
+
+        <div id="dist-status" class="dist-status" aria-live="polite">Move the pointer over the picture to read the estimates at a point.</div>
+        <p class="micro" id="preset-note"></p>
+      </div>
+    </div>
+
+    <dl class="measurements compact">
+      <div><dt>Green's function <i>G</i>(<i>z</i>)</dt><dd id="m-green">—</dd></div>
+      <div><dt>Proved lower bound</dt><dd id="m-koebe">—</dd></div>
+      <div><dt>Estimate ½ <i>G</i>/|∇<i>G</i>|</dt><dd id="m-half">—</dd></div>
+      <div><dt id="m-fourth-k">Rough dimension of the edge</dt><dd id="m-fourth">—</dd></div>
+    </dl>
+
+    <h2>Which step length is safe</h2>
+    <p>Let <i>G</i> be the Green's function of the set: it measures how fast the orbit of a point escapes. When the filled Julia set is connected, Koebe's quarter theorem gives a proved lower bound on the distance: (1 − e<sup>−2<i>G</i></sup>)/(4|∇<i>G</i>|). Near the set, <i>G</i> is small and this bound is almost equal to the common estimate ½ <i>G</i>/|∇<i>G</i>|. Away from the set, the common estimate can be too large. For <i>c</i> = −2 the set is the interval [−2, 2]. On the real axis to the right of it, the estimate ½ <i>G</i>/|∇<i>G</i>| is too large at every point, by the factor (<i>G</i>/2)/tanh(<i>G</i>/2) &gt; 1. To see this, choose <b>Interval</b> and <b>Sphere tracing</b>. With the proved lower bound, the ray stops safely before the set. With the other two rules, a step can cross into the set. Then choose <b>Cantor dust</b>. This set is not connected. The gradient of <i>G</i> is zero at some points, so <i>G</i>/|∇<i>G</i>| becomes very large there, and no bound of this kind holds.</p>
+    <p>The readout "Rough dimension of the edge" counts the points outside the set that are closer to it than a small width ε, and than 2ε. If the edge has box dimension <i>D</i>, doubling the width multiplies that area by about 2<sup>2 − <i>D</i></sup>. The readout solves for <i>D</i>. It uses only two widths and the distance estimate, not the true distance, so it is only a rough guide.</p>
+
+    <h2>The loop in the shader</h2>
+    <p>The derivative is updated before <i>z</i>, because the new derivative uses the old <i>z</i>.</p>
+    <pre class="code">// Update dz BEFORE z: dz_{k+1} = 2 z_k dz_k (+ 1 for Mandelbrot)
+vec2 dz = mode == MANDEL ? vec2(0.0) : vec2(1.0, 0.0);
+for (int i = 0; i &lt; MAX_ITER; i++) {
+  dz = 2.0 * cmul(z, dz) + (mode == MANDEL ? vec2(1.0, 0.0) : vec2(0.0));
+  z  = cmul(z, z) + c;
+  if (dot(z, z) &gt; 1.0e6) break;
+}
+float de = 0.5 * sqrt(dot(z, z) / dot(dz, dz)) * log(dot(z, z)); // G / |∇G|</pre>
+
+    <ul class="proof-links">
+      <li><a href="/notes/distance-bounds/">Read the proofs</a></li>
+      <li><a href="/julia/#distance">Back to Julia &amp; Mandelbrot: thin branches on a pixel grid</a></li>
+      <li><a href="/experiments/quaternion/">Julia sets in four dimensions</a></li>
+      <li><a href="/work/#fields">The same kind of bound solves Laplace’s equation by random walks</a></li>
+    </ul>
+  </main>
+  <noscript><p class="noscript">Enable JavaScript to run the interactive distance workbench.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

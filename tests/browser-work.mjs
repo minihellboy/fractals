@@ -18,7 +18,7 @@ await mkdir('artifacts',{recursive:true});
 try {
  await page.goto(base+'/work/');await page.waitForSelector('html[data-ready="true"]');await page.evaluate(()=>document.fonts.ready);
  assert.equal(await text('h1'),'Fractals at work');assert.equal(await page.locator('.topics a[aria-current="page"]').textContent(),'At work');
- assert.equal(await page.locator('#progress-ticks li').count(),8);
+ assert.equal(await page.locator('#progress-ticks li').count(),9);
  // 1. Box counting: measured slopes near the exact dimensions, and a coast that lengthens as the boxes shrink.
  await visit('#measure');await until('#measure-d','\\d');
  assert.ok(Math.abs(await number('#measure-d')-Math.log(4)/Math.log(3))<.07);assert.equal(await text('#measure-exact'),'1.262');
@@ -89,6 +89,11 @@ try {
  const spectral=await number('#terrain-measured');assert.notEqual(await ink('#terrain-canvas'),midpointInk);assert.ok(Math.abs(spectral-.9)<Math.abs(midpoint-.9)-.05&&spectral>.7,`spectral ${spectral}, midpoint ${midpoint}`);
  await page.locator('#terrain-h').fill('0.3');assert.ok(await number('#terrain-measured')<spectral-.3,'a rougher model gives a rougher landscape');assert.equal(await text('#terrain-surface'),'2.70');
  await page.locator('#terrain-new').click();assert.equal(await page.locator('[data-method="spectral"]').getAttribute('aria-pressed'),'true');await page.locator('[data-method="midpoint"]').click();assert.match(await text('#terrain-measured'),/chosen 0\.30$/);
+ // 8. Geometry by distance: Walk on Spheres recovers exact linear harmonic potential, and sphere tracing marches empty circles.
+ await visit('#fields');await until('#fields-m1','\\d');
+ await page.locator('[data-bc="linear"]').click();const wosVal=await number('#fields-m1'),wosExact=await number('#fields-m2');assert.ok(Math.abs(wosVal-wosExact)<.09,`WoS ${wosVal} vs exact ${wosExact}`);
+ await page.locator('[data-domain="carpet"]').click();await until('#fields-note',/73 square holes/);
+ await page.locator('[data-field-mode="ray"]').click();await until('#fields-m1',/reached/);assert.ok(await number('#fields-m2')>0);
  await page.screenshot({path:'artifacts/work-desktop.png'});
  // Each exhibit keeps its own figure beside its own text; links reach the other topics.
  await visit('#percolation');assert.ok(await page.locator('#fig-percolation').evaluate(f=>{const r=f.getBoundingClientRect();return r.top>=40&&r.left>innerWidth*.35;}),'The figure should sit beside its text');

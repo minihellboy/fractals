@@ -19,10 +19,13 @@
     "/open/research/deeper/": "Projection profiles and carpet bounds",
     "/open/research/structural/": "Structural proofs",
     "/open/research/contributions/": "Earlier contributions",
-    "/notes/six-maps/": "Why six maps give ten transitions"
+    "/notes/six-maps/": "Why six maps give ten transitions",
+    "/notes/distance-bounds/": "Why distance estimates work"
   },
   "Experiments": {
     "/experiments/carpet/": "Carpet designer",
-    "/experiments/shadows/": "Two shadows of one set"
+    "/experiments/shadows/": "Two shadows of one set",
+    "/experiments/distance/": "Distance to a fractal",
+    "/experiments/quaternion/": "Julia sets in four dimensions"
   }
 }

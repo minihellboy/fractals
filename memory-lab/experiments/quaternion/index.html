@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Julia sets in four dimensions — Self-similarity</title>
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/experiments/page.css">
+  <link rel="stylesheet" href="page.css">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/navigation.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the picture</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity overview"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <details class="browse"><summary>Browse</summary><nav class="topics" aria-label="Book pages"><div><strong>Theory</strong><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><a href="/data/">With data</a></div><div><strong>Research</strong><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a><a href="/open/research/">Research guide</a><a href="/open/research/overview/">Research overview</a><a href="/open/research/problems/">Problem list</a><a href="/open/research/deeper/">Projection profiles and carpet bounds</a><a href="/open/research/structural/">Structural proofs</a><a href="/open/research/contributions/">Earlier contributions</a><a href="/notes/six-maps/">Why six maps give ten transitions</a><a href="/notes/distance-bounds/">Why distance estimates work</a></div><div><strong>Experiments</strong><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a><a href="/experiments/distance/">Distance to a fractal</a><a href="/experiments/quaternion/" aria-current="page">Julia sets in four dimensions</a></div></nav></details>
+    <span class="page-name">Julia sets in four dimensions</span>
+    <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </header>
+  <main class="studio studio-quat" id="main">
+    <h1>Julia sets in four dimensions</h1>
+    <p>The Julia set of <i>q</i><sup>2</sup> + <i>c</i> can be drawn for four-dimensional numbers <i>q</i>. This page shows a three-dimensional slice of such a set: all its points with one coordinate fixed. Rays find the surface by sphere tracing. Two number systems are available. In Hamilton's <b>quaternions ℍ</b>, multiplication does not commute, and the distance estimate is only a rule of thumb. In Segre's <b>bicomplex numbers 𝔹</b>, multiplication commutes, the set splits into two complex Julia sets, and a proved lower bound on the distance holds when both parts of <i>c</i> lie in the Mandelbrot set. Drag to turn the view. Use the wheel or two fingers to zoom. Press <code>Space</code> to move the slice, and <code>H</code> to hide or show the controls.</p>
+
+    <div class="quat-layout" id="quat-layout">
+      <div class="quat-viewport">
+        <canvas id="quat-canvas" data-palette width="800" height="600" tabindex="0" aria-label="A three-dimensional slice of a four-dimensional Julia set. Drag to turn, use the wheel to zoom, double-click to reset."></canvas>
+        <div id="quat-fallback" class="quat-fallback" hidden>
+          <b>This browser has no WebGL.</b> The picture needs WebGL2 or WebGL1. The numbers and the text below still work.
+        </div>
+        <div class="quat-overlay">
+          <span id="quat-info">Drag to turn · wheel to zoom</span>
+          <div class="btn-row">
+            <button id="btn-animate" class="quat-btn" aria-pressed="false">▷ Move the slice</button>
+            <button id="btn-random" class="quat-btn">Random c</button>
+            <button id="btn-reset" class="quat-btn">↺ Reset</button>
+            <button id="btn-hud" class="quat-btn" aria-pressed="false">Hide panel (H)</button>
+            <button id="btn-export" class="quat-btn">↓ PNG</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="quat-panel" aria-label="Controls">
+        <div class="quat-section">
+          <h3>Number system</h3>
+          <div class="pill-row" role="group" aria-label="Number system">
+            <button data-algebra="0" aria-pressed="true">Quaternions ℍ</button>
+            <button data-algebra="1" aria-pressed="false">Bicomplex 𝔹</button>
+          </div>
+        </div>
+
+        <div class="quat-section">
+          <h3>Examples</h3>
+          <div class="pill-row" role="group" aria-label="Examples">
+            <button data-qpreset="coral" aria-pressed="true">Coral ridges</button>
+            <button data-qpreset="ribbons" aria-pressed="false">Spiral ribbons</button>
+            <button data-qpreset="feathers" aria-pressed="false">Feathery tendrils</button>
+            <button data-qpreset="bridges" aria-pressed="false">Organic bridges</button>
+            <button data-qpreset="product" aria-pressed="false">Bicomplex product</button>
+          </div>
+        </div>
+
+        <div class="quat-section">
+          <h3>The constant c = (c<sub>w</sub>, c<sub>x</sub>, c<sub>y</sub>, c<sub>z</sub>) and the slice</h3>
+          <div class="slider-grid">
+            <div class="slider-row"><div class="slider-head"><label for="cx">c<sub>w</sub> (real)</label><output id="cx-val" for="cx">-0.20</output></div><input id="cx" type="range" min="-1.1" max="0.6" step="0.01" value="-0.2"></div>
+            <div class="slider-row"><div class="slider-head"><label for="cy">c<sub>x</sub> (i)</label><output id="cy-val" for="cy">0.60</output></div><input id="cy" type="range" min="-1.0" max="1.0" step="0.01" value="0.6"></div>
+            <div class="slider-row"><div class="slider-head"><label for="cz">c<sub>y</sub> (j)</label><output id="cz-val" for="cz">0.20</output></div><input id="cz" type="range" min="-1.0" max="1.0" step="0.01" value="0.2"></div>
+            <div class="slider-row"><div class="slider-head"><label for="cw">c<sub>z</sub> (k)</label><output id="cw-val" for="cw">0.20</output></div><input id="cw" type="range" min="-1.0" max="1.0" step="0.01" value="0.2"></div>
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><label for="wslice">Position of the slice</label><output id="wslice-val" for="wslice">0.00</output></div>
+            <input id="wslice" type="range" min="-0.65" max="0.65" step="0.01" value="0">
+          </div>
+          <div class="pill-row" role="group" aria-label="Direction of the slice" style="margin-top:6px">
+            <button data-slicemode="0" aria-pressed="true">Fix the k part</button>
+            <button data-slicemode="1" aria-pressed="false">Fix the real part</button>
+            <button data-slicemode="2" aria-pressed="false">Tilted by 45°</button>
+          </div>
+        </div>
+
+        <div class="quat-section">
+          <h3>What to show, and colours</h3>
+          <div class="pill-row" role="group" aria-label="What to show">
+            <button data-pass="0" aria-pressed="true">Shaded surface</button>
+            <button data-pass="1" aria-pressed="false">Open space nearby</button>
+            <button data-pass="2" aria-pressed="false">Number of ray steps</button>
+            <button data-pass="3" aria-pressed="false">Surface directions</button>
+            <button data-pass="4" aria-pressed="false">Cut open</button>
+          </div>
+          <div class="pill-row" role="group" aria-label="Colours" style="margin-top:6px">
+            <button data-qpal="0" aria-pressed="true">Coral</button>
+            <button data-qpal="1" aria-pressed="false">Book ink</button>
+            <button data-qpal="2" aria-pressed="false">Copper</button>
+            <button data-qpal="3" aria-pressed="false">Obsidian</button>
+          </div>
+        </div>
+
+        <div class="quat-section">
+          <h3>Light, steps and smoothing</h3>
+          <div class="slider-grid">
+            <div class="slider-row"><div class="slider-head"><label for="qiter">Steps of the map</label><output id="qiter-val" for="qiter">14</output></div><input id="qiter" type="range" min="6" max="20" step="1" value="14"></div>
+            <div class="slider-row"><div class="slider-head"><label for="qshadow">Shadow sharpness</label><output id="qshadow-val" for="qshadow">16</output></div><input id="qshadow" type="range" min="0" max="28" step="1" value="16"></div>
+          </div>
+          <div class="slider-grid">
+            <div class="slider-row"><div class="slider-head"><label for="qao">Darkening in hollows</label><output id="qao-val" for="qao">1.0</output></div><input id="qao" type="range" min="0" max="1.6" step="0.1" value="1.0"></div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Samples per pixel</span></div>
+              <div class="pill-row" role="group" aria-label="Samples per pixel" style="margin-top:4px">
+                <button data-aa="1" aria-pressed="true">1×</button>
+                <button data-aa="2" aria-pressed="false">2×2</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <dl class="measurements quat-telemetry">
+      <div><dt id="t-1-k">Stretch factors of the derivative at c</dt><dd id="t-1">—</dd></div>
+      <div><dt id="t-2-k">Largest ÷ smallest stretch</dt><dd id="t-2">—</dd></div>
+      <div><dt id="t-3-k">Distance estimate</dt><dd id="t-3">—</dd></div>
+      <div><dt id="t-4-k">Symmetry</dt><dd id="t-4">—</dd></div>
+    </dl>
+
+    <h2>Two number systems, two kinds of set</h2>
+    <p>In the quaternions, take a unit quaternion <i>u</i> that commutes with <i>c</i>. The map <i>q</i> ↦ <i>uqu</i><sup>−1</sup> is a rotation of four-dimensional space. It keeps <i>c</i> fixed and commutes with <i>q</i><sup>2</sup> + <i>c</i>. So the set does not change under these rotations: it is a solid of revolution. Choose <b>Fix the real part</b> to see the round rings that this symmetry makes.</p>
+    <p>Now choose <b>Bicomplex 𝔹</b>. Here <i>j</i> = <i>i</i><sub>1</sub><i>i</i><sub>2</sub> has <i>j</i><sup>2</sup> = +1. The two numbers (1 ± <i>j</i>)/2 split each bicomplex number into two complex numbers ζ<sub>1</sub> and ζ<sub>2</sub>, with |ζ<sub>1</sub>|<sup>2</sup> + |ζ<sub>2</sub>|<sup>2</sup> = 2|<i>q</i>|<sup>2</sup>. The map <i>q</i><sup>2</sup> + <i>c</i> splits into two separate complex maps. So the set is a product of two complex filled Julia sets, scaled by 1/√2. If both parts <i>c</i><sub>1</sub> and <i>c</i><sub>2</sub> of <i>c</i> lie in the Mandelbrot set, the lower bound of the plane applies to each part. Then (1/√2) √(<i>d</i><sub>1</sub><sup>2</sup> + <i>d</i><sub>2</sub><sup>2</sup>) is a proved lower bound on the distance. The readout below says whether this holds for the current <i>c</i>. It tests membership in the Mandelbrot set by running the orbit of 0 for a fixed number of steps, so near the edge of the set the test can be wrong.</p>
+
+    <ul class="proof-links">
+      <li><a href="/notes/distance-bounds/">Read the proofs</a></li>
+      <li><a href="/space/#quaternions">Back to In space: quaternions</a></li>
+      <li><a href="/experiments/distance/">Distance to a fractal in the plane</a></li>
+      <li><a href="/work/#fields">Sphere tracing and random walks at work</a></li>
+    </ul>
+  </main>
+  <noscript><p class="noscript">Enable JavaScript and WebGL to raymarch the 4D Julia sets.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

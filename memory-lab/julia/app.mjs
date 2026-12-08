@@ -13,7 +13,7 @@ const firstStart = [1.25, 1.05];
 // The longest orbit of a starting point that the square draws. Chapter 1 can show fewer steps.
 const ORBIT_STEPS = 60;
 const rabbit = presets.find(p => p.id === 'rabbit');
-const state = {mode: 'julia', c: [...rabbit.c], preset: 'rabbit', d: 2, iter: 300, julia: home('julia'), mandel: home('mandel'), z0: null, points: 0, fixed: false, critical: false, inset: true, link: false, pivot: 'beta', hoverC: null, seed: 2026, explored: false, steps: ORBIT_STEPS};
+const state = {mode: 'julia', c: [...rabbit.c], preset: 'rabbit', d: 2, iter: 300, julia: home('julia'), mandel: home('mandel'), z0: null, points: 0, fixed: false, critical: false, inset: true, link: false, pivot: 'beta', hoverC: null, seed: 2026, explored: false, steps: ORBIT_STEPS, filter: true};
 let fate, animation = 0, hashTimer = 0, warned = false;
 
 // ---------- Numbers as text ----------
@@ -32,7 +32,7 @@ const presetFor = c => state.d === 2 ? presets.find(p => same(p.c, c))?.id || nu
 // ---------- The escape-time picture ----------
 // The fragment shader mirrors sample() and shade() in engine.mjs line for line.
 const FRAGMENT = `precision highp float;
-varying vec2 uv; uniform vec2 centre, axis, c; uniform float pixel; uniform int mode, limit, degree;
+varying vec2 uv; uniform vec2 centre, axis, c; uniform float pixel; uniform int mode, limit, degree, filterOn;
 vec2 cmul(vec2 a, vec2 b) { return vec2(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x); }
 void main() {
   vec2 p = centre + cmul(axis, uv);
@@ -49,9 +49,10 @@ void main() {
   vec3 ink = vec3(${INK.map(v => (v / 255).toFixed(5)).join(', ')}), sheet = vec3(1.0, 0.99608, 0.98039);
   if (!escaped) { gl_FragColor = vec4(ink, 1.0); return; }
   float nu = n - log(0.5 * log(r2) / log(1000.0)) / log(float(degree));
+  float wash = 0.24 * (1.0 - exp(-0.05 * nu));
+  if (filterOn == 0) { gl_FragColor = vec4(mix(sheet, ink, wash), 1.0); return; }
   float dd = dot(dz, dz);
   float de = (dd > 1.0e30 || !(dd > 0.0)) ? 0.0 : sqrt(r2 / dd) * 0.5 * log(r2);
-  float wash = 0.24 * (1.0 - exp(-0.05 * nu));
   float t = clamp(de / (1.5 * pixel), 0.0, 1.0);
   float edge = 1.0 - t * t * (3.0 - 2.0 * t);
   gl_FragColor = vec4(mix(sheet, ink, wash + (1.0 - wash) * edge * 0.92), 1.0);
@@ -68,12 +69,13 @@ function makeRenderer() {
   gl.useProgram(program);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const at = gl.getAttribLocation(program, 'p'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
-  const u = Object.fromEntries(['centre', 'axis', 'c', 'pixel', 'mode', 'limit', 'degree'].map(name => [name, gl.getUniformLocation(program, name)]));
+  const u = Object.fromEntries(['centre', 'axis', 'c', 'pixel', 'mode', 'limit', 'degree', 'filterOn'].map(name => [name, gl.getUniformLocation(program, name)]));
   return (spec, size) => {
     const v = spec.view;
     gl.viewport(0, 0, size, size);
     gl.uniform2f(u.centre, v.x, v.y); gl.uniform2f(u.axis, v.s * Math.cos(v.a), v.s * Math.sin(v.a)); gl.uniform2f(u.c, spec.c[0], spec.c[1]);
     gl.uniform1f(u.pixel, 2 * v.s / size); gl.uniform1i(u.mode, spec.mode === 'mandel' ? 1 : 0); gl.uniform1i(u.limit, spec.iter); gl.uniform1i(u.degree, spec.d);
+    gl.uniform1i(u.filterOn, spec.filter === false ? 0 : 1);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     return {source: surface, sx: 0, sy: W - size, size};
   };
@@ -84,7 +86,7 @@ function paintCPU(spec, size) {
   const c = tile.getContext('2d'), im = c.createImageData(size, size), v = spec.view, cos = Math.cos(v.a), sin = Math.sin(v.a), pixel = 2 * v.s / size;
   for (let j = 0; j < size; j++) for (let i = 0; i < size; i++) {
     const a = (i + .5) / size * 2 - 1, b = 1 - (j + .5) / size * 2;
-    const colour = shade(sample([v.x + v.s * (a * cos - b * sin), v.y + v.s * (a * sin + b * cos)], {mode: spec.mode, c: spec.c, d: spec.d, maxIter: spec.iter}), pixel), k = 4 * (j * size + i);
+    const colour = shade(sample([v.x + v.s * (a * cos - b * sin), v.y + v.s * (a * sin + b * cos)], {mode: spec.mode, c: spec.c, d: spec.d, maxIter: spec.iter}), pixel, {filter: spec.filter !== false}), k = 4 * (j * size + i);
     im.data[k] = colour[0]; im.data[k + 1] = colour[1]; im.data[k + 2] = colour[2]; im.data[k + 3] = 255;
   }
   c.putImageData(im, 0, 0);
@@ -157,7 +159,7 @@ function drawOrbit(points, colour, v, box) {
 const pivot = () => { const f = fixedPoints(state.c), alpha = state.pivot === 'alpha'; return {point: alpha ? f.alpha : f.beta, lambda: alpha ? f.lambdaAlpha : f.lambdaBeta, name: alpha ? 'α' : 'β'}; };
 function render() {
   ctx.globalAlpha = 1; ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, W);
-  paint({mode: state.mode, c: state.c, d: state.d, iter: state.iter, view: view()}, 0, 0, W);
+  paint({mode: state.mode, c: state.c, d: state.d, iter: state.iter, view: view(), filter: state.filter}, 0, 0, W);
   if (state.mode === 'julia') {
     if (state.critical) { const points = orbit([0, 0], state.c, 120, state.d); drawOrbit(points, fate.type === 'escapes' ? RED : DARK); ring([0, 0], fate.type === 'escapes' ? RED : DARK, '0', undefined, undefined, 10); }
     if (state.fixed && state.d === 2) { const f = fixedPoints(state.c); cross(f.alpha, 'α', state.pivot === 'alpha'); cross(f.beta, 'β', state.pivot === 'beta'); }
@@ -313,7 +315,7 @@ function applyScene(scene) {
   const p = presets.find(q => q.id === scene.preset);
   Object.assign(state, {mode: scene.mode, d: 2, c: p ? [...p.c] : [...scene.c], preset: p ? p.id : null, iter: scene.iter || 300,
     julia: viewFrom(scene.view, home('julia')), mandel: viewFrom(scene.viewM, home('mandel')), z0: scene.z0 ? [...scene.z0] : null, points: scene.points || 0,
-    fixed: !!scene.fixed, critical: !!scene.critical, inset: !!scene.inset, link: !!scene.link, pivot: scene.pivot || 'beta', hoverC: null, seed: 2026, explored: false, steps: ORBIT_STEPS});
+    fixed: !!scene.fixed, critical: !!scene.critical, inset: !!scene.inset, link: !!scene.link, pivot: scene.pivot || 'beta', hoverC: null, seed: 2026, explored: false, steps: ORBIT_STEPS, filter: scene.filter !== false});
   if (!p) state.preset = presetFor(state.c);
   if (scene.pivot) aim(scene.pivot);
   update();
@@ -374,7 +376,9 @@ const acts = {
   'reset-view': resetView,
   'ratio-in': () => magnifyByRatio(1),
   'ratio-out': () => magnifyByRatio(-1),
-  'show-m': () => { Object.assign(state, {mode: 'mandel', hoverC: null, link: false}); update(); }
+  'show-m': () => { Object.assign(state, {mode: 'mandel', hoverC: null, link: false}); update(); },
+  'demo-dendrite-raw': () => load('dendrite', {mode: 'julia', filter: false, z0: null, points: 0}),
+  'demo-dendrite-de': () => load('dendrite', {mode: 'julia', filter: true, z0: null, points: 0})
 };
 $$('[data-act]').forEach(b => b.addEventListener('click', () => acts[b.dataset.act]()));
 $$('[data-z0]').forEach(b => b.addEventListener('click', () => { Object.assign(state, {mode: 'julia', z0: b.dataset.z0.split(',').map(Number), points: 0}); update(); }));
