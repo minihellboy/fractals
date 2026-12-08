@@ -190,6 +190,58 @@
     "terms": "Where this goes next"
   },
   {
+    "title": "Chaos",
+    "url": "/chaos/"
+  },
+  {
+    "title": "One update, many futures",
+    "url": "/chaos/#cobweb",
+    "topic": "Chaos",
+    "terms": "One update, many futures"
+  },
+  {
+    "title": "A fixed point and its first split",
+    "url": "/chaos/#split",
+    "topic": "Chaos",
+    "terms": "A fixed point and its first split"
+  },
+  {
+    "title": "Doubling without end",
+    "url": "/chaos/#cascade",
+    "topic": "Chaos",
+    "terms": "Doubling without end"
+  },
+  {
+    "title": "Measuring chaos",
+    "url": "/chaos/#lyapunov",
+    "topic": "Chaos",
+    "terms": "Measuring chaos"
+  },
+  {
+    "title": "Order without chaos",
+    "url": "/chaos/#rotation",
+    "topic": "Chaos",
+    "terms": "Order without chaos"
+  },
+  {
+    "title": "Stretch and fold",
+    "url": "/chaos/#fold",
+    "topic": "Chaos",
+    "terms": "Stretch and fold"
+  },
+  {
+    "title": "Chaos on a computer",
+    "url": "/chaos/#finite",
+    "topic": "Chaos",
+    "terms": "Chaos on a computer"
+  },
+  {
+    "title": "Where this goes next, and further reading",
+    "url": "/chaos/#more",
+    "topic": "Chaos",
+    "terms": "Where this goes next"
+  },
+  {
     "title": "In space",
     "url": "/space/"
   },

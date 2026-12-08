@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="An interactive book on self-similarity. Chaos from one rule: the logistic map, cobwebs, period doubling and the Feigenbaum constant, the Lyapunov exponent, rotations and mode locking, the Hénon and Ikeda attractors, and chaos on a computer.">
+  <title>Self-similarity — Chaos from one rule</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/typeset.css">
+  <link rel="stylesheet" href="page.css">
+<script src="/theme.js?v=606e532c4a"></script>
+<link rel="stylesheet" href="/navigation.css?v=63f02570f3">
+</head>
+<body class="topic-chaos">
+  <!-- This page is made by scripts/build_exhibit_page.py chaos from template.html and the files in sections/.
+       Change those files and run the script. Do not edit index.html. -->
+  <a class="skip-link" href="#cobweb">Skip to the first exhibit</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity overview"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <nav class="menus" aria-label="Book pages"><details class="menu here"><summary>Theory</summary><div class="topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/chaos/" aria-current="page">Chaos</a><a href="/space/">In space</a><a href="/work/">At work</a><a href="/data/">With data</a></div></details><details class="menu"><summary>Topics</summary><div class="topics"><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></div></details><details class="menu"><summary>Research</summary><div class="topics"><a href="/open/research/">Research guide</a><a href="/open/research/problems/">Problem list</a><strong>Results</strong><a href="/open/research/profiles/">Which shadow profiles exist</a><a href="/open/research/fixed-dimension/">Shadows of a set of given dimension</a><a href="/open/research/local-shadows/">Local shadows and sums of finite sets</a><a href="/open/research/carpet-bounds/">How many transitions a carpet can have</a><a href="/open/research/four-crossings/">Four crossings and the six-map maximum</a><strong>Short notes</strong><a href="/notes/six-maps/">Why six maps give ten transitions</a><a href="/notes/distance-bounds/">Why distance estimates work</a></div></details><details class="menu"><summary>Experiments</summary><div class="topics"><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a><a href="/experiments/distance/">Distance to a fractal</a><a href="/experiments/quaternion/">Julia sets in four dimensions</a></div></details></nav>
+    <span class="page-name">Chaos</span>
+    <nav class="progress" aria-label="Exhibits of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+    <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </header>
+
+  <main class="atlas" id="top">
+    <header class="opening typeset">
+      <h1>Chaos from one rule</h1>
+      <p class="lede">The topic <a href="/julia/">Julia and Mandelbrot sets</a> iterated one map of the complex plane. This topic iterates maps of a line, a circle and a plane. The main example is the logistic map <i>x</i> ↦ <i>rx</i>(1 − <i>x</i>), a rule for a population that grows and runs out of food. One rule with one number <i>r</i> gives a steady state, cycles, and orbits that never repeat. The exhibits follow the road from order to chaos. They measure how fast chaos forgets where it started, and where fractals come in. The last exhibit asks what a computer, which has only finitely many numbers, can show of all this. Each figure runs the real computation in your browser.</p>
+      <nav class="contents not-typeset" aria-label="Contents"><ol>
+        <li><a href="#cobweb"><span class="cell-no">1</span>One update, many futures</a></li>
+        <li><a href="#split"><span class="cell-no">2</span>A fixed point and its first split</a></li>
+        <li><a href="#cascade"><span class="cell-no">3</span>Doubling without end</a></li>
+        <li><a href="#lyapunov"><span class="cell-no">4</span>Measuring chaos</a></li>
+        <li><a href="#rotation"><span class="cell-no">5</span>Order without chaos</a></li>
+        <li><a href="#fold"><span class="cell-no">6</span>Stretch and fold</a></li>
+        <li><a href="#finite"><span class="cell-no">7</span>Chaos on a computer</a></li>
+      </ol></nav>
+    </header>
+
+    <section class="chapter exhibit" id="cobweb" data-short="One update, many futures">
+  <div class="exhibit-lead typeset">
+    <h2><span class="cell-no">1</span>One update, many futures</h2>
+    <p>A <em>map</em> is a rule that turns a number into a new number. The <em>logistic map</em> is <i>f</i>(<i>x</i>) = <i>rx</i>(1 − <i>x</i>), for <i>x</i> from 0 to 1 and a fixed number <i>r</i> from 0 to 4. Start with a number <i>x</i><sub>0</sub> and apply the rule again and again: <i>x</i><sub>1</sub> = <i>f</i>(<i>x</i><sub>0</sub>), <i>x</i><sub>2</sub> = <i>f</i>(<i>x</i><sub>1</sub>), and so on. The list <i>x</i><sub>0</sub>, <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, … is the <em>orbit</em> of <i>x</i><sub>0</sub>.</p>
+    <p>The figure draws the orbit as a <em>cobweb</em>. From <i>x</i><sub>0</sub>, go up to the graph of <i>f</i>. The height there is <i>x</i><sub>1</sub>. Then go across to the diagonal. This puts <i>x</i><sub>1</sub> on the horizontal axis, ready for the next step. The plot at the side shows the same values against the step <i>n</i>.</p>
+    <p>Choose a value of <i>r</i> with the buttons, and press play to draw the steps. For <i>r</i> = 2.8 the orbit settles at one value. For 3.2 it jumps between two values, for 3.5 between four values, and for 3.83 between three values. For <i>r</i> = 4 the figure finds no repeat. Drag across the picture to change <i>x</i><sub>0</sub>. The long-run behaviour stays the same for almost every start in the figure.</p>
+  </div>
+  <figure class="exhibit-figure not-typeset" id="fig-cobweb">
+    <div class="figure-label">
+      <span class="tile-switch" role="group" aria-label="Value of r"><span><i>r</i> =</span><button data-r="2.8" aria-pressed="true" title="A steady state">2.8</button><button data-r="3.2" aria-pressed="false" title="A cycle of 2">3.2</button><button data-r="3.5" aria-pressed="false" title="A cycle of 4">3.5</button><button data-r="3.83" aria-pressed="false" title="A cycle of 3">3.83</button><button data-r="4" aria-pressed="false" title="Chaos">4</button></span>
+      <span id="cobweb-hint">Drag across the picture to move <i>x</i><sub>0</sub></span>
+    </div>
+    <div class="exhibit-body">
+      <canvas id="cobweb-canvas" width="640" height="640" role="img" aria-label="The graph of the logistic map, the diagonal, and the cobweb of one orbit. The vertical lines go to the graph, the horizontal lines go to the diagonal. Drag across the picture to change the starting value."></canvas>
+      <div class="exhibit-side">
+        <div class="figure-label"><label for="cobweb-r">Parameter <i>r</i></label><output id="cobweb-r-value" for="cobweb-r"></output></div>
+        <input id="cobweb-r" type="range" min="0" max="4" step="0.001" value="2.8">
+        <div class="figure-label"><label for="cobweb-x0">Starting value <i>x</i><sub>0</sub></label><output id="cobweb-x0-value" for="cobweb-x0"></output></div>
+        <input id="cobweb-x0" type="range" min="0" max="1" step="0.001" value="0.1">
+        <div class="figure-label"><label for="cobweb-n">Steps drawn, <i>n</i></label><output id="cobweb-n-value" for="cobweb-n"></output></div>
+        <input id="cobweb-n" type="range" min="0" max="100" step="1" value="30" data-play="20">
+        <div class="exhibit-actions" id="cobweb-steps"><button id="cobweb-back" class="subtle-button" type="button">← One step back</button><button id="cobweb-next" class="subtle-button" type="button">One step on →</button></div>
+        <svg id="cobweb-plot" viewBox="0 0 300 170" role="img" aria-label="The values of the orbit against the step n, with the current step marked"></svg>
+        <dl class="readings">
+          <div><dt id="cobweb-last-label">Last values</dt><dd id="cobweb-last"></dd></div>
+          <div><dt>Fixed points, where the graph meets the diagonal</dt><dd id="cobweb-fixed"></dd></div>
+          <div><dt>After 5,000 steps</dt><dd id="cobweb-long"></dd></div>
+          <div><dt>Values of the cycle</dt><dd id="cobweb-values"></dd></div>
+          <div><dt>It repeats to 9 decimals from</dt><dd id="cobweb-from"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <figcaption>The blue curve is the graph of <i>f</i>. The thin grey line is the diagonal, where the height equals the position across. The grey lines are the cobweb: each step goes up or down to the graph, then across to the diagonal. Older steps are paler. The ochre lines are the last step, and the ochre dot is <i>x</i><sub><i>n</i></sub> on the diagonal. The ochre triangle marks <i>x</i><sub>0</sub>. Open circles are the fixed points. In the plot at the side, the blue dots are <i>x</i><sub>0</sub>, …, <i>x</i><sub><i>n</i></sub>, and the dashed lines are the values of the cycle that the orbit reaches, if the figure finds one. The figure looks for a repeat with a period from 1 to 64 in the last 256 of 5,000 steps.</figcaption>
+  </figure>
+  <div class="exhibit-more typeset">
+    <h3>Fixed points and cycles</h3>
+    <p>A <em>fixed point</em> is a value <i>x</i> with <i>f</i>(<i>x</i>) = <i>x</i>. Its orbit never moves. In the picture it is a point where the graph meets the diagonal. For the logistic map,</p>
+    <p class="display-math not-typeset"><i>rx</i>(1 − <i>x</i>) − <i>x</i> = −<i>rx</i> (<i>x</i> − (1 − 1/<i>r</i>)),</p>
+    <p>so the fixed points are 0 and 1 − 1/<i>r</i>. The second one is in the interval from 0 to 1 only when <i>r</i> ≥ 1. For <i>r</i> = 2.8 it is 9/14 ≈ 0.6429.</p>
+    <p>A <em>cycle of period p</em> is an orbit that comes back to its start after <i>p</i> steps, and not before. In the cobweb, a cycle is a closed loop. In the plot at the side, it is a pattern that repeats every <i>p</i> steps. A fixed point is a cycle of period 1.</p>
+    <p>An orbit can come near a fixed point and stay near it, as for <i>r</i> = 2.8. It can also move away, as for <i>r</i> = 3.2. Then it settles on a cycle of period 2 instead. The slope of the graph at the fixed point decides which of the two happens. The next exhibit, <a href="#split">A fixed point and its first split</a>, measures that slope.</p>
+    <h3>How to read a cobweb</h3>
+    <p>A vertical move applies <i>f</i>. A horizontal move to the diagonal copies the result back to the input axis. Two shapes are common near a fixed point. If the graph rises there, the cobweb is a staircase: the orbit stays on one side of the fixed point. If the graph falls there, the cobweb turns around the fixed point: the orbit is above and below it in turn. Set <i>r</i> = 1.5 and <i>r</i> = 2.8 to see the two shapes.</p>
+    <p>The highest point of the graph is <i>f</i>(½) = <i>r</i>/4. So for <i>r</i> from 0 to 4, an orbit that starts between 0 and 1 stays between 0 and 1. This is why the figure stops at <i>r</i> = 4.</p>
+    <h3>How the figure names the behaviour</h3>
+    <p>The figure computes 5,000 steps. Then it looks for the smallest <i>p</i> from 1 to 64 such that each of the last 256 values equals the value <i>p</i> steps later, to 9 decimals. If <i>p</i> = 1, the orbit settles. If no <i>p</i> works, the figure says so. This is a test, not a proof, and it can fail in two ways.</p>
+    <p class="aside not-typeset"><b>Slow approach.</b> Near <i>r</i> = 1 and <i>r</i> = 3 the orbit comes to its fixed point very slowly. At <i>r</i> = 3 the figure reports no period, but the orbit still moves toward 2/3. At <i>r</i> = 2.99 the orbit from <i>x</i><sub>0</sub> = 0.1 settles, but only after more than 1,000 steps. A cycle with a period above 64 is also reported as no period.</p>
+    <p class="aside not-typeset"><b>Exact numbers.</b> The computer stores numbers in binary. Some fixed points have an exact binary form, and then an orbit can land on them exactly. For <i>r</i> = 4, 4 · ¾ · ¼ = ¾, so <i>x</i><sub>0</sub> = 0.75 stays at 0.75. Move <i>x</i><sub>0</sub> by 0.001 and the orbit wanders. For <i>r</i> = 3.2 the start 0.3125 goes to the fixed point 0.6875 in one step and stays there. Other starts at <i>r</i> = 3.2 move away from it.</p>
+    <p>At <i>r</i> = 4 there is a formula for the orbit. Write <i>x</i><sub>0</sub> = (1 − cos θ)/2. Then</p>
+    <p class="display-math not-typeset"><i>x</i><sub><i>n</i></sub> = (1 − cos 2<sup><i>n</i></sup>θ)/2,</p>
+    <p>because 4 · (1 − cos <i>t</i>)/2 · (1 + cos <i>t</i>)/2 = (1 − cos <i>t</i>)(1 + cos <i>t</i>) = sin<sup>2</sup><i>t</i> = (1 − cos 2<i>t</i>)/2. Each step doubles the angle. So an error in θ also doubles at each step. In exact arithmetic, an error of 2<sup>−53</sup> in θ, about the size of the last binary digit of a computer number, grows to 1 in 53 steps. The exhibit <a href="#lyapunov">Measuring chaos</a> turns this into a number. The exhibit <a href="#finite">Chaos on a computer</a> explains why every computed orbit must repeat in the end.</p>
+    <h3>Period three</h3>
+    <p>At <i>r</i> = 3.83 the orbit settles on a cycle of period 3. A cycle of period 3 first appears at <i>r</i> = 1 + 2√2 ≈ 3.8284, as Myrberg showed in 1958. Gordon (1996) found the largest <i>r</i> with an attracting cycle of period 3, about 3.8415.</p>
+    <div class="theorem not-typeset"><b>Period three.</b> Let <i>F</i> be a continuous function from the real numbers to the real numbers. If <i>F</i> has a cycle of period 3, then it has a cycle of every period <i>n</i> = 1, 2, 3, …. <span class="who">Li and Yorke (1975). It is a special case of a theorem of Sharkovsky (1964).</span></div>
+    <p>So at <i>r</i> = 3.83 there are cycles of every period. The figure finds only the cycle of period 3, because the computed orbits do not stay near the others.</p>
+    <h3>A model of a population</h3>
+    <p>The name comes from the <em>logistic equation</em> d<i>x</i>/d<i>t</i> = <i>rx</i>(1 − <i>x</i>), a model of growth in continuous time. The logistic map is its version in whole steps. In the usual reading, <i>x</i><sub><i>n</i></sub> is the size of a population in year <i>n</i>, as a fraction of the largest possible size. When <i>x</i> is small, the next year has about <i>r</i> times as many. The factor 1 − <i>x</i> slows the growth as the population gets near the largest size.</p>
+    <p>In 1976 Robert May reviewed such rules in the journal <i>Nature</i>. He wrote that first-order difference equations come up in biology, economics and the social sciences. Even simple ones show stable points, a hierarchy of stable cycles that split again and again, and fluctuations that look random.</p>
+    <p class="aside not-typeset"><b>Earlier uses.</b> In the late 1940s John von Neumann suggested the map <i>x</i> ↦ 4<i>x</i>(1 − <i>x</i>) to make random numbers. Paul Stein and Stanisław Ulam studied maps of this type in detail from the 1950s.</p>
+  </div>
+</section>
+
+    <section class="chapter exhibit" id="split" data-short="A fixed point and its first split">
+  <div class="exhibit-lead typeset">
+    <h2><span class="cell-no">2</span>A fixed point and its first split</h2>
+    <p>A <em>fixed point</em> of a map <i>f</i> is a number <i>x</i> with <i>f</i>(<i>x</i>) = <i>x</i>. The logistic map <i>f</i>(<i>x</i>) = <i>rx</i>(1 − <i>x</i>) has two fixed points: 0 and <i>x</i>* = 1 − 1/<i>r</i>. In <a href="#cobweb">the first exhibit</a>, orbits settle on <i>x</i>* when <i>r</i> is below 3. When <i>r</i> is a little above 3, they jump between two values. The slope of the graph at the fixed point explains this change.</p>
+    <p>The figure shows the graph of <i>f</i>, or the graph of <i>f</i>∘<i>f</i>, the map applied twice. Each fixed point has a short line with the slope of the graph at that point. Below the graph, an orbit starts near <i>x</i>*. Move <i>r</i>, or press play.</p>
+    <p>Look at the slope at <i>x</i>*. It is 2 − <i>r</i>. At <i>r</i> = 3 it passes −1, and <i>x</i>* stops attracting. At the same time, the graph of <i>f</i>∘<i>f</i> crosses the diagonal at two new points. These two points make a cycle of 2. The small plot shows both slopes against <i>r</i>.</p>
+  </div>
+  <figure class="exhibit-figure not-typeset" id="fig-split">
+    <div class="figure-label">
+      <span class="tile-switch" role="group" aria-label="Graph"><span>Graph</span><button data-graph="1" aria-pressed="true"><i>f</i></button><button data-graph="2" aria-pressed="false"><i>f</i>∘<i>f</i></button></span>
+      <span class="tile-switch" role="group" aria-label="Values of r"><span><i>r</i> =</span><button data-r="2.8" aria-pressed="false">2.8</button><button data-r="3" aria-pressed="false">3</button><button data-r="3.2" aria-pressed="true">3.2</button><button data-r="R_FOUR" aria-pressed="false">1 + √6</button><button data-r="3.5" aria-pressed="false">3.5</button></span>
+    </div>
+    <div class="exhibit-body">
+      <canvas id="split-canvas" width="600" height="836" role="img" aria-label="Top: the graph of f or of f∘f with the diagonal, the fixed points and a short line with the slope at each. Bottom: an orbit that starts near the fixed point x*, against the step n."></canvas>
+      <div class="exhibit-side">
+        <div class="figure-label"><label for="split-r">Parameter <i>r</i></label><output id="split-r-value" for="split-r"></output></div>
+        <input id="split-r" type="range" min="2.6" max="3.6" step="0.001" value="3.2" data-play="10">
+        <svg id="split-plot" viewBox="0 0 300 210" role="img" aria-label="Plot of the slope 2 − r at x* and of the multiplier −r² + 2r + 4 of the cycle of 2 against r, with the band between −1 and 1 where a point attracts"></svg>
+        <dl class="readings">
+          <div><dt>Fixed point <i>x</i>* = 1 − 1/<i>r</i></dt><dd id="split-star"></dd></div>
+          <div><dt>Slope <i>f</i>′(<i>x</i>*) = 2 − <i>r</i></dt><dd id="split-slope"></dd></div>
+          <div><dt>Cycle of 2, <i>x</i>₋ and <i>x</i>₊</dt><dd id="split-cycle"></dd></div>
+          <div><dt>Its multiplier −<i>r</i>² + 2<i>r</i> + 4</dt><dd id="split-multiplier"></dd></div>
+          <div><dt>One orbit in the long run</dt><dd id="split-long"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <figcaption>Top: the graph of the chosen map (dark) and the diagonal (grey). In the view of <i>f</i>∘<i>f</i> the thin grey curve is the graph of <i>f</i>. A fixed point lies where the graph meets the diagonal. A filled blue dot attracts, a red ring repels, and a dark ring is a point where the slope is exactly 1 or −1. The short line through each dot has the slope of the graph at that point. Bottom: the orbit from <i>x</i><sub>0</sub> = <i>x</i>* + 0.03 in ochre, and the fixed point and the cycle of 2 as dashed lines in the colours above. On the plot, blue is the slope at <i>x</i>* and green is the multiplier of the cycle of 2. A point attracts while its curve is between the dashed lines at 1 and −1. The ochre line is the chosen <i>r</i>. The last reading follows one orbit from 0.3 for 200,000 steps. It gives a period only if the orbit has settled on a cycle to within 10<sup>−7</sup>. “Undecided” means that the slope is exactly 1 or −1.</figcaption>
+  </figure>
+  <div class="exhibit-more typeset">
+    <h3>The slope test</h3>
+    <p>A fixed point <i>p</i> is <em>attracting</em> if every orbit that starts close enough to <i>p</i> converges to <i>p</i>. It is <em>repelling</em> if every orbit that starts close to <i>p</i>, but not at <i>p</i>, leaves a fixed interval around <i>p</i>.</p>
+    <div class="theorem not-typeset"><b>Slope test.</b> Let <i>f</i> have a continuous derivative, and let <i>p</i> be a fixed point of <i>f</i>. If |<i>f</i>′(<i>p</i>)| &lt; 1, then <i>p</i> is attracting. If |<i>f</i>′(<i>p</i>)| &gt; 1, then <i>p</i> is repelling. <span class="who">A standard result. May (1976) states it for maps with one hump: the fixed point is at least locally stable while the slope is between +1 and −1.</span></div>
+    <p>The proof uses the mean value theorem. Choose a number <i>k</i> with |<i>f</i>′(<i>p</i>)| &lt; <i>k</i> &lt; 1. The derivative is continuous, so |<i>f</i>′| ≤ <i>k</i> on an interval <i>I</i> = [<i>p</i> − δ, <i>p</i> + δ]. Take <i>x</i> in <i>I</i>. The mean value theorem gives a point ξ between <i>x</i> and <i>p</i> with</p>
+    <p class="display-math not-typeset"><i>f</i>(<i>x</i>) − <i>p</i> = <i>f</i>(<i>x</i>) − <i>f</i>(<i>p</i>) = <i>f</i>′(ξ) · (<i>x</i> − <i>p</i>).</p>
+    <p>So |<i>f</i>(<i>x</i>) − <i>p</i>| ≤ <i>k</i> |<i>x</i> − <i>p</i>|. The point <i>f</i>(<i>x</i>) is again in <i>I</i>. By induction, |<i>f</i><sup><i>n</i></sup>(<i>x</i>) − <i>p</i>| ≤ <i>k</i><sup><i>n</i></sup> |<i>x</i> − <i>p</i>|, and this goes to 0. For |<i>f</i>′(<i>p</i>)| &gt; 1, choose <i>k</i> with 1 &lt; <i>k</i> &lt; |<i>f</i>′(<i>p</i>)|. The same argument gives |<i>f</i>(<i>x</i>) − <i>p</i>| ≥ <i>k</i> |<i>x</i> − <i>p</i>| while the orbit stays in <i>I</i>. The distance grows at least like <i>k</i><sup><i>n</i></sup>, so the orbit must leave <i>I</i>.</p>
+    <p>When |<i>f</i>′(<i>p</i>)| = 1, the test does not decide.</p>
+    <h3>The fixed point of the logistic map</h3>
+    <p>The slope of the logistic map is <i>f</i>′(<i>x</i>) = <i>r</i>(1 − 2<i>x</i>). At 0 the slope is <i>r</i>, so 0 repels for every <i>r</i> &gt; 1. At <i>x</i>* = 1 − 1/<i>r</i> the slope is</p>
+    <p class="display-math not-typeset"><i>f</i>′(<i>x</i>*) = <i>r</i>(1 − 2 + 2/<i>r</i>) = 2 − <i>r</i>.</p>
+    <p>So |<i>f</i>′(<i>x</i>*)| &lt; 1 exactly when 1 &lt; <i>r</i> &lt; 3. May (1976) adds that in this range <i>x</i>* attracts every orbit that starts between 0 and 1.</p>
+    <p>For 2 &lt; <i>r</i> &lt; 3 the slope is negative. Near <i>x</i>* the error <i>x</i><sub><i>n</i></sub> − <i>x</i>* is multiplied by about 2 − <i>r</i> at each step. So it changes sign at every step, and the orbit approaches <i>x</i>* from alternate sides. In the figure, set <i>r</i> = 2.8 and look at the orbit. At <i>r</i> = 3 the factor is −1. To first order, the error keeps its size and only flips. Above 3 the error grows, and the orbit moves away from <i>x</i>* while it flips.</p>
+    <h3>Two steps at once</h3>
+    <p>A point with <i>f</i>(<i>f</i>(<i>x</i>)) = <i>x</i> and <i>f</i>(<i>x</i>) ≠ <i>x</i> is on a <em>cycle of 2</em>: the orbit visits <i>x</i> and <i>f</i>(<i>x</i>) in turn. So a cycle of 2 consists of fixed points of <i>f</i>∘<i>f</i> that are not fixed points of <i>f</i>. May (1976) used this map of two steps to explain the split. By the chain rule, (<i>f</i>∘<i>f</i>)′(<i>x</i>) = <i>f</i>′(<i>f</i>(<i>x</i>)) · <i>f</i>′(<i>x</i>). At a fixed point <i>p</i> of <i>f</i> this is <i>f</i>′(<i>p</i>)². At <i>x</i>* it is (2 − <i>r</i>)². For <i>r</i> &lt; 3 it is less than 1, and the graph of <i>f</i>∘<i>f</i> crosses the diagonal once near <i>x</i>*. At <i>r</i> = 3 it is 1, and the graph touches the diagonal. For <i>r</i> &gt; 3 the graph is steeper than the diagonal at <i>x</i>*, and it crosses the diagonal two more times nearby. Select <b><i>f</i>∘<i>f</i></b> in the figure and move <i>r</i> through 3.</p>
+    <p>The algebra agrees. The fixed points of <i>f</i>∘<i>f</i> are the roots of</p>
+    <p class="display-math not-typeset"><i>f</i>(<i>f</i>(<i>x</i>)) − <i>x</i> = −<i>x</i> (<i>rx</i> − <i>r</i> + 1) (<i>r</i>²<i>x</i>² − <i>r</i>(<i>r</i> + 1)<i>x</i> + <i>r</i> + 1).</p>
+    <p>The first two factors give the fixed points 0 and <i>x</i>*. The quadratic factor gives the cycle of 2:</p>
+    <p class="display-math not-typeset"><i>x</i><sub>±</sub> = (<i>r</i> + 1 ± √((<i>r</i> + 1)(<i>r</i> − 3))) / (2<i>r</i>).</p>
+    <p>These two numbers are real and different exactly when <i>r</i> &gt; 3. At <i>r</i> = 3 both are equal to <i>x</i>* = 2/3.</p>
+    <h3>When the cycle of 2 attracts</h3>
+    <p>The slope of <i>f</i>∘<i>f</i> at <i>x</i><sub>+</sub> is <i>f</i>′(<i>x</i><sub>−</sub>) · <i>f</i>′(<i>x</i><sub>+</sub>), because <i>f</i>(<i>x</i><sub>+</sub>) = <i>x</i><sub>−</sub>. The slope at <i>x</i><sub>−</sub> is the same product. This product is the <em>multiplier</em> of the cycle. The quadratic factor gives <i>x</i><sub>+</sub> + <i>x</i><sub>−</sub> = (<i>r</i> + 1)/<i>r</i> and <i>x</i><sub>+</sub><i>x</i><sub>−</sub> = (<i>r</i> + 1)/<i>r</i>². So</p>
+    <p class="display-math not-typeset"><i>r</i>²(1 − 2<i>x</i><sub>+</sub>)(1 − 2<i>x</i><sub>−</sub>) = <i>r</i>² − 2<i>r</i>(<i>r</i> + 1) + 4(<i>r</i> + 1) = −<i>r</i>² + 2<i>r</i> + 4.</p>
+    <p>At <i>r</i> = 3 the multiplier is 1. It is less than 1 when (<i>r</i> − 3)(<i>r</i> + 1) &gt; 0, that is for every <i>r</i> &gt; 3. It is greater than −1 when <i>r</i>² − 2<i>r</i> − 5 &lt; 0, that is for <i>r</i> &lt; 1 + √6 ≈ 3.449. So the slope test applied to <i>f</i>∘<i>f</i> gives: the cycle of 2 attracts for 3 &lt; <i>r</i> &lt; 1 + √6. At <i>r</i> = 1 + √5 the multiplier is 0, and ½ is on the cycle.</p>
+    <h3>The pattern repeats</h3>
+    <p>At <i>r</i> = 1 + √6 the multiplier of the cycle of 2 passes −1. The same argument, with <i>f</i>∘<i>f</i> in place of <i>f</i>, gives a cycle of 4. May (1976) describes the continuation: a cycle of 4 gives way to a cycle of 8, then 16, 32, and so on. Each cycle loses its attraction when its multiplier passes −1, and an attracting cycle of twice the period is born at that moment. May stresses that this process is generic for maps with one hump whose steepness is tuned by a parameter. MathWorld lists the values of <i>r</i> where the cycles begin: 3 (period 2), 3.449490 (period 4), 3.544090 (period 8), 3.564407 (period 16). They accumulate at <i>r</i> ≈ 3.569946. The next exhibit, <a href="#cascade">Doubling without end</a>, draws all of them.</p>
+    <p class="aside not-typeset"><b>History.</b> May (1976) quotes Metropolis, Stein and Stein (1973), who call the cycles of period 2<sup><i>n</i></sup> the harmonics of the fixed point. He also cites Myrberg (1963) for numerical results on the stable cycles of this map.</p>
+    <p class="aside not-typeset"><b>What the figure does not show.</b> The last reading comes from one orbit and a tolerance. Set <i>r</i> = 3 or <i>r</i> = 1 + √6. There a slope is exactly −1, and the slope test does not decide. After 200,000 steps the orbit is still moving toward its limit, and the reading gives no period. Near these values the orbit settles, but slowly. The figure shows <i>r</i> only from 2.6 to 3.6. May (1976) notes that no cycle of period 2<sup><i>n</i></sup> attracts beyond about 3.57. Between 3.57 and 3.6 the reading mostly finds no period up to 64.</p>
+  </div>
+</section>
+
+    <section class="chapter exhibit" id="cascade" data-short="Doubling without end">
+  <div class="exhibit-lead typeset">
+    <h2><span class="cell-no">3</span>Doubling without end</h2>
+    <p>In <a href="#split">the second exhibit</a> the steady state of the logistic map splits into a cycle of 2 at <i>r</i> = 3. At <i>r</i> = 1 + √6 the cycle of 2 splits into a cycle of 4. The splits go on, to cycles of 8, 16, 32 and more. Each split comes sooner than the one before. This sequence of splits is the <em>period-doubling cascade</em>.</p>
+    <p>The figure is a <em>bifurcation diagram</em>. Each column of pixels is one value of <i>r</i>. The column shows the values of <i>x</i> that one orbit visits after a long start. Drag a rectangle on the diagram to zoom in, or click to zoom in by 2. The slider zooms toward the end of the cascade. The table lists the parameters <i>R</i><sub><i>n</i></sub> where the cycle of period 2<sup><i>n</i></sup> passes through <i>x</i> = ½.</p>
+    <p>Look at the last column of the table. The gaps between the parameters shrink, and the ratio of two successive gaps approaches 4.6692… Then choose the sine map. Its parameters are different, but the ratio approaches the same number. Under the diagram, the same columns show a strip of the <a href="/julia/#inside">Mandelbrot set</a>.</p>
+  </div>
+  <figure class="exhibit-figure not-typeset" id="fig-cascade">
+    <div class="figure-label">
+      <span class="tile-switch" role="group" aria-label="Map"><span>Map</span><button data-map="logistic" aria-pressed="true"><i>rx</i>(1 − <i>x</i>)</button><button data-map="sine" aria-pressed="false"><i>a</i> sin(π<i>x</i>)</button></span>
+      <span class="tile-switch" role="group" aria-label="View"><span>View</span><button data-view="whole" aria-pressed="true">Whole diagram</button><button data-view="three" aria-pressed="false">Window of period 3</button></span>
+      <span class="exhibit-actions"><button id="cascade-back" class="subtle-button" type="button">← Back</button></span>
+    </div>
+    <div class="exhibit-body">
+      <canvas id="cascade-canvas" width="720" height="520" role="img" aria-label="Top: the bifurcation diagram, with the parameter across and the long-run values of x upward. Bottom: a strip of the Mandelbrot set around the real axis, in the same columns."></canvas>
+      <div class="exhibit-side">
+        <div id="cascade-controls">
+          <div class="figure-label"><label for="cascade-k">Zoom toward the end of the cascade, step <i>k</i></label><output id="cascade-k-value" for="cascade-k"></output></div>
+          <input id="cascade-k" type="range" min="0" max="5" step="0.01" value="0" data-play="12">
+          <dl class="readings">
+            <div><dt id="cascade-view-p-label">View in r</dt><dd id="cascade-view-p"></dd></div>
+            <div><dt>View in <i>x</i></dt><dd id="cascade-view-x"></dd></div>
+            <div><dt>Magnification across and upward</dt><dd id="cascade-magnification"></dd></div>
+            <div><dt id="cascade-chosen-label">Chosen row</dt><dd id="cascade-chosen"></dd></div>
+            <div><dt id="cascade-end-label">End of the cascade, from the table</dt><dd id="cascade-end"></dd></div>
+            <div><dt id="cascade-ratio-label">Ratio of the last two gaps</dt><dd id="cascade-ratio"></dd></div>
+            <div><dt>Feigenbaum's δ, OEIS A006890</dt><dd id="cascade-delta">4.669202</dd></div>
+          </dl>
+        </div>
+        <table class="data-table" id="cascade-table">
+          <thead><tr><th scope="col"><i>n</i></th><th scope="col" id="cascade-param-head"><i>R</i><sub><i>n</i></sub></th><th scope="col">Gap to <i>R</i><sub><i>n</i>−1</sub></th><th scope="col">Ratio of gaps</th></tr></thead>
+          <tbody><tr data-n="0"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R0 in the diagram">0</button></th><td></td><td></td><td></td></tr><tr data-n="1"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R1 in the diagram">1</button></th><td></td><td></td><td></td></tr><tr data-n="2"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R2 in the diagram">2</button></th><td></td><td></td><td></td></tr><tr data-n="3"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R3 in the diagram">3</button></th><td></td><td></td><td></td></tr><tr data-n="4"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R4 in the diagram">4</button></th><td></td><td></td><td></td></tr><tr data-n="5"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R5 in the diagram">5</button></th><td></td><td></td><td></td></tr><tr data-n="6"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R6 in the diagram">6</button></th><td></td><td></td><td></td></tr><tr data-n="7"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R7 in the diagram">7</button></th><td></td><td></td><td></td></tr><tr data-n="8"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R8 in the diagram">8</button></th><td></td><td></td><td></td></tr><tr data-n="9"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R9 in the diagram">9</button></th><td></td><td></td><td></td></tr><tr data-n="10"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R10 in the diagram">10</button></th><td></td><td></td><td></td></tr><tr data-n="11"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R11 in the diagram">11</button></th><td></td><td></td><td></td></tr><tr data-n="12"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R12 in the diagram">12</button></th><td></td><td></td><td></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <figcaption>Top: the bifurcation diagram. For each column the figure follows one orbit. It ignores about the first 2,000 steps and counts the next several thousand. A pixel is dark blue where the orbit spends much of its time and light blue where it spends little. The dashed grey lines mark <i>r</i> = 3 and <i>r</i> = 1 + √6, where the period doubles; <i>R</i><sub>∞</sub>, where the cascade ends; and <i>r</i> = 1 + √8, where the window of period 3 opens. The ochre line marks the chosen row of the table, and the ochre dot is <i>x</i> = ½ on that line. Bottom: the Mandelbrot set near the real axis, in the same columns, with <i>c</i> = <i>r</i>/2 − <i>r</i>²/4. Grey is inside the set. Outside, a fainter grey shows where the orbit of 0 escapes slowly. The dark horizontal line is the real axis, which is inside the set. The strip has the same scale upward as across in its middle. For the sine map the dashed lines mark <i>R</i><sub>∞</sub> and the start of its window of period 3, which the figure finds by bisection. In the table, the ratio in row <i>n</i> is the gap of row <i>n</i> − 1 divided by the gap of row <i>n</i>. Choose a row to mark it. The slider at step <i>k</i> shows a view around (<i>R</i><sub>∞</sub>, ½) that is δ<sup><i>k</i></sup> times narrower across and |α|<sup><i>k</i></sup> times lower than the whole diagram.</figcaption>
+  </figure>
+  <div class="exhibit-more typeset">
+    <h3>Superstable parameters</h3>
+    <p>A cycle that passes through <i>x</i> = ½ is called <em>superstable</em>. The slope of the logistic map is 0 at ½. By the chain rule, the slope of <i>f</i><sup><i>q</i></sup> along a cycle of period <i>q</i> is the product of the slopes at its points. So this product, the <em>multiplier</em> of the cycle, is 0. Nearby orbits approach a superstable cycle very fast.</p>
+    <p>Each cycle of the cascade has a superstable parameter. A cycle of period 2<sup><i>n</i></sup> is born with multiplier 1, when the cycle of half its period has multiplier −1. It loses its attraction when its own multiplier reaches −1. The multiplier changes continuously with <i>r</i>, so it passes 0 between these two moments. Call the first such parameter <i>R</i><sub><i>n</i></sub>. The first two are exact. <i>R</i><sub>0</sub> = 2, because <i>f</i>(½) = <i>r</i>/4 = ½ there. <i>R</i><sub>1</sub> solves <i>f</i>(<i>f</i>(½)) = ½, that is</p>
+    <p class="display-math not-typeset"><i>r</i>³ − 4<i>r</i>² + 8 = (<i>r</i> − 2)(<i>r</i>² − 2<i>r</i> − 4) = 0,</p>
+    <p>so <i>R</i><sub>1</sub> = 1 + √5. For the later parameters the figure uses Newton's method on <i>F</i>(<i>r</i>) = <i>f</i><sup>2<sup><i>n</i></sup></sup>(½) − ½. It carries the derivative of the orbit with respect to <i>r</i> along the orbit, by the chain rule. The first guess continues the last gap, divided by the last ratio. A worse guess can lead Newton's method to <i>R</i><sub><i>n</i>−1</sub>, which is also a root of <i>F</i>: a cycle of period 2<sup><i>n</i>−1</sup> also returns after 2<sup><i>n</i></sup> steps.</p>
+    <h3>Feigenbaum's constant</h3>
+    <p>The gaps <i>R</i><sub><i>n</i></sub> − <i>R</i><sub><i>n</i>−1</sub> shrink by a factor that approaches a limit:</p>
+    <p class="display-math not-typeset">δ = lim (<i>R</i><sub><i>n</i></sub> − <i>R</i><sub><i>n</i>−1</sub>) / (<i>R</i><sub><i>n</i>+1</sub> − <i>R</i><sub><i>n</i></sub>) = 4.669 201 609 102 990 …</p>
+    <p>This is the <em>Feigenbaum constant</em>. MathWorld defines it with the parameters where the period doubles. The same limit appears for the superstable parameters, as the table shows. If the gaps shrink by the factor δ, the parameters approach the limit <i>R</i><sub>∞</sub> = <i>R</i><sub><i>n</i></sub> + (<i>R</i><sub><i>n</i></sub> − <i>R</i><sub><i>n</i>−1</sub>)/(δ − 1), the sum of a geometric series. From the last two rows this gives 3.569 945 671 87 for the logistic map. The OEIS gives 3.569 945 671 870 944 9… It is not known whether δ is algebraic.</p>
+    <p>A second constant measures the scale in <i>x</i>. At <i>R</i><sub><i>n</i></sub>, let <i>d</i><sub><i>n</i></sub> be the signed distance from ½ to the nearest other point of the cycle. Then <i>d</i><sub><i>n</i></sub>/<i>d</i><sub><i>n</i>+1</sub> approaches α = −2.502 907 875 … Feigenbaum describes the sign: from one doubling to the next, the nearest point changes to the other side of ½. So a zoom around the point (<i>R</i><sub>∞</sub>, ½) by δ across and by |α| upward shows the same picture again, upside down. The slider makes this zoom. Compare the picture at <i>k</i> = 1 with the picture at <i>k</i> = 2.</p>
+    <div class="theorem not-typeset"><b>Universality.</b> Feigenbaum found that δ and α do not depend on the details of the map. Any smooth family of maps of an interval with one quadratic maximum that goes through the cascade shows the same two numbers. <span class="who">Found numerically by Feigenbaum in 1975 and published in 1978, and found independently by Coullet and Tresser in 1978. Lanford (1982) proved Feigenbaum's conjectures with a computer-assisted proof. Lyubich (1999) gave the first proof of the scaling law for the parameters without a computer. These proofs have conditions on the family that this page does not state.</span></div>
+    <p>The sine map <i>x</i> ↦ <i>a</i> sin(π<i>x</i>) also has one quadratic maximum, at <i>x</i> = ½. Its first superstable parameter is <i>a</i> = ½. The figure finds that its cascade ends near <i>a</i> = 0.865 579. The table shows that its ratios approach the same δ. The constants depend on the kind of maximum: for a maximum like −|<i>x</i>|<sup>4</sup>, MathWorld gives δ = 7.284 686 …</p>
+    <h3>The same cascade in the Mandelbrot set</h3>
+    <p>Put <i>z</i> = <i>r</i>/2 − <i>rx</i>. Then <i>x</i> = ½ − <i>z</i>/<i>r</i>, so <i>x</i>(1 − <i>x</i>) = ¼ − <i>z</i>²/<i>r</i>². One step of the logistic map gives</p>
+    <p class="display-math not-typeset"><i>z</i>′ = <i>r</i>/2 − <i>r</i> · <i>rx</i>(1 − <i>x</i>) = <i>r</i>/2 − <i>r</i>²/4 + <i>z</i>² = <i>z</i>² + <i>c</i>, with <i>c</i> = <i>r</i>/2 − <i>r</i>²/4 = (1 − (<i>r</i> − 1)²)/4.</p>
+    <p>So the logistic map with parameter <i>r</i> is the map <i>z</i> ↦ <i>z</i>² + <i>c</i> in another coordinate. The point <i>x</i> = ½ becomes <i>z</i> = 0. For 0 ≤ <i>r</i> ≤ 4 the orbit of ½ stays in [0, 1], so the orbit of 0 under <i>z</i>² + <i>c</i> stays bounded, and <i>c</i> is in the Mandelbrot set. The form (1 − (<i>r</i> − 1)²)/4 turns <i>r</i> = 1 + √<i>m</i> into <i>c</i> = (1 − <i>m</i>)/4:</p>
+    <ul>
+      <li><i>r</i> = 3 gives <i>c</i> = −3/4, where the main cardioid of the Mandelbrot set meets the disc of period 2.</li>
+      <li><i>R</i><sub>1</sub> = 1 + √5 gives <i>c</i> = −1, the centre of that disc: 0 ↦ −1 ↦ 0.</li>
+      <li><i>r</i> = 1 + √6 gives <i>c</i> = −5/4, where the disc of period 2 meets the next part of the set, of period 4.</li>
+      <li><i>R</i><sub>∞</sub> gives <i>c</i> = −1.401 155 189 …, the <em>Myrberg point</em> (OEIS A218453). The figure computes this value from <i>R</i><sub>∞</sub> to 15 digits.</li>
+      <li><i>r</i> = 1 + √8 gives <i>c</i> = −7/4, and <i>r</i> = 4 gives <i>c</i> = −2, the left end of the set.</li>
+    </ul>
+    <p>Between −5/4 and the Myrberg point the strip shows smaller and smaller round parts. On the real axis, each part is the interval of <i>c</i> where a cycle of period 2<sup><i>n</i></sup> attracts. So their lengths shrink in the same rhythm as the gaps of the table. Lyubich (1999) proved conjectures of Milnor on the self-similarity of the Mandelbrot set near such points. See <a href="/julia/#inside">what lies inside the Mandelbrot set</a>.</p>
+    <h3>The window of period 3</h3>
+    <p>Beyond <i>R</i><sub>∞</sub> most columns look like noise, but there are windows of order. The widest one opens at <i>r</i> = 1 + √8 ≈ 3.828 427, with a cycle of period 3. MathWorld credits this value to Myrberg in 1958. The cycle of 3 attracts up to about <i>r</i> = 3.841 499. Then it doubles to periods 6, 12, 24 and so on, in a cascade of its own. Choose <b>Window of period 3</b>. The middle band of the window looks like a small copy of the whole diagram, upside down.</p>
+    <h3>History</h3>
+    <p>Feigenbaum worked at the Los Alamos Scientific Laboratory. He found δ in 1975 and computed with a programmable pocket calculator, the HP-65. Coullet and Tresser, in Nice, applied the ideas of the renormalisation group to maps with one hump, independently and at the same time. Both published in 1978. Lanford's proof appeared in 1982. Briggs computed δ to 84 digits in 1991.</p>
+    <p class="aside not-typeset"><b>What the figure does not show.</b> Each column is one orbit with a finite start. Close to a doubling, orbits settle slowly, so the branches look blurred near each split. A window of a period that is narrower than one column does not appear. The diagram cannot separate the late doublings: the gap after <i>R</i><sub>8</sub> is about 5 × 10<sup>−6</sup>, so the slider is needed to see them. The table stops at <i>n</i> = 12. Beyond that, the gaps are near 10<sup>−8</sup>, and rounding to 16 digits spoils the ratios. On rounding see <a href="#finite">Chaos on a computer</a>.</p>
+  </div>
+</section>
+
+    <section class="chapter exhibit" id="lyapunov" data-short="Measuring chaos">
+  <div class="exhibit-lead typeset">
+    <h2><span class="cell-no">4</span>Measuring chaos</h2>
+    <p>Two orbits of a chaotic map that start very close move apart. Suppose that after <i>n</i> steps their distance is about <i>e</i><sup>λ<i>n</i></sup> times the starting distance. The rate λ is the <em>Lyapunov exponent</em>. A positive λ is <em>sensitive dependence on initial conditions</em>: a small error at the start grows until it is as large as the whole interval.</p>
+    <p>At the top, the figure follows two orbits of the logistic map that start 10<sup>−10</sup> apart. Below them is their distance on a logarithmic scale. On this scale, growth like <i>e</i><sup>λ<i>n</i></sup> is a straight line. The lower part gives λ for each <i>r</i> from 2.8 to 4, under a strip of the bifurcation diagram. Move <i>r</i> with the slider or the buttons, or drag across the lower part.</p>
+    <p>Look for three things. Where the strip shows a cycle, λ is negative and the distance shrinks. Where a cycle splits in two, λ comes up to 0. Where the strip is a cloud of points, λ is mostly positive, but narrow windows of cycles cut into it.</p>
+  </div>
+  <figure class="exhibit-figure not-typeset" id="fig-lyapunov">
+    <div class="figure-label">
+      <span class="tile-switch" role="group" aria-label="Values of r"><span><i>r</i> =</span><button data-r="3.2" aria-pressed="false">3.2</button><button data-r="1+√5" aria-pressed="false">1 + √5</button><button data-r="3.5" aria-pressed="false">3.5</button><button data-r="3.7" aria-pressed="true">3.7</button><button data-r="3.83" aria-pressed="false">3.83</button><button data-r="4" aria-pressed="false">4</button></span>
+    </div>
+    <div class="exhibit-body">
+      <canvas id="lyapunov-canvas" width="640" height="944" role="img" aria-label="Top: the first 100 values of two orbits that start close. Middle: the distance between the two orbits on a logarithmic scale, with a dashed line of slope λ. Bottom: a strip of the bifurcation diagram and, under it, the Lyapunov exponent against r, with a mark at the chosen r."></canvas>
+      <div class="exhibit-side">
+        <div class="figure-label"><label for="lyapunov-r">Parameter <i>r</i></label><output id="lyapunov-r-value" for="lyapunov-r"></output></div>
+        <input id="lyapunov-r" type="range" min="2.8" max="4" step="0.001" value="3.7" data-play="24">
+        <div class="figure-label"><label for="lyapunov-gap">Starting distance</label><output id="lyapunov-gap-value" for="lyapunov-gap"></output></div>
+        <input id="lyapunov-gap" type="range" min="2" max="15" step="1" value="10">
+        <dl class="readings">
+          <div><dt>λ measured over 10,000 steps</dt><dd id="lyapunov-measured"></dd></div>
+          <div><dt id="lyapunov-exact-label">λ from a formula</dt><dd id="lyapunov-exact"></dd></div>
+          <div><dt>The orbit</dt><dd id="lyapunov-orbit"></dd></div>
+          <div><dt>Steps to lose one decimal digit, ln 10 / λ</dt><dd id="lyapunov-digits"></dd></div>
+          <div><dt>Step where the distance passes 0.1</dt><dd id="lyapunov-cross"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <figcaption>Top: the blue orbit starts at a point <i>x</i><sub>0</sub> that the orbit of 0.3 reaches after 1,000 steps. The ochre orbit starts at <i>x</i><sub>0</sub> plus the starting distance. Middle: each blue dot is the distance between the two orbits at step <i>n</i>, on a logarithmic scale. A hollow dot on the bottom edge means that the two computed values are equal. The dashed grey line starts at the starting distance and has the slope of the measured λ. The dotted line is the distance 0.1. Bottom: the grey points are the values of <i>x</i> at steps 500 to 799 of the orbit of 0.3, for each <i>r</i>. The blue curve is λ, measured over the 1,500 steps after step 500, for 1,120 values of <i>r</i>. The dashed line is λ = 0, and the thin grey line is λ = ln 2. Values below −1.5 are drawn on the bottom edge. The ochre line marks the chosen <i>r</i>, and the ochre dot its measured λ.</figcaption>
+  </figure>
+  <div class="exhibit-more typeset">
+    <h3>The exponent from the chain rule</h3>
+    <p>Take a start <i>x</i><sub>0</sub> and a second start <i>x</i><sub>0</sub> + δ<sub>0</sub> with a small δ<sub>0</sub>. After one step the difference is about <i>f</i>′(<i>x</i><sub>0</sub>)·δ<sub>0</sub>. By the chain rule, after <i>n</i> steps it is about</p>
+    <p class="display-math not-typeset">δ<sub><i>n</i></sub> ≈ <i>f</i>′(<i>x</i><sub><i>n</i>−1</sub>) ··· <i>f</i>′(<i>x</i><sub>1</sub>)·<i>f</i>′(<i>x</i><sub>0</sub>)·δ<sub>0</sub>.</p>
+    <p>Take logarithms and divide by <i>n</i>. The <em>Lyapunov exponent</em> of the orbit is the limit</p>
+    <p class="display-math not-typeset">λ = lim<sub><i>n</i>→∞</sub> (1/<i>n</i>)·(ln|<i>f</i>′(<i>x</i><sub>0</sub>)| + ln|<i>f</i>′(<i>x</i><sub>1</sub>)| + … + ln|<i>f</i>′(<i>x</i><sub><i>n</i>−1</sub>)|).</p>
+    <p>For the logistic map, <i>f</i>′(<i>x</i>) = <i>r</i>(1 − 2<i>x</i>). The figure ignores the first 1,000 steps of the orbit of 0.3 and takes the mean over the next 10,000 steps. The approximation δ<sub><i>n</i></sub> ≈ … holds only while δ<sub><i>n</i></sub> is small. So the distance in the figure follows the dashed line only up to about 0.1. Then it stops growing, because two points of [0, 1] are never more than 1 apart.</p>
+    <h3>Digits lost in each step</h3>
+    <p>If λ &gt; 0, an error grows by the factor <i>e</i><sup>λ</sup> in each step. It grows by the factor 10 in ln 10 / λ steps. So the orbit loses one correct decimal digit every ln 10 / λ steps. At <i>r</i> = 4 the exponent is ln 2. Then one decimal digit is lost every 3.32 steps, which is one binary digit in each step.</p>
+    <p>A JavaScript number has 53 binary digits, which is about 15 to 17 decimal digits. Start the figure at <i>r</i> = 4 with the distance 10<sup>−15</sup>: after about 50 steps the two orbits have nothing in common. A computed orbit has the same problem, because each step rounds the result. The exhibit <a href="#finite">Chaos on a computer</a> asks what such orbits can still show.</p>
+    <h3>Cycles: λ negative, zero, or −∞</h3>
+    <p>Suppose that the orbit goes to an attracting cycle <i>x</i><sub>1</sub>, …, <i>x</i><sub><i>p</i></sub>. Then the terms of the mean repeat in the limit, and</p>
+    <p class="display-math not-typeset">λ = (1/<i>p</i>)·ln|<i>f</i>′(<i>x</i><sub>1</sub>) ··· <i>f</i>′(<i>x</i><sub><i>p</i></sub>)|.</p>
+    <p>The product is the <a href="#split">multiplier</a> of the cycle. The cycle attracts when the multiplier is between −1 and 1, so λ &lt; 0. For 1 &lt; <i>r</i> &lt; 3 the orbit goes to the fixed point 1 − 1/<i>r</i>, where <i>f</i>′ = 2 − <i>r</i>. So λ = ln|2 − <i>r</i>|. For 3 &lt; <i>r</i> &lt; 1 + √6 the orbit goes to the cycle of period 2, with the multiplier −<i>r</i><sup>2</sup> + 2<i>r</i> + 4. So λ = ½·ln|4 + 2<i>r</i> − <i>r</i><sup>2</sup>|. For other cycles the figure finds the cycle and computes the same mean over it.</p>
+    <p>Where a cycle doubles, its multiplier is −1, and so λ = 0. This happens at <i>r</i> = 3 and at <i>r</i> = 1 + √6. Near such <i>r</i> the orbit comes to the cycle slowly. Then the measured λ is a little below 0, and the figure finds no period.</p>
+    <p>If ½ is on the cycle, the multiplier is 0, because <i>f</i>′(½) = 0. Then λ = −∞. Such a cycle is <em>superstable</em>. At <i>r</i> = 2, ½ is the fixed point. At <i>r</i> = 1 + √5, <i>f</i>(<i>f</i>(½)) = ½. To see this, note that <i>f</i>(½) = <i>r</i>/4, so <i>f</i>(<i>f</i>(½)) = ½ means <i>r</i><sup>2</sup>(4 − <i>r</i>) = 8, that is (<i>r</i> − 2)(<i>r</i><sup>2</sup> − 2<i>r</i> − 4) = 0. The figure cannot show −∞. Rounding keeps the orbit a tiny distance from ½, so the measured λ is a large negative number.</p>
+    <h3>Exactly ln 2 at <i>r</i> = 4</h3>
+    <p>Put <i>x</i> = <i>h</i>(θ) = sin<sup>2</sup>(πθ/2) for θ in [0, 1]. Then</p>
+    <p class="display-math not-typeset">4<i>x</i>(1 − <i>x</i>) = 4 sin<sup>2</sup>(πθ/2) cos<sup>2</sup>(πθ/2) = sin<sup>2</sup>(πθ) = <i>h</i>(<i>T</i>(θ)).</p>
+    <p>Here <i>T</i> is the <em>tent map</em>: <i>T</i>(θ) = 2θ for θ ≤ ½ and <i>T</i>(θ) = 2 − 2θ for θ ≥ ½. The last equality holds because sin<sup>2</sup>(π − <i>u</i>) = sin<sup>2</sup> <i>u</i>. So the change of variable turns the logistic map at <i>r</i> = 4 into the tent map: <i>f</i>(<i>h</i>(θ)) = <i>h</i>(<i>T</i>(θ)).</p>
+    <p>Differentiate this equation: <i>f</i>′(<i>h</i>(θ))·<i>h</i>′(θ) = <i>h</i>′(<i>T</i>(θ))·<i>T</i>′(θ), and |<i>T</i>′| = 2. Multiply these equations along an orbit θ<sub>0</sub>, θ<sub>1</sub> = <i>T</i>(θ<sub>0</sub>), … . The factors in the middle cancel, and with <i>h</i>′(θ) = (π/2)·sin(πθ),</p>
+    <p class="display-math not-typeset">(1/<i>n</i>)·ln|<i>f</i>′(<i>x</i><sub>0</sub>) ··· <i>f</i>′(<i>x</i><sub><i>n</i>−1</sub>)| = ln 2 + (1/<i>n</i>)·ln(sin(πθ<sub><i>n</i></sub>) / sin(πθ<sub>0</sub>)).</p>
+    <p>The last term goes to 0 unless the orbit comes extremely close to 0 or 1. That is rare. The tent map keeps lengths: the points that <i>T</i> maps into an interval of length ℓ fill two intervals of length ℓ/2. Fix ε &gt; 0. Because sin(πθ) ≥ 2θ for θ ≤ ½, the starts with sin(πθ<sub><i>n</i></sub>) &lt; <i>e</i><sup>−ε<i>n</i></sup> fill a length less than <i>e</i><sup>−ε<i>n</i></sup>. These lengths have a finite sum. By the Borel–Cantelli lemma, almost every start has sin(πθ<sub><i>n</i></sub>) &lt; <i>e</i><sup>−ε<i>n</i></sup> for only finitely many <i>n</i>. So λ = ln 2 for almost every start in [0, 1]. Some starts are exceptions. For example, 0 is a fixed point with <i>f</i>′(0) = 4, so its λ is ln 4.</p>
+    <p class="aside not-typeset"><b>The same value from a density.</b> If θ is spread evenly over [0, 1], then <i>x</i> = <i>h</i>(θ) has the density 1/(π√(<i>x</i>(1 − <i>x</i>))). Because 1 − 2<i>x</i> = cos(πθ), the mean of ln|<i>f</i>′(<i>x</i>)| for this density is the integral of ln|4 cos(πθ)| over [0, 1]. It is ln 4 − ln 2 = ln 2, because the integral of ln|cos(πθ)| over [0, 1] is −ln 2.</p>
+    <p>The change of variable is old. Von Neumann (1951) wrote <i>x</i> = sin<sup>2</sup>(πα) for the map <i>x</i> ↦ 4<i>x</i>(1 − <i>x</i>), and noted that α ↦ 2α (mod 1). Stein and Ulam (1964) used <i>h</i><sup>−1</sup>(<i>x</i>) = (2/π)·arcsin √<i>x</i> to turn the map into the tent map.</p>
+    <h3>What the curve does not show</h3>
+    <p>The figure computes λ for 1,120 values of <i>r</i>. It shows a window of cycles only when the window is wide enough to hit one of them. Two theorems describe the true curve. Call <i>r</i> <em>regular</em> if the map has an attracting cycle.</p>
+    <div class="theorem not-typeset"><b>Dense windows.</b> The regular values of <i>r</i> form an open set that is dense: every interval of values of <i>r</i> contains an interval of regular values. <span class="who">Lyubich (1997) and Graczyk and Świątek (1997), as Avila, Lyubich and de Melo (2001) state it.</span></div>
+    <div class="theorem not-typeset"><b>Positive exponents.</b> For a set of values of <i>r</i> of positive length, the map has an invariant measure with a density and a positive Lyapunov exponent: for almost every <i>x</i>, |(<i>f</i><sup><i>n</i></sup>)′(<i>x</i>)| grows exponentially fast. <span class="who">Jakobson (1981), as Avila and Moreira (2000) state it.</span></div>
+    <p>So the positive parts of the curve are not intervals: windows with λ &lt; 0 cut every one of them. But the values of <i>r</i> with λ &gt; 0 do not shrink to nothing. Lyubich (2002) proved more: almost every <i>r</i> is regular, or the map has an invariant measure with a density. This statement is in the form of Avila, Lyubich and de Melo (2001).</p>
+    <h3>History</h3>
+    <p>Lyapunov defended his thesis <i>The general problem of the stability of motion</i> at the University of Moscow in 1892. Oseledets (1968) proved the <em>multiplicative ergodic theorem</em>. For a map that keeps a measure, and under a mild condition, it says that the limits that define the exponents exist at almost every point. For a map of a line, the exponent is the mean of ln|<i>f</i>′| above. Wolf, Swift, Swinney and Vastano (1985) gave a method to estimate the largest exponent from an experimental record. The exhibit <a href="/data/#attractor">The dimension of an attractor from one record</a> estimates another number from one record.</p>
+  </div>
+</section>
+
+    <section class="chapter exhibit" id="rotation" data-short="Order without chaos">
+  <div class="exhibit-lead typeset">
+    <h2><span class="cell-no">5</span>Order without chaos</h2>
+    <p>A <em>rotation</em> of the circle moves every point by the same angle α. Angles are measured in turns, so the rule is θ ↦ θ + α mod 1. A rotation does not stretch the circle, so it is not chaotic. Its orbits are of two kinds. If α is a fraction <i>p</i>/<i>q</i>, every orbit comes back to its start after <i>q</i> steps. If α is irrational, no orbit comes back, and every orbit comes close to every point of the circle.</p>
+    <p>The figure starts with a rotation. Move the slider for the number <i>n</i> of points, or press play. The points cut the circle into arcs, called <em>gaps</em>. Each colour is one gap length. There are never more than three colours.</p>
+    <p>Then raise <i>K</i>. The rule becomes θ ↦ θ + Ω − (<i>K</i>/2π) sin 2πθ, the <em>circle map</em>. For <i>K</i> = 0 it is the rotation by α = Ω. The lower plot shows the <em>rotation number</em>, the mean turn for each step, against Ω. For <i>K</i> &gt; 0 the plot is flat at every fraction: over a whole interval of Ω the orbit settles on a cycle. The plot becomes a <em>devil's staircase</em>. At <i>K</i> = 1 the flat steps fill almost all of the line. Zoom in to see smaller copies of the staircase between the steps.</p>
+  </div>
+  <figure class="exhibit-figure not-typeset" id="fig-rotation">
+    <div class="figure-label">
+      <span class="tile-switch" role="group" aria-label="Values of Ω"><span>Ω =</span><button data-omega="golden" aria-pressed="true">(√5 − 1)/2</button><button data-omega="root2" aria-pressed="false">√2 − 1</button><button data-omega="third" aria-pressed="false">1/3</button><button data-omega="twofifths" aria-pressed="false">2/5</button><button data-omega="locked" aria-pressed="false" title="The Ω where the rotation number is the golden mean, for the chosen K"><i>ρ</i> = (√5 − 1)/2</button></span>
+    </div>
+    <div class="exhibit-body">
+      <canvas id="rotation-canvas" width="640" height="950" tabindex="0" role="img" aria-label="Top: the first n points of one orbit on a circle, with the gaps between them coloured by length. Bottom: the rotation number against Ω, the devil's staircase, with the chosen Ω marked. Drag on the lower plot, or use the arrow keys, to choose Ω."></canvas>
+      <div class="exhibit-side">
+        <div class="figure-label"><label for="rotation-omega">Step Ω (= α when <i>K</i> = 0)</label><output id="rotation-omega-value" for="rotation-omega"></output></div>
+        <input id="rotation-omega" type="range" min="0" max="1" step="0.0005" value="0.618">
+        <div class="figure-label"><label for="rotation-n">Points of the orbit, <i>n</i></label><output id="rotation-n-value" for="rotation-n"></output></div>
+        <input id="rotation-n" type="range" min="1" max="300" step="1" value="12" data-play="12">
+        <div class="figure-label"><label for="rotation-k">Bending <i>K</i></label><output id="rotation-k-value" for="rotation-k"></output></div>
+        <input id="rotation-k" type="range" min="0" max="1" step="0.01" value="0" data-play="8">
+        <div class="figure-label"><label for="rotation-zoom">Zoom of the staircase</label><output id="rotation-zoom-value" for="rotation-zoom"></output></div>
+        <input id="rotation-zoom" type="range" min="0" max="8" step="1" value="0">
+        <svg id="rotation-tongues" viewBox="0 0 300 200" role="img" aria-label="The Arnold tongues for the fractions with denominator up to 5, in the plane of Ω across and K upward, with the chosen Ω and K marked"></svg>
+        <dl class="readings">
+          <div><dt>Rotation number <i>ρ</i></dt><dd id="rotation-rho"></dd></div>
+          <div><dt id="rotation-gaps-label">Gap lengths</dt><dd id="rotation-gaps"></dd></div>
+          <div><dt>Step that contains Ω</dt><dd id="rotation-step"></dd></div>
+          <div><dt>Part of 0 ≤ Ω ≤ 1 on steps with <i>q</i> ≤ 16</dt><dd id="rotation-cover"></dd></div>
+          <div><dt>Gap ratio near the golden mean</dt><dd id="rotation-ratio"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <figcaption>Top: the orbit of θ<sub>0</sub> = 0, which is the point at the right, and the points go round counterclockwise. The ochre dot is the last point, and the ochre arc is its last step. The ring outside the circle shows the gaps. For <i>K</i> = 0, the shortest length is blue, the middle length is green and the longest length is purple. For <i>K</i> &gt; 0 the gaps have many lengths and the ring is grey. When Ω is on a step, the points pile up on the <i>q</i> points of the cycle. Bottom: the rotation number <i>ρ</i> against Ω, in blue, and the staircase for <i>K</i> = 0, the diagonal, in grey. The ochre dot is the chosen Ω, and the ochre line is the step that contains it. Labels name the widest steps in view. Each of the 600 columns follows one orbit. A column is on a step if its orbit settles on a cycle of period up to 400. Otherwise <i>ρ</i> is measured from up to 40,000 steps. On the small plot, each pair of curves that meet at <i>K</i> = 0 bounds an Arnold tongue: the Ω and <i>K</i> where <i>ρ</i> is one fraction <i>p</i>/<i>q</i> with <i>q</i> ≤ 5. The dashed line is the chosen <i>K</i>. The step widths and the part of the line on steps are computed from the ends of the steps, which are found to within 10<sup>−9</sup>. The last reading is (Ω<sub><i>n</i>−1</sub> − Ω<sub><i>n</i>−2</sub>)/(Ω<sub><i>n</i></sub> − Ω<sub><i>n</i>−1</sub>) for <i>n</i> = 16, explained below.</figcaption>
+  </figure>
+  <div class="exhibit-more typeset">
+    <h3>Fractions and irrational numbers</h3>
+    <p>After <i>n</i> steps the rotation gives θ<sub><i>n</i></sub> = θ<sub>0</sub> + <i>n</i>α mod 1. The orbit is back at θ<sub>0</sub> exactly when <i>n</i>α is a whole number. If α = <i>p</i>/<i>q</i> in lowest terms, the smallest such <i>n</i> is <i>q</i>. So every orbit has period <i>q</i>, and the figure shows only <i>q</i> different points. If α is irrational, no <i>n</i> &gt; 0 makes <i>n</i>α whole, and the points of the orbit are all different.</p>
+    <p>Then every orbit is <em>dense</em>: it comes closer than any given distance to every point. The proof is short. Take a whole number <i>N</i>. Among the <i>N</i> + 1 points θ<sub>0</sub>, …, θ<sub><i>N</i></sub>, two are closer than 1/<i>N</i>, say θ<sub><i>i</i></sub> and θ<sub><i>j</i></sub> with <i>i</i> &lt; <i>j</i>. So <i>m</i> = <i>j</i> − <i>i</i> steps move every point by the same small distance <i>d</i>, with 0 &lt; <i>d</i> &lt; 1/<i>N</i>. The points θ<sub>0</sub>, θ<sub><i>m</i></sub>, θ<sub>2<i>m</i></sub>, … go round the circle in steps of <i>d</i>. So every arc longer than 1/<i>N</i> contains a point of the orbit.</p>
+    <h3>The three gap theorem</h3>
+    <div class="theorem not-typeset"><b>Three gap theorem.</b> Take a real number α and a whole number <i>N</i>. The points α, 2α, …, <i>N</i>α mod 1 cut the circle into gaps of at most three different lengths. If there are three lengths, the largest is the sum of the other two. <span class="who">Steinhaus conjectured it. Sós (1957, 1958), Surányi (1958) and Świerczkowski (1959) proved it, independently. Marklof and Strömbergsson (2016) give the history and a proof with lattices in the plane.</span></div>
+    <p>The figure shows the points 0, α, …, (<i>n</i> − 1)α. They are the points of the theorem turned back by α, so their gaps are the same. Play <i>n</i> with α = (√5 − 1)/2, the <em>golden mean</em>. Most of the time there are three colours. At some <i>n</i> the longest gaps have all been cut, and only two lengths are left. For the golden mean this happens when <i>n</i> is a Fibonacci number: 2, 3, 5, 8, 13, 21, …</p>
+    <h3>The circle map and its rotation number</h3>
+    <p>The figure computes on the line and then takes the result mod 1. On the line the rule is <i>F</i>(θ) = θ + Ω − (<i>K</i>/2π) sin 2πθ. Its slope is <i>F</i>′(θ) = 1 − <i>K</i> cos 2πθ. For 0 ≤ <i>K</i> ≤ 1 the slope is never negative, so <i>F</i> keeps the order of points on the circle. The <em>rotation number</em> is</p>
+    <p class="display-math not-typeset"><i>ρ</i> = lim<sub><i>n</i>→∞</sub> (<i>F</i><sup><i>n</i></sup>(θ) − θ) / <i>n</i>.</p>
+    <p>For these maps the limit exists, and it is the same for every θ. Each step moves a point by Ω − (<i>K</i>/2π) sin 2πθ, which is between Ω − <i>K</i>/2π and Ω + <i>K</i>/2π. So |<i>ρ</i> − Ω| ≤ <i>K</i>/2π. The rotation number does not decrease when Ω grows.</p>
+    <p>For <i>K</i> &gt; 0, the motion can be periodic in a whole interval of Ω around each fraction. This is called <em>mode locking</em>. On each flat step of the figure with <i>ρ</i> = <i>p</i>/<i>q</i>, the orbit settles on a cycle of period <i>q</i>. The simplest step is <i>ρ</i> = 0. A fixed point needs <i>F</i>(θ) = θ, that is sin 2πθ = 2πΩ/<i>K</i>. A solution exists exactly when |Ω| ≤ <i>K</i>/2π. So the step 0 has width <i>K</i>/π, which is 0.318 at <i>K</i> = 1. A similar calculation for the cycle of 2, to second order in <i>K</i>, gives a width close to <i>K</i><sup>2</sup>/4π for the step 1/2.</p>
+    <h3>Steps at every fraction</h3>
+    <div class="theorem not-typeset"><b>Below <i>K</i> = 1.</b> Take 0 &lt; <i>K</i> &lt; 1. For every fraction <i>p</i>/<i>q</i>, the Ω with <i>ρ</i> = <i>p</i>/<i>q</i> form an interval of positive length. The Ω that lie inside no such interval form a Cantor set of positive length. As <i>K</i> → 0, its length tends to 1. <span class="who">Arnold (1961) proved the limit. Herman proved the other statements. Figueras, Haro and Luque (2020) report these results.</span></div>
+    <div class="theorem not-typeset"><b>At <i>K</i> = 1.</b> The steps cover all of the line except a set of length zero. The rest has a Hausdorff dimension of at least 1/3 and less than 1. <span class="who">Świątek (1988) proved the first statement, and Graczyk and Świątek (1996) the bounds, for a class of maps that contains the circle map at <i>K</i> = 1.</span></div>
+    <p>Jensen, Bak and Bohr (1983, 1984) measured the widths of smaller and smaller steps at <i>K</i> = 1. From them they estimated the dimension of the rest as about 0.87. Their numbers suggested the same value for all maps with a <em>cubic inflection point</em>, a point where the slope is 0 and the graph bends like <i>x</i><sup>3</sup>. The circle map at <i>K</i> = 1 has one at θ = 0. This value is a measurement. It is not proved.</p>
+    <p>The fourth reading of the figure adds the exact widths of the 81 steps with <i>q</i> ≤ 16. For <i>K</i> = 0.5 they cover 19.2 % of the line, and the steps with <i>q</i> ≤ 32 add almost nothing more. For <i>K</i> = 1 they cover 65.0 %. The computation for this page gives 71.5 % with <i>q</i> ≤ 32 and 74.7 % with <i>q</i> ≤ 48. The rest shrinks, but slowly.</p>
+    <h3>Arnold tongues</h3>
+    <p>Each step, drawn for all <i>K</i> at once, is a region of the (Ω, <i>K</i>) plane. Such a region is called an <em>Arnold tongue</em>. At <i>K</i> = 0 each tongue is one point, a fraction. It widens as <i>K</i> grows. For <i>K</i> &gt; 1 the tongues overlap and the map is no longer one-to-one. This exhibit stays at <i>K</i> ≤ 1.</p>
+    <h3>Copies of the staircase</h3>
+    <p>The fractions <i>F</i><sub><i>n</i></sub>/<i>F</i><sub><i>n</i>+1</sub> of Fibonacci numbers, 1/2, 2/3, 3/5, 5/8, …, approach the golden mean. Let Ω<sub><i>n</i></sub> be the Ω where the cycle with this rotation number passes through θ = 0. For <i>K</i> = 0 the cycle is the rotation, and Ω<sub><i>n</i></sub> = <i>F</i><sub><i>n</i></sub>/<i>F</i><sub><i>n</i>+1</sub>. The numerator of <i>F</i><sub><i>n</i></sub>/<i>F</i><sub><i>n</i>+1</sub> − <i>F</i><sub><i>n</i>−1</sub>/<i>F</i><sub><i>n</i></sub> is <i>F</i><sub><i>n</i></sub><sup>2</sup> − <i>F</i><sub><i>n</i>−1</sub><i>F</i><sub><i>n</i>+1</sub> = ±1, by induction on <i>n</i>. So the differences are ±1/(<i>F</i><sub><i>n</i></sub><i>F</i><sub><i>n</i>+1</sub>), and the ratio of two successive differences tends to −φ<sup>2</sup> = −2.618…, where φ = (1 + √5)/2.</p>
+    <p>The figure finds Ω<sub><i>n</i></sub> by bisection for every <i>K</i>. Below <i>K</i> = 1 the ratio is again −2.618. At <i>K</i> = 1 it changes to −2.834. MathWorld quotes the limit −2.833 for these Ω<sub><i>n</i></sub> from Feigenbaum, Kadanoff and Shenker (1982). So near the point where <i>ρ</i> is the golden mean, the steps at <i>K</i> = 1 repeat on smaller and smaller scales: each new level of Fibonacci fractions sits in a gap about 2.83 times smaller than the one before. Choose <i>ρ</i> = (√5 − 1)/2 and <i>K</i> = 1, and zoom in.</p>
+    <p class="aside not-typeset"><b>The Cantor function.</b> The <em>Cantor function</em> is a simpler devil's staircase. The Cantor set is made by removing the open middle third of [0, 1], then the middle thirds of the two parts that are left, and so on. The Cantor function is constant on each removed interval. It rises only on the Cantor set, whose dimension is log 2/log 3 ≈ 0.63 by <a href="/ifs/#moran">Moran's equation</a>. <a href="/chance/#cantor">Random Cantor sets</a> are made in a similar way. The staircase of the circle map at <i>K</i> = 1 also rises only on a set of length zero. But its steps sit at every fraction, and the dimension of its rising set is not known exactly.</p>
+    <h3>What the figure cannot show</h3>
+    <p>A computer cannot decide if a rotation number is irrational. The figure follows each orbit for a finite number of steps. A rotation number that is measured from <i>n</i> steps can be wrong by about 1/<i>n</i>. A cycle is reported only if the orbit has settled on it, and only up to period 400. Steps that are narrower than one column are not seen. Even the numbers themselves are finite: the exhibit <a href="#finite">Chaos on a computer</a> shows that a rotation computed with <i>b</i> bits always has a period.</p>
+  </div>
+</section>
+
+    <section class="chapter exhibit" id="fold" data-short="Stretch and fold">
+  <div class="exhibit-lead typeset">
+    <h2><span class="cell-no">6</span>Stretch and fold</h2>
+    <p>The maps of the earlier exhibits act on a line. A map of the plane can do more. It can stretch a region in one direction, squeeze it in the other direction, and fold it back onto itself. Hénon (1976) wrote down a simple map that does this:</p>
+    <p class="display-math not-typeset">(<i>x</i>, <i>y</i>) ↦ (1 − <i>a</i><i>x</i><sup>2</sup> + <i>y</i>, <i>b</i><i>x</i>), &nbsp; <i>a</i> = 1.4, &nbsp; <i>b</i> = 0.3.</p>
+    <p>The figure starts with a small square around a <em>fixed point</em>, a point that the map does not move. Move the slider for <i>n</i>, or press play, to apply the map again and again. The slider shows each step in three parts. You can drag the square to another place, or select the picture and move the square with the arrow keys.</p>
+    <p>At each step the image of the square gets longer and thinner, and it comes closer to a fixed set: the <em>attractor</em>. In the lower panel, the strands of the image split into more strands. Then show the attractor and magnify it. Each line of the attractor is made of more lines.</p>
+  </div>
+  <figure class="exhibit-figure not-typeset" id="fig-fold">
+    <div class="figure-label">
+      <span class="tile-switch" role="group" aria-label="Map"><span>Map</span><button data-map="henon" aria-pressed="true">Hénon</button><button data-map="ikeda" aria-pressed="false">Ikeda</button></span>
+      <span class="tile-switch" role="group" aria-label="What the picture shows"><span>Show</span><button data-show="images" aria-pressed="true">Square and image</button><button data-show="attractor" aria-pressed="false">Attractor</button></span>
+      <span class="exhibit-actions"><button id="fold-reset" class="subtle-button">Square back to the start</button></span>
+    </div>
+    <p id="fold-what"></p>
+    <div class="exhibit-body">
+      <canvas id="fold-canvas" width="640" height="880" tabindex="0" role="img" aria-label="Top: the plane with the attractor, the square and its image after the chosen number of steps. Drag here, or use the arrow keys, to move the square. Bottom: the ochre frame of the top panel, magnified."></canvas>
+      <div class="exhibit-side">
+        <div class="figure-label"><label for="fold-k">Steps, <i>n</i></label><output id="fold-k-value" for="fold-k"></output></div>
+        <input id="fold-k" type="range" min="0" max="30" step="1" value="9" data-play="15">
+        <div class="figure-label"><label for="fold-zoom">Magnification of the frame</label><output id="fold-zoom-value" for="fold-zoom"></output></div>
+        <input id="fold-zoom" type="range" min="1" max="3" step="1" value="1">
+        <div class="figure-label" id="fold-u-row" hidden><label for="fold-u">Ikeda map, factor <i>u</i></label><output id="fold-u-value" for="fold-u"></output></div>
+        <input id="fold-u" type="range" min="0.5" max="0.9" step="0.005" value="0.9" hidden>
+        <svg id="fold-plot" viewBox="0 0 300 200" role="img" aria-label="Plot against the number of steps: the logarithm of the area of the image, a straight line, and of the length of its outline"></svg>
+        <dl class="readings">
+          <div><dt>Area of the image ÷ area of the square</dt><dd id="fold-area"></dd></div>
+          <div><dt>Length of the outline ÷ its first length</dt><dd id="fold-length"></dd></div>
+          <div><dt>Points of one orbit</dt><dd id="fold-points"></dd></div>
+          <div><dt>Of them in the ochre frame</dt><dd id="fold-hits"></dd></div>
+          <div><dt>Largest Lyapunov exponent, measured</dt><dd id="fold-lyap"></dd></div>
+          <div><dt id="fold-sum-label">Sum of the two exponents</dt><dd id="fold-sum"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <figcaption>Top: the whole picture, with the same scale on both axes. The blue region is the image of the square after <i>n</i> steps. The dotted square is where it started. Grey points are one long orbit, which draws the attractor. The small black ring is the fixed point. For the Hénon map, the dashed line is Hénon's trapping region: no point inside it ever leaves. The square can be moved only to places from which it comes into this region within three steps, so that no part of it escapes. Bottom: the ochre frame, magnified. For the Hénon map the three frames are those of Hénon's Figures 4, 5 and 6. A pixel with more points of the orbit is darker. On the plot, the blue line is the logarithm of the exact area, and the grey dots are the length of the outline, measured after each whole step. The ochre dots are the current <i>n</i>. The area follows from the determinant of the map. The figure does not measure it, because the image soon becomes thinner than the outline can resolve.</figcaption>
+  </figure>
+  <div class="exhibit-more typeset">
+    <h3>One step in three parts</h3>
+    <p>Hénon built the map from three simpler maps. He took the idea from numerical results of Pomeau on the <a href="/work/#lorenz">Lorenz system</a>: in one turn, a volume is stretched in one direction and folded over itself.</p>
+    <p class="display-math not-typeset">fold: (<i>x</i>, <i>y</i>) ↦ (<i>x</i>, 1 − <i>a</i><i>x</i><sup>2</sup> + <i>y</i>)<br>squeeze: (<i>x</i>, <i>y</i>) ↦ (<i>b</i><i>x</i>, <i>y</i>)<br>flip: (<i>x</i>, <i>y</i>) ↦ (<i>y</i>, <i>x</i>)</p>
+    <p>The fold moves each point up or down by an amount that depends only on <i>x</i>. It bends a long horizontal strip into an arch. The squeeze makes the arch narrow. The flip lays it down along the <i>x</i>-axis again. Do the three in this order and you get the Hénon map. Hénon aimed for a model with the main properties of the Lorenz system that is faster to compute. He did most of the exploratory work on a programmable pocket computer, the HP-65.</p>
+    <h3>Areas shrink by the factor <i>b</i></h3>
+    <p>The <em>Jacobian matrix</em> of a map of the plane holds the four partial derivatives of its two coordinates. For the Hénon map its rows are (−2<i>a</i><i>x</i>, 1) and (<i>b</i>, 0). Its <em>determinant</em> is</p>
+    <p class="display-math not-typeset">det <i>J</i> = (−2<i>a</i><i>x</i>) · 0 − 1 · <i>b</i> = −<i>b</i>.</p>
+    <p>Near each point the map acts like its Jacobian matrix, and a linear map multiplies areas by the absolute value of its determinant. So each step multiplies every area by 0.3, at every point. The three parts show the same thing. The fold only slides points along vertical lines, so it keeps areas. The squeeze multiplies areas by <i>b</i>. The flip keeps areas and reverses the orientation, which gives the minus sign. After 8 steps the image of the square has 0.3<sup>8</sup> ≈ 0.000066 of its area.</p>
+    <p>The map is one-to-one, with the inverse (<i>x</i>′, <i>y</i>′) ↦ (<i>y</i>′/<i>b</i>, <i>x</i>′ − 1 + <i>a</i><i>y</i>′<sup>2</sup>/<i>b</i><sup>2</sup>). So the image of the edge of the square is the edge of the image. The figure draws the image from its edge alone, and adds points to the edge wherever it bends.</p>
+    <h3>A region that no point leaves</h3>
+    <p>Hénon proved that the quadrilateral with corners (−1.33, 0.42), (1.32, 0.133), (1.245, −0.14) and (−1.06, −0.5) is mapped into itself. Its image is bounded by four arcs of parabolas. A short argument then shows that the attractor has area zero. After <i>n</i> steps the quadrilateral becomes a set with 0.3<sup><i>n</i></sup> times its area, and each of these sets contains the next. Every orbit that starts in the quadrilateral approaches the points that lie in all of them. That set has area zero. The pictures suggest that it is the attractor.</p>
+    <p>Points outside the quadrilateral can escape. For some of them the orbit runs off to infinity, because the term −<i>a</i><i>x</i><sup>2</sup> wins for large <i>x</i>.</p>
+    <h3>Lines that split into lines</h3>
+    <p>Hénon plotted 10,000 points of one orbit. They seemed to lie on a few curves. He magnified a small square, with 10<sup>5</sup> points, and some curves became two or more. He magnified twice more, with 10<sup>6</sup> and 5 × 10<sup>6</sup> points, and saw the same again. The structure looked the same at each level except for the scale. He concluded that the attractor appears to be the product of a curve and a <a href="/ifs/">Cantor set</a>. The figure uses his three frames and an orbit of 2 × 10<sup>7</sup> points.</p>
+    <p>All his frames contain the fixed point (0.63135448…, 0.18940634…). The Jacobian matrix there has the two <em>eigenvalues</em> 0.15594632… and −1.92373886…: directions that the map shrinks and stretches by these factors. Hénon used them to explain the repeated structure near this point. At each step the distances across the curves are multiplied by about 0.156, while points move apart along the curves.</p>
+    <p class="aside not-typeset"><b>Two exponents.</b> Along a whole orbit, the average rates of stretching are the two <a href="#lyapunov">Lyapunov exponents</a>. Each step multiplies areas by exactly 0.3, so the two exponents add up to ln 0.3 ≈ −1.204. The figure measures the largest exponent and finds about 0.42. It is positive, so close orbits separate, and the other exponent is then about −1.62. Sprott describes the same way to get the second exponent of a map from the determinant.</p>
+    <h3>What is proved, and what is not</h3>
+    <p>A figure shows a long orbit, not a proof. Benedicks and Carleson (1991) proved that the Hénon map has a strange attractor for small <i>b</i> and for a set of values of <i>a</i> of positive length. For Hénon's values <i>a</i> = 1.4, <i>b</i> = 0.3 the question is open. Galias and Tucker (2015) found attracting periodic orbits of low period for parameters extremely close to these values. So the attractor of the figure could be a long periodic orbit. They conclude that, even if this were true, it would be practically impossible to establish it by computing orbits. The <a href="/data/#attractor">dimension of the Hénon attractor</a> can be estimated from one record of the orbit.</p>
+    <h3>The Ikeda map</h3>
+    <p>Ikeda (1979) studied light that goes round a ring of mirrors, a <em>ring cavity</em>, with a nonlinear medium inside. A simplified version of his model is a map of the plane (Hammel, Jones and Moloney, 1985). With <i>z</i> = <i>x</i> + i<i>y</i>, the version in the figure is</p>
+    <p class="display-math not-typeset"><i>z</i> ↦ 1 + <i>u</i> <i>z</i> e<sup>i<i>t</i></sup>, &nbsp; <i>t</i> = 0.4 − 6/(1 + <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup>).</p>
+    <p>In coordinates, <i>x</i>′ = 1 + <i>u</i>(<i>x</i> cos <i>t</i> − <i>y</i> sin <i>t</i>) and <i>y</i>′ = <i>u</i>(<i>x</i> sin <i>t</i> + <i>y</i> cos <i>t</i>). Ray, Rakshit, Ghosh and Dana describe the factor <i>u</i> as the reflectivity of the partially reflecting mirrors of the cavity. Here too one step has three parts. The twist turns each point about 0 by the angle <i>t</i>. The angle depends only on the distance to 0, so each circle about 0 turns as a rigid whole, and areas are kept. The twist turns points near 0 much more than points far away: this is the stretch. The shrink multiplies areas by <i>u</i><sup>2</sup>, and the shift keeps them. So each step multiplies areas by <i>u</i><sup>2</sup>, which is 0.81 for <i>u</i> = 0.9.</p>
+    <p>No point escapes. Since |1 + <i>u</i><i>z</i>e<sup>i<i>t</i></sup>| ≤ 1 + <i>u</i>|<i>z</i>|, the disc |<i>z</i>| ≤ 1/(1 − <i>u</i>) is mapped into itself. Move the slider for <i>u</i> and watch the measured exponent. For some values it is negative. For <i>u</i> = 0.85 the orbit of the figure settles on a cycle of 10 points.</p>
+  </div>
+</section>
+
+    <section class="chapter exhibit" id="finite" data-short="Chaos on a computer">
+  <div class="exhibit-lead typeset">
+    <h2><span class="cell-no">7</span>Chaos on a computer</h2>
+    <p>A computer keeps each number with a fixed number of binary digits, or <em>bits</em>. In this exhibit a number between 0 and 1 has <i>b</i> bits after the binary point. So it is one of the fractions <i>k</i>/2<sup><i>b</i></sup>. After each step of a map, the computer rounds the result to the nearest of these fractions.</p>
+    <p>There are only finitely many such numbers. So a computed orbit must come back to a value that it had before. From then on it repeats the same values for ever. The orbit is <em>eventually periodic</em>. It has a <em>tail</em> of <i>t</i> steps, and then a <em>cycle</em> of <i>p</i> values. The number <i>p</i> is the <em>period</em>. Drawn on paper, the tail and the cycle make the Greek letter ρ.</p>
+    <p>In the figure, choose a map, the number of bits <i>b</i> and the start <i>x</i><sub>0</sub>. The figure finds the tail and the cycle of the orbit. The plot shows their lengths for every <i>b</i> from 8 to 30.</p>
+    <p>Compare the maps. The rotation has no tail. The doubling map reaches 0 within <i>b</i> steps. For the logistic map at <i>r</i> = 4 and for a random map, the lengths grow roughly like 2<sup><i>b</i>/2</sup>, the square root of the number of states. This is much less than 2<sup><i>b</i></sup>.</p>
+  </div>
+  <figure class="exhibit-figure not-typeset" id="fig-finite">
+    <div class="figure-label">
+      <span class="tile-switch" role="group" aria-label="Map"><span>Map</span><button data-map="rotation" aria-pressed="false">Rotation</button><button data-map="doubling" aria-pressed="false">Doubling</button><button data-map="logistic" aria-pressed="true">Logistic, <i>r</i> = 4</button><button data-map="random" aria-pressed="false">Random map</button></span>
+    </div>
+    <p id="finite-what"></p>
+    <div class="exhibit-body">
+      <canvas id="finite-canvas" width="640" height="660" role="img" aria-label="Top: the values of the computed orbit against the step. Bottom: the tail and the cycle of the orbit, drawn to scale as the letter rho."></canvas>
+      <div class="exhibit-side">
+        <div class="figure-label"><label for="finite-bits">Bits after the point, <i>b</i></label><output id="finite-bits-value" for="finite-bits"></output></div>
+        <input id="finite-bits" type="range" min="8" max="30" step="1" value="19" data-play="8">
+        <div class="figure-label"><label for="finite-x0">Start <i>x</i><sub>0</sub></label><output id="finite-x0-value" for="finite-x0"></output></div>
+        <input id="finite-x0" type="range" min="0" max="1" step="0.001" value="0.3">
+        <div class="figure-label"><label for="finite-alpha">Angle of the rotation, α</label><output id="finite-alpha-value" for="finite-alpha"></output></div>
+        <input id="finite-alpha" type="range" min="0" max="1" step="0.001" value="0.618">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Angle of the rotation"><span>α</span><button data-alpha="golden" aria-pressed="true">(√5 − 1)/2</button><button data-alpha="root2" aria-pressed="false">√2 − 1</button><button data-alpha="third" aria-pressed="false">1/3</button><button data-alpha="eighths" aria-pressed="false">3/8</button></span></div>
+        <svg id="finite-plot" viewBox="0 0 300 210" role="img" aria-label="Plot of the period and the tail against the number of bits b, on a logarithmic scale, with the estimate or the formula as a dashed line"></svg>
+        <dl class="readings">
+          <div><dt id="finite-states-label">How many numbers</dt><dd id="finite-states"></dd></div>
+          <div><dt>Tail, <i>t</i></dt><dd id="finite-tail"></dd></div>
+          <div><dt>Period, <i>p</i></dt><dd id="finite-period"></dd></div>
+          <div><dt>Where the orbit ends</dt><dd id="finite-end"></dd></div>
+          <div><dt id="finite-compare-label"></dt><dd id="finite-compare"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <figcaption>Top: the computed orbit, its value against the step <i>n</i>. Blue dots are the tail, ochre dots are the first run through the cycle, and grey dots repeat the cycle. The dashed lines mark the start of the cycle and the first repeat. Bottom: the same orbit as the letter ρ, to scale. The blue line is the tail, one unit for each step, from the start (ring). The ochre circle is the cycle, one unit for each value. The ochre dot is the first value that comes back. A cycle of one value is drawn as a small circle. On the plot, the axis upward is logarithmic. Filled dots are the period and rings are the tail, for each <i>b</i>. Ochre marks the chosen <i>b</i>. The dashed line is the formula (rotation and doubling) or the estimate √(π<i>N</i>/8) for a random map of <i>N</i> numbers. A tail of 0 is not drawn.</figcaption>
+  </figure>
+  <div class="exhibit-more typeset">
+    <h3>Every computed orbit repeats</h3>
+    <p>Let a map act on a set of <i>N</i> numbers. Look at the first <i>N</i> + 1 values of an orbit. Two of them are equal, because there are only <i>N</i> numbers. Say that <i>x</i><sub><i>i</i></sub> = <i>x</i><sub><i>j</i></sub> with <i>i</i> &lt; <i>j</i>. Each value fixes the next one. So <i>x</i><sub><i>i</i>+1</sub> = <i>x</i><sub><i>j</i>+1</sub>, and so on for every later step. Let <i>t</i> be the first step whose value comes back, and let <i>p</i> be the smallest return time. Then</p>
+    <p class="display-math not-typeset"><i>x</i><sub><i>n</i>+<i>p</i></sub> = <i>x</i><sub><i>n</i></sub> for every <i>n</i> ≥ <i>t</i>, and <i>t</i> + <i>p</i> ≤ <i>N</i>.</p>
+    <p>A map that is <em>one-to-one</em> sends different numbers to different numbers. Such a map has no tail. Suppose that <i>t</i> &gt; 0. The values <i>x</i><sub><i>t</i>−1</sub> and <i>x</i><sub><i>t</i>+<i>p</i>−1</sub> are different, because <i>t</i> is the first step that comes back. But they have the same image <i>x</i><sub><i>t</i></sub> = <i>x</i><sub><i>t</i>+<i>p</i></sub>. A one-to-one map cannot do this. So <i>t</i> = 0, and the orbit returns to its start.</p>
+    <p>The figure does not store the orbit. It uses a method of Brent (1980), which improves a method of Floyd. One value runs along the orbit. A second value waits, and jumps to the first one after 1, 2, 4, 8, … steps. When the two are equal, the steps since the last jump are the period <i>p</i>. Then two copies of the orbit, <i>p</i> steps apart, run together. They first meet at step <i>t</i>. Brent reports that his method is about 36 percent faster than Floyd's, on average.</p>
+
+    <h3>A rotation in <i>b</i> bits</h3>
+    <p>The <a href="#rotation">rotation</a> θ ↦ θ + α mod 1 becomes a step on whole numbers. Write θ = <i>k</i>/2<sup><i>b</i></sup> and <i>A</i> = round(α · 2<sup><i>b</i></sup>). Then</p>
+    <p class="display-math not-typeset"><i>k</i> ↦ <i>k</i> + <i>A</i> mod 2<sup><i>b</i></sup>.</p>
+    <p>This step is one-to-one, so the orbit has no tail.</p>
+    <div class="theorem not-typeset"><b>Period of a rotation in <i>b</i> bits.</b> Every orbit has the period 2<sup><i>b</i></sup>/gcd(<i>A</i>, 2<sup><i>b</i></sup>). If <i>A</i> ends with <i>z</i> zero bits, the period is 2<sup><i>b</i>−<i>z</i></sup>. If <i>A</i> is odd, the orbit visits all 2<sup><i>b</i></sup> numbers.</div>
+    <p><i>Proof.</i> After <i>n</i> steps the orbit is at <i>k</i> + <i>nA</i> mod 2<sup><i>b</i></sup>. It is back at <i>k</i> exactly when 2<sup><i>b</i></sup> divides <i>nA</i>. Let <i>g</i> = gcd(<i>A</i>, 2<sup><i>b</i></sup>). Then 2<sup><i>b</i></sup>/<i>g</i> divides <i>n</i> · <i>A</i>/<i>g</i>. The numbers 2<sup><i>b</i></sup>/<i>g</i> and <i>A</i>/<i>g</i> have no common factor. So 2<sup><i>b</i></sup>/<i>g</i> divides <i>n</i>, and the smallest such <i>n</i> is 2<sup><i>b</i></sup>/<i>g</i>. The divisor <i>g</i> of 2<sup><i>b</i></sup> is a power of 2, namely 2<sup><i>z</i></sup>. ∎</p>
+    <p>On paper, an irrational α gives an orbit that never repeats. On the computer it repeats after at most 2<sup><i>b</i></sup> steps. A rational α can also change. For α = 3/8 the computer gives the period 8, as on paper. For α = 1/3 the period on paper is 3. But 1/3 has no finite binary expansion. The number 2<sup><i>b</i></sup> is 1 or 2 more than a multiple of 3, so round(2<sup><i>b</i></sup>/3) is (2<sup><i>b</i></sup> − 1)/3 or (2<sup><i>b</i></sup> + 1)/3. Both are odd. So the computer gives the period 2<sup><i>b</i></sup>.</p>
+
+    <h3>The doubling map loses one bit per step</h3>
+    <p>The <em>doubling map</em> is θ ↦ 2θ mod 1. In binary, doubling moves every digit one place to the left. The digit that passes the point is dropped. A number with <i>b</i> bits after the point therefore reaches 0 after at most <i>b</i> steps. If <i>k</i> ≠ 0 ends with <i>z</i> zero bits, the tail is exactly <i>b</i> − <i>z</i> steps. Then the orbit stays at the fixed point 0.</p>
+    <p>On paper the doubling map is chaotic. Each step doubles a small distance, so its <a href="#lyapunov">Lyapunov exponent</a> is ln 2. Each step uses one more binary digit of the start. The computer has only <i>b</i> of them.</p>
+    <p>The logistic map at <i>r</i> = 4 is the doubling map in other coordinates. Put <i>x</i> = sin²(πθ). Then</p>
+    <p class="display-math not-typeset">4<i>x</i>(1 − <i>x</i>) = 4 sin²(πθ) cos²(πθ) = sin²(2πθ).</p>
+    <p>So one step of the logistic map is one doubling of θ. But the computer rounds <i>x</i>, not θ. The figure shows that the rounded logistic map behaves differently. Its tails and cycles grow roughly like 2<sup><i>b</i>/2</sup>, not like <i>b</i>.</p>
+
+    <h3>Random maps and the square root</h3>
+    <p>A <em>random map</em> of <i>N</i> numbers sends each number to one of the <i>N</i> numbers, chosen at random and independently. Flajolet and Odlyzko (1990) computed the averages over all such maps and all starts. For large <i>N</i>, the mean tail and the mean period are both about</p>
+    <p class="display-math not-typeset">√(π<i>N</i>/8).</p>
+    <p>The mean of <i>t</i> + <i>p</i> is about √(π<i>N</i>/2). For <i>N</i> = 2<sup><i>b</i></sup> this is a multiple of 2<sup><i>b</i>/2</sup>. Flajolet and Odlyzko list a related classical fact: a random number generator of a “random” design, with ℓ digits, is likely to cycle after about 2<sup>ℓ/2</sup> steps.</p>
+    <p>The random map of the figure is one fixed map for each <i>b</i>. A scrambling of the bits chooses the image of each number. One map is not an average, so its lengths scatter around the estimate. In the unit tests of this page, the mean over 2,000 such maps is within a few percent of √(π<i>N</i>/8).</p>
+    <p>Grebogi, Ott and Yorke (1988) studied this effect for chaotic attractors. Because of rounding, a computed orbit on an attractor always becomes periodic. They found that the expected period grows like ε<sup>−<i>d</i>/2</sup>. Here ε is the size of the rounding and <i>d</i> is the <a href="/data/#attractor">correlation dimension</a> of the attractor. With ε = 2<sup>−<i>b</i></sup> and <i>d</i> = 1 this is 2<sup><i>b</i>/2</sup>, the same growth as for a random map.</p>
+    <p class="aside not-typeset"><b>The logistic map is not a random map.</b> It sends <i>k</i> and 2<sup><i>b</i></sup> − <i>k</i> to the same number, so the starts <i>x</i><sub>0</sub> and 1 − <i>x</i><sub>0</sub> give the same orbit after one step. Its graph is also flat near <i>x</i> = ½. With <i>N</i> = 2<sup><i>b</i></sup>, the identity 4<i>k</i>(<i>N</i> − <i>k</i>) = <i>N</i><sup>2</sup> − (<i>N</i> − 2<i>k</i>)<sup>2</sup> shows that <i>k</i> is rounded to 1 exactly when (<i>N</i> − 2<i>k</i>)<sup>2</sup> ≤ <i>N</i>/2. That is about √(<i>N</i>/2) numbers. The number 1 goes to the fixed point 0. So many orbits of the figure end at 0, and the lengths are often below the estimate.</p>
+
+    <h3>Why the pictures can still be trusted</h3>
+    <p>A computed orbit makes a small error at each step. Such a sequence is a <em>pseudo-orbit</em>. In a chaotic map the true orbit from the same start soon differs completely from it. A true orbit <em>shadows</em> the pseudo-orbit if it stays close to it at every step. It may start at a slightly different point.</p>
+    <p>A map is <em>uniformly hyperbolic</em> if at every point it stretches some directions and shrinks the others, by factors that are bounded away from 1. For such maps a shadowing orbit exists for all time. Hammel, Yorke and Grebogi (1987) studied maps that are not uniformly hyperbolic, such as the logistic map and the <a href="#fold">Hénon map</a>. They still found shadowing orbits for long times. For the logistic map with <i>r</i> = 3.8, and a computed orbit of 10<sup>7</sup> steps from 0.4, a true orbit stays within 10<sup>−8</sup> of it. They found similar results for the Hénon map. They conjectured a rule: for an error δ at each step, a true orbit stays within √δ for about 1/√δ steps. In 1988 they reported such results for the Hénon map and the Ikeda map. Grebogi, Hammel, Yorke and Sauer (1990) described a rigorous procedure in two parts, which they call containment and refinement. They applied it to the standard map and to a driven pendulum.</p>
+    <p class="aside not-typeset"><b>What shadowing does not say.</b> Shadowing is about a stretch of orbit of a given length. It says that each such stretch is close to some true orbit. It does not say that the cycles of this figure exist on paper. For a rotation by an irrational α they do not. The cycles come from the rounding alone.</p>
+  </div>
+</section>
+
+    <section class="chapter coda coda-grid" id="more" data-short="Where this goes next, and further reading">
+      <div class="coda-text typeset">
+        <h2>Where this goes next</h2>
+        <p>The maps of this topic act on a line, a circle and a plane. Their fractals are the sets that orbits settle on: the Cantor-like layers of <a href="#fold">the Hénon attractor</a>, and the gaps of <a href="#rotation">the devil's staircase</a>. The next topic, <a href="/space/">fractals in space</a>, goes up one dimension. The <a href="/work/#lorenz">Lorenz system</a> of <a href="/work/">Fractals at work</a> is a flow in space with a strange attractor. <a href="/data/#attractor">Fractals with data</a> measures the dimension of such an attractor from one record.</p>
+        <p class="next-topic not-typeset"><a href="/space/">Continue to fractals in space →</a></p>
+      </div>
+      <div class="coda-side typeset">
+        <h3>Further reading</h3>
+        <ul class="sources">
+          <li>R. M. May, <i>Simple mathematical models with very complicated dynamics</i>, Nature 261 (1976), 459–467, doi:10.1038/261459a0. The full text was read in a copy on a course page of San Diego State University. The review of first-order difference equations, the slope test as a slope between +1 and −1, the slope 2 − <i>r</i>, the range 1 &lt; <i>r</i> &lt; 3, the map of two steps and the square of the slope, the cascade of cycles of period 2<sup><i>n</i></sup>, and the value 3.5700.</li>
+          <li>E. W. Weisstein, <i>Logistic Map</i>, MathWorld. The fixed points 0 and 1 − 1/<i>r</i>, the largest value <i>r</i>/4, the logistic equation, the cycle of 2 from the quadratic <i>r</i>²<i>x</i>² − <i>r</i>(1 + <i>r</i>)<i>x</i> + (1 + <i>r</i>) and its attraction for 3 &lt; <i>r</i> &lt; 1 + √6, the table of the values of <i>r</i> where the cycles of period 2<sup><i>n</i></sup> begin, the first cycle of period 3 at 1 + 2√2 (Myrberg 1958), the end of its attraction at about 3.841499 (Gordon) and the cascade 6, 12, … that follows, and the history (von Neumann, Stein and Ulam). Myrberg's and Gordon's papers are known here through this page. They were not read for this page.</li>
+          <li>E. W. Weisstein, <i>Web Diagram</i>, MathWorld. The cobweb plot of a map.</li>
+          <li>T.-Y. Li and J. A. Yorke, <i>Period three implies chaos</i>, American Mathematical Monthly 82 (1975), 985–992. Known here through MathWorld, <i>Period Three Theorem</i>. It was not read for this page.</li>
+          <li>O. M. Sharkovsky, <i>Co-existence of cycles of a continuous mapping of a line onto itself</i>, Ukrainian Mathematical Journal 16 (1964), 61–71. Known here through MathWorld, <i>Sharkovsky's Theorem</i>, which states the special case for period 3. It was not read for this page.</li>
+          <li>N. Metropolis, M. L. Stein and P. R. Stein, <i>On finite limit sets for transformations on the unit interval</i>, Journal of Combinatorial Theory, Series A 15 (1973). Known here through May (1976). The title was checked in the Scilit index. It was not read for this page.</li>
+          <li>P. J. Myrberg, Ann. Akad. Sc. Fennicae, A, I, No. 336/3 (1963), as May (1976) cites it. Known here through May. It was not read for this page.</li>
+          <li>M. J. Feigenbaum, <i>Quantitative universality for a class of nonlinear transformations</i>, Journal of Statistical Physics 19 (1978) 25–52. Known here through Feigenbaum (1983), MathWorld and the record of Crossref. It was not read for this page.</li>
+          <li>M. J. Feigenbaum, <i>Universal behavior in nonlinear systems</i>, Physica D 7 (1983) 16–39, reprinted from Los Alamos Science 1 (1980). The constants δ and α, the sign of α, and the claim of universality. Read in a copy on a web page of Tallinn University of Technology.</li>
+          <li>P. Coullet and C. Tresser, <i>Itérations d'endomorphismes et groupe de renormalisation</i>, Comptes Rendus de l'Académie des Sciences de Paris, Série A, 287 (1978) 577–580. zbMATH lists the authors in the order Tresser, Coullet. Known here through zbMATH and Chazottes and Monticelli. It was not read for this page.</li>
+          <li>O. E. Lanford III, <i>A computer-assisted proof of the Feigenbaum conjectures</i>, Bulletin of the American Mathematical Society 6 (1982) 427–434. Known here through MathWorld, Chazottes and Monticelli, and zbMATH. It was not read for this page.</li>
+          <li>M. Lyubich, <i>Feigenbaum–Coullet–Tresser universality and Milnor's hairiness conjecture</i>, Annals of Mathematics 149 (1999) 319–420. Only the abstract on arXiv (math/9903201) and the review in zbMATH were read for this page.</li>
+          <li>J.-R. Chazottes and M. Monticelli, <i>Computer experiments and visualization in mathematics and physics. A subjective short walk among some historical examples</i>, arXiv:2203.10412 (2022). Its section on the cascade of Feigenbaum, Coullet and Tresser, for the history.</li>
+          <li>E. W. Weisstein, <i>Feigenbaum Constant</i>, MathWorld. The definition of δ and α, the discovery in 1975, Lanford (1982), the 84 digits of Briggs (1991), the sine map, the value for a maximum of order 4, and the open question whether δ is algebraic.</li>
+          <li>OEIS A006890, <i>Decimal expansion of Feigenbaum bifurcation velocity</i>: δ = 4.669201609102990…</li>
+          <li>OEIS A006891, <i>Decimal expansion of Feigenbaum reduction parameter</i>: 2.502907875095892…</li>
+          <li>OEIS A098587, <i>Decimal expansion of the accumulation point of the logistic map</i>: 3.569945671870944901…</li>
+          <li>OEIS A218453, <i>Decimal expansion of the Myrberg point</i>: 1.401155189092050600…</li>
+          <li>A. M. Lyapunov, <i>The general problem of the stability of motion</i>, doctoral thesis, University of Moscow (1892); English translation, Taylor &amp; Francis (1992). Known here through the MacTutor biography of Lyapunov (University of St Andrews), which gives the date of the defence, and through the Scholarpedia article of Oseledets. It was not read for this page.</li>
+          <li>V. I. Oseledets, <i>A multiplicative ergodic theorem. Lyapunov characteristic numbers for dynamical systems</i>, Trudy Moskovskogo Matematicheskogo Obshchestva 19 (1968), 179–210; Transactions of the Moscow Mathematical Society 19 (1968), 197–231. Known here through the record on Math-Net.Ru and the Scholarpedia article below. It was not read for this page.</li>
+          <li>V. Oseledets, <i>Oseledets theorem</i>, Scholarpedia 3(1):1846 (2008). The definition of the exponents, the statement that the limits exist for almost every point, and the history of the theorem.</li>
+          <li>J. von Neumann, <i>Various techniques used in connection with random digits</i>, National Bureau of Standards Applied Mathematics Series 12 (1951), 36–38. Known here through Plakhotnyk (2016). It was not read for this page.</li>
+          <li>P. R. Stein and S. M. Ulam, <i>Non-linear transformation studies on electronic computers</i>, Rozprawy Matematyczne 39 (1964). Known here through Plakhotnyk (2016). It was not read for this page.</li>
+          <li>M. Plakhotnyk, <i>Topological conjugation of one dimensional maps</i>, arXiv:1603.06905 (2016). Only the section on the history of the map 4<i>x</i>(1 − <i>x</i>) was read for this page: the substitution of von Neumann and the change of variable of Stein and Ulam.</li>
+          <li>M. V. Jakobson, <i>Absolutely continuous invariant measures for one-parameter families of one-dimensional maps</i>, Communications in Mathematical Physics 81 (1981), 39–88. Known here through Avila and Moreira (2000). It was not read for this page.</li>
+          <li>M. Lyubich, <i>Dynamics of quadratic polynomials, I–II</i>, Acta Mathematica 178 (1997), 185–297. Known here through Avila, Lyubich and de Melo (2001). It was not read for this page.</li>
+          <li>J. Graczyk and G. Świątek, <i>Generic hyperbolicity in the logistic family</i>, Annals of Mathematics 146 (1997), 1–52, doi:10.2307/2951831. Known here through Avila, Lyubich and de Melo (2001) and the review in the MaRDI portal. It was not read for this page.</li>
+          <li>M. Lyubich, <i>Almost every real quadratic map is either regular or stochastic</i>, Annals of Mathematics 156 (2002), 1–78. Known here through Avila, Lyubich and de Melo (2001) and Avila and Moreira (2000). It was not read for this page.</li>
+          <li>A. Avila, M. Lyubich and W. de Melo, <i>Regular or stochastic dynamics in real analytic families of unimodal maps</i>, Stony Brook IMS preprint 2001/15 (2001). Only the abstract, the introduction and the references were read for this page.</li>
+          <li>A. Avila and C. G. Moreira, <i>Statistical properties of unimodal maps: the quadratic family</i>, arXiv:math/0010062 (2000); the arXiv page says that it is to appear in the Annals of Mathematics. Only the abstract and the introduction were read for this page.</li>
+          <li>A. Wolf, J. B. Swift, H. L. Swinney and J. A. Vastano, <i>Determining Lyapunov exponents from a time series</i>, Physica D 16 (1985), 285–317. Known here through the description on the web page <i>Lyapunov Exponent Spectrum Software</i> of J. C. Sprott (University of Wisconsin). It was not read for this page.</li>
+          <li><i>Number</i>, MDN Web Docs, Mozilla. The format of JavaScript numbers: 53 binary digits, about 15 to 17 decimal digits.</li>
+          <li>E. W. Weisstein, <i>Tent Map</i>, MathWorld. The tent map and its constant invariant density.</li>
+          <li>J. Marklof and A. Strömbergsson, <i>The three gap theorem and the space of lattices</i>, arXiv:1612.04906 (2016). The arXiv version says that it is to appear in the American Mathematical Monthly. The introduction, the statement of the theorem, the reduction to lattices and the list of references were read for this page.</li>
+          <li>V. Sós, <i>On the theory of Diophantine approximations I</i>, Acta Math. Acad. Sci. Hungar. 8 (1957), and <i>On the distribution mod 1 of the sequence nα</i>, Ann. Univ. Sci. Budapest Eötvös Sect. Math. 1 (1958). Known here through Marklof and Strömbergsson. They were not read for this page.</li>
+          <li>J. Surányi, <i>Über die Anordnung der Vielfachen einer reellen Zahl mod 1</i>, Ann. Univ. Sci. Budapest Eötvös Sect. Math. 1 (1958). Known here through Marklof and Strömbergsson. It was not read for this page.</li>
+          <li>S. Świerczkowski, <i>On successive settings of an arc on the circumference of a circle</i>, Fundamenta Mathematicae 46 (1959). Known here through Marklof and Strömbergsson. It was not read for this page.</li>
+          <li>E. W. Weisstein, <i>Circle Map</i>, MathWorld. The form of the circle map, the definition of mode locking and of the Arnold tongues, the overlap of the tongues for <i>K</i> &gt; 1, and the limit −2.833 for the Fibonacci parameters, which the page quotes from Feigenbaum, Kadanoff and Shenker without a value of <i>K</i>. The page gives the dimension of the set at <i>K</i> = 1 as 0.08700, which seems to be a misprint, so that value is not taken from it.</li>
+          <li>M. J. Feigenbaum, L. P. Kadanoff and S. J. Shenker, <i>Quasiperiodicity in dissipative systems: a renormalization group analysis</i>, Physica D 5 (1982). Known here through MathWorld. It was not read for this page.</li>
+          <li>J.-Ll. Figueras, A. Haro and A. Luque, <i>Effective bounds for the measure of rotations</i>, Nonlinearity 33 (2020), arXiv:1806.05517. The results of Arnold and Herman on the circle map for <i>K</i> &lt; 1, read in the introduction. The paper writes the map with + (<i>ε</i>/2π) sin 2π<i>x</i>, which is the same family up to a shift of θ by ½.</li>
+          <li>V. I. Arnold, <i>Small denominators. I. Mapping the circle onto itself</i>, Izv. Akad. Nauk SSSR Ser. Mat. 25 (1961). Known here through Figueras, Haro and Luque. It was not read for this page.</li>
+          <li>M. R. Herman, <i>Sur la conjugaison différentiable des difféomorphismes du cercle à des rotations</i>, Inst. Hautes Études Sci. Publ. Math. 49 (1979), and <i>Mesure de Lebesgue et nombre de rotation</i>, Lecture Notes in Mathematics 597, Springer. Known here through Figueras, Haro and Luque. They were not read for this page.</li>
+          <li>G. Świątek, <i>Rational rotation numbers for maps of the circle</i>, Communications in Mathematical Physics 119 (1988). Known here through Graczyk and Świątek. It was not read for this page.</li>
+          <li>J. Graczyk and G. Świątek, <i>Critical circle maps near bifurcation</i>, Communications in Mathematical Physics 176 (1996), arXiv:math/9201283. The hypotheses, Theorem B, the comment on the results, the rotation number, and the remark that the steps have full measure, read in the arXiv text.</li>
+          <li>M. H. Jensen, P. Bak and T. Bohr, <i>Complete devil's staircase, fractal dimension, and universality of mode-locking structure in the circle map</i>, Physical Review Letters 50 (1983), and <i>Transition to chaos by interaction of resonances in dissipative systems. I. Circle maps</i>, Physical Review A 30 (1984). Known here through Kenny and Dixon, and through Graczyk and Świątek. They were not read for this page.</li>
+          <li>B. G. Kenny and T. W. Dixon, <i>Ambiguity in the determination of the free energy for a model of the circle map</i>, The ANZIAM Journal 50 (2008), arXiv:nlin/0608014. Its introduction, on the work of Jensen, Bak and Bohr, was read for this page.</li>
+          <li>M. Hénon, <i>A two-dimensional mapping with a strange attractor</i>, Communications in Mathematical Physics 50 (1976), 69–77. Read in full for this page: the three parts of the map, the determinant −<i>b</i>, the inverse, the fixed point and its eigenvalues, the trapping quadrilateral, the magnified frames and the numbers of points, and the HP-65.</li>
+          <li>M. Benedicks and L. Carleson, <i>The dynamics of the Hénon map</i>, Annals of Mathematics 133 (1991), 73–169. Known here through Berger and coauthors (2023). It was not read for this page.</li>
+          <li>P. Berger, E. Bedford, F. Bianchi and 13 coauthors, <i>Hénon maps: a list of open problems</i>, arXiv:2312.03907 (2023). Only the introduction was read for this page: Hénon's experiments and the theorem of Benedicks and Carleson.</li>
+          <li>Z. Galias and W. Tucker, <i>Is the Hénon attractor chaotic?</i>, Chaos 25 (2015), 033102. Only the abstract was read for this page.</li>
+          <li>J. C. Sprott, <i>Numerical calculation of largest Lyapunov exponent</i>, web page of the University of Wisconsin (1997, revised 2015). The method of the figure, and the sum of the exponents of a map from the determinant.</li>
+          <li>K. Ikeda, <i>Multiple-valued stationary state and its instability of the transmitted light by a ring cavity system</i>, Optics Communications 30 (1979), 257–261. Known here through Sakhr (2019) and Ray and coauthors (2019). It was not read for this page.</li>
+          <li>S. M. Hammel, C. K. R. T. Jones and J. V. Moloney, <i>Global dynamical behavior of the optical field in a ring cavity</i>, Journal of the Optical Society of America B 2 (1985), 552. Known here through Ray and coauthors (2019). It was not read for this page.</li>
+          <li>A. Ray, S. Rakshit, D. Ghosh and S. K. Dana, <i>Intermittent large deviation of chaotic trajectory in Ikeda map: signature of extreme events</i>, arXiv:1903.10156 (2019). Only the section on the model was read for this page: the map in complex form and the meaning of its parameters.</li>
+          <li>J. Sakhr, <i>Semi-Poisson nearest-neighbor distance statistics for a 2D dissipative map</i>, arXiv:1909.09728 (2019). The form of the Ikeda map in the figure, with the standard values 1, 0.9, 0.4 and 6.</li>
+          <li>R. P. Brent, <i>An improved Monte Carlo factorization algorithm</i>, BIT 20 (1980), 176–184. Only the abstract, on Brent's own list of publications, was read for this page. It names Floyd's method and the gain of about 36 percent.</li>
+          <li>P. Flajolet and A. M. Odlyzko, <i>Random mapping statistics</i>, in Advances in Cryptology – EUROCRYPT '89, Lecture Notes in Computer Science 434, Springer (1990), 329–354. The extended version on Odlyzko's web page was read for its introduction and its Theorem 3: the mean tail, period and rho length of a random map.</li>
+          <li>C. Grebogi, E. Ott and J. A. Yorke, <i>Roundoff-induced periodicity and the correlation dimension of chaotic attractors</i>, Physical Review A 38 (1988), 3688–3692. Only the abstract was read for this page.</li>
+          <li>S. M. Hammel, J. A. Yorke and C. Grebogi, <i>Do numerical orbits of chaotic dynamical processes represent true orbits?</i>, Journal of Complexity 3 (1987), 136–145. Known here through its review in zbMATH (Zbl 0639.65037). It was not read for this page.</li>
+          <li>S. M. Hammel, J. A. Yorke and C. Grebogi, <i>Numerical orbits of chaotic processes represent true orbits</i>, Bulletin of the American Mathematical Society 19 (1988), 465–469. Known here through its review in zbMATH (Zbl 0689.58026). It was not read for this page.</li>
+          <li>C. Grebogi, S. M. Hammel, J. A. Yorke and T. Sauer, <i>Shadowing of physical trajectories in chaotic dynamics: containment and refinement</i>, Physical Review Letters 65 (1990), 1527–1530. Only the abstract, as zbMATH prints it (Zbl 1050.37521), was read for this page.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer"><a href="/">Self-similarity · overview of the book</a><a href="#top">Back to top ↑</a></footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="noscript">The exhibits need JavaScript. You can read the text without it.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

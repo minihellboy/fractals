@@ -3,6 +3,7 @@
     "/ifs/": "IFS",
     "/memory/": "IFS with memory",
     "/julia/": "Julia & Mandelbrot",
+    "/chaos/": "Chaos",
     "/space/": "In space",
     "/work/": "At work",
     "/data/": "With data"

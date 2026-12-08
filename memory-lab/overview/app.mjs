@@ -10,6 +10,8 @@ import {presets as spacePresets} from '../space/presets.mjs';
 import {kochCurve, rasterPolyline, createDLA, percolationField, clusters, lorenzPath, hilbertPoint, diamondSquare, testImage, prepareDomains, encodeRange, decodeStep} from '../work/engine.mjs';
 import {sample as sampleSet, buildNets} from '../data/engine-search.mjs';
 import {henonSeries} from '../data/engine-attractor.mjs';
+import {logistic} from '../chaos/engine-cobweb.mjs';
+import {henon} from '../chaos/engine-fold.mjs';
 import {cascade} from '../data/engine-spectrum.mjs';
 import {stages, PRESETS as INTERPOLATION} from '../data/engine-interpolate.mjs';
 import {subdivide} from '../data/engine-subdivide.mjs';
@@ -144,6 +146,32 @@ anims.inverse = canvas => {
 
 // ---------- In space ----------
 // The Sierpiński tetrahedron as a cloud of points. It starts seen along an axis, where its shadow is a full square.
+// ---------- Chaos ----------
+// The bifurcation diagram of the logistic map fills in from left to right: one column for each r from 2.8 to 4.
+anims.bifurcation = canvas => {
+  const ctx = c2(canvas), W = canvas.width, H = canvas.height, M = 22, R0 = 2.8, R1 = 4; let turn = -1, done = 0;
+  return {still: 7, step(t) {
+    const c = cycle(t, 7, 3), target = Math.floor(W * c.at);
+    if (c.turn !== turn || target < done) { turn = c.turn; done = 0; wipe(ctx, W, H); }
+    ctx.fillStyle = rgba(B, .3);
+    for (; done < target; done++) {
+      const r = R0 + (R1 - R0) * (done + .5) / W; let x = .3;
+      for (let k = 0; k < 300; k++) x = logistic(r, x);
+      for (let k = 0; k < 220; k++) { x = logistic(r, x); ctx.fillRect(done, M + (1 - x) * (H - 2 * M), 1, 1.2); }
+    }
+  }};
+};
+// One orbit of the Hénon map draws its attractor.
+anims.henon = canvas => {
+  const ctx = c2(canvas), W = canvas.width, H = canvas.height, TOTAL = 30000, sx = x => W / 2 + x * W / 3.1, sy = y => H / 2 - y * W / 1.05;
+  let turn = -1, drawn = 0, p = [.1, .1];
+  return {still: 8, step(t) {
+    const c = cycle(t, 8, 3), target = Math.floor(TOTAL * c.at);
+    if (c.turn !== turn || target < drawn) { turn = c.turn; drawn = 0; p = [.1, .1]; for (let k = 0; k < 100; k++) p = henon(...p); wipe(ctx, W, H); }
+    ctx.fillStyle = rgba(B, .75);
+    for (; drawn < target; drawn++) { p = henon(...p); ctx.fillRect(sx(p[0]), sy(p[1]), 1.3, 1.3); }
+  }};
+};
 anims.tetra = canvas => {
   const N = 320, view = cells(canvas, N), {points} = chaosGame3(spacePresets.find(p => p.id === 'tetra').maps, 26000), S = N * .6, FAR = mix(P, B, .55);
   return {interval: 45, still: .5, step(t) {

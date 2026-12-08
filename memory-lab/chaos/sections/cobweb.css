@@ -1,0 +1,15 @@
+/* Chaos from one rule, exhibit 1: what the figure of the cobweb adds to the shared stylesheet. */
+@layer layout {
+  #fig-cobweb > .figure-label:first-child { justify-content: space-between; gap: 6px 18px; }
+  #fig-cobweb .tile-switch button { white-space: nowrap; min-width: 2.6em; }
+  #cobweb-hint { font-weight: 400; letter-spacing: 0; }
+  /* Dragging across the picture moves the starting value. Vertical swipes still scroll the page. */
+  #cobweb-canvas { cursor: ew-resize; touch-action: pan-y; }
+  #fig-cobweb .exhibit-side .figure-label { align-items: center; }
+  #fig-cobweb .exhibit-side input[type=range] { margin-bottom: 8px; }
+  #fig-cobweb output { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #cobweb-steps { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; margin: -4px 0 2px; }
+  #cobweb-steps .subtle-button { padding: 3px 0; font-size: 12.5px; }
+  #fig-cobweb .readings > div { padding: 7px 0; }
+  #fig-cobweb .readings dd { font-variant-numeric: tabular-nums; }
+}

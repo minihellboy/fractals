@@ -1,0 +1,11 @@
+/* Chaos from one rule, exhibit 5: what the figure of rotations and the circle map adds to the shared stylesheet. */
+@layer layout {
+  /* The five values of Ω may break into two lines on a narrow screen. */
+  #fig-rotation > .figure-label { justify-content: flex-start; }
+  #fig-rotation .tile-switch { flex-wrap: wrap; row-gap: 4px; }
+  #fig-rotation .tile-switch button { white-space: nowrap; }
+  #fig-rotation .exhibit-side input[type=range] { margin-bottom: 6px; }
+  /* The lower plot of the canvas takes a drag sideways; the page still scrolls up and down. */
+  #rotation-canvas { cursor: ew-resize; touch-action: pan-y; }
+  #rotation-canvas:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+}

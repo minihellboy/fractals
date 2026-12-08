@@ -1,0 +1,16 @@
+/* Chaos from one rule, exhibit 7: what the figure of computed orbits adds to the shared stylesheet. */
+@layer layout {
+  /* The switches may break into two lines on a narrow screen. */
+  #fig-finite .tile-switch { flex-wrap: wrap; row-gap: 4px; }
+  #fig-finite .tile-switch button { white-space: nowrap; }
+  #fig-finite .tile-switch button:disabled { opacity: .45; cursor: default; }
+  #fig-finite input[type=range]:disabled { opacity: .45; }
+  /* One line that says what the map does in b bits. */
+  #finite-what { margin: 9px 0 0; min-height: 3.1em; font: 12.5px/1.55 var(--sans); color: var(--muted); }
+  #finite-what a { color: var(--blue); }
+  #fig-finite .exhibit-body { margin-top: 10px; }
+  #fig-finite .exhibit-side input[type=range] { margin-bottom: 9px; }
+  #fig-finite .exhibit-side .figure-label { align-items: center; }
+  #fig-finite .readings dd { white-space: nowrap; }
+  #finite-compare-label { line-height: 1.4; }
+}

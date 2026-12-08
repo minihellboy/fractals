@@ -1,0 +1,26 @@
+/* Chaos from one rule, exhibit 3: a wide diagram, and under it the controls beside the table. */
+@layer layout {
+  #fig-cascade > .figure-label { justify-content: flex-start; gap: 6px 18px; }
+  #fig-cascade .tile-switch { flex-wrap: wrap; row-gap: 4px; }
+  #fig-cascade .tile-switch button { white-space: nowrap; }
+  #fig-cascade > .figure-label .exhibit-actions { margin-left: auto; }
+  #cascade-back:disabled { color: var(--muted); opacity: .5; text-decoration: none; cursor: default; }
+  /* The diagram needs width: it takes the whole width of the figure at every size. */
+  #fig-cascade .exhibit-body { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #cascade-canvas { cursor: crosshair; touch-action: pan-y; }
+  #fig-cascade .exhibit-side input[type=range] { margin: 8px 0 4px; }
+  #fig-cascade .exhibit-side .figure-label { align-items: center; }
+  #fig-cascade output { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #fig-cascade .readings > div { padding: 6px 0; gap: 12px; }
+  #fig-cascade .readings dd { white-space: nowrap; font-size: 12.5px; }
+  #cascade-table { margin-top: 4px; }
+  #cascade-table th, #cascade-table td { padding: 3px 0 3px 8px; font-size: 12px; }
+  #cascade-table thead th { font-size: 11.5px; white-space: normal; vertical-align: bottom; }
+  #cascade-table th:first-child { padding-left: 0; width: 2.2em; }
+  #cascade-table tbody th button { min-width: 1.8em; text-align: left; }
+  #cascade-table tr.active td, #cascade-table tr.active th button { color: var(--ochre); font-weight: 500; }
+  /* Where the figure is wide enough, the controls and the table stand side by side. */
+  @container exhibit (min-width: 600px) {
+    #fig-cascade .exhibit-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 0 24px; align-items: start; }
+  }
+}

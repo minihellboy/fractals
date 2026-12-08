@@ -1,0 +1,9 @@
+/* Chaos from one rule, exhibit 4: what the figure of the Lyapunov exponent adds to the shared stylesheet. */
+@layer layout {
+  /* The buttons for r may break into two lines on a narrow screen. */
+  #fig-lyapunov .tile-switch { flex-wrap: wrap; row-gap: 4px; }
+  #fig-lyapunov .tile-switch button { white-space: nowrap; }
+  /* Dragging across the lower part of the canvas chooses r; vertical swipes still scroll the page. */
+  #lyapunov-canvas { cursor: crosshair; touch-action: pan-y; }
+  #fig-lyapunov .exhibit-side input[type=range] { margin-bottom: 9px; }
+}

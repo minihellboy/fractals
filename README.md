@@ -106,6 +106,9 @@ The carpet argument is a written local proof, not a Lean-certified or refereed r
   the geometry that emerges when the past constrains the future.
 - **Julia & Mandelbrot** (`/julia/`): escape-time fractals, and how a Julia set is the
   attractor of the two inverse branches of one quadratic map.
+- **Chaos** (`/chaos/`): one rule, the logistic map, from a steady state through period
+  doubling to chaos; the Lyapunov exponent, rotations and mode locking, the Hénon and
+  Ikeda maps, and what a computer with finitely many numbers can show.
 - **In space** (`/space/`): the same theory in three dimensions, with shadows, slices
   and ray-marched solids.
 - **At work** (`/work/`): measurement, physics and computing. Box counting, growth by
@@ -414,12 +417,37 @@ method that is in use, and shows a case in which the method goes wrong:
   draggable polygon. A piece of the corner-cutting curve is shown as the attractor of
   two affine maps. The tension parameter leaves the proved smooth range at about 0.193.
 
-The page is assembled: `python scripts/build_data_page.py` makes `index.html` and
+The page is assembled: `python scripts/build_exhibit_page.py data` makes `index.html` and
 `page.css` from `template.html` and the files in `sections/` (text, sources and rules of
 each exhibit). `dev.html?x=<key>` shows one exhibit alone. Six helper agents wrote the
 exhibits, one each, from a common brief; each statement with a name, a year or a number
 was checked against a source, and the list "Further reading" on the page says how far
 each source was read.
+
+## The chaos topic
+
+`/chaos/` has seven exhibits in the layout of `/data/`. Its models and derivations started
+from the user's "Fractal Atlas" (after Schroeder, *Fractals, Chaos, Power Laws*); the text,
+figures and sources were rewritten for the book.
+
+- **One update, many futures.** The cobweb of the logistic map, its orbit against time,
+  and an honest test for the period of the orbit.
+- **A fixed point and its first split.** The slope test with its proof, f and f∘f, the
+  cycle of 2 and its multiplier −r² + 2r + 4.
+- **Doubling without end.** The bifurcation diagram with zoom, the superstable parameters
+  by Newton's method, Feigenbaum's δ for two maps, and the strip of the Mandelbrot set
+  under c = r/2 − r²/4.
+- **Measuring chaos.** Two orbits 10⁻¹⁰ apart, λ(r) under a bifurcation strip, and λ = ln 2
+  at r = 4 through the tent map.
+- **Order without chaos.** Rotations and the three gap theorem, the circle map, its
+  devil's staircase, Arnold tongues, and the Fibonacci scaling at K = 1.
+- **Stretch and fold.** A square under the Hénon map step by step, Hénon's own magnified
+  frames, and the Ikeda map.
+- **Chaos on a computer.** Tails and cycles in b bits for a rotation, the doubling map,
+  the logistic map and a random map, against √(πN/8), and what shadowing says.
+
+The page is assembled with `python scripts/build_exhibit_page.py chaos`. Seven helper
+agents wrote the exhibits from a common brief, as for `/data/`.
 
 ## The research topics
 
@@ -696,10 +724,14 @@ plate rides at the top of the screen above the text and its legend folds behind
   `page.css`: the *In space* topic.
 - `memory-lab/work/index.html`, `app.mjs`, `engine.mjs`: the *At work* topic.
 - `memory-lab/data/`: the *With data* topic. `template.html` and `sections/` are the
-  sources of `index.html` and `page.css` (`scripts/build_data_page.py`). Each exhibit
+  sources of `index.html` and `page.css` (`scripts/build_exhibit_page.py data`). Each exhibit
   has `engine-<key>.mjs` (mathematics, no DOM) and `fig-<key>.mjs` (its figure), for the
   keys `search`, `attractor`, `roughness`, `spectrum`, `interpolate`, `subdivide`.
   Tests: `tests/data-<key>.test.mjs` and `tests/browser-data/<key>.mjs`.
+- `memory-lab/chaos/`: the *Chaos* topic, built like `/data/`
+  (`scripts/build_exhibit_page.py chaos`), for the keys `cobweb`, `split`, `cascade`,
+  `lyapunov`, `rotation`, `fold`, `finite`. Tests: `tests/chaos-<key>.test.mjs` and
+  `tests/browser-chaos/<key>.mjs`.
   `engine.mjs` holds box counting, DLA, percolation clusters, the Lorenz integrator,
   Hilbert and Z-order indices with range-query measures, diamond–square terrain, and the
   fractal image coder.

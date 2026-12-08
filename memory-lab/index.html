@@ -17,7 +17,7 @@
   <a class="skip-link" href="#feed">Skip to the pictures</a>
   <header class="masthead">
     <a class="brand" href="/" aria-label="Self-similarity overview" aria-current="page"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
-    <nav class="menus" aria-label="Book pages"><details class="menu"><summary>Theory</summary><div class="topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><a href="/data/">With data</a></div></details><details class="menu"><summary>Topics</summary><div class="topics"><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></div></details><details class="menu"><summary>Research</summary><div class="topics"><a href="/open/research/">Research guide</a><a href="/open/research/problems/">Problem list</a><strong>Results</strong><a href="/open/research/profiles/">Which shadow profiles exist</a><a href="/open/research/fixed-dimension/">Shadows of a set of given dimension</a><a href="/open/research/local-shadows/">Local shadows and sums of finite sets</a><a href="/open/research/carpet-bounds/">How many transitions a carpet can have</a><a href="/open/research/four-crossings/">Four crossings and the six-map maximum</a><strong>Short notes</strong><a href="/notes/six-maps/">Why six maps give ten transitions</a><a href="/notes/distance-bounds/">Why distance estimates work</a></div></details><details class="menu"><summary>Experiments</summary><div class="topics"><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a><a href="/experiments/distance/">Distance to a fractal</a><a href="/experiments/quaternion/">Julia sets in four dimensions</a></div></details></nav>
+    <nav class="menus" aria-label="Book pages"><details class="menu"><summary>Theory</summary><div class="topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/chaos/">Chaos</a><a href="/space/">In space</a><a href="/work/">At work</a><a href="/data/">With data</a></div></details><details class="menu"><summary>Topics</summary><div class="topics"><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></div></details><details class="menu"><summary>Research</summary><div class="topics"><a href="/open/research/">Research guide</a><a href="/open/research/problems/">Problem list</a><strong>Results</strong><a href="/open/research/profiles/">Which shadow profiles exist</a><a href="/open/research/fixed-dimension/">Shadows of a set of given dimension</a><a href="/open/research/local-shadows/">Local shadows and sums of finite sets</a><a href="/open/research/carpet-bounds/">How many transitions a carpet can have</a><a href="/open/research/four-crossings/">Four crossings and the six-map maximum</a><strong>Short notes</strong><a href="/notes/six-maps/">Why six maps give ten transitions</a><a href="/notes/distance-bounds/">Why distance estimates work</a></div></details><details class="menu"><summary>Experiments</summary><div class="topics"><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a><a href="/experiments/distance/">Distance to a fractal</a><a href="/experiments/quaternion/">Julia sets in four dimensions</a></div></details></nav>
     <span class="page-name">Overview</span>
     <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
   </header>
@@ -25,7 +25,7 @@
   <main class="overview" id="top">
     <header class="overview-head">
       <h1>Self-similarity</h1>
-      <p>An interactive book about fractals, in eleven topics. Every picture on this page is drawn while you look at it, by the same code as the chapter it comes from. Choose a picture to open its chapter.</p>
+      <p>An interactive book about fractals, in twelve topics. Every picture on this page is drawn while you look at it, by the same code as the chapter it comes from. Choose a picture to open its chapter.</p>
       <div class="feed-tools">
         <span class="tile-switch" role="group" aria-label="Which tiles to show"><button data-show="all" aria-pressed="true">All</button><button data-show="theory" aria-pressed="false">The theory</button><button data-show="research" aria-pressed="false">Research</button><button data-show="film" aria-pressed="false">Film</button></span>
         <button id="motion" class="tool-button" aria-pressed="true">Ⅱ Pause the pictures</button>
@@ -51,24 +51,25 @@
     <div class="feed" id="feed">
       <div class="tile tile-note" data-part="theory research">
         <span class="tile-topic">Contents</span>
-        <b>Eleven topics in two parts</b>
+        <b>Twelve topics in two parts</b>
         <ol class="note-list">
           <li><a href="/ifs/"><span class="cell-no">1</span>IFS</a></li>
           <li><a href="/memory/"><span class="cell-no">2</span>IFS with memory</a></li>
           <li><a href="/julia/"><span class="cell-no">3</span>Julia &amp; Mandelbrot</a></li>
-          <li><a href="/space/"><span class="cell-no">4</span>In space</a></li>
-          <li><a href="/work/"><span class="cell-no">5</span>At work</a></li>
-          <li><a href="/data/"><span class="cell-no">6</span>With data</a></li>
+          <li><a href="/chaos/"><span class="cell-no">4</span>Chaos</a></li>
+          <li><a href="/space/"><span class="cell-no">5</span>In space</a></li>
+          <li><a href="/work/"><span class="cell-no">6</span>At work</a></li>
+          <li><a href="/data/"><span class="cell-no">7</span>With data</a></li>
         </ol>
         <span class="tile-topic note-gap">Research</span>
-        <ol class="note-list" start="7">
-          <li><a href="/zoom/"><span class="cell-no">7</span>Zooming in</a></li>
-          <li><a href="/overlaps/"><span class="cell-no">8</span>Overlaps</a></li>
-          <li><a href="/projections/"><span class="cell-no">9</span>Projections</a></li>
-          <li><a href="/chance/"><span class="cell-no">10</span>By chance</a></li>
-          <li><a href="/open/"><span class="cell-no">11</span>Open problems</a></li>
+        <ol class="note-list" start="8">
+          <li><a href="/zoom/"><span class="cell-no">8</span>Zooming in</a></li>
+          <li><a href="/overlaps/"><span class="cell-no">9</span>Overlaps</a></li>
+          <li><a href="/projections/"><span class="cell-no">10</span>Projections</a></li>
+          <li><a href="/chance/"><span class="cell-no">11</span>By chance</a></li>
+          <li><a href="/open/"><span class="cell-no">12</span>Open problems</a></li>
         </ol>
-        <span class="tile-text">The first six topics build the theory and put it to use. The last five report current research and what it leaves open. Everything runs on your own machine, with no network.</span>
+        <span class="tile-text">The first seven topics build the theory and put it to use. The last five report current research and what it leaves open. Everything runs on your own machine, with no network.</span>
       </div>
 
       <a class="tile" href="/memory/#film" data-part="theory film"><video muted loop playsinline preload="none" poster="/assets/film-poster.png" width="640" height="360" data-fallback="rules" aria-hidden="true"><source src="/media/clips/film.mp4" type="video/mp4"></video><span class="tile-body"><span class="tile-topic">IFS with memory · film</span><b>A geometry of forbidden things</b><span class="tile-text">Ninety-nine seconds on rules, holes and dimension. No narration.</span></span></a>
@@ -76,6 +77,7 @@
       <a class="tile" href="/ifs/#chaos" data-part="theory"><canvas width="480" height="640" data-anim="fern" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">IFS</span><b>The chaos game</b><span class="tile-text">Move one point again and again by a map chosen at random. The points draw the attractor.</span></span></a>
 
       <a class="tile" href="/julia/#filled" data-part="theory"><canvas width="480" height="480" data-anim="juliamorph" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Julia &amp; Mandelbrot</span><b>One number, one shape</b><span class="tile-text">The Julia set of <i>z</i>² + <i>c</i> changes as the number <i>c</i> moves.</span></span></a>
+      <a class="tile" href="/chaos/#cascade" data-part="theory"><canvas width="480" height="480" data-anim="bifurcation" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Chaos</span><b>Doubling without end</b><span class="tile-text">One rule, <i>x</i> ↦ <i>rx</i>(1 − <i>x</i>). As <i>r</i> grows, a steady state splits into cycles of 2, 4, 8, … and then turns into chaos.</span></span></a>
 
       <a class="tile research" href="/zoom/#tangents" data-part="research"><canvas width="480" height="480" data-anim="tangent" class="pixels" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Zooming in</span><b>Zoom until the picture stops changing</b><span class="tile-text">Enlarge a carpet at one point. The limit is a new set: lines at the heights of a Cantor set.</span></span></a>
 
@@ -98,6 +100,7 @@
       <a class="tile" href="/work/#growth" data-part="theory"><canvas width="480" height="480" data-anim="dla" class="pixels" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">At work</span><b>Growth by diffusion</b><span class="tile-text">Particles wander until they stick. A tree with branches of every size grows.</span></span></a>
 
       <a class="tile" href="/julia/#inside" data-part="theory"><canvas width="480" height="480" data-anim="mandelzoom" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Julia &amp; Mandelbrot</span><b>Inside the map</b><span class="tile-text">The Mandelbrot set holds the values of <i>c</i> whose Julia set is in one piece. Its edge has detail at every scale.</span></span></a>
+      <a class="tile" href="/chaos/#fold" data-part="theory"><canvas width="480" height="480" data-anim="henon" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Chaos</span><b>Stretch and fold</b><span class="tile-text">Hénon’s map of the plane stretches, squeezes and folds. One orbit draws lines that are made of more lines.</span></span></a>
 
       <a class="tile research" href="/zoom/#heisenberg" data-part="research"><canvas width="480" height="620" data-anim="helix" aria-hidden="true"></canvas><span class="tile-body"><span class="tile-topic">Zooming in</span><b>A space that does not fit</b><span class="tile-text">In the Heisenberg group a path gains height equal to the area that it sweeps.</span></span></a>
 

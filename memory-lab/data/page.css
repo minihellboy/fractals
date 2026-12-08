@@ -1,5 +1,5 @@
 /* Fractals with data: what this topic adds to the shared stylesheet.
-   Made by scripts/build_data_page.py from the files in sections/. */
+   Made by scripts/build_exhibit_page.py from the files in sections/. */
 /* Finding the nearest point */
 @layer layout {
   #search-canvas { cursor: crosshair; touch-action: pan-y; }

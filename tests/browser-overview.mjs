@@ -21,7 +21,7 @@ try {
  for(const href of new Set(links)){const [path,id]=href.split('#');const html=await (await page.request.get(base+path)).text();assert.ok(!id||html.includes(`id="${id}"`),`${href} has no target`);}
  // the tiles are dealt into columns in reading order: the first row starts with the contents and the film
  const columns=await page.locator('.feed-column').count();assert.ok(columns>=4,`${columns} columns`);
- assert.match(await page.locator('.feed-column').nth(0).locator('.tile').first().textContent(),/Eleven topics/);assert.match(await page.locator('.feed-column').nth(1).locator('.tile').first().textContent(),/forbidden things/);
+ assert.match(await page.locator('.feed-column').nth(0).locator('.tile').first().textContent(),/Twelve topics/);assert.match(await page.locator('.feed-column').nth(1).locator('.tile').first().textContent(),/forbidden things/);
  // scroll through the page: every picture is drawn, and none is empty
  const height=await page.evaluate(()=>document.documentElement.scrollHeight);for(let y=0;y<height;y+=700){await page.evaluate(v=>scrollTo(0,v),y);await page.waitForTimeout(350);}
  assert.equal(await page.locator('canvas[data-drawn]').count(),pictures);
