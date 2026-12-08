@@ -14,19 +14,36 @@ def catalogue():
     return json.loads((SITE / 'pages.json').read_text())
 
 
+def routes(group):
+    """The pages of a menu group, in order. A nested object is a subheading with its own pages."""
+    for key, value in group.items():
+        if isinstance(value, dict):
+            yield from routes(value)
+        else:
+            yield key, value
+
+
+def all_routes():
+    return [route for group in catalogue().values() for route in routes(group)]
+
+
+def menu_links(group, path):
+    html = []
+    for key, value in group.items():
+        if isinstance(value, dict):
+            html.append(f'<strong>{escape(key)}</strong>' + menu_links(value, path))
+        else:
+            current = ' aria-current="page"' if key == path else ''
+            html.append(f'<a href="{escape(key)}"{current}>{escape(value)}</a>')
+    return ''.join(html)
+
+
 def with_navigation(page, path):
-    groups = catalogue()
-    title = 'Overview'
+    title = dict(all_routes()).get(path, 'Overview')
     menus = []
-    for group, routes in groups.items():
-        links = []
-        for url, label in routes.items():
-            current = ''
-            if url == path:
-                title = label
-                current = ' aria-current="page"'
-            links.append(f'<a href="{escape(url)}"{current}>{escape(label)}</a>')
-        menus.append(f'<div><strong>{escape(group)}</strong>{"".join(links)}</div>')
+    for group, entries in catalogue().items():
+        here = ' class="menu here"' if path in dict(routes(entries)) else ' class="menu"'
+        menus.append(f'<details{here}><summary>{escape(group)}</summary><div class="topics">{menu_links(entries, path)}</div></details>')
     previous = HEADER.search(page)
     if not previous:
         raise ValueError(f'Missing book header on {path}')
@@ -35,7 +52,7 @@ def with_navigation(page, path):
     current = ' aria-current="page"' if path == '/' else ''
     header = f'''<header class="masthead">
     <a class="brand" href="/" aria-label="Self-similarity overview"{current}><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
-    <details class="browse"><summary>Browse</summary><nav class="topics" aria-label="Book pages">{"".join(menus)}</nav></details>
+    <nav class="menus" aria-label="Book pages">{"".join(menus)}</nav>
     <span class="page-name">{escape(title)}</span>{progress_line}
     <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
   </header>'''
@@ -81,10 +98,7 @@ class Chapters(HTMLParser):
 
 def main():
     index = []
-    routes = {'/': 'Overview'}
-    for group in catalogue().values():
-        routes.update(group)
-    for path, label in routes.items():
+    for path, label in [('/', 'Overview'), *all_routes()]:
         directory = SITE / path.strip('/')
         for file in [directory / 'index.html', directory / 'template.html']:
             if file.name == 'template.html' and not file.exists():

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="The shadow of the part of a plane set inside one ball obeys exactly the inequalities of the shadows of finite sets of lattice points. So the sums and differences problem of Katz and Tao becomes a question about fractal shadows.">
+  <title>Self-similarity — Local shadows and sums of finite sets</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/typeset.css">
+  <link rel="stylesheet" href="../results.css">
+  <link rel="stylesheet" href="page.css">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/navigation.css">
+</head>
+<body class="topic-results">
+  <a class="skip-link" href="#local">Skip to the first exhibit</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity overview"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <nav class="menus" aria-label="Book pages"><details class="menu"><summary>Theory</summary><div class="topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><a href="/data/">With data</a></div></details><details class="menu"><summary>Topics</summary><div class="topics"><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></div></details><details class="menu here"><summary>Research</summary><div class="topics"><a href="/open/research/">Research guide</a><a href="/open/research/problems/">Problem list</a><strong>Results</strong><a href="/open/research/profiles/">Which shadow profiles exist</a><a href="/open/research/fixed-dimension/">Shadows of a set of given dimension</a><a href="/open/research/local-shadows/" aria-current="page">Local shadows and sums of finite sets</a><a href="/open/research/carpet-bounds/">How many transitions a carpet can have</a><a href="/open/research/four-crossings/">Four crossings and the six-map maximum</a><strong>Short notes</strong><a href="/notes/six-maps/">Why six maps give ten transitions</a><a href="/notes/distance-bounds/">Why distance estimates work</a></div></details><details class="menu"><summary>Experiments</summary><div class="topics"><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a><a href="/experiments/distance/">Distance to a fractal</a><a href="/experiments/quaternion/">Julia sets in four dimensions</a></div></details></nav>
+    <span class="page-name">Local shadows and sums of finite sets</span>
+    <nav class="progress" aria-label="Exhibits of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+    <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </header>
+
+  <main class="atlas" id="top">
+    <header class="opening typeset">
+      <h1>Local shadows and sums of finite sets</h1>
+      <p class="lede">Take the part of a plane set that lies inside one small ball, and look at its shadow on a line. The dimension of this shadow, taken over all balls, is the <em>local profile</em> of the set. For directions with rational slopes, the local profile obeys exactly the inequalities that hold for the shadows of finite sets of lattice points, and no others. So the sums and differences problem of Katz and Tao, a known open problem, becomes a question about the shadows of sets in the plane.</p>
+      <p class="status-key not-typeset"><span><span class="status status-proved">Proved</span>published, with a proof</span><span><span class="status status-preprint">Preprint</span>on arXiv, not yet published</span><span><span class="status status-ours">Ours</span>a proof of this project, not refereed</span></p>
+      <nav class="contents not-typeset" aria-label="Contents"><ol>
+        <li><a href="#local"><span class="cell-no">1</span>Two kinds of shadow</a></li>
+        <li><a href="#dictionary"><span class="cell-no">2</span>From finite sets to shadows</a></li>
+        <li><a href="#constant"><span class="cell-no">3</span>Sums, differences and the best constant</a></li>
+        <li><a href="#dimension"><span class="cell-no">4</span>At a fixed dimension</a></li>
+        <li><a href="#checked"><span class="cell-no">5</span>What is checked, and what is open</a></li>
+      </ol></nav>
+    </header>
+
+    <section class="chapter exhibit" id="local" data-short="Two kinds of shadow">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">1</span>Two kinds of shadow</h2>
+        <p>A <em>linear form</em> is a map ℓ(<i>x</i>, <i>y</i>) = α<i>x</i> + β<i>y</i> of the plane to the line, with (α, β) ≠ (0, 0). It is a multiple of a projection, so we call ℓ(<i>F</i>) the <em>shadow</em> of a set <i>F</i>. Write <i>N<sub>r</sub></i>(<i>X</i>) for the least number of sets of diameter at most <i>r</i> that cover <i>X</i>. The <em>Assouad dimension</em> measures how fast <i>N<sub>r</sub></i> grows in the most crowded window of size <i>R</i>, as <i>R</i>/<i>r</i> grows. The <em>profile</em> φ<sub><i>F</i></sub>(ℓ) is the Assouad dimension of the shadow ℓ(<i>F</i>). The page <a href="../profiles/">Which shadow profiles exist</a> says which functions φ can be.</p>
+        <p>For the profile, the window is an interval of length <i>R</i> on the line. The part of the shadow in this interval is the shadow of a <em>strip</em>, and the strip goes through the whole set. The local profile uses a ball instead. For a bounded non-empty set <i>F</i>,</p>
+        <p class="equation">ψ<sub><i>F</i></sub>(ℓ) = inf{ <i>s</i> ≥ 0 : <i>N<sub>r</sub></i>(ℓ(<i>F</i> ∩ <i>B</i>(<i>x</i>, <i>R</i>))) ≤ <i>C</i>(<i>R</i>/<i>r</i>)<sup><i>s</i></sup> for some <i>C</i>, all <i>x</i> ∈ <i>F</i> and all 0 &lt; <i>r</i> &lt; <i>R</i> }.</p>
+        <div class="result-card not-typeset">
+          <p><b>Proposition (first properties).</b><span class="status status-ours">Ours</span></p>
+          <p>Let <i>F</i> be bounded and non-empty, with <i>a</i> = dim<sub>A</sub> <i>F</i>. Then (1) ψ<sub><i>F</i></sub>(ℓ) ≤ φ<sub><i>F</i></sub>(ℓ) and ψ<sub><i>F</i></sub>(ℓ) ≤ min{<i>a</i>, 1}; (2) <i>a</i> ≤ ψ<sub><i>F</i></sub>(ℓ) + ψ<sub><i>F</i></sub>(ℓ′) for two forms that are not proportional; (3) ψ<sub><i>F</i></sub>(ℓ) is at least the upper box dimension of ℓ(<i>F</i>); (4) a linear bijection of the plane does not change ψ; (5) the local profile of a finite union is the maximum of the local profiles.</p>
+        </div>
+        <p>Item 2 is the known two-shadow bound dim<sub>A</sub> <i>F</i> ≤ φ(θ) + φ(θ′), applied to the part of <i>F</i> in one ball. The proofs of Fraser and Orponen, and of Fraser (2026, Theorem 2.5), already bound the shadow of the part of a set in a ball. (Proposition 11 in the full proof.)</p>
+        <p>The local profile can be much smaller than the profile. The set that realizes a profile on the page <a href="../profiles/">Which shadow profiles exist</a> has Assouad dimension 0, so its local profile is 0 in every direction. Its profile can be any function allowed there. So the profile has a local part and a part that is not local. The part that is not local has no upper limit: add that set to a set <i>E</i>, and the profile can rise to any allowed function above φ<sub><i>E</i></sub>. The dimension and the local profile stay the same, by item 5. The real question at a given dimension is therefore: how small can the shadows of a set be, in several directions at the same time?</p>
+      </div>
+      <figure class="exhibit-figure result-figure not-typeset" id="fig-local">
+        <canvas id="local-canvas" width="760" height="470" role="img" aria-label="A set made of six short rows of points. A ball around one point and a strip through the whole set, with their two shadows on a line below."></canvas>
+        <div class="figure-label"><label for="local-angle">Direction of the form ℓ</label><output id="local-angle-value" for="local-angle">0°</output></div>
+        <input id="local-angle" type="range" min="0" max="180" step="1" value="0" data-play="12">
+        <p class="verdict" id="local-verdict" aria-live="polite"></p>
+        <figcaption>Click a point to move the ball. Blue: the ball of radius <i>R</i> and the shadow of the points inside it. Ochre: the strip of the same width, and the part of the shadow in the same window. The counts are <i>N<sub>r</sub></i> for one small <i>r</i>. The set is only an illustration: the rows lie far apart, so a ball meets one row, and the strip meets all of them.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter exhibit" id="dictionary" data-short="From finite sets to shadows">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">2</span>From finite sets to shadows</h2>
+        <p>A <em>lattice point</em> is a point (<i>a</i>, <i>b</i>) with integer coordinates. Take a finite set <i>G</i> of lattice points. Its shadow under the form <i>x</i> is the set <i>A</i> of first coordinates. Its shadow under <i>y</i> is the set <i>B</i> of second coordinates, so <i>G</i> lies in <i>A</i> × <i>B</i>. Its shadow under <i>x</i> + <i>y</i> is the set of the sums <i>a</i> + <i>b</i> over the pairs in <i>G</i>. Its shadow under <i>x</i> − <i>y</i> is the set of the differences. If <i>G</i> is all of <i>A</i> × <i>B</i>, these are the sum set <i>A</i> + <i>B</i> and the difference set <i>A</i> − <i>B</i>. So a question on the sizes of sums and differences is a question on the sizes of the shadows of <i>G</i>.</p>
+        <p>A fractal turns sizes into dimensions. Let <i>W</i> be the largest diameter of the shadows of <i>G</i> in the directions of interest, and let 0 &lt; ρ ≤ 1/(4<i>W</i> + 5). The set <i>F<sub>G</sub></i> = {Σ<sub><i>j</i>≥1</sub> ρ<sup><i>j</i></sup><i>g<sub>j</sub></i> : <i>g<sub>j</sub></i> ∈ <i>G</i>} is a self-similar set with “digits” in <i>G</i>. Its shadow ℓ(<i>F<sub>G</sub></i>) is the same construction with digits in ℓ(<i>G</i>). The digits are integers and ρ is small, so the pieces do not overlap. The shadow then has dimension log|ℓ(<i>G</i>)| / log(1/ρ), for the profile and for the local profile alike.</p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (dictionary).</b><span class="status status-ours">Ours</span></p>
+          <p>Let ℓ<sub>0</sub>, …, ℓ<sub><i>k</i></sub> be linear forms with integer coefficients. Let Λ be a continuous function on [0, ∞)<sup><i>k</i></sup> with values in [0, ∞) that does not decrease in any variable and has Λ(λ<i>u</i>) = λΛ(<i>u</i>) for λ ≥ 0, for example Λ(<i>u</i>) = (11/6) max<sub><i>i</i></sub> <i>u<sub>i</sub></i>. These two statements are equivalent:</p>
+          <p>(1) there is <i>C</i> with log|ℓ<sub>0</sub>(<i>G</i>)| ≤ <i>C</i> + Λ(log|ℓ<sub>1</sub>(<i>G</i>)|, …, log|ℓ<sub><i>k</i></sub>(<i>G</i>)|) for every finite non-empty <i>G</i> ⊂ ℤ²;</p>
+          <p>(2) ψ<sub><i>F</i></sub>(ℓ<sub>0</sub>) ≤ Λ(ψ<sub><i>F</i></sub>(ℓ<sub>1</sub>), …, ψ<sub><i>F</i></sub>(ℓ<sub><i>k</i></sub>)) for every bounded non-empty <i>F</i> ⊂ ℝ².</p>
+          <p>If they hold, (1) holds with <i>C</i> = 0.</p>
+        </div>
+        <ol class="steps">
+          <li><b>From finite sets to all sets.</b> Fix a ball <i>B</i>(<i>x</i>, <i>R</i>) and a scale <i>r</i>. Cut the plane into squares of side <i>r</i>, and let <i>G</i> be the lattice points of the squares that meet <i>F</i> ∩ <i>B</i>(<i>x</i>, <i>R</i>). Each shadow of <i>G</i>, scaled by <i>r</i>, lies close to the shadow of <i>F</i> ∩ <i>B</i>(<i>x</i>, <i>R</i>). So |ℓ<sub><i>i</i></sub>(<i>G</i>)| and <i>N<sub>r</sub></i> of that shadow agree up to a constant factor.</li>
+          <li><b>The inequality for <i>G</i></b> then bounds <i>N<sub>r</sub></i>(ℓ<sub>0</sub>(<i>F</i> ∩ <i>B</i>)) by a power of <i>R</i>/<i>r</i>. The constants disappear in the dimension, because Λ is continuous and homogeneous.</li>
+          <li><b>From all sets to finite sets.</b> Apply the inequality for sets in the plane to <i>F<sub>G</sub></i>. A lemma on digit sets (Lemma Q in the full proof) shows that its profile and its local profile at ℓ<sub><i>i</i></sub> are both log|ℓ<sub><i>i</i></sub>(<i>G</i>)| / log(1/ρ). Multiply by log(1/ρ): this is the inequality for <i>G</i>, with <i>C</i> = 0.</li>
+        </ol>
+        <p>By item 4 above, the theorem holds for every finite set of directions that one linear bijection moves to rational slopes. (Theorem 12 in the full proof.)</p>
+      </div>
+      <figure class="exhibit-figure result-figure not-typeset" id="fig-dictionary">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Preset sets"><span>Preset</span><button data-preset="ruzsa" aria-pressed="true">Six pairs from {0, 1, 3}</button><button data-preset="square" aria-pressed="false">Square 4 × 4</button><button data-preset="witness" aria-pressed="false">15-point weighting</button><button data-preset="clear" aria-pressed="false">Clear</button></span></div>
+        <canvas id="grid-canvas" width="760" height="400" role="img" aria-label="A grid of lattice points from −3 to 4 in each coordinate; chosen points are filled. To the right, the five shadows of the chosen set as dots on five number lines, with their sizes."></canvas>
+        <p class="verdict" id="grid-verdict" aria-live="polite"></p>
+        <figcaption>Click the grid to add or remove a point. The dots on the right are the shadows ℓ(<i>G</i>) for the five forms. The exponent log|(<i>x</i> − <i>y</i>)(<i>G</i>)| / log max is the ratio of two shadow dimensions of <i>F<sub>G</sub></i>. The theorem of Katz and Tao (section 3) says it never exceeds 11/6 for three inputs, or 7/4 when <i>x</i> + 2<i>y</i> is a fourth input. In the 15-point weighting the points have different weights; the size of a dot shows the weight on a logarithmic scale.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter exhibit" id="constant" data-short="Sums, differences and the best constant">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">3</span>Sums, differences and the best constant</h2>
+        <p>Katz and Tao (1999, Theorem 1.1) proved the following. Let <i>A</i> and <i>B</i> be finite subsets of an abelian group with at most <i>N</i> elements each. Let <i>G</i> ⊂ <i>A</i> × <i>B</i> have at most <i>N</i> different sums <i>a</i> + <i>b</i>. Then <i>G</i> has at most <i>N</i><sup>11/6</sup> different differences <i>a</i> − <i>b</i>. If <i>G</i> also has at most <i>N</i> values of <i>a</i> + 2<i>b</i>, the bound is <i>N</i><sup>7/4</sup>. Put this into the dictionary with Λ = (11/6) max or (7/4) max.</p>
+        <div class="result-card not-typeset">
+          <p><b>Corollary (four directions).</b><span class="status status-ours">Ours</span> <small>from Katz–Tao</small><span class="status status-proved">Proved</span></p>
+          <p>For every bounded non-empty <i>F</i> ⊂ ℝ²,</p>
+          <p>ψ<sub><i>F</i></sub>(<i>x</i> − <i>y</i>) ≤ (11/6) max{ψ<sub><i>F</i></sub>(<i>x</i>), ψ<sub><i>F</i></sub>(<i>y</i>), ψ<sub><i>F</i></sub>(<i>x</i> + <i>y</i>)}, and</p>
+          <p>ψ<sub><i>F</i></sub>(<i>x</i> − <i>y</i>) ≤ (7/4) max{ψ<sub><i>F</i></sub>(<i>x</i>), ψ<sub><i>F</i></sub>(<i>y</i>), ψ<sub><i>F</i></sub>(<i>x</i> + <i>y</i>), ψ<sub><i>F</i></sub>(<i>x</i> + 2<i>y</i>)}.</p>
+          <p>Neither inequality holds for the profile φ<sub><i>F</i></sub>. (Corollary 13 in the full proof.)</p>
+        </div>
+        <p>The profile fails because of its part that is not local. The classification theorem gives a set whose profile is 1/10 at <i>x</i>, <i>y</i>, <i>x</i> + <i>y</i>, <i>x</i> + 2<i>y</i> and 1 in every other direction, and 1 &gt; (11/6) · (1/10).</p>
+        <p>Let λ be the best constant in place of 11/6. By the dictionary, λ is the supremum of log|(<i>x</i> − <i>y</i>)(<i>G</i>)| / log max{|<i>x</i>(<i>G</i>)|, |<i>y</i>(<i>G</i>)|, |(<i>x</i> + <i>y</i>)(<i>G</i>)|} over finite sets <i>G</i>. Its value is a known open problem. The six pairs of different elements of {0, 1, 3} give log 6/log 3 = 1.6309…; Katz and Tao use this set in their introduction. A search over all subsets of {0, …, 3}² finds no better ratio. Lemm (2015) found better witnesses with a computer. His idea is to give the points different weights and compare <em>entropies</em> of the shadows instead of sizes. The entropy of a weighted shadow is −Σ <i>w</i> log <i>w</i>, summed over its values with their total weights <i>w</i>; for equal weights on <i>n</i> different values it is log <i>n</i>. Many independent copies of a weighted set then give a finite set with nearly the same ratio. The table on the right lists the bounds known today.</p>
+        <div class="result-card not-typeset">
+          <p><b>Proposition (no finite witness is optimal).</b><span class="status status-ours">Ours</span></p>
+          <p>Every finite set <i>G</i> ⊂ ℤ² with max{|<i>x</i>(<i>G</i>)|, |<i>y</i>(<i>G</i>)|, |(<i>x</i> + <i>y</i>)(<i>G</i>)|} ≥ 2 has ratio strictly below λ. The same holds for the entropy ratio of every finitely supported weighting of integer pairs with nonzero input entropy. (Proposition 25 in the full proof.)</p>
+        </div>
+        <p>The proof is an explicit improvement step. Take two independent copies of the weighting, then add two new points of small weight ε. Their sums are old sums, but their differences are new. For small ε the numerator grows by about ε log(1/ε), the denominator by at most half of that, and the ratio rises. The step gives no uniform gain, so it does not give the value of λ. A refined 15-point weighting gives λ &gt; 1.77898884142069354980…. Exact rational arithmetic checks this bound (Corollary 25a in the full proof; computer-assisted).</p>
+        <p>The <em>arithmetic Kakeya conjecture</em> of Katz and Tao, in the form of Green and Ruzsa (Conjecture 3), says: for every ε &gt; 0 there are slopes <i>r</i><sub>1</sub>, …, <i>r<sub>k</sub></i> in ℚ ∪ {∞}, none equal to −1, such that |(<i>x</i> − <i>y</i>)(<i>G</i>)| ≤ max<sub><i>i</i></sub> |(<i>x</i> + <i>r<sub>i</sub>y</i>)(<i>G</i>)|<sup>1+ε</sup> for all finite <i>G</i> ⊂ ℤ². (Slope ∞ means the form <i>y</i>.) The conjecture is known to imply that a Besicovitch set in ℝ<sup><i>n</i></sup> has upper box dimension <i>n</i>. By the dictionary it is equivalent to the same statement with ψ<sub><i>F</i></sub>(<i>x</i> − <i>y</i>) ≤ (1 + ε) max<sub><i>i</i></sub> ψ<sub><i>F</i></sub>(<i>x</i> + <i>r<sub>i</sub>y</i>) for every bounded non-empty <i>F</i> ⊂ ℝ².</p>
+      </div>
+      <figure class="exhibit-figure result-figure not-typeset" id="fig-bounds">
+        <svg id="bounds-line" viewBox="0 0 640 120" role="img" aria-label="A number line from 1.6 to 1.85 with the known lower bounds in blue and the known upper bounds in ochre. The best constant lies in the gap between 1.77899 and 1.82635."></svg>
+        <table class="bounds-table" id="bounds-table"><thead><tr><th scope="col">Bound on λ</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead><tbody></tbody></table>
+        <figcaption>The value of λ lies in the shaded gap. The 13-point weighting is a certificate archive on Zenodo, not a refereed paper. Farnamfar's preprint gives the exact fraction 209357544569848128/114631769327023765; the problem list records that the project replayed its certificates, and nobody here has refereed the paper. The 15-point weighting beats the 13-point one by between 4·10<sup>−35</sup> and 5·10<sup>−35</sup>.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter exhibit" id="dimension" data-short="At a fixed dimension">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">4</span>At a fixed dimension</h2>
+        <p>Does the best constant change if we only allow sets of one Assouad dimension <i>a</i>? Write λ(<i>a</i>) for the best constant in ψ<sub><i>F</i></sub>(<i>x</i> − <i>y</i>) ≤ λ(<i>a</i>) max{ψ<sub><i>F</i></sub>(<i>x</i>), ψ<sub><i>F</i></sub>(<i>y</i>), ψ<sub><i>F</i></sub>(<i>x</i> + <i>y</i>)} over bounded sets with dim<sub>A</sub> <i>F</i> = <i>a</i>.</p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (the constant at a fixed dimension).</b><span class="status status-ours">Ours</span></p>
+          <p>For every 0 &lt; <i>a</i> ≤ 2, λ(<i>a</i>) = min{λ, 2/<i>a</i>}. In particular λ(1) = λ. (Theorem 22 in the full proof.)</p>
+        </div>
+        <p>The upper bound is short. The two-shadow bound for <i>x</i> and <i>y</i> makes the maximum at least <i>a</i>/2, and ψ<sub><i>F</i></sub>(<i>x</i> − <i>y</i>) ≤ 1. For the lower bound, the proof adds <i>k</i> copies of a finite witness with random weights. It deletes one digit of each pair whose differences nearly collide. The remaining digits build a self-similar set of dimension <i>h</i> &lt; 1 whose difference shadow also has dimension <i>h</i>. For <i>a</i> ≥ 1 the proof adds a set of dimension <i>a</i> whose three input shadows have dimension close to <i>a</i>/2. The formula holds although the number λ is unknown. Earlier versions of this result covered only 0 &lt; <i>a</i> ≤ 1/2 and then 0 &lt; <i>a</i> &lt; λ/2. The same method shows that the arithmetic Kakeya conjecture is equivalent to its form for sets of any one dimension <i>a</i> with 0 &lt; <i>a</i> &lt; 2 (Corollary 22a in the full proof).</p>
+        <p>The dictionary is about inequalities, and it cannot see equality cases. The lattice square {0, …, <i>L</i> − 1}² has <i>L</i>² points and three shadows with <i>L</i>, <i>L</i> and 2<i>L</i> − 1 points. So no inequality of this kind forbids three shadows of dimension <i>a</i>/2 for a set of dimension <i>a</i>. A different argument does. Say a pair of shadows is <em>tight</em> if their dimensions add up to exactly <i>a</i>.</p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (three shadows, local form).</b><span class="status status-ours">Ours</span></p>
+          <p>Let <i>F</i> ⊂ ℝ² be bounded and non-empty, with <i>a</i> = dim<sub>A</sub> <i>F</i>. Let ℓ<sub>1</sub> and ℓ<sub>2</sub> be forms that are not proportional, with ψ<sub><i>F</i></sub>(ℓ<sub>1</sub>) + ψ<sub><i>F</i></sub>(ℓ<sub>2</sub>) = <i>a</i>. Put <i>b</i> = ψ<sub><i>F</i></sub>(ℓ<sub>1</sub>), <i>c</i> = ψ<sub><i>F</i></sub>(ℓ<sub>2</sub>), and suppose 0 &lt; <i>b</i> ≤ <i>c</i> &lt; 1. Then ψ<sub><i>F</i></sub>(ℓ) &gt; <i>c</i> for every form ℓ that is not proportional to ℓ<sub>1</sub> or ℓ<sub>2</sub>. (Theorem 16 in the full proof.)</p>
+        </div>
+        <p>The same statement for the profile φ is Theorem 9 of the full proof; see <a href="../fixed-dimension/">Shadows of a set of given dimension</a>. It follows from the local form by item 1 and item 2 of the first proposition. The proof of Theorem 9 rests on Hochman's inverse theorem for entropy, a known tool. It needs the bounds for the two tight shadows only inside squares, so it works for ψ with one change in one step.</p>
+        <p>Finally, when is a profile at dimension <i>a</i> just a local profile plus a part that is not local? Call a compact set <i>E</i> a <em>local core</em> if dim<sub>A</sub> <i>E</i> = <i>a</i> and ψ<sub><i>E</i></sub> = φ<sub><i>E</i></sub> in every direction.</p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (local cores).</b><span class="status status-ours">Ours</span></p>
+          <p>Let 1 ≤ <i>a</i> ≤ 2, and let φ be a profile of some set of dimension <i>a</i> that equals 1 outside finitely many directions. Suppose one invertible linear map sends all exceptional forms to algebraic slopes or to a coordinate axis. Then φ ≥ φ<sub><i>E</i></sub> for a local core <i>E</i>. This covers every such profile with at most three exceptional directions. (Theorem 23 in the full proof.)</p>
+        </div>
+      </div>
+      <figure class="exhibit-figure result-figure not-typeset" id="fig-dimension">
+        <canvas id="dim-canvas" width="760" height="360" role="img" aria-label="The best constant at dimension a, the smaller of λ and 2/a, for a from 0 to 2. Since λ is only known to lie in an interval, the graph is a band that meets the curve 2/a near a = 1.1."></canvas>
+        <div class="figure-label"><label for="dim-a">Dimension <i>a</i></label><output id="dim-a-value" for="dim-a">1.00</output></div>
+        <input id="dim-a" type="range" min="0.2" max="2" step="0.01" value="1" data-play="10">
+        <p class="verdict" id="dim-verdict" aria-live="polite"></p>
+        <figcaption>The shaded band is the range of λ allowed by the bounds of section 3. The curve is 2/<i>a</i>. The graph of λ(<i>a</i>) follows the band, then the curve. The corner lies at <i>a</i> = 2/λ, somewhere between 1.0951 and 1.1242.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter coda coda-grid" id="checked" data-short="What is checked, and what is open">
+      <div class="coda-text typeset">
+        <h2>What is checked, and what is open</h2>
+        <table class="evidence not-typeset">
+          <tr><th scope="row">Lean</th><td>None of the results on this page is checked by Lean.</td></tr>
+          <tr><th scope="row">Written proof</th><td>Part V (sections V.1–V.3 and V.6), section VI.5 and Part VII (sections VII.1, VII.2 and VII.4) of the full proof.</td></tr>
+          <tr><th scope="row">Computer</th><td><code>entropy_witness.py</code> checks the bound λ &gt; 1.778988841420693549… with exact rational arithmetic: each logarithm is enclosed between two adjacent 130-digit decimals. <code>arithmetic_shadows.py</code> counts the shadows of all subsets of {0, …, 3}² exactly; the ratios of logarithms are floating-point numbers.</td></tr>
+          <tr><th scope="row">Referees</th><td>Helper agents of this project read the proofs. One of them checked every step of Part V and ran brute-force checks of the digit-set lemma and of the constants in the dictionary. Nobody outside the project has refereed any of it.</td></tr>
+          <tr><th scope="row">Literature</th><td>A search on 3 December 2026 found no definition of the local profile, no statement of the dictionary, and no paper that links the Assouad dimension with the sums and differences of Katz and Tao. This does not settle priority. Cowen-Breen and co-authors state forms of the arithmetic Kakeya conjecture with box and packing dimensions, without projections.</td></tr>
+        </table>
+        <h3>Still open</h3>
+        <ul>
+          <li>The value of λ. It is the sums and differences problem of Katz and Tao.</li>
+          <li>The full list of inequalities between local profiles. By the dictionary, it contains the question above.</li>
+          <li>Is every profile at dimension <i>a</i> above the profile of a local core? The theorem on local cores answers this for 1 ≤ <i>a</i> ≤ 2 and finitely many algebraic exceptional directions only. Cores for transcendental cross-ratios, for infinitely many exceptional directions, and below dimension 1 are not known.</li>
+        </ul>
+        <p>The <a href="../problems/">problem list</a> states these questions exactly (Problem B6).</p>
+      </div>
+      <div class="coda-side typeset">
+        <h3>Downloads</h3>
+        <ul class="downloads not-typeset">
+          <li><a href="../deeper/deeper-note.pdf">Full proof (PDF)</a> <small>Parts V and VII, section VI.5</small></li>
+          <li><a href="../deeper/proofs.md">Full proof (Markdown source)</a> <small>Parts V and VII, section VI.5</small></li>
+          <li><a href="../deeper/entropy_witness.py">entropy_witness.py</a> <small>the 15-point bound</small></li>
+          <li><a href="../deeper/arithmetic_shadows.py">arithmetic_shadows.py</a> <small>finite sets and digit sets</small></li>
+          <li><a href="../deeper/arithmetic-shadows.txt">arithmetic-shadows.txt</a> <small>its output</small></li>
+        </ul>
+        <h3>Sources</h3>
+        <ul class="sources">
+          <li>N. H. Katz and T. Tao, <i>A new bound on partial sum-sets and difference-sets, and applications to the Kakeya conjecture</i>, Mathematical Research Letters 6 (1999), 625–630, arXiv:math/9906097, Theorem 1.1.</li>
+          <li>B. Green and I. Ruzsa, <i>On the arithmetic Kakeya conjecture of Katz and Tao</i>, Periodica Mathematica Hungarica 78 (2019), arXiv:1712.02108, Conjecture 3.</li>
+          <li>M. Lemm, <i>New counterexamples for sums-differences</i>, Proceedings of the AMS 143 (2015), arXiv:1404.3745, Theorem 2.1.</li>
+          <li>A. Farnamfar, <i>A new record for the Katz–Tao sum-difference exponent</i>, preprint (14 November 2026), arXiv:2611.19594.</li>
+          <li>Mosaic Intelligence, <i>Certified sum-difference lower-bound certificates</i>, Zenodo (2026), doi:<a href="https://doi.org/10.5281/zenodo.20794135">10.5281/zenodo.20794135</a>.</li>
+          <li>M. Hochman, <i>On self-similar sets with overlaps and inverse theorems for entropy</i>, Annals of Mathematics 180 (2014), arXiv:1212.1873.</li>
+          <li>J. M. Fraser and T. Orponen, <i>The Assouad dimensions of projections of planar sets</i>, Proceedings of the LMS 114 (2017), arXiv:1509.01128.</li>
+          <li>J. M. Fraser, <i>Brascamp–Lieb inequalities for fractal dimensions</i>, preprint (2026), arXiv:2605.20412, Theorem 2.5.</li>
+          <li>C. Cowen-Breen, E. Karangozishvili, N. Varadarajan and T. Wang, <i>Pattern problems related to the arithmetic Kakeya conjecture</i>, preprint (2020), arXiv:2011.07056.</li>
+        </ul>
+        <h3>All results</h3>
+        <ul class="result-list not-typeset">
+          <li><a href="../profiles/">Which shadow profiles exist</a></li>
+          <li><a href="../fixed-dimension/">Shadows of a set of given dimension</a></li>
+          <li><a href="../local-shadows/" aria-current="page">Local shadows and sums of finite sets</a></li>
+          <li><a href="../carpet-bounds/">How many transitions a carpet can have</a></li>
+          <li><a href="../four-crossings/">Four crossings and the six-map maximum</a></li>
+          <li><a href="../problems/">Problem list</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <noscript><p class="noscript">Turn on JavaScript to run the figures. The text can be read without it.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

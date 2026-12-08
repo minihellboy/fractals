@@ -30,10 +30,15 @@
       try { localStorage.setItem(key, choice); } catch {}
       apply();
     });
-    const menu = document.querySelector('.browse');
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+    // The top bar has one menu per group. One menu is open at a time; Escape or a click elsewhere closes it.
+    const menus = [...document.querySelectorAll('.masthead .menu')];
+    for (const menu of menus) menu.addEventListener('toggle', () => {
+      if (menu.open) for (const other of menus) if (other !== menu) other.open = false;
     });
-    document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', e => {
+      const open = menus.find(m => m.open);
+      if (e.key === 'Escape' && open) { open.open = false; open.querySelector('summary').focus(); }
+    });
+    document.addEventListener('click', e => { for (const m of menus) if (!m.contains(e.target)) m.open = false; });
   });
 })();

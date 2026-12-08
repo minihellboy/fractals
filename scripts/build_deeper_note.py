@@ -1,4 +1,4 @@
-"""Build memory-lab/open/research/deeper/index.html from research/2026-11-15-deeper/proofs.md.
+"""Build memory-lab/open/research/deeper/print.html from research/2026-11-15-deeper/proofs.md.
 
 Run:  python scripts/build_deeper_note.py
 
@@ -156,10 +156,10 @@ def build():
     body = body.replace('</section>\n', '', 1) + '\n</section>'
     assert '<!-- proofs -->' in template
     page = template.replace('<!-- proofs -->', body)
-    (DEST/'index.html').write_text(page)
+    (DEST/'print.html').write_text(page)
     return page
 
 
 if __name__ == '__main__':
     page = build()
-    print(f'wrote {DEST/"index.html"}: {len(page)} characters')
+    print(f'wrote {DEST/"print.html"}: {len(page)} characters')

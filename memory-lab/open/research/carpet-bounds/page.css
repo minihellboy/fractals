@@ -1,0 +1,7 @@
+/* How many transitions a carpet can have: page-specific rules. */
+@layer layout {
+  .bounds-table { width: 100%; border-collapse: collapse; margin-top: 10px; font: 13px/1.4 var(--sans); font-variant-numeric: tabular-nums; }
+  .bounds-table th, .bounds-table td { padding: 3px 4px; border-bottom: 1px solid var(--line); text-align: center; }
+  .bounds-table th { text-align: left; font-weight: 500; color: var(--muted); }
+  .bounds-table td.current { font-weight: 600; color: var(--ink); background: rgba(49, 94, 180, .08); }
+}

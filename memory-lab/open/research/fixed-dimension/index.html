@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="If a plane set has Assouad dimension a, which shadow profiles can it have? Two shadows must carry the dimension, a tight pair pushes every third shadow up, and with finitely many special directions these rules are the whole answer.">
+  <title>Self-similarity — Shadows of a set of given dimension</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/typeset.css">
+  <link rel="stylesheet" href="../results.css">
+  <link rel="stylesheet" href="page.css">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/navigation.css">
+</head>
+<body class="topic-results">
+  <a class="skip-link" href="#question">Skip to the first exhibit</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity overview"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <nav class="menus" aria-label="Book pages"><details class="menu"><summary>Theory</summary><div class="topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><a href="/data/">With data</a></div></details><details class="menu"><summary>Topics</summary><div class="topics"><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></div></details><details class="menu here"><summary>Research</summary><div class="topics"><a href="/open/research/">Research guide</a><a href="/open/research/problems/">Problem list</a><strong>Results</strong><a href="/open/research/profiles/">Which shadow profiles exist</a><a href="/open/research/fixed-dimension/" aria-current="page">Shadows of a set of given dimension</a><a href="/open/research/local-shadows/">Local shadows and sums of finite sets</a><a href="/open/research/carpet-bounds/">How many transitions a carpet can have</a><a href="/open/research/four-crossings/">Four crossings and the six-map maximum</a><strong>Short notes</strong><a href="/notes/six-maps/">Why six maps give ten transitions</a><a href="/notes/distance-bounds/">Why distance estimates work</a></div></details><details class="menu"><summary>Experiments</summary><div class="topics"><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a><a href="/experiments/distance/">Distance to a fractal</a><a href="/experiments/quaternion/">Julia sets in four dimensions</a></div></details></nav>
+    <span class="page-name">Shadows of a set of given dimension</span>
+    <nav class="progress" aria-label="Exhibits of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+    <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </header>
+
+  <main class="atlas" id="top">
+    <header class="opening typeset">
+      <h1>Shadows of a set of given dimension</h1>
+      <p class="lede">Every shadow profile has a realization of Assouad dimension 0. What if the set must have dimension <i>a</i>? Then two shadows together must carry the dimension <i>a</i>. When two shadows carry it exactly, every third shadow is strictly larger: this is the new rule. For profiles with the value 1 outside finitely many directions, these two rules are the complete answer.</p>
+      <p class="status-key not-typeset"><span><span class="status status-proved">Proved</span>published, with a proof</span><span><span class="status status-preprint">Preprint</span>on arXiv, not yet published</span><span><span class="status status-ours">Ours</span>a proof of this project, not refereed</span><span><span class="status status-formal">Formal</span>also checked by the Lean proof assistant</span></p>
+      <nav class="contents not-typeset" aria-label="Contents"><ol>
+        <li><a href="#question"><span class="cell-no">1</span>The question and the known rules</a></li>
+        <li><a href="#few"><span class="cell-no">2</span>A zero, or one small shadow</a></li>
+        <li><a href="#three"><span class="cell-no">3</span>A tight pair lifts every third shadow</a></li>
+        <li><a href="#finite"><span class="cell-no">4</span>Finitely many special directions</a></li>
+        <li><a href="#checked"><span class="cell-no">5</span>What is checked, and what is open</a></li>
+      </ol></nav>
+    </header>
+
+    <section class="chapter exhibit" id="question" data-short="The question">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">1</span>The question and the known rules</h2>
+        <p>The <em>Assouad dimension</em> dim<sub>A</sub> of a set is the infimum of the exponents <i>s</i> with this property: every window of radius <i>R</i> centred on the set can be covered by <i>C</i>(<i>R</i>/<i>r</i>)<sup><i>s</i></sup> balls of radius <i>r</i>, with one constant <i>C</i> for all windows and all <i>r</i> &lt; <i>R</i>. Let <i>F</i> be a bounded set in the plane with <i>a</i> = dim<sub>A</sub> <i>F</i>, so 0 ≤ <i>a</i> ≤ 2. For a direction θ, the <em>shadow</em> of <i>F</i> is its projection onto the line through 0 in the direction θ. Write φ(θ) for the Assouad dimension of the shadow. The function φ is the <em>profile</em> of <i>F</i>, and <i>F</i> is a <em>realization</em> of φ.</p>
+        <p>By the page <a href="../profiles/">Which shadow profiles exist</a>, φ is a profile if and only if every set {θ : φ(θ) ≥ <i>s</i>} is a <em>G<sub>δ</sub> set</em> (a countable intersection of open sets). The realization built there has dimension 0. Here <i>a</i> is fixed: which profiles have a realization of dimension <i>a</i>?</p>
+        <div class="result-card not-typeset">
+          <p><b>Three rules that every profile of a set of dimension <i>a</i> obeys.</b></p>
+          <p>1. Every set {θ : φ(θ) ≥ <i>s</i>} is a G<sub>δ</sub> set. <span class="status status-formal">Formal</span></p>
+          <p>2. <i>The pair bound.</i> For two different directions θ and ψ, <i>a</i> ≤ φ(θ) + φ(ψ). <span class="status status-proved">Proved</span></p>
+          <p>3. The directions with φ(θ) &lt; min(1, <i>a</i>) form a countable set (Wu, Theorem 1.15). <span class="status status-preprint">Preprint</span></p>
+        </div>
+        <p>The pair bound is known: Falconer’s survey (2026) states that at most one shadow has dimension below <i>a</i>/2, and Fraser (2026, §4.1) calls the version for the box dimension folklore. The proof is short. Two shadows give two coordinates for the plane. In these coordinates <i>F</i> lies inside the product of the two shadows, and a product of sets of dimensions <i>s</i> and <i>t</i> has dimension at most <i>s</i> + <i>t</i>. So every value is at least max(0, <i>a</i> − 1), and dimension 2 forces the constant profile 1.</p>
+        <p>Rules 1 and 3 allow the value 0 in two perpendicular directions and 1 elsewhere at <i>a</i> = 1; the pair bound forces <i>a</i> = 0. Section 3 gives a profile that obeys all three rules and still has no realization.</p>
+      </div>
+      <figure class="exhibit-figure result-figure not-typeset" id="fig-bands">
+        <div class="figure-label"><label for="band-a">Dimension <i>a</i> of the set</label><output id="band-a-value" for="band-a">1.00</output></div>
+        <input id="band-a" type="range" min="0" max="2" step="0.01" value="1" data-play="10">
+        <div class="figure-label"><label for="band-b">Value <i>b</i> in one direction θ<sub>0</sub> = 60°</label><output id="band-b-value" for="band-b">0.30</output></div>
+        <input id="band-b" type="range" min="0" max="1" step="0.01" value="0.3">
+        <canvas id="band-canvas" width="760" height="330" role="img" aria-label="Bands of values for a profile of a set of dimension a: forbidden below max(0, a − 1), at most one direction below a/2, countably many directions below min(1, a). One direction has the chosen value b, and the pair bound puts a floor a − b under every other direction."></canvas>
+        <p class="verdict" id="band-verdict" aria-live="polite"></p>
+        <figcaption>The horizontal axis is the direction θ from 0° to 180°; the vertical axis is the value φ(θ). Red: no direction may have a value here. Ochre: at most one direction. Light blue: only countably many directions. The dashed line is the floor <i>a</i> − <i>b</i> that the pair bound puts under every direction except θ<sub>0</sub>.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter exhibit" id="few" data-short="A zero, or one small shadow">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">2</span>A zero, or one small shadow</h2>
+        <p>For 0 &lt; <i>s</i> &lt; 1 let <i>C<sub>s</sub></i> be the Cantor set with two pieces, each scaled by λ<sub><i>s</i></sub> = 2<sup>−1/<i>s</i></sup>. It looks the same at every scale, so its Assouad dimension is <i>s</i>. Let <i>C</i><sub>0</sub> be a point and <i>C</i><sub>1</sub> an interval.</p>
+        <p>Every realization here has two parts: a compact set <i>E</i> of dimension <i>a</i> whose shadows are at most the target values, and the realization of dimension 0 from the profile page. The dimension of a finite union is the largest dimension of its parts, so every shadow of the union has exactly the target value.</p>
+        <div class="result-card not-typeset">
+          <p><b>A zero</b> (Theorem 6 in the full proof). <span class="status status-ours">Ours</span></p>
+          <p>Let φ have G<sub>δ</sub> upper level sets and φ(θ<sub>0</sub>) = 0. Put <i>b</i> = inf<sub>θ ≠ θ<sub>0</sub></sub> φ(θ). Then the dimensions of the realizations of φ are exactly the numbers in [0, <i>b</i>], and each has a compact realization.</p>
+          <p><b>One small shadow</b> (Theorem 7). <span class="status status-ours">Ours</span></p>
+          <p>Let 0 ≤ <i>a</i> ≤ 2, let φ have G<sub>δ</sub> upper level sets, and suppose that at most one direction has φ(θ) &lt; min(1, <i>a</i>). Then φ has a compact realization of dimension <i>a</i> if and only if φ(θ) ≥ max(0, <i>a</i> − 1) for every θ.</p>
+        </div>
+        <p>The pair bound gives “only if” in both statements. For a zero, put <i>C<sub>a</sub></i> on the line that the projection at θ<sub>0</sub> sends to one point. For one small shadow, of value <i>b</i>, turn it to the horizontal direction. If 1 ≤ <i>a</i> ≤ 2, the product <i>C<sub>b</sub></i> × <i>C</i><sub><i>a</i>−<i>b</i></sub> works. The case 0 &lt; <i>b</i> &lt; <i>a</i> &lt; 1 needs a graph. Let <i>g</i> map each point of <i>C<sub>a</sub></i> to the point of <i>C<sub>b</sub></i> with the same binary address, and let <i>E</i> = {(<i>g</i>(<i>x</i>), <i>x</i>) : <i>x</i> ∈ <i>C<sub>a</sub></i>}. Its horizontal shadow is <i>C<sub>b</sub></i>. On ever smaller pieces, <i>g</i> shrinks distances by factors that tend to 0. So in any other direction each small piece casts a bi-Lipschitz copy of a piece of <i>C<sub>a</sub></i>, and the shadow has dimension <i>a</i>.</p>
+        <p>Both theorems follow from the classification with standard arguments, and the full proof makes no priority claim for them.</p>
+      </div>
+      <figure class="exhibit-figure result-figure not-typeset" id="fig-graph">
+        <div class="figure-label"><label for="graph-a">Dimension <i>a</i> of the graph</label><output id="graph-a-value" for="graph-a">0.80</output></div>
+        <input id="graph-a" type="range" min="0.3" max="0.95" step="0.01" value="0.8">
+        <div class="figure-label"><label for="graph-b">Value <i>b</i> of the horizontal shadow</label><output id="graph-b-value" for="graph-b">0.40</output></div>
+        <input id="graph-b" type="range" min="0.05" max="0.9" step="0.01" value="0.4">
+        <div class="figure-label"><label for="graph-theta">Angle θ of the third line</label><output id="graph-theta-value" for="graph-theta">30°</output></div>
+        <input id="graph-theta" type="range" min="0" max="180" step="1" value="30" data-play="14">
+        <canvas id="graph-canvas" width="760" height="400" role="img" aria-label="Left: the 256 points of level 8 of the graph of the address map from C_a to C_b. Right: its shadows on the horizontal line, the vertical line and the line at the chosen angle."></canvas>
+        <p class="verdict" id="graph-verdict" aria-live="polite"></p>
+        <figcaption>The points are the 2<sup>8</sup> points of level 8 of <i>E</i>. Horizontal coordinate: <i>g</i>(<i>x</i>) in <i>C<sub>b</sub></i>. Vertical coordinate: <i>x</i> in <i>C<sub>a</sub></i>. Each shadow on the right is scaled to the same width. The dimensions are those of the infinite set, from the proof of Theorem 7; the figure does not estimate them.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter exhibit" id="three" data-short="A tight pair lifts every third shadow">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">3</span>A tight pair lifts every third shadow</h2>
+        <p>Call two directions a <em>tight pair</em> if their values add up to exactly <i>a</i>, so that the pair bound holds with equality. The pair bound then gives φ(θ) ≥ <i>a</i> − <i>b</i> = <i>c</i> for every third direction θ. The new result says that equality is impossible.</p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (three shadows).</b> <span class="status status-ours">Ours</span></p>
+          <p>Let <i>F</i> be a bounded non-empty set in the plane with <i>a</i> = dim<sub>A</sub> <i>F</i> and profile φ. Let θ<sub>1</sub> ≠ θ<sub>2</sub> be directions with φ(θ<sub>1</sub>) + φ(θ<sub>2</sub>) = <i>a</i>. Put <i>b</i> = φ(θ<sub>1</sub>) and <i>c</i> = φ(θ<sub>2</sub>), and suppose 0 &lt; <i>b</i> ≤ <i>c</i> &lt; 1. Then φ(θ) &gt; <i>c</i> for every direction θ other than θ<sub>1</sub> and θ<sub>2</sub>.</p>
+        </div>
+        <p>This is Theorem 9 in the full proof. Each hypothesis is needed: a Cantor set of dimension <i>a</i> &lt; 1 on a line has the shadows 0, <i>a</i>, <i>a</i>; the set <i>C<sub>b</sub></i> × [0, 1] has <i>b</i>, 1, 1; the graph of Section 2 has <i>b</i>′ &lt; <i>a</i>, <i>a</i>, <i>a</i>, with no tight pair. At <i>a</i> = 1, three directions of value 1/2 and the value 1 elsewhere obey the three rules of Section 1, but no set of dimension 1 has this profile.</p>
+        <p>For a product <i>A</i> × <i>A</i>, the diagonal shadow is the sum set <i>A</i> + <i>A</i>, and dim<sub>A</sub>(<i>A</i> + <i>A</i>) &gt; dim<sub>A</sub> <i>A</i> when 0 &lt; dim<sub>A</sub> <i>A</i> &lt; 1 is Corollary 2.4 of Fraser, Howroyd and Yu (2019). The new step is the passage from any set with a tight pair to a set that is almost a product. A literature search on 3 December 2026 found no earlier statement of the theorem, nor any rule on three or more directions for the Assouad dimension; this does not establish priority.</p>
+        <ol class="steps">
+          <li><b>Coordinates.</b> A linear map turns the three shadows into (<i>x</i>, <i>y</i>) ↦ <i>x</i>, ↦ <i>y</i> and ↦ <i>x</i> + <i>y</i>. The coordinate shadows <i>A</i>, <i>B</i> have dimensions <i>b</i>, <i>c</i>. The goal is that the set <i>S</i> of sums <i>x</i> + <i>y</i> has dim<sub>A</sub> <i>S</i> &gt; <i>c</i>.</li>
+          <li><b>Almost a product.</b> Because dim<sub>A</sub> <i>F</i> = <i>a</i>, some square contains almost 2<sup><i>aN</i></sup> occupied squares of depth <i>N</i>, with <i>N</i> large. Pick one at random. Its binary digits carry about <i>aN</i> bits of entropy, the <i>x</i>-digits at most about <i>bN</i>, the <i>y</i>-digits at most about <i>cN</i>. Since <i>a</i> = <i>b</i> + <i>c</i>, the two coordinates are almost independent: here the tight pair enters. So some block of <i>n</i> digits has almost a product law.</li>
+          <li><b>Hochman’s inverse theorem</b> (Annals of Mathematics, 2014, Theorem 2.8). If a law is far from uniform at every scale, adding an independent law with positive entropy raises the entropy by at least δ<i>n</i>. The law of <i>y</i> is far from uniform because <i>c</i> &lt; 1; the law of <i>x</i> has entropy because <i>b</i> &gt; 0.</li>
+          <li><b>Counting.</b> So in one window the sums take more than 2<sup>(<i>c</i> + δ/2)<i>n</i></sup>/2 values, for every large <i>n</i>. This gives dim<sub>A</sub> <i>S</i> ≥ <i>c</i> + δ/2.</li>
+        </ol>
+        <p>The gain δ is not uniform: in the family of the figure the third shadow comes as close to 1/2 as we like.</p>
+      </div>
+      <figure class="exhibit-figure result-figure not-typeset" id="fig-square">
+        <div class="figure-label"><label for="sq-L">Number of digits <i>L</i> in base <i>L</i><sup>2</sup></label><output id="sq-L-value" for="sq-L">3</output></div>
+        <input id="sq-L" type="range" min="2" max="8" step="1" value="3" data-play="7">
+        <canvas id="sq-canvas" width="760" height="400" role="img" aria-label="Left: the pieces of level 2 of the product of A_L with itself. Right: its shadow on one axis, the set A_L, and its diagonal shadow, the set A_L + A_L."></canvas>
+        <table class="dims" aria-live="polite"><tbody id="sq-table"></tbody></table>
+        <figcaption><i>A<sub>L</sub></i> is the set of numbers whose digits in base <i>L</i><sup>2</sup> are all among 0, …, <i>L</i> − 1. The squares are the <i>L</i><sup>4</sup> pieces of level 2 of <i>A<sub>L</sub></i> × <i>A<sub>L</sub></i>. The sum <i>A<sub>L</sub></i> + <i>A<sub>L</sub></i> uses the digits 0, …, 2<i>L</i> − 2 without carries, so it has dimension log(2<i>L</i> − 1)/log(<i>L</i><sup>2</sup>). <i>L</i> = 2 gives the four-corner Cantor set.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter exhibit" id="finite" data-short="Finitely many special directions">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">4</span>Finitely many special directions</h2>
+        <p>Now let φ take the value 1 outside finitely many <em>special directions</em>. Such a φ always has G<sub>δ</sub> upper level sets: each is the circle of directions without finitely many points, an open set.</p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (finitely many special directions).</b> <span class="status status-ours">Ours</span></p>
+          <p>Let 0 &lt; <i>a</i> &lt; 2 and <i>k</i> ≥ 3. Let φ take the value 1 outside <i>k</i> directions, with the values 0 &lt; <i>v</i><sub>1</sub> ≤ <i>v</i><sub>2</sub> ≤ … ≤ <i>v<sub>k</sub></i> in them. Then φ has a compact realization of dimension <i>a</i> if and only if</p>
+          <p>1. <i>v</i><sub>1</sub> + <i>v</i><sub>2</sub> ≥ <i>a</i>, and<br>2. if <i>v</i><sub>1</sub> + <i>v</i><sub>2</sub> = <i>a</i> and <i>v</i><sub>2</sub> &lt; 1, then <i>v</i><sub>3</sub> &gt; <i>v</i><sub>2</sub>.</p>
+        </div>
+        <p>For three directions this is Theorem 10 of the full proof, for any finite number Theorem 17. The values may equal 1, so one and two special directions are included. Values 0 are settled by Section 2. So the pair bound and the three-shadow theorem are the only rules here, and only the three smallest values matter. Four directions have a cross-ratio, a number that no linear map can change; an earlier version (Theorem 14) needed algebraic cross-ratios, and Theorem 17 removed that condition.</p>
+        <ol class="steps">
+          <li><b>Coordinates.</b> Take the two directions with the smallest values as the axes. A product <i>A</i> × <i>B</i> then has the shadows <i>A</i>, <i>B</i>, and scaled copies of <i>A</i> + <i>s<sub>j</sub>B</i> in the other directions, for fixed numbers <i>s<sub>j</sub></i> ≠ 0. If <i>v</i><sub>2</sub> = 1, a product of two Cantor sets works.</li>
+          <li><b>If the pair is tight,</b> build <i>A</i> and <i>B</i> from digits. With <i>p</i> digits for <i>A</i> and <i>q</i> digits for <i>B</i> at each level, the sum <i>A</i> + <i>B</i> has at most <i>p</i> + <i>q</i> − 1 ≤ 2<i>q</i> digits. For large <i>q</i> its dimension is close to that of <i>B</i>, while <i>A</i> × <i>B</i> keeps the full dimension (Lemma P in the full proof).</li>
+          <li><b>Several slopes.</b> Take as digits the combinations of products of powers of the <i>s<sub>j</sub></i>. Then each sum digit set is not much larger than the digit set. Copies scaled by random factors between 1 and 2 keep all sums apart (Lemma S).</li>
+          <li><b>If the pair is not tight,</b> use a tight pair <i>b</i>′ &lt; <i>v</i><sub>1</sub>, <i>c</i>′ &lt; <i>v</i><sub>2</sub> with <i>b</i>′ + <i>c</i>′ = <i>a</i>.</li>
+        </ol>
+        <p>Infinitely many special directions behave differently, by a second theorem with Hochman’s tool.</p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (a gap above half the dimension)</b> (Theorem 18). <span class="status status-ours">Ours</span></p>
+          <p>If <i>F</i> is bounded and 0 &lt; dim<sub>A</sub> <i>F</i> = 2<i>d</i> &lt; 2, there is ε<sub><i>F</i></sub> &gt; 0 such that at most two directions have φ(θ) ≤ <i>d</i> + ε<sub><i>F</i></sub>.</p>
+        </div>
+        <p>Take distinct directions θ<sub><i>j</i></sub> with the values <i>d</i> + (1 − <i>d</i>)/(<i>j</i> + 1), <i>j</i> = 1, 2, …, and the value 1 elsewhere. This profile obeys the three rules of Section 1, and every finite part of it (with the value 1 at the other directions) has a realization of dimension 2<i>d</i>. The gap theorem excludes the whole profile. So no test on finitely many directions decides every profile.</p>
+      </div>
+      <figure class="exhibit-figure result-figure not-typeset" id="fig-check">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Examples"><span>Example</span><button data-preset="halves" aria-pressed="true">Three halves</button><button data-preset="raised" aria-pressed="false">Third raised</button><button data-preset="zeros" aria-pressed="false">Two zeros</button><button data-preset="slack" aria-pressed="false">Slack pair</button><button data-preset="approach" aria-pressed="false">Towards <i>a</i>/2</button></span></div>
+        <div class="figure-label"><label for="check-a">Dimension <i>a</i> of the set</label><output id="check-a-value" for="check-a">1.00</output></div>
+        <input id="check-a" type="range" min="0" max="2" step="0.01" value="1" data-play="10">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Number of special directions"><span>Special directions</span><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button></span></div>
+        <div id="check-values" class="value-sliders"></div>
+        <canvas id="check-canvas" width="760" height="300" role="img" aria-label="The profile: value 1 except at the special directions, with the chosen values. The dimension a and a/2 are marked, and the values that decide the answer are highlighted."></canvas>
+        <p class="verdict" id="check-verdict" aria-live="polite"></p>
+        <figcaption>The special directions are drawn evenly spaced; by Theorem 17 their positions do not change the answer. The values move in steps of 0.01, and a tight pair is a sum equal to <i>a</i>. Blue: the two smallest values. Ochre: the third smallest. The figure applies the exact conditions of Theorems 6, 7, 10 and 17 and the pair bound; it does not build the sets.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter coda coda-grid" id="checked" data-short="What is checked, and what is open">
+      <div class="coda-text typeset">
+        <h2>What is checked, and what is open</h2>
+        <table class="evidence not-typeset">
+          <tr><th scope="row">Lean</th><td>Rule 1: <code>isGδ_of_isProfile</code> (<code>Profile/Classification.lean</code>). The pair bound only in coordinates: <code>assouadDimLE_of_coordinate_images</code> and <code>no_positive_dimension_with_two_zero_shadows</code> (zero shadows at 0° and 90° exclude every positive dimension), in <code>Profile/Positive.lean</code>. The set of dimension 0 that every construction adds is checked (Part I). Theorems 6, 7, 9, 10, 17 and 18 are not in Lean.</td></tr>
+          <tr><th scope="row">Written proof</th><td>Parts IV, V.4 and VI of the full proof.</td></tr>
+          <tr><th scope="row">Computer</th><td>No result depends on a computation. <code>arithmetic_shadows.py</code> counts digit sets and their sums as an illustration; <code>amplified_digits.py</code> checks one example of Lemma S in exact arithmetic.</td></tr>
+          <tr><th scope="row">Referees</th><td>Helper agents of this project read the proofs. Nobody outside the project has refereed them.</td></tr>
+          <tr><th scope="row">Literature</th><td>The pair bound is known (Falconer; Fraser). A search on 3 December 2026 found no earlier statement of the three-shadow theorem; this does not establish priority. Anttila and Fraser (2026) write that the only results on the Assouad dimension of sum sets known to them are Corollary 2.4 of Fraser, Howroyd and Yu and the general theorems on projections.</td></tr>
+        </table>
+        <h3>Still open</h3>
+        <ul>
+          <li>A usual value below 1. Is there a compact set of dimension 1/2 with two shadows of dimension at most 1/4 and every other shadow of dimension exactly 1/2? This is the first case of Problem B1. No product of two self-similar sets with more than one point works (Proposition 26 in the full proof).</li>
+          <li>All profiles at a given dimension, including infinitely many special directions.</li>
+          <li>An explicit size for the gain δ of the three-shadow theorem (Part IV.7 of the full proof).</li>
+          <li>The same questions for sets in space and their shadows on lines and planes (Part III of the full proof).</li>
+        </ul>
+        <p>The <a href="../problems/">problem list</a> states the first two exactly (Problems B1 and B3).</p>
+      </div>
+      <div class="coda-side typeset">
+        <h3>Downloads</h3>
+        <ul class="downloads not-typeset">
+          <li><a href="../deeper/deeper-note.pdf">Full proof (PDF)</a> <small>Parts IV and VI</small></li>
+          <li><a href="../deeper/proofs.md">Full proof (Markdown source)</a> <small>Parts IV, V.4 and VI</small></li>
+          <li><a href="../deeper/Profile/Positive.lean">Positive.lean</a> <small>the pair bound in coordinates</small></li>
+          <li><a href="../deeper/Profile/Classification.lean">Classification.lean</a> <small>rule 1</small></li>
+          <li><a href="../deeper/arithmetic_shadows.py">arithmetic_shadows.py</a> and <a href="../deeper/arithmetic-shadows.txt">output</a> <small>digit-set counts</small></li>
+          <li><a href="../deeper/amplified_digits.py">amplified_digits.py</a> <small>an exact check of Lemma S</small></li>
+          <li><a href="../deeper/lean-build.log">Lean build log</a></li>
+        </ul>
+        <h3>Sources</h3>
+        <ul class="sources">
+          <li>K. J. Falconer, <i>Seventy years of fractal projections</i>, arXiv:2602.22002 (2026).</li>
+          <li>J. M. Fraser, <i>Brascamp–Lieb inequalities for fractal dimensions</i>, arXiv:2605.20412 (2026), §4.1.</li>
+          <li>M. Wu, <i>Projection theorems with countably many exceptions and applications to the exact overlaps conjecture</i>, arXiv:2503.21923, Theorem 1.15.</li>
+          <li>M. Hochman, <i>On self-similar sets with overlaps and inverse theorems for entropy</i>, Annals of Mathematics 180 (2014), arXiv:1212.1873, Theorem 2.8.</li>
+          <li>J. M. Fraser, D. C. Howroyd and H. Yu, <i>Dimension growth for iterated sumsets</i>, Mathematische Zeitschrift 293 (2019), arXiv:1802.03324, Corollary 2.4.</li>
+          <li>R. Anttila and J. M. Fraser, <i>Local structure of sumsets and projections of self-affine carpets</i>, arXiv:2610.26119 (2026).</li>
+        </ul>
+        <h3>All results</h3>
+        <ul class="result-list not-typeset">
+          <li><a href="../profiles/">Which shadow profiles exist</a></li>
+          <li><a href="../fixed-dimension/" aria-current="page">Shadows of a set of given dimension</a></li>
+          <li><a href="../local-shadows/">Local shadows and sums of finite sets</a></li>
+          <li><a href="../carpet-bounds/">How many transitions a carpet can have</a></li>
+          <li><a href="../four-crossings/">Four crossings and the six-map maximum</a></li>
+          <li><a href="../problems/">Problem list</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <noscript><p class="noscript">Turn on JavaScript to run the figures. The text can be read without it.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

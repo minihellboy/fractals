@@ -790,88 +790,6 @@
     "terms": "Do sufficiently large fractals determine many distances?"
   },
   {
-    "title": "Research overview",
-    "url": "/open/research/overview/"
-  },
-  {
-    "title": "The main mathematical contributions",
-    "url": "/open/research/overview/#inventory",
-    "topic": "Research overview",
-    "terms": "The main mathematical contributions"
-  },
-  {
-    "title": "1. Every admissible projection profile is realizable",
-    "url": "/open/research/overview/#profiles",
-    "topic": "Research overview",
-    "terms": "1. Every admissible projection profile is realizable"
-  },
-  {
-    "title": "2. Finiteness, quantitative bounds and sharp small cases for carpets",
-    "url": "/open/research/overview/#carpets",
-    "topic": "Research overview",
-    "terms": "2. Finiteness, quantitative bounds and sharp small cases for carpets"
-  },
-  {
-    "title": "3. Exact corner and two-map-column maxima",
-    "url": "/open/research/overview/#restricted",
-    "topic": "Research overview",
-    "terms": "3. Exact corner and two-map-column maxima"
-  },
-  {
-    "title": "4. Four crossings and more transitions with small map budgets",
-    "url": "/open/research/overview/#examples",
-    "topic": "Research overview",
-    "terms": "4. Four crossings and more transitions with small map budgets"
-  },
-  {
-    "title": "5. An improved lower bound for every map count",
-    "url": "/open/research/overview/#growth",
-    "topic": "Research overview",
-    "terms": "5. An improved lower bound for every map count"
-  },
-  {
-    "title": "What fixing the ambient dimension adds",
-    "url": "/open/research/overview/#fixed",
-    "topic": "Research overview",
-    "terms": "What fixing the ambient dimension adds"
-  },
-  {
-    "title": "Earlier project work that remains relevant",
-    "url": "/open/research/overview/#earlier",
-    "topic": "Research overview",
-    "terms": "Earlier project work that remains relevant"
-  },
-  {
-    "title": "The work and tools built so far",
-    "url": "/open/research/overview/#built",
-    "topic": "Research overview",
-    "terms": "The work and tools built so far"
-  },
-  {
-    "title": "What can I verify?",
-    "url": "/open/research/overview/#verify-results",
-    "topic": "Research overview",
-    "terms": "What can I verify?"
-  },
-  {
-    "title": "What the verification establishes",
-    "url": "/open/research/overview/#evidence",
-    "topic": "Research overview",
-    "terms": "What the verification establishes"
-  },
-  {
-    "title": "The questions still open here",
-    "url": "/open/research/overview/#open",
-    "topic": "Research overview",
-    "terms": "The questions still open here"
-  },
-  {
-    "title": "Where to read the full work",
-    "url": "/open/research/overview/#map",
-    "topic": "Research overview",
-    "terms": "Where to read the full work"
-  },
-  {
     "title": "Problem list",
     "url": "/open/research/problems/"
   },
@@ -924,352 +842,168 @@
     "terms": "Part G. Formal proofs that are missing"
   },
   {
-    "title": "Projection profiles and carpet bounds",
-    "url": "/open/research/deeper/"
+    "title": "Which shadow profiles exist",
+    "url": "/open/research/profiles/"
   },
   {
-    "title": "Three results",
-    "url": "/open/research/deeper/#results",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "Three results"
+    "title": "The question",
+    "url": "/open/research/profiles/#question",
+    "topic": "Which shadow profiles exist",
+    "terms": "The question"
   },
   {
-    "title": "Review of the structural note",
-    "url": "/open/research/deeper/#review",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "Review of the structural note"
+    "title": "The answer",
+    "url": "/open/research/profiles/#answer",
+    "topic": "Which shadow profiles exist",
+    "terms": "The answer"
   },
   {
-    "title": "Part I. Projection profiles",
-    "url": "/open/research/deeper/#part-i",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "Part I. Projection profiles"
+    "title": "How the set is built",
+    "url": "/open/research/profiles/#blocks",
+    "topic": "Which shadow profiles exist",
+    "terms": "How the set is built"
   },
   {
-    "title": "I.1 Statement",
-    "url": "/open/research/deeper/#i-1-statement",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "I.1 Statement"
+    "title": "What is checked, and what is open",
+    "url": "/open/research/profiles/#checked",
+    "topic": "Which shadow profiles exist",
+    "terms": "What is checked, and what is open"
   },
   {
-    "title": "I.2 Proof of 3 ⇔ 4",
-    "url": "/open/research/deeper/#i-2-proof-of-3-4",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "I.2 Proof of 3 ⇔ 4"
+    "title": "Shadows of a set of given dimension",
+    "url": "/open/research/fixed-dimension/"
   },
   {
-    "title": "I.3 Proof of 3 ⇒ 2",
-    "url": "/open/research/deeper/#i-3-proof-of-3-2",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "I.3 Proof of 3 ⇒ 2"
+    "title": "The question",
+    "url": "/open/research/fixed-dimension/#question",
+    "topic": "Shadows of a set of given dimension",
+    "terms": "The question and the known rules"
   },
   {
-    "title": "I.4 Remarks",
-    "url": "/open/research/deeper/#i-4-remarks",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "I.4 Remarks"
+    "title": "A zero, or one small shadow",
+    "url": "/open/research/fixed-dimension/#few",
+    "topic": "Shadows of a set of given dimension",
+    "terms": "A zero, or one small shadow"
   },
   {
-    "title": "I.5 The dimension of the set itself",
-    "url": "/open/research/deeper/#i-5-the-dimension-of-the-set-itself",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "I.5 The dimension of the set itself"
+    "title": "A tight pair lifts every third shadow",
+    "url": "/open/research/fixed-dimension/#three",
+    "topic": "Shadows of a set of given dimension",
+    "terms": "A tight pair lifts every third shadow"
   },
   {
-    "title": "Part II. Carpets",
-    "url": "/open/research/deeper/#part-ii",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "Part II. Carpets"
+    "title": "Finitely many special directions",
+    "url": "/open/research/fixed-dimension/#finite",
+    "topic": "Shadows of a set of given dimension",
+    "terms": "Finitely many special directions"
   },
   {
-    "title": "II.1 Descartes' rule for exponential sums",
-    "url": "/open/research/deeper/#ii-1-descartes-rule-for-exponential-sums",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "II.1 Descartes' rule for exponential sums"
+    "title": "What is checked, and what is open",
+    "url": "/open/research/fixed-dimension/#checked",
+    "topic": "Shadows of a set of given dimension",
+    "terms": "What is checked, and what is open"
   },
   {
-    "title": "II.2 A two-map column and a three-map column can change four times",
-    "url": "/open/research/deeper/#ii-2-a-two-map-column-and-a-three-map-column-can-change-four-times",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "II.2 A two-map column and a three-map column can change four times"
+    "title": "Local shadows and sums of finite sets",
+    "url": "/open/research/local-shadows/"
   },
   {
-    "title": "II.3 Several two-map columns around one three-map column: f(N) ≥ 3N − 9",
-    "url": "/open/research/deeper/#ii-3-several-two-map-columns-around-one-three-map-column-f-n-3n-9",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "II.3 Several two-map columns around one three-map column: f(N) ≥ 3N − 9"
+    "title": "Two kinds of shadow",
+    "url": "/open/research/local-shadows/#local",
+    "topic": "Local shadows and sums of finite sets",
+    "terms": "Two kinds of shadow"
   },
   {
-    "title": "II.4 Evidence that four is the maximum for this pair, so that f(6) = 10",
-    "url": "/open/research/deeper/#ii-4-evidence-that-four-is-the-maximum-for-this-pair-so-that-f-6-10",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "II.4 Evidence that four is the maximum for this pair, so that f(6) = 10"
+    "title": "From finite sets to shadows",
+    "url": "/open/research/local-shadows/#dictionary",
+    "topic": "Local shadows and sums of finite sets",
+    "terms": "From finite sets to shadows"
   },
   {
-    "title": "Part III. What is still open",
-    "url": "/open/research/deeper/#part-iii",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "Part III. What is still open"
+    "title": "Sums, differences and the best constant",
+    "url": "/open/research/local-shadows/#constant",
+    "topic": "Local shadows and sums of finite sets",
+    "terms": "Sums, differences and the best constant"
   },
   {
-    "title": "Part IV. Review and extensions: prescribing the ambient dimension",
-    "url": "/open/research/deeper/#part-iv",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "Part IV. Review and extensions: prescribing the ambient dimension"
+    "title": "At a fixed dimension",
+    "url": "/open/research/local-shadows/#dimension",
+    "topic": "Local shadows and sums of finite sets",
+    "terms": "At a fixed dimension"
   },
   {
-    "title": "IV.1 Two projections control the original set",
-    "url": "/open/research/deeper/#iv-1-two-projections-control-the-original-set",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "IV.1 Two projections control the original set"
+    "title": "What is checked, and what is open",
+    "url": "/open/research/local-shadows/#checked",
+    "topic": "Local shadows and sums of finite sets",
+    "terms": "What is checked, and what is open"
   },
   {
-    "title": "IV.2 Exact answer when one shadow has dimension zero",
-    "url": "/open/research/deeper/#iv-2-exact-answer-when-one-shadow-has-dimension-zero",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "IV.2 Exact answer when one shadow has dimension zero"
+    "title": "How many transitions a carpet can have",
+    "url": "/open/research/carpet-bounds/"
   },
   {
-    "title": "IV.3 Exact answer with at most one exceptional direction",
-    "url": "/open/research/deeper/#iv-3-exact-answer-with-at-most-one-exceptional-direction",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "IV.3 Exact answer with at most one exceptional direction"
+    "title": "The question",
+    "url": "/open/research/carpet-bounds/#question",
+    "topic": "How many transitions a carpet can have",
+    "terms": "The question"
   },
   {
-    "title": "IV.4 Two exceptional directions when the ambient dimension is at least one",
-    "url": "/open/research/deeper/#iv-4-two-exceptional-directions-when-the-ambient-dimension-is-at-least-one",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "IV.4 Two exceptional directions when the ambient dimension is at least one"
+    "title": "A finite budget of crossings",
+    "url": "/open/research/carpet-bounds/#upper",
+    "topic": "How many transitions a carpet can have",
+    "terms": "A finite budget of crossings"
   },
   {
-    "title": "IV.5 A tight pair of shadows forces every third shadow to be larger",
-    "url": "/open/research/deeper/#iv-5-a-tight-pair-of-shadows-forces-every-third-shadow-to-be-larger",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "IV.5 A tight pair of shadows forces every third shadow to be larger"
+    "title": "Small carpets and two-map columns",
+    "url": "/open/research/carpet-bounds/#two-map",
+    "topic": "How many transitions a carpet can have",
+    "terms": "Small carpets and columns with two maps"
   },
   {
-    "title": "IV.6 Exact answer with at most three special directions",
-    "url": "/open/research/deeper/#iv-6-exact-answer-with-at-most-three-special-directions",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "IV.6 Exact answer with at most three special directions"
+    "title": "A chain around one three-map column",
+    "url": "/open/research/carpet-bounds/#chain",
+    "topic": "How many transitions a carpet can have",
+    "terms": "A chain around one three-map column"
   },
   {
-    "title": "IV.7 What is open for profiles after Theorem 10",
-    "url": "/open/research/deeper/#iv-7-what-is-open-for-profiles-after-theorem-10",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "IV.7 What is open for profiles after Theorem 10"
+    "title": "What is checked, and what is open",
+    "url": "/open/research/carpet-bounds/#checked",
+    "topic": "How many transitions a carpet can have",
+    "terms": "What is checked, and what is open"
   },
   {
-    "title": "IV.8 Scope of the review of 15 November",
-    "url": "/open/research/deeper/#iv-8-scope-of-the-review-of-15-november",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "IV.8 Scope of the review of 15 November"
+    "title": "Four crossings and the six-map maximum",
+    "url": "/open/research/four-crossings/"
   },
   {
-    "title": "Part V. Local profiles and arithmetic projections",
-    "url": "/open/research/deeper/#part-v",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "Part V. Local profiles and arithmetic projections"
+    "title": "Columns and their pressures",
+    "url": "/open/research/four-crossings/#columns",
+    "topic": "Four crossings and the six-map maximum",
+    "terms": "Columns and their pressures"
   },
   {
-    "title": "V.1 The local profile",
-    "url": "/open/research/deeper/#v-1-the-local-profile",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "V.1 The local profile"
+    "title": "Counting crossings by signs",
+    "url": "/open/research/four-crossings/#signs",
+    "topic": "Four crossings and the six-map maximum",
+    "terms": "Counting crossings by signs"
   },
   {
-    "title": "V.2 A dictionary between finite sets and local profiles",
-    "url": "/open/research/deeper/#v-2-a-dictionary-between-finite-sets-and-local-profiles",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "V.2 A dictionary between finite sets and local profiles"
+    "title": "Four crossings from one touching point",
+    "url": "/open/research/four-crossings/#four",
+    "topic": "Four crossings and the six-map maximum",
+    "terms": "Four crossings from one touching point"
   },
   {
-    "title": "V.3 Sums and differences",
-    "url": "/open/research/deeper/#v-3-sums-and-differences",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "V.3 Sums and differences"
+    "title": "Four is the maximum",
+    "url": "/open/research/four-crossings/#maximum",
+    "topic": "Four crossings and the six-map maximum",
+    "terms": "Four is the maximum, so f(6) = 10"
   },
   {
-    "title": "V.4 Any finite number of special directions with algebraic cross-ratios",
-    "url": "/open/research/deeper/#v-4-any-finite-number-of-special-directions-with-algebraic-cross-ratios",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "V.4 Any finite number of special directions with algebraic cross-ratios"
-  },
-  {
-    "title": "V.5 A transcendental cross-ratio and the uniform exponent",
-    "url": "/open/research/deeper/#v-5-a-transcendental-cross-ratio-and-the-uniform-exponent",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "V.5 A transcendental cross-ratio and the uniform exponent"
-  },
-  {
-    "title": "V.6 Theorem 9 is a statement about the local profile",
-    "url": "/open/research/deeper/#v-6-theorem-9-is-a-statement-about-the-local-profile",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "V.6 Theorem 9 is a statement about the local profile"
-  },
-  {
-    "title": "V.7 What is open after Part V",
-    "url": "/open/research/deeper/#v-7-what-is-open-after-part-v",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "V.7 What is open after Part V"
-  },
-  {
-    "title": "Part VI. Finite directions, a gap at half dimension, and six-map carpets",
-    "url": "/open/research/deeper/#part-vi",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "Part VI. Finite directions, a gap at half dimension, and six-map carpets"
-  },
-  {
-    "title": "VI.1 Rescaling copies of a finite alphabet",
-    "url": "/open/research/deeper/#vi-1-rescaling-copies-of-a-finite-alphabet",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "VI.1 Rescaling copies of a finite alphabet"
-  },
-  {
-    "title": "VI.2 A uniform gap for a fixed set",
-    "url": "/open/research/deeper/#vi-2-a-uniform-gap-for-a-fixed-set",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "VI.2 A uniform gap for a fixed set"
-  },
-  {
-    "title": "VI.3 A rectangle of the six-map problem",
-    "url": "/open/research/deeper/#vi-3-a-rectangle-of-the-six-map-problem",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "VI.3 A rectangle of the six-map problem"
-  },
-  {
-    "title": "VI.4 An unbounded region with at most two pressure intersections",
-    "url": "/open/research/deeper/#vi-4-an-unbounded-region-with-at-most-two-pressure-intersections",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "VI.4 An unbounded region with at most two pressure intersections"
-  },
-  {
-    "title": "VI.5 The sharp sums–differences constant at fixed dimension",
-    "url": "/open/research/deeper/#vi-5-the-sharp-sums-differences-constant-at-fixed-dimension",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "VI.5 The sharp sums–differences constant at fixed dimension"
-  },
-  {
-    "title": "Part VII. Fixed-dimension constants, purely local cores and the six-map maximum",
-    "url": "/open/research/deeper/#part-vii",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "Part VII. Fixed-dimension constants, purely local cores and the six-map maximum"
-  },
-  {
-    "title": "VII.1 The exact dependence of the sums–differences constant on ambient dimension",
-    "url": "/open/research/deeper/#vii-1-the-exact-dependence-of-the-sums-differences-constant-on-ambient-dimension",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "VII.1 The exact dependence of the sums–differences constant on ambient dimension"
-  },
-  {
-    "title": "VII.2 Purely local cores with finitely many algebraic exceptional directions",
-    "url": "/open/research/deeper/#vii-2-purely-local-cores-with-finitely-many-algebraic-exceptional-directions",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "VII.2 Purely local cores with finitely many algebraic exceptional directions"
-  },
-  {
-    "title": "VII.3 Four pressure intersections and the exact six-map maximum",
-    "url": "/open/research/deeper/#vii-3-four-pressure-intersections-and-the-exact-six-map-maximum",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "VII.3 Four pressure intersections and the exact six-map maximum"
-  },
-  {
-    "title": "VII.4 No finite sums–differences witness attains the numerical optimum",
-    "url": "/open/research/deeper/#vii-4-no-finite-sums-differences-witness-attains-the-numerical-optimum",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "VII.4 No finite sums–differences witness attains the numerical optimum"
-  },
-  {
-    "title": "VII.5 A product obstruction for the first open core case",
-    "url": "/open/research/deeper/#vii-5-a-product-obstruction-for-the-first-open-core-case",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "VII.5 A product obstruction for the first open core case"
-  },
-  {
-    "title": "What is checked, and by what",
-    "url": "/open/research/deeper/#checked",
-    "topic": "Projection profiles and carpet bounds",
-    "terms": "What is checked, and by what"
-  },
-  {
-    "title": "Structural proofs",
-    "url": "/open/research/structural/"
-  },
-  {
-    "title": "Three advances",
-    "url": "/open/research/structural/#results",
-    "topic": "Structural proofs",
-    "terms": "Three advances"
-  },
-  {
-    "title": "A. Every Gδ high-direction set can be realized",
-    "url": "/open/research/structural/#binary",
-    "topic": "Structural proofs",
-    "terms": "A. Every Gδ high-direction set can be realized"
-  },
-  {
-    "title": "The uniform gluing estimate",
-    "url": "/open/research/structural/#gluing",
-    "topic": "Structural proofs",
-    "terms": "The uniform gluing estimate"
-  },
-  {
-    "title": "B. An exact maximum for two-map active columns",
-    "url": "/open/research/structural/#carpets",
-    "topic": "Structural proofs",
-    "terms": "B. An exact maximum for two-map active columns"
-  },
-  {
-    "title": "C. Eight transitions with six maps",
-    "url": "/open/research/structural/#six",
-    "topic": "Structural proofs",
-    "terms": "C. Eight transitions with six maps"
-  },
-  {
-    "title": "What these results leave open",
-    "url": "/open/research/structural/#open",
-    "topic": "Structural proofs",
-    "terms": "What these results leave open"
-  },
-  {
-    "title": "Earlier contributions",
-    "url": "/open/research/contributions/"
-  },
-  {
-    "title": "What the arguments establish",
-    "url": "/open/research/contributions/#results",
-    "topic": "Earlier contributions",
-    "terms": "What the arguments establish"
-  },
-  {
-    "title": "A finite budget for changes of controlling column",
-    "url": "/open/research/contributions/#carpets",
-    "topic": "Earlier contributions",
-    "terms": "A finite budget for changes of controlling column"
-  },
-  {
-    "title": "The corner bound is sharp",
-    "url": "/open/research/contributions/#sharp",
-    "topic": "Earlier contributions",
-    "terms": "The corner bound is sharp"
-  },
-  {
-    "title": "Which directional profiles are impossible?",
-    "url": "/open/research/contributions/#shadows",
-    "topic": "Earlier contributions",
-    "terms": "Which directional profiles are impossible?"
-  },
-  {
-    "title": "What belongs to the project",
-    "url": "/open/research/contributions/#audit",
-    "topic": "Earlier contributions",
-    "terms": "What belongs to the project"
-  },
-  {
-    "title": "What is still open",
-    "url": "/open/research/contributions/#next",
-    "topic": "Earlier contributions",
-    "terms": "What is still open"
+    "title": "What is checked, and what is open",
+    "url": "/open/research/four-crossings/#checked",
+    "topic": "Four crossings and the six-map maximum",
+    "terms": "What is checked, and what is open"
   },
   {
     "title": "Why six maps give ten transitions",

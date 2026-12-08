@@ -20,8 +20,8 @@ DEST = ROOT/'memory-lab/open/research/problems'
 # where each part of the list is treated in the book
 WHERE = {
     'part-a': [('/open/#graphs', 'Open problems, chapters 1 to 6')],
-    'part-b': [('/open/#shadows', 'Open problems, chapter 7'), ('/open/research/deeper/#part-iv', 'The proofs of results 3 to 5'), ('/open/research/deeper/#part-vi', 'B2 and B7'), ('/open/research/deeper/#part-vii', 'Fixed-dimensional sharpness and cores')],
-    'part-c': [('/open/#beyond', 'Open problems, chapter 8'), ('/open/research/deeper/#part-ii', 'The proofs'), ('/open/research/deeper/#vii-3-four-pressure-intersections-and-the-exact-six-map-maximum', 'The exact six-map upper bound')],
+    'part-b': [('/open/#shadows', 'Open problems, chapter 7'), ('/open/research/profiles/', 'Which shadow profiles exist'), ('/open/research/fixed-dimension/', 'Shadows of a set of given dimension'), ('/open/research/local-shadows/', 'Local shadows and sums of finite sets')],
+    'part-c': [('/open/#beyond', 'Open problems, chapter 8'), ('/open/research/carpet-bounds/', 'How many transitions a carpet can have'), ('/open/research/four-crossings/', 'Four crossings and the six-map maximum')],
     'part-d': [('/overlaps/#frontier', 'Overlaps: what is open'), ('/open/#beyond', 'Open problems, chapter 8')],
     'part-e': [('/projections/#favard', 'Favard length'), ('/julia/', 'Julia and Mandelbrot'), ('/chance/#frontier', 'By chance: what is open'), ('/work/#growth', 'Growth by diffusion')],
     'part-f': [('/open/#machines', 'Open problems, chapter 9')],

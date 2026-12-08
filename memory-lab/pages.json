@@ -7,20 +7,27 @@
     "/work/": "At work",
     "/data/": "With data"
   },
-  "Research": {
+  "Topics": {
     "/zoom/": "Zooming in",
     "/overlaps/": "Overlaps",
     "/projections/": "Projections",
     "/chance/": "By chance",
-    "/open/": "Open problems",
+    "/open/": "Open problems"
+  },
+  "Research": {
     "/open/research/": "Research guide",
-    "/open/research/overview/": "Research overview",
     "/open/research/problems/": "Problem list",
-    "/open/research/deeper/": "Projection profiles and carpet bounds",
-    "/open/research/structural/": "Structural proofs",
-    "/open/research/contributions/": "Earlier contributions",
-    "/notes/six-maps/": "Why six maps give ten transitions",
-    "/notes/distance-bounds/": "Why distance estimates work"
+    "Results": {
+      "/open/research/profiles/": "Which shadow profiles exist",
+      "/open/research/fixed-dimension/": "Shadows of a set of given dimension",
+      "/open/research/local-shadows/": "Local shadows and sums of finite sets",
+      "/open/research/carpet-bounds/": "How many transitions a carpet can have",
+      "/open/research/four-crossings/": "Four crossings and the six-map maximum"
+    },
+    "Short notes": {
+      "/notes/six-maps/": "Why six maps give ten transitions",
+      "/notes/distance-bounds/": "Why distance estimates work"
+    }
   },
   "Experiments": {
     "/experiments/carpet/": "Carpet designer",

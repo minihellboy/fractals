@@ -1,0 +1,10 @@
+/* Shadows of a set of given dimension: rules for this page only. */
+@layer layout {
+  .value-sliders { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 18px; margin-top: 8px; }
+  .value-sliders .figure-label { margin-top: 4px; }
+  .result-figure .dims { width: 100%; margin-top: 10px; border-collapse: collapse; font: 14px/1.5 var(--sans); }
+  .result-figure .dims td { padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
+  .result-figure .dims td:last-child { text-align: right; font-family: var(--mono); white-space: nowrap; }
+  .verdict .ok { color: var(--blue); }
+  .verdict .no { color: var(--red); }
+}

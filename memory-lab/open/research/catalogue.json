@@ -96,8 +96,8 @@
     "chapter": "/open/#gap",
     "external": [
       [
-        "/open/research/contributions/#audit",
-        "Fresh proof replay and contribution audit"
+        "/open/research/contributions/proof-note.pdf",
+        "Proof replay and contribution audit of 15 November 2026 (PDF)"
       ]
     ]
   },
@@ -206,28 +206,16 @@
         "The open problems on shadows, stated exactly"
       ],
       [
-        "/open/research/deeper/#part-v",
-        "Local profiles and arithmetic projections: Theorems 12, 14 and 16 (3 December 2026)"
+        "/open/research/profiles/",
+        "Which shadow profiles exist: the complete classification, with Lean"
       ],
       [
-        "/open/research/deeper/#iv-5-a-tight-pair-of-shadows-forces-every-third-shadow-to-be-larger",
-        "Three directions: Theorem 9 and Theorem 10 (3 December 2026)"
+        "/open/research/fixed-dimension/",
+        "Shadows of a set of given dimension: three or more special directions"
       ],
       [
-        "/open/research/deeper/#part-i",
-        "Complete classification: written proof and Lean files"
-      ],
-      [
-        "/open/research/deeper/#part-iv",
-        "Fixed ambient dimension: obstruction and three exact cases"
-      ],
-      [
-        "/open/research/structural/#binary",
-        "Earlier zero–one case"
-      ],
-      [
-        "/open/research/contributions/#shadows",
-        "The Gδ condition: formal proof and attribution"
+        "/open/research/local-shadows/",
+        "Local shadows and sums of finite sets"
       ],
       [
         "/open/research/papers/fraser-miao-troscheit.pdf",
@@ -354,16 +342,12 @@
         "The open problems on carpets, stated exactly"
       ],
       [
-        "/open/research/deeper/#part-ii",
-        "Ten transitions with six maps; f(N) ≥ 3N − 9"
+        "/open/research/carpet-bounds/",
+        "How many transitions a carpet can have: bounds for every N"
       ],
       [
-        "/open/research/structural/#carpets",
-        "Sharp two-map theorem and the earlier six-map certificate"
-      ],
-      [
-        "/open/research/contributions/#carpets",
-        "Upper bound, constructions and remaining questions"
+        "/open/research/four-crossings/",
+        "Four crossings and the six-map maximum f(6) = 10"
       ]
     ]
   },

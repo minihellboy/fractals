@@ -26,9 +26,9 @@ if (AUDIT/'structural-note.pdf').exists():
 with zipfile.ZipFile(DEST/'reproduction-sources.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
     for path in sorted((ROOT/'scripts/research/carpets').glob('*.py')):
         z.write(path,path.relative_to(ROOT))
-    for path in [DEST/'index.html',DEST/'engine.mjs',DEST/'app.mjs',DEST/'page.css',AUDIT/'six-map-certificate.json']:
+    for path in [DEST/'print.html',DEST/'engine.mjs',DEST/'app.mjs',DEST/'page.css',AUDIT/'six-map-certificate.json']:
         z.write(path,path.relative_to(ROOT))
-    for path in [DEST.parent/'contributions/index.html',DEST.parent/'contributions/proof-note.pdf',ROOT/'lean/Fractals/Shadows.lean']:
+    for path in [DEST.parent/'contributions/print.html',DEST.parent/'contributions/proof-note.pdf',ROOT/'lean/Fractals/Shadows.lean']:
         z.write(path,path.relative_to(ROOT))
 manifest=dict(date='2026-11-15',
     scope=dict(binary_realization='Complete local written proof; not formalized or externally reviewed',

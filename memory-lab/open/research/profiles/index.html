@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="Which functions can be the Assouad dimensions of the shadows of one plane set, direction by direction? The complete answer, checked in Lean.">
+  <title>Self-similarity — Which shadow profiles exist</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/typeset.css">
+  <link rel="stylesheet" href="../results.css">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/navigation.css">
+</head>
+<body class="topic-results">
+  <a class="skip-link" href="#question">Skip to the first exhibit</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity overview"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <nav class="menus" aria-label="Book pages"><details class="menu"><summary>Theory</summary><div class="topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><a href="/data/">With data</a></div></details><details class="menu"><summary>Topics</summary><div class="topics"><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></div></details><details class="menu here"><summary>Research</summary><div class="topics"><a href="/open/research/">Research guide</a><a href="/open/research/problems/">Problem list</a><strong>Results</strong><a href="/open/research/profiles/" aria-current="page">Which shadow profiles exist</a><a href="/open/research/fixed-dimension/">Shadows of a set of given dimension</a><a href="/open/research/local-shadows/">Local shadows and sums of finite sets</a><a href="/open/research/carpet-bounds/">How many transitions a carpet can have</a><a href="/open/research/four-crossings/">Four crossings and the six-map maximum</a><strong>Short notes</strong><a href="/notes/six-maps/">Why six maps give ten transitions</a><a href="/notes/distance-bounds/">Why distance estimates work</a></div></details><details class="menu"><summary>Experiments</summary><div class="topics"><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a><a href="/experiments/distance/">Distance to a fractal</a><a href="/experiments/quaternion/">Julia sets in four dimensions</a></div></details></nav>
+    <span class="page-name">Which shadow profiles exist</span>
+    <nav class="progress" aria-label="Exhibits of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+    <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </header>
+
+  <main class="atlas" id="top">
+    <header class="opening typeset">
+      <h1>Which shadow profiles exist</h1>
+      <p class="lede">Shine light on a set in the plane from one direction. The shadow on a line has a dimension. Do this for every direction and you get a function: the <em>profile</em> of the set. Which functions can be profiles? For the Assouad dimension, this page gives the complete answer. Lean checks the proof.</p>
+      <p class="status-key not-typeset"><span><span class="status status-proved">Proved</span>published, with a proof</span><span><span class="status status-ours">Ours</span>a proof of this project, not refereed</span><span><span class="status status-formal">Formal</span>also checked by the Lean proof assistant</span></p>
+      <nav class="contents not-typeset" aria-label="Contents"><ol>
+        <li><a href="#question"><span class="cell-no">1</span>The question</a></li>
+        <li><a href="#answer"><span class="cell-no">2</span>The answer</a></li>
+        <li><a href="#blocks"><span class="cell-no">3</span>How the set is built</a></li>
+        <li><a href="#checked"><span class="cell-no">4</span>What is checked, and what is open</a></li>
+      </ol></nav>
+    </header>
+
+    <section class="chapter exhibit" id="question" data-short="The question">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">1</span>The question</h2>
+        <p>The <em>Assouad dimension</em> of a set measures how crowded the set looks in its most crowded small window. It is at least the box dimension, and it can be larger. Take a bounded set <i>F</i> in the plane. For a direction θ, project <i>F</i> onto a line at a right angle to the light. Write φ(θ) for the Assouad dimension of this shadow. The shadow lies on a line, so φ takes values between 0 and 1.</p>
+        <p>Directions θ and θ + 180° give the same shadow, so φ is a function on the half circle of directions. Jonathan Fraser asked which functions φ occur in this way. The question is "Bonus question 1" in his list of open problems for his book <i>Assouad dimension and fractal geometry</i>.</p>
+        <p>Some answers were known. Fraser and Käenmäki (2018) showed that every <em>upper semicontinuous</em> function occurs: a function that can jump up at a point, but not down. A function that jumps down cannot be built by their method.</p>
+      </div>
+      <figure class="exhibit-figure result-figure not-typeset" id="fig-examples">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Example function"><span>Example</span><button data-example="step" aria-pressed="true">A step</button><button data-example="irrational" aria-pressed="false">Irrational directions</button><button data-example="thomae" aria-pressed="false">1 − Thomae</button><button data-example="rational" aria-pressed="false">Rational directions</button></span></div>
+        <canvas id="ex-canvas" width="760" height="330" role="img" aria-label="Graph of the chosen function of the direction, with the set of directions where the function is at least s marked below it."></canvas>
+        <div class="figure-label"><label for="ex-s">Level <i>s</i></label><output id="ex-s-value" for="ex-s">0.50</output></div>
+        <input id="ex-s" type="range" min="0.05" max="1" step="0.01" value="0.5" data-play="10">
+        <p class="verdict" id="ex-verdict" aria-live="polite"></p>
+        <figcaption>The horizontal axis is the direction θ, from 0° to 180°. At a rational direction (θ/180° = <i>p</i>/<i>q</i>) the figure draws a dot, for <i>q</i> up to 40. The band below the graph marks the directions where φ ≥ <i>s</i>.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter exhibit" id="answer" data-short="The answer">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">2</span>The answer</h2>
+        <p>A <em>G<sub>δ</sub> set</em> is a set that is the intersection of countably many open sets. Open sets and closed sets on the circle are G<sub>δ</sub> sets. So is the set of irrational directions. The set of rational directions is not: it is countable and dense, and Baire's theorem forbids such a G<sub>δ</sub> set.</p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (classification).</b><span class="status status-ours">Ours</span><span class="status status-formal">Formal</span></p>
+          <p>A function φ from the directions to [0, 1] is the shadow profile of a bounded set in the plane if and only if, for every <i>s</i> in (0, 1], the set of directions with φ(θ) ≥ <i>s</i> is a G<sub>δ</sub> set. When this holds, the set can be chosen compact, countable, and of Assouad dimension 0.</p>
+        </div>
+        <p>One half of the theorem was known in substance. If φ is a profile, its upper level sets are G<sub>δ</sub> sets. Fraser, Miao and Troscheit use the same idea in another setting (§6.4 of their paper): they show that the parameters where the Assouad dimension is at least s form a G<sub>δ</sub> set. The other half is new: every such function is a profile. Use the first figure: move the level <i>s</i> and watch the band. For the first three examples the band is always a G<sub>δ</sub> set. For the last one it is the rational directions, so that function is not a profile.</p>
+        <p>The answer also says what the class looks like. It contains every upper and every lower semicontinuous function, and every function of Baire class 1. It does not contain every function of Baire class 2. So the theorem settles the example in Fraser's question: "Baire 2" is not enough.</p>
+        <p>An equivalent form: φ is a profile exactly when it is the limit of a decreasing sequence of lower semicontinuous functions. This step is classical descriptive set theory.</p>
+      </div>
+      <figure class="exhibit-figure result-figure not-typeset" id="fig-classes">
+        <svg viewBox="0 0 640 380" role="img" aria-label="Nested classes of functions. Upper semicontinuous functions, known to be profiles, lie inside Baire class 1, which lies inside the profiles, which lie inside Baire class 2. The four examples of the first figure are placed in their classes.">
+          <g font-family="system-ui, sans-serif" font-size="14">
+            <rect x="10" y="10" width="620" height="360" rx="4" fill="none" stroke="var(--line-strong)"/>
+            <text x="26" y="36" fill="var(--muted)">Baire class 2</text>
+            <rect x="40" y="52" width="420" height="300" rx="4" fill="rgba(49,94,180,.07)" stroke="var(--blue)" stroke-width="2"/>
+            <text x="56" y="78" fill="var(--blue)" font-weight="600">Profiles: every level set {φ ≥ s} is G<tspan baseline-shift="sub" font-size="10">δ</tspan></text>
+            <rect x="70" y="96" width="260" height="236" rx="4" fill="none" stroke="var(--line-strong)"/>
+            <text x="86" y="120" fill="var(--muted)">Baire class 1</text>
+            <rect x="100" y="138" width="200" height="90" rx="4" fill="none" stroke="var(--ochre)" stroke-width="1.5"/>
+            <text x="114" y="162" fill="var(--ochre)">upper semicontinuous</text>
+            <text x="114" y="180" fill="var(--ochre)" font-size="12">Fraser–Käenmäki</text>
+            <circle cx="124" cy="206" r="5" fill="var(--ink)"/><text x="136" y="211" fill="var(--ink)">a step</text>
+            <circle cx="124" cy="272" r="5" fill="var(--ink)"/><text x="136" y="277" fill="var(--ink)">1 − Thomae</text>
+            <circle cx="350" cy="206" r="5" fill="var(--ink)"/><text x="362" y="211" fill="var(--ink)">irrational</text><text x="362" y="229" fill="var(--ink)">directions</text>
+            <circle cx="490" cy="206" r="5" fill="var(--red)"/><text x="502" y="211" fill="var(--red)">rational</text><text x="502" y="229" fill="var(--red)">directions:</text><text x="502" y="247" fill="var(--red)">not a profile</text>
+          </g>
+        </svg>
+        <figcaption>Each box lies inside the next. The blue box is the class found here. The dots are the four examples of the first figure. The indicator of the irrational directions is not of Baire class 1, yet it is a profile.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter exhibit" id="blocks" data-short="How the set is built">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">3</span>How the set is built</h2>
+        <p>The set is a sequence of small finite pieces, called <em>blocks</em>, that shrink towards one point. Each block is built for one level <i>s</i> and one small arc of directions.</p>
+        <ol class="steps">
+          <li><b>A block.</b> It has 2<sup><i>n</i></sup> points. In one coordinate they form a finite Cantor set of dimension <i>s</i>. In the other coordinate they have heights that shrink very fast: each height is less than a thousandth of the one before.</li>
+          <li><b>Seen along its own direction,</b> the heights vanish, and the shadow is the finite Cantor set. It has 2<sup><i>n</i></sup> points in one window, as many as dimension <i>s</i> allows. So the shadow has dimension at least <i>s</i> in that direction.</li>
+          <li><b>Seen from any other direction,</b> the heights take over, and the points spread out like the fast-shrinking heights. Such a sequence has dimension 0. The key lemma says that at every tilt at most one point is in between the two behaviours. So the block never makes a shadow more crowded than dimension <i>s</i>, in any direction.</li>
+          <li><b>Open sets that fit together.</b> For each level and each step <i>n</i>, an open set of directions says where blocks of that level may point. The sets are chosen to shrink both in the level and in the value at once. This lets one index protect a direction from every block of a larger value. The earlier proofs needed the value 1 at this point.</li>
+          <li><b>The whole set.</b> Countably many blocks cover all these open sets. Shrink them and place them along a sequence that tends to 0. In a direction θ, the blocks of level at most φ(θ) give the lower bound. All other blocks are too few, or seen from the wrong direction, so they give the upper bound.</li>
+        </ol>
+      </div>
+      <figure class="exhibit-figure result-figure not-typeset" id="fig-block">
+        <div class="figure-label"><label for="block-s">Dimension <i>s</i> of the Cantor coordinate</label><output id="block-s-value" for="block-s">0.60</output></div>
+        <input id="block-s" type="range" min="0.2" max="1" step="0.01" value="0.6">
+        <div class="figure-label"><label for="block-n">Levels <i>n</i></label><output id="block-n-value" for="block-n">4</output></div>
+        <input id="block-n" type="range" min="1" max="6" step="1" value="4">
+        <div class="figure-label"><label for="block-tilt">Tilt of the light (logarithmic scale)</label><output id="block-tilt-value" for="block-tilt">0°</output></div>
+        <input id="block-tilt" type="range" min="0" max="1000" step="1" value="700" data-play="12">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Preset tilts"><button id="block-aligned" aria-pressed="false">Aligned</button><button id="block-away" aria-pressed="false">At 90°</button></span></div>
+        <canvas id="block-canvas" width="900" height="185" role="img" aria-label="Top: the points of the finite Cantor set. Bottom: one cell for each point of the block, coloured by how it behaves at the chosen tilt."></canvas>
+        <p class="verdict" id="block-reading" aria-live="polite"></p>
+        <figcaption>Ochre: the point sits where the Cantor set puts it. Blue: its height moves it far away. Violet: in between. The heights are ρ<sup><i>j</i>+1</sup> with ρ = λ<sup><i>n</i></sup>/1000, far too small to draw, so the cells show only the behaviour of each point. The figure uses the inequalities of the key lemma (Lemma B in the full proof).</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter coda coda-grid" id="checked" data-short="What is checked, and what is open">
+      <div class="coda-text typeset">
+        <h2>What is checked, and what is open</h2>
+        <table class="evidence not-typeset">
+          <tr><th scope="row">Lean</th><td>Both directions. <code>isProfile_iff_isGδ</code> states the equivalence; <code>exists_compact_countable_profile</code> builds the set (seven files, about 2,200 lines, only the standard axioms). The Lean statement uses real angles and a function with period π.</td></tr>
+          <tr><th scope="row">Written proof</th><td>Part I of the full proof, with the lemmas on gauges, lacunary sets, finite Cantor sets, blocks and gluing.</td></tr>
+          <tr><th scope="row">Referees</th><td>Helper agents of this project read the proof. Nobody outside the project has refereed it.</td></tr>
+          <tr><th scope="row">Literature</th><td>Searches on 15 November and 2 December 2026 found the question still listed as open and no paper with this answer. This does not settle priority.</td></tr>
+        </table>
+        <h3>Still open</h3>
+        <ul>
+          <li>The set built here has Assouad dimension 0. Which dimensions can a set with a given profile have? The page <a href="../fixed-dimension/">Shadows of a set of given dimension</a> gives the answers known so far.</li>
+          <li>Sets in space and their shadows on planes and lines.</li>
+          <li>The same question for the Assouad spectrum. A shadow theorem for the spectrum of bounded plane sets is itself open (Falconer, Fraser and Käenmäki, Question 2.12). The set built here has box dimension 0, so all of its shadows have spectrum 0, and it cannot help.</li>
+        </ul>
+        <p>The <a href="../problems/">problem list</a> states these questions exactly.</p>
+      </div>
+      <div class="coda-side typeset">
+        <h3>Downloads</h3>
+        <ul class="downloads not-typeset">
+          <li><a href="../deeper/deeper-note.pdf">Full proof (PDF)</a> <small>Part I</small></li>
+          <li><a href="../deeper/proofs.md">Full proof (Markdown source)</a> <small>Part I</small></li>
+          <li><a href="../deeper/Profile/Classification.lean">Classification.lean</a> <small>the equivalence</small></li>
+          <li><a href="../deeper/Profile/Main.lean">Main.lean</a> <small>the construction</small></li>
+          <li><a href="../contributions/Shadows.lean">Shadows.lean</a> <small>the necessary condition</small></li>
+          <li><a href="../deeper/lean-build.log">Lean build log</a></li>
+        </ul>
+        <h3>Sources</h3>
+        <ul class="sources">
+          <li>J. M. Fraser, <i>Assouad Dimension and Fractal Geometry</i>, Cambridge University Press (2020); list of updates to Chapter 17, version of 8 January 2025, Bonus question 1.</li>
+          <li>J. M. Fraser and A. Käenmäki, <i>Attainable values for the Assouad dimension of projections</i>, Proceedings of the AMS 148 (2020), arXiv:1811.00951.</li>
+          <li>J. M. Fraser, J. J. Miao and S. Troscheit, <i>The Assouad dimension of randomly generated fractals</i>, author manuscript of 14 June 2016, §6.4 (proof of Theorem 4.2). <a href="../papers/fraser-miao-troscheit.pdf">Offline copy</a>.</li>
+        </ul>
+        <h3>All results</h3>
+        <ul class="result-list not-typeset">
+          <li><a href="../profiles/" aria-current="page">Which shadow profiles exist</a></li>
+          <li><a href="../fixed-dimension/">Shadows of a set of given dimension</a></li>
+          <li><a href="../local-shadows/">Local shadows and sums of finite sets</a></li>
+          <li><a href="../carpet-bounds/">How many transitions a carpet can have</a></li>
+          <li><a href="../four-crossings/">Four crossings and the six-map maximum</a></li>
+          <li><a href="../problems/">Problem list</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <noscript><p class="noscript">Turn on JavaScript to run the figures. The text can be read without it.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

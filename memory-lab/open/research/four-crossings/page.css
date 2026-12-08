@@ -1,0 +1,10 @@
+/* Four crossings and the six-map maximum: rules for this page only. */
+@layer layout {
+  .coefficients { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 2px 16px; margin-top: 8px; }
+  .coefficients .figure-label { margin-top: 4px; }
+  .result-figure .bounds-table { width: 100%; margin-top: 12px; border-collapse: collapse; font: 14px/1.5 var(--sans); }
+  .result-figure .bounds-table th { font-weight: 500; color: var(--muted); text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line-strong); }
+  .result-figure .bounds-table td { padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
+  .result-figure .bounds-table td:nth-child(2), .result-figure .bounds-table td:nth-child(3) { font-family: var(--mono); }
+  .result-figure .bounds-table tr.settled td { color: var(--blue); }
+}

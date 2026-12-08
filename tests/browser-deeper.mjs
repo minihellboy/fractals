@@ -6,7 +6,7 @@ const browser = await chromium.launch({executablePath: process.env.CHROME_PATH |
 const page = await browser.newPage({viewport: {width: 1300, height: 1000}, reducedMotion: 'reduce'}), errors = [];
 page.on('pageerror', e => errors.push(e.message));
 page.on('response', r => { if (r.status() >= 400 && r.url().startsWith(base)) errors.push(`${r.status()} ${r.url()}`); });
-const url = base + '/open/research/deeper/';
+const url = base + '/open/research/deeper/print.html';
 try {
   await page.goto(url); await page.waitForSelector('html[data-ready=true]');
   // figure 1: at most one point in between, at every tilt
@@ -44,21 +44,21 @@ try {
   await page.pdf({path: 'artifacts/deeper-note.pdf', format: 'A4', printBackground: true, margin: {top: '14mm', bottom: '14mm', left: '12mm', right: '12mm'}});
   const links = await page.locator('main a, .masthead a').evaluateAll(as => [...new Set(as.map(a => a.getAttribute('href')).filter(h => !h.startsWith('http')))]);
   for (const href of links) { const u = new URL(href, url), r = await page.request.get(u.href); assert.equal(r.status(), 200, href); if (u.hash) assert.ok((await r.text()).includes(`id="${u.hash.slice(1)}"`), href); }
-  const cert = await (await page.request.get(url + 'ten-transition-certificate.json')).json();
+  const cert = await (await page.request.get(new URL('ten-transition-certificate.json', url).href)).json();
   assert.deepEqual(cert.carpets.map(c => c.transitions), [10, 12]); assert.deepEqual(cert.carpets[0].sample_signs, [-1, 1, -1, 1, -1]);
-  const cert16 = await (await page.request.get(url + 'sixteen-transition-certificate.json')).json();
+  const cert16 = await (await page.request.get(new URL('sixteen-transition-certificate.json', url).href)).json();
   assert.deepEqual(cert16.carpets.map(c => c.transitions_at_least), [16, 18]); assert.equal(cert16.carpets[0].lowest_column_at_samples.join(''), '12c2c1c1');
-  const chain = await (await page.request.get(url + 'chain-model.json')).json();
+  const chain = await (await page.request.get(new URL('chain-model.json', url).href)).json();
   assert.deepEqual(chain.map(r => r.parts), [5, 8, 11, 14, 17, 20, 23, 26]);
-  assert.match(await (await page.request.get(url + 'envelope-search.txt')).text(), /No envelope with more than 3k \+ 2 parts was found\.\s*$/);
+  assert.match(await (await page.request.get(new URL('envelope-search.txt', url).href)).text(), /No envelope with more than 3k \+ 2 parts was found\.\s*$/);
   // the additions of 3 December 2026: a box in the results, no Markdown left in the proofs
   assert.match(await page.locator('#december').textContent(), /every third shadow is strictly larger/);
   // Part V: the box of results, its anchors, the result file of the numerical test
   assert.match(await page.locator('#local').textContent(), /local profile[\s\S]*Theorem 12[\s\S]*Theorem 14[\s\S]*Theorem 16/);
   for (const href of await page.locator('#local a[href^="#"]').evaluateAll(list => list.map(a => a.getAttribute('href'))))
     assert.equal(await page.locator(href).count(), 1, href);
-  assert.match(await (await page.request.get(url + 'arithmetic-shadows.txt')).text(), /largest value 1\.6309; log 6 \/ log 3 = 1\.6309/);
-  assert.equal((await page.request.get(url + 'arithmetic_shadows.py')).status(), 200);
+  assert.match(await (await page.request.get(new URL('arithmetic-shadows.txt', url).href)).text(), /largest value 1\.6309; log 6 \/ log 3 = 1\.6309/);
+  assert.equal((await page.request.get(new URL('arithmetic_shadows.py', url).href)).status(), 200);
   const partSix = await page.locator('#part-vi').innerText();
   for (const result of ['Theorem 17', 'Theorem 18', 'Corollary 18a', 'Proposition 19', 'Proposition 20', 'Proposition 21', 'Corollary 21a'])
     assert.ok(partSix.includes(result), result);

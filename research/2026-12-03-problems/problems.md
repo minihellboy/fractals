@@ -231,7 +231,8 @@ over all such carpets with `N` maps. Question 2.5 of Banaji, Fraser, Kolossváry
 (arXiv:2401.07168) asks whether `f(N)` is finite for all `N`, and for its value or an estimate.
 
 > **Known (ours).** `f(3) = f(4) = 2`, `f(5) = 6`, `f(6) = 10`, and
-> `3N − 9 ≤ f(N) ≤ N² − 5N + 8` for `N ≥ 6`. Two columns with two maps each have pressures
+> `f(N) ≥ 3N − 8` for even `N ≥ 6`, `f(N) ≥ 3N − 9` for odd `N ≥ 7`, and `f(N) ≤ N² − 5N + 6`
+> for `N ≥ 4` (Corollary 24a gives a little more; the earlier bound was `N² − 5N + 8`). Two columns with two maps each have pressures
 > that are equal at most twice on `t > 0` (Lean). The six-map example with exactly ten points
 > is checked by Lean.
 

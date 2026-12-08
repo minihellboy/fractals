@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="A self-affine carpet built from N maps has an Assouad spectrum with finitely many transitions. How many can there be? Upper and lower bounds, and the exact values for up to six maps.">
+  <title>Self-similarity — How many transitions a carpet can have</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/typeset.css">
+  <link rel="stylesheet" href="../results.css">
+  <link rel="stylesheet" href="page.css">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/navigation.css">
+</head>
+<body class="topic-results">
+  <a class="skip-link" href="#question">Skip to the first exhibit</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity overview"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <nav class="menus" aria-label="Book pages"><details class="menu"><summary>Theory</summary><div class="topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><a href="/data/">With data</a></div></details><details class="menu"><summary>Topics</summary><div class="topics"><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></div></details><details class="menu here"><summary>Research</summary><div class="topics"><a href="/open/research/">Research guide</a><a href="/open/research/problems/">Problem list</a><strong>Results</strong><a href="/open/research/profiles/">Which shadow profiles exist</a><a href="/open/research/fixed-dimension/">Shadows of a set of given dimension</a><a href="/open/research/local-shadows/">Local shadows and sums of finite sets</a><a href="/open/research/carpet-bounds/" aria-current="page">How many transitions a carpet can have</a><a href="/open/research/four-crossings/">Four crossings and the six-map maximum</a><strong>Short notes</strong><a href="/notes/six-maps/">Why six maps give ten transitions</a><a href="/notes/distance-bounds/">Why distance estimates work</a></div></details><details class="menu"><summary>Experiments</summary><div class="topics"><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a><a href="/experiments/distance/">Distance to a fractal</a><a href="/experiments/quaternion/">Julia sets in four dimensions</a></div></details></nav>
+    <span class="page-name">How many transitions a carpet can have</span>
+    <nav class="progress" aria-label="Exhibits of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+    <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </header>
+
+  <main class="atlas" id="top">
+    <header class="opening typeset">
+      <h1>How many transitions a carpet can have</h1>
+      <p class="lede">A self-affine carpet is built from <i>N</i> maps. Its Assouad spectrum is a function that is analytic except at a few points, its <em>transitions</em>. How many transitions can <i>N</i> maps give? This page shows that the number is finite, and at most <i>N</i>² − 5<i>N</i> + 6 for <i>N</i> ≥ 4. It finds the exact number for up to six maps, and it builds carpets with 3<i>N</i> − 9 transitions for every <i>N</i> ≥ 6.</p>
+      <p class="status-key not-typeset"><span><span class="status status-proved">Proved</span>published, with a proof</span><span><span class="status status-ours">Ours</span>a proof of this project, not refereed</span><span><span class="status status-formal">Formal</span>also checked by the Lean proof assistant</span></p>
+      <nav class="contents not-typeset" aria-label="Contents"><ol>
+        <li><a href="#question"><span class="cell-no">1</span>The question</a></li>
+        <li><a href="#upper"><span class="cell-no">2</span>A finite budget of crossings</a></li>
+        <li><a href="#two-map"><span class="cell-no">3</span>Small carpets and columns with two maps</a></li>
+        <li><a href="#chain"><span class="cell-no">4</span>A chain around one three-map column</a></li>
+        <li><a href="#checked"><span class="cell-no">5</span>What is checked, and what is open</a></li>
+      </ol></nav>
+    </header>
+
+    <section class="chapter exhibit" id="question" data-short="The question">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">1</span>The question</h2>
+        <p>A <em>Gatzouras–Lalley carpet</em> is the attractor of finitely many maps <i>T<sub>i</sub></i>(<i>x</i>, <i>y</i>) = (<i>a<sub>i</sub></i><i>x</i> + <i>c<sub>i</sub></i>, <i>b<sub>i</sub></i><i>y</i> + <i>d<sub>i</sub></i>) with 0 &lt; <i>b<sub>i</sub></i> &lt; <i>a<sub>i</sub></i> &lt; 1. Each map shrinks the unit square to a rectangle that is wider than it is tall. The rectangles stand in columns, and nothing overlaps. Bedford–McMullen carpets are the special case where all rectangles have the same size.</p>
+        <p>The <em>Assouad spectrum</em> of Fraser and Yu has a parameter θ in (0, 1). It is the smallest exponent α such that every ball of radius <i>R</i> in the carpet can be covered by <i>C</i>(<i>R</i>/<i>r</i>)<sup>α</sup> balls of radius <i>r</i> = <i>R</i><sup>1/θ</sup>, for a constant <i>C</i>. Its values lie between the box dimension and the Assouad dimension.</p>
+        <p>Banaji, Fraser, Kolossváry and Rutar found a formula for this spectrum. Give column <i>j</i> its width <i>a<sub>j</sub></i> and its heights <i>b<sub>i</sub></i>. The <em>column pressure</em> is ψ<sub><i>j</i></sub>(<i>t</i>) = log(Σ<sub><i>i</i></sub> <i>b<sub>i</sub></i><sup><i>t</i></sup>) / log <i>a<sub>j</sub></i>. It is increasing and concave. It is a straight line if all heights in the column are equal, and strictly concave otherwise. The formula uses the lowest pressure on an interval [<i>t</i><sub>min</sub>, <i>t</i><sub>max</sub>]. This interval splits into <em>parts</em>. On each part one column has the lowest pressure; we say it is <em>active</em> there.</p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (Banaji, Fraser, Kolossváry, Rutar).</b><span class="status status-proved">Proved</span></p>
+          <p>The spectrum is analytic except at the points θ<sub><i>n</i>,min</sub> and θ<sub><i>n</i>,max</sub>, two for each part <i>n</i>. They come from the slopes of the lowest pressure at the two ends of the part. Two of them can be equal only if a part comes from a column with equal heights, or if the two slopes agree at a change of column. If neither happens, a carpet with <i>m</i> parts has exactly 2<i>m</i> transitions.</p>
+        </div>
+        <p>We call the points where the spectrum is not analytic <em>transitions</em> (the paper says phase transitions). So counting transitions means counting parts. Let <i>f</i>(<i>N</i>) be the largest number of transitions of a carpet with <i>N</i> maps. The four authors ask whether <i>f</i>(<i>N</i>) is finite, and whether it can be computed or estimated (Question 2.5 of their paper).</p>
+      </div>
+      <figure class="exhibit-figure result-figure not-typeset" id="fig-paper">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="View"><span>View</span><button data-view="pressures" aria-pressed="true">The pressures</button><button data-view="difference" aria-pressed="false">Column 3 minus column 2</button></span></div>
+        <canvas id="paper-canvas" width="760" height="360" role="img" aria-label="Column pressures of the five-map carpet of Banaji, Fraser, Kolossváry and Rutar, with the three parts of the interval from t min to t max."></canvas>
+        <p class="verdict" id="paper-reading" aria-live="polite"></p>
+        <figcaption>The five-map carpet of §2.4.2 of the paper: one map in column 1, two maps in columns 2 and 3. Column 1 has a positive pressure and is never the lowest. Columns 2 and 3 are so close that the second view magnifies their difference. The band shows which column is the lowest on each part.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter exhibit" id="upper" data-short="A finite budget of crossings">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">2</span>A finite budget of crossings</h2>
+        <p>The active column changes only where two pressures cross. So bounds on the crossings of each pair bound the number of parts.</p>
+        <ol class="steps">
+          <li><b>One pair of columns.</b> The derivative of ψ<sub><i>j</i></sub> − ψ<sub><i>k</i></sub> is a positive function times a sum of at most <i>n<sub>j</sub>n<sub>k</sub></i> exponentials, where <i>n<sub>j</sub></i> and <i>n<sub>k</sub></i> are the numbers of maps in the columns. A rule of Descartes type, due to Laguerre, bounds the zeros of such a sum. So two different pressures are equal at most <i>n<sub>j</sub>n<sub>k</sub></i> times.</li>
+          <li><b>Parts and transitions.</b> Each change of the active column is a crossing. So the number of parts is at most 1 plus the sum of the pair bounds, and the number of transitions is at most twice that.</li>
+          <li><b>One map is wasted.</b> Some column has its zero at or before <i>t</i><sub>min</sub>, so its pressure is not negative on the interval. The lowest pressure is negative before <i>t</i><sub>max</sub>, so this column is never active. Neither is a column with one map. So the active columns hold at most <i>N</i> − 1 maps, at least two in each.</li>
+          <li><b>Better pair bounds.</b> Two columns with two maps each cross at most twice, not four times. A column with two maps and a column with three maps cross at most four times, not six (Theorem 24 in the full proof; it is computer-assisted, see the <a href="../four-crossings/">sister page</a>).</li>
+          <li><b>The worst split.</b> Take the largest count over all ways to put at most <i>N</i> − 1 maps into active columns.</li>
+        </ol>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (upper bound).</b><span class="status status-ours">Ours</span></p>
+          <p>For every <i>N</i> ≥ 4, <i>f</i>(<i>N</i>) ≤ <i>N</i>² − 5<i>N</i> + 6. More exactly, <i>f</i>(<i>N</i>) ≤ <i>N</i>² − 5<i>N</i> + 6 − <i>c</i>, with <i>c</i> = 0, 4, 8 when <i>N</i> leaves the remainder 1, 2, 0 on division by 3. The exceptions are <i>N</i> = 3, 5, 6, 9, where the bound is 2, 6, 10, 38. For example, <i>f</i>(7) ≤ 20, <i>f</i>(8) ≤ 26 and <i>f</i>(9) ≤ 38.</p>
+        </div>
+        <p>So <i>f</i>(<i>N</i>) is finite for every <i>N</i>. This answers the first part of Question 2.5. Earlier versions of the count gave <i>N</i>² − 4<i>N</i> + 5 and then <i>N</i>² − 5<i>N</i> + 8 (the current form is Corollary 24a in the full proof).</p>
+      </div>
+      <figure class="exhibit-figure result-figure not-typeset" id="fig-bounds">
+        <div class="figure-label"><label for="bounds-n">Number of maps <i>N</i></label><output id="bounds-n-value" for="bounds-n">7</output></div>
+        <input id="bounds-n" type="range" min="3" max="20" step="1" value="7" data-play="8">
+        <canvas id="bounds-canvas" width="760" height="330" role="img" aria-label="The lower and the upper bound on f(N) for N from 3 to 20."></canvas>
+        <p class="verdict" id="bounds-reading" aria-live="polite"></p>
+        <table class="bounds-table" id="bounds-table"><caption class="sr-only">Bounds on f(N)</caption></table>
+        <figcaption>Ochre: the upper bound. Blue: the lower bound, from the constructions of sections 3 and 4. Where the two meet, the value of <i>f</i>(<i>N</i>) is known. The readout names the split of the active maps into columns that gives the upper bound.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter exhibit" id="two-map" data-short="Small carpets and two-map columns">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">3</span>Small carpets and columns with two maps</h2>
+        <p>The pair bound for two-map columns comes from a ratio of two entropy functions, which is strictly increasing; Rolle's theorem then allows only two crossings.</p>
+        <div class="result-card not-typeset">
+          <p><b>Lemma (two two-map columns).</b><span class="status status-ours">Ours</span><span class="status status-formal">Formal</span></p>
+          <p>Two different pressures of columns with two maps each are equal at no more than two points <i>t</i> &gt; 0.</p>
+        </div>
+        <p>Now write down the active columns in order, part by part. If two columns <i>a</i> and <i>b</i> appeared in the order <i>a</i>, <i>b</i>, <i>a</i>, <i>b</i>, their pressures would cross three times. A word with no equal neighbours and no such pattern is a <em>Davenport–Schinzel sequence of order 2</em>. On <i>k</i> letters it has at most 2<i>k</i> − 1 letters, a classical fact.</p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (two-map columns).</b><span class="status status-ours">Ours</span></p>
+          <p>If every active column has two maps and there are <i>k</i> different active pressures, the spectrum has at most 4<i>k</i> − 2 transitions. For every <i>k</i> ≥ 1 a carpet with 2<i>k</i> + 1 maps (and one with 2<i>k</i> + 2 maps) has exactly 4<i>k</i> − 2.</p>
+        </div>
+        <p>The construction takes one curved pressure, the <em>base</em>, and <i>k</i> − 1 lines just below its tangents. Near each point of contact the line is the lowest, so the active columns are base, 1, base, 2, …, base: 2<i>k</i> − 1 parts. A line is the pressure of a column with two equal heights. Pull the heights slightly apart: the lines become strictly concave, and every part keeps its place.</p>
+        <p>The lines alone count the <em>corners</em>, the transitions where the spectrum has no derivative. By the theorem of the paper, a corner needs a part whose column has equal heights. Such a column has a straight pressure, and a line is lowest on at most one interval. So a carpet has at most ⌊(<i>N</i> − 1)/2⌋ corners, and the tangent lines reach this number (ours).</p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (small carpets).</b><span class="status status-ours">Ours</span><span class="status status-proved">Proved</span></p>
+          <p><i>f</i>(3) = <i>f</i>(4) = 2 and <i>f</i>(5) = 6.</p>
+        </div>
+        <p>With three or four maps, the active columns hold at most three maps: one column, one part, two transitions. With five maps, two two-map columns give at most three parts. The upper bounds are ours. A five-map carpet with six transitions is in the paper of Banaji, Fraser, Kolossváry and Rutar (§2.4.2; it is the carpet of the first figure).</p>
+      </div>
+      <figure class="exhibit-figure result-figure not-typeset" id="fig-dents">
+        <div class="figure-label"><label for="dents-k">Active columns <i>k</i></label><output id="dents-k-value" for="dents-k">4</output></div>
+        <input id="dents-k" type="range" min="1" max="8" step="1" value="4" data-play="8">
+        <canvas id="dents-canvas" width="760" height="330" role="img" aria-label="The base pressure and k minus 1 lines below its tangents, drawn as differences from the base. The thick curve is the lowest of them."></canvas>
+        <p class="verdict" id="dents-reading" aria-live="polite"></p>
+        <figcaption>Each curve is a pressure minus the base pressure ψ(<i>t</i>) = −log(e<sup>−2<i>t</i></sup> + e<sup>−4<i>t</i></sup>), magnified so the small dents show. The base is the horizontal line at 0. The thick curve is the lowest. The band shows the active column; grey is the base. This is the stage with straight lines, before the heights are pulled apart.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter exhibit" id="chain" data-short="A chain around one three-map column">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">4</span>A chain around one three-map column</h2>
+        <p>If all active columns have two maps, the theorem of section 3 allows at most 2<i>N</i> − 4 transitions. A column with three maps does better. There are parameters where a two-map pressure and a three-map pressure have the same value and the same first three derivatives at <i>t</i> = 0. A small change then gives four crossings. This gives a six-map carpet with ten transitions. Four crossings is the maximum for such a pair, so <i>f</i>(6) = 10. The page <a href="../four-crossings/">Four crossings and the six-map maximum</a> explains both steps.</p>
+        <p>Near that point, put <i>t</i> = ε<i>s</i> with a small ε. After rescaling, the pressure of two-map column <i>i</i> minus the three-map pressure is close to a polynomial <i>M<sub>i</sub></i>(<i>s</i>) = −<i>s</i>⁴ + <i>a</i><i>s</i>³ + <i>u<sub>i</sub></i><i>s</i>² + <i>v<sub>i</sub></i><i>s</i> + <i>w<sub>i</sub></i>. The cubic coefficient <i>a</i> is the same for all <i>i</i>. The quadratic part is free for each column.</p>
+        <ol class="steps">
+          <li><b>From polynomials to carpets.</b> Take <i>k</i> such polynomials. Suppose the lowest of 0, <i>M</i><sub>1</sub>, …, <i>M<sub>k</sub></i> has <i>m</i> parts on an interval, with <em>clean changes</em>: at each change exactly two functions are lowest, with different slopes, and one function is lowest at each end. Then a carpet with 2<i>k</i> + 4 maps has at least 2<i>m</i> transitions: <i>k</i> two-map columns, one three-map column (the function 0), and one map that is never active (Lemma M in the full proof).</li>
+          <li><b>The chain.</b> Take <i>P<sub>j</sub></i>(<i>s</i>) = −(<i>s</i> + <i>R<sub>j</sub></i>)(<i>s</i> − <i>T<sub>j</sub></i>)(<i>s</i> − 3<i>j</i>)(<i>s</i> − 3<i>j</i> − 1) for <i>j</i> = 1, …, <i>k</i>, with large roots <i>R<sub>j</sub></i>, <i>T<sub>j</sub></i> chosen so the four roots add up to 0. In the middle, each <i>P<sub>j</sub></i> dips below 0 only between 3<i>j</i> and 3<i>j</i> + 1. Far to the left, <i>P<sub>k</sub></i>, …, <i>P</i><sub>1</sub> take turns. Far to the right, <i>P<sub>k</sub></i> is lowest. That is 3<i>k</i> + 2 parts (Lemma K in the full proof).</li>
+          <li><b>Even <i>N</i>.</b> With <i>N</i> = 2<i>k</i> + 4 maps this gives 2(3<i>k</i> + 2) = 3<i>N</i> − 8 transitions.</li>
+          <li><b>Odd <i>N</i>.</b> Give the three-map column a fourth map with a tiny height. This adds one part at the start, so <i>N</i> = 2<i>k</i> + 5 maps give 6<i>k</i> + 6 = 3<i>N</i> − 9 transitions.</li>
+        </ol>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (lower bound).</b><span class="status status-ours">Ours</span></p>
+          <p><i>f</i>(<i>N</i>) ≥ 3<i>N</i> − 8 for every even <i>N</i> ≥ 6, and <i>f</i>(<i>N</i>) ≥ 3<i>N</i> − 9 for every odd <i>N</i> ≥ 7. Explicit carpets with exact computer certificates give <i>f</i>(7) ≥ 12, <i>f</i>(8) ≥ 16 and <i>f</i>(9) ≥ 18.</p>
+        </div>
+        <p>The two-map construction of section 3 gave only 2<i>N</i> − 4 for odd <i>N</i> and 2<i>N</i> − 6 for even <i>N</i>. But the chain is the best this model can do.</p>
+        <div class="result-card not-typeset">
+          <p><b>Proposition (the limit of the model).</b><span class="status status-ours">Ours</span></p>
+          <p>For polynomials <i>M</i><sub>1</sub>, …, <i>M<sub>k</sub></i> as above, with clean changes, the lowest of 0, <i>M</i><sub>1</sub>, …, <i>M<sub>k</sub></i> has at most 3<i>k</i> + 2 parts on the whole line (Proposition E in the full proof).</p>
+        </div>
+        <p>The proof adds <i>s</i>⁴ − <i>a</i><i>s</i>³ to every function. The <i>M<sub>i</sub></i> become quadratics, whose word has at most 2<i>k</i> − 1 letters as in section 3. The function 0 is lowest on at most <i>k</i> + 1 intervals, and at most two of them split a part of one quadratic. So this model gives at most 3<i>N</i> − 8 transitions. A better lower bound needs columns of another kind: several columns with three or more maps, or a contact of higher order.</p>
+      </div>
+      <figure class="exhibit-figure result-figure not-typeset" id="fig-chain">
+        <div class="figure-label"><label for="chain-k">Two-map columns <i>k</i></label><output id="chain-k-value" for="chain-k">3</output></div>
+        <input id="chain-k" type="range" min="1" max="6" step="1" value="3" data-play="8">
+        <canvas id="chain-canvas" width="760" height="330" role="img" aria-label="The functions 0 and P 1 to P k of the chain, and the lowest of them, on a stretched axis."></canvas>
+        <p class="verdict" id="chain-reading" aria-live="polite"></p>
+        <figcaption>The axes are stretched. Horizontally, every part gets the same width; the ticks give the true value of <i>s</i> at each change. Vertically, a value <i>v</i> is drawn at sign(<i>v</i>)·log(1 + |<i>v</i>|). Grey: the function 0, which stands for the three-map column. The band below shows the lowest function on each part.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter coda coda-grid" id="checked" data-short="What is checked, and what is open">
+      <div class="coda-text typeset">
+        <h2>What is checked, and what is open</h2>
+        <table class="evidence not-typeset">
+          <tr><th scope="row">Lean</th><td>Only the lemma on two two-map columns: <code>twoMap_crossings_le_two</code> in <code>TwoMap.lean</code> (standard axioms). The spectrum formula of the paper, the counts and the constructions are not formalized.</td></tr>
+          <tr><th scope="row">Written proof</th><td>The count: the proof note and Part VII.3 of the full proof. The 4<i>k</i> − 2 maximum: the structural note. The lower bound and the limit of the model: Part II.3.</td></tr>
+          <tr><th scope="row">Computer certificates</th><td>Exact. The four-crossing bound (<code>six_map_upper.py</code>, integer polynomial arithmetic) and the carpets for seven, eight and nine maps (<code>certify_ten.py</code>, <code>certify_sixteen.py</code>, rational arithmetic with interval bounds). <code>chain_model.py</code> checks the chain for <i>k</i> ≤ 8 with exact rationals. <code>envelope_search.py</code> is a random test of the limit of the model, not a proof.</td></tr>
+          <tr><th scope="row">Referees</th><td>Helper agents of this project read the proofs. Nobody outside the project has refereed them.</td></tr>
+          <tr><th scope="row">Literature</th><td>Searches on 15 November and 2 December 2026 found no paper with these bounds. This does not settle priority. The five-map example with six transitions and the spectrum formula are due to Banaji, Fraser, Kolossváry and Rutar.</td></tr>
+        </table>
+        <h3>Still open</h3>
+        <ul>
+          <li>The exact value of <i>f</i>(7): 12 ≤ <i>f</i>(7) ≤ 20. A first test: is <i>f</i>(7) ≥ 14, or <i>f</i>(8) ≥ 18?</li>
+          <li>Is <i>f</i>(<i>N</i>) at most a constant times <i>N</i>?</li>
+          <li>Do two columns with <i>n</i><sub>1</sub> and <i>n</i><sub>2</sub> maps cross at most <i>n</i><sub>1</sub> + <i>n</i><sub>2</sub> − 1 times? This holds for two and two maps and for two and three maps.</li>
+        </ul>
+        <p>The <a href="../problems/">problem list</a> states these questions exactly (Part C).</p>
+      </div>
+      <div class="coda-side typeset">
+        <h3>Downloads</h3>
+        <ul class="downloads not-typeset">
+          <li><a href="../deeper/deeper-note.pdf">Full proof (PDF)</a> <small>Parts II.1, II.3, VII.3</small></li>
+          <li><a href="../deeper/proofs.md">Full proof (Markdown source)</a> <small>Parts II.1, II.3, VII.3</small></li>
+          <li><a href="../contributions/proof-note.pdf">Proof note</a> <small>the count, corners, <i>f</i>(5)</small></li>
+          <li><a href="../structural/structural-note.pdf">Structural note</a> <small>part B, the 4<i>k</i> − 2 maximum</small></li>
+          <li><a href="../deeper/TwoMap.lean">TwoMap.lean</a> <small>two two-map columns</small></li>
+          <li><a href="../deeper/six_map_upper.py">six_map_upper.py</a> <small>four crossings at most</small></li>
+          <li><a href="../deeper/certify_sixteen.py">certify_sixteen.py</a> and <a href="../deeper/sixteen-transition-certificate.json">certificate</a> <small>eight and nine maps</small></li>
+          <li><a href="../deeper/certify_ten.py">certify_ten.py</a> <small>six and seven maps</small></li>
+          <li><a href="../deeper/chain_model.py">chain_model.py</a> and <a href="../deeper/chain-model.json">result</a> <small>the chain</small></li>
+          <li><a href="../deeper/envelope_search.py">envelope_search.py</a> and <a href="../deeper/envelope-search.txt">result</a> <small>random test</small></li>
+          <li><a href="../deeper/lean-build.log">Lean build log</a></li>
+        </ul>
+        <h3>Sources</h3>
+        <ul class="sources">
+          <li>A. Banaji, J. M. Fraser, I. Kolossváry and A. Rutar, <i>Assouad spectrum of Gatzouras–Lalley carpets</i>, Advances in Mathematics 484 (2026), article 110707; arXiv:2401.07168 (version 4). The spectrum formula and Corollary D (§2.2), the five-map example (§2.4.2), Question 2.5.</li>
+        </ul>
+        <h3>All results</h3>
+        <ul class="result-list not-typeset">
+          <li><a href="../profiles/">Which shadow profiles exist</a></li>
+          <li><a href="../fixed-dimension/">Shadows of a set of given dimension</a></li>
+          <li><a href="../local-shadows/">Local shadows and sums of finite sets</a></li>
+          <li><a href="../carpet-bounds/" aria-current="page">How many transitions a carpet can have</a></li>
+          <li><a href="../four-crossings/">Four crossings and the six-map maximum</a></li>
+          <li><a href="../problems/">Problem list</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <noscript><p class="noscript">Turn on JavaScript to run the figures. The text can be read without it.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

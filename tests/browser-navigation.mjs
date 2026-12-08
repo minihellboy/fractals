@@ -5,7 +5,8 @@ import {carpet, carpetDimensions} from '../memory-lab/zoom/engine.mjs';
 import {central, shadow, unionLength} from '../memory-lab/projections/engine.mjs';
 const base = process.env.LAB_URL || 'http://127.0.0.1:8765';
 const catalogue = JSON.parse(await readFile(new URL('../memory-lab/pages.json', import.meta.url)));
-const urls = Object.values(catalogue).flatMap(Object.keys);
+const routes = group => Object.entries(group).flatMap(([key, value]) => typeof value === 'object' ? routes(value) : [key]);
+const urls = Object.values(catalogue).flatMap(routes);
 const browser = await chromium.launch({executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--no-sandbox']});
 const errors = [];
 try {
@@ -24,13 +25,21 @@ try {
   }
   for (const width of [320,390,820,1280,1440]) {
     await page.setViewportSize({width,height:780});
-    await page.locator('.browse summary').focus();
-    await page.keyboard.press('Enter');
-    assert.ok(await page.locator('.topics').isVisible());
-    assert.ok(await page.locator('.topics').evaluate(nav => nav.scrollWidth <= nav.clientWidth+1 && nav.getBoundingClientRect().right <= innerWidth));
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1));
+    // one menu per group; opening one closes the others; every panel fits the screen
+    const summaries = page.locator('.menu summary');
+    assert.equal(await summaries.count(), Object.keys(catalogue).length);
+    for (let i = 0; i < Object.keys(catalogue).length; i++) {
+      await summaries.nth(i).focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await page.locator('.menu[open]').count(), 1);
+      const panel = page.locator('.menu[open] .topics');
+      assert.ok(await panel.isVisible());
+      assert.ok(await panel.evaluate(nav => nav.scrollWidth <= nav.clientWidth+1 && nav.getBoundingClientRect().right <= innerWidth && nav.getBoundingClientRect().left >= 0), `menu ${i} at ${width}px`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1));
+    }
     await page.keyboard.press('Escape');
-    assert.equal(await page.locator('.browse summary').evaluate(el => el === document.activeElement), true);
+    assert.equal(await page.locator('.menu[open]').count(), 0);
+    assert.equal(await summaries.last().evaluate(el => el === document.activeElement), true);
   }
   await page.goto(base + '/experiments/carpet/');
   const dim = id => page.locator('#'+id).textContent();
@@ -77,7 +86,7 @@ try {
   assert.equal(await page.locator('#motion').getAttribute('aria-pressed'),'false');
   await page.locator('#idea-query').fill('shadow');
   assert.ok(await page.locator('.idea-results a[href="/experiments/shadows/"]').isVisible());
-  assert.ok(await page.locator('.idea-results a[href="/open/research/deeper/#part-i"]').isVisible());
+  assert.ok(await page.locator('.idea-results a[href^="/open/research/profiles/"]').first().isVisible());
   await page.locator('#idea-query').fill('nosuchmathematics');
   assert.match(await page.locator('.idea-results').textContent(),/No matches/);
   await page.locator('#idea-query').fill('');
@@ -97,10 +106,10 @@ try {
   await plain.goto(base + '/');
   await plain.getByText('Start with a question',{exact:true}).click();
   assert.ok(await plain.getByRole('link',{name:'Count boxes along a coast'}).isVisible());
-  await plain.locator('.browse summary').click();
-  await plain.locator('.topics a[href="/open/research/overview/"]').click();
-  assert.ok(await plain.locator('#verify-results').count());
-  await plain.locator('.browse summary').click();
+  await plain.locator('.menu summary',{hasText:'Research'}).click();
+  await plain.locator('.topics a[href="/open/research/profiles/"]').click();
+  assert.equal(await plain.locator('main h1').textContent(),'Which shadow profiles exist');
+  await plain.locator('.menu summary',{hasText:'Research'}).click();
   await plain.locator('.topics a[href="/notes/six-maps/"]').click();
   assert.equal(await plain.locator('main h1').textContent(),'Why six maps give ten transitions');
   assert.equal(await plain.locator('body').evaluate(el => getComputedStyle(el).backgroundColor),'rgb(21, 26, 33)');

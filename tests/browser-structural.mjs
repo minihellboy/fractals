@@ -6,7 +6,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/u
 const page=await browser.newPage({viewport:{width:1300,height:1000},reducedMotion:'reduce'}),errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base))errors.push(`${r.status()} ${r.url()}`);});
-const url=base+'/open/research/structural/';
+const url=base+'/open/research/structural/print.html';
 try{
  await page.goto(url);await page.waitForSelector('html[data-ready=true]');
  for(const n of [3,12,24]){
@@ -33,7 +33,7 @@ try{
  await page.pdf({path:'artifacts/structural-note.pdf',format:'A4',printBackground:true,margin:{top:'14mm',bottom:'14mm',left:'12mm',right:'12mm'}});
  const links=await page.locator('main a').evaluateAll(as=>[...new Set(as.map(a=>a.getAttribute('href')).filter(h=>!h.startsWith('http')))]);
  for(const href of links){const u=new URL(href,url),r=await page.request.get(u.href);assert.equal(r.status(),200,href);if(u.hash)assert.ok((await r.text()).includes(`id="${u.hash.slice(1)}"`),href);}
- const cert=await (await page.request.get(url+'six-map-certificate.json')).json();assert.deepEqual(cert.sample_signs,[1,-1,1,-1]);assert.equal(cert.crossing_upper_certificate.K_prime_terms.length,4);
+ const cert=await (await page.request.get(new URL('six-map-certificate.json', url).href)).json();assert.deepEqual(cert.sample_signs,[1,-1,1,-1]);assert.equal(cert.crossing_upper_certificate.K_prime_terms.length,4);
  const plain=await browser.newContext({javaScriptEnabled:false});const p=await plain.newPage();await p.goto(url);
  for(const [id,text] of [['binary','Keeping'],['gluing','Lemma.'],['six','There are exactly three crossings.']]){
   if(id==='binary')assert.match(await p.locator('#binary').textContent(),/cardinality tied to n/);

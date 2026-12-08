@@ -131,7 +131,7 @@ try {
  assert.equal(await text('#stage-title'),'Octahedron flake');assert.equal(await text('#amount-value'),'100,000');assert.ok(await page.locator('#show-ortho').isChecked());assert.match(await text('#address-label'),/Parallel rays · turned 10°, raised 20°/);
  await page.goto(base+'/space/#sys=dust&r=0.42&mode=points');await page.reload();await page.waitForSelector('html[data-ready="true"]');assert.match(await text('#stage-title'),/Eight corner maps, r = 0\.420/);
  await page.goto(base+'/space/#sys=nonsense&points=1e99&mode=x');await page.reload();await page.waitForSelector('html[data-ready="true"]');assert.match(await text('#dimension'),/^\d\.\d{4}$/);
- await page.locator('.browse summary').click();await page.locator('.topics a',{hasText:/^IFS$/}).click();await page.waitForFunction(()=>document.querySelector('h1')?.textContent==='Iterated function systems');
+ await page.locator('.menu summary',{hasText:'Theory'}).click();await page.locator('.topics a',{hasText:/^IFS$/}).click();await page.waitForFunction(()=>document.querySelector('h1')?.textContent==='Iterated function systems');
  assert.deepEqual(errors,[]);
  // With motion allowed, the first chapter turns slowly on its own and stops for good at the first touch.
  const moving=await browser.newPage({viewport:{width:1280,height:900}});const movingErrors=[];moving.on('pageerror',e=>movingErrors.push(e.message));

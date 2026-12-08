@@ -1,0 +1,32 @@
+/* One page per research result: what these pages add to the shared stylesheet. */
+@layer layout {
+  .status-ours { color: var(--ink); border-style: dashed; }
+  .status-formal { color: var(--ink); border-width: 2px; }
+  /* The statement of a result, with its status marks. */
+  .result-card { margin: 1.3em 0 0; padding: 14px 18px; background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--blue); font: 16.5px/1.6 var(--serif); }
+  .result-card b { font-weight: 600; }
+  .result-card .status { margin-left: 4px; }
+  .result-card p + p { margin-top: .5em; }
+  /* Steps of a proof idea. */
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 1em 0 0; }
+  .steps > li { counter-increment: step; position: relative; padding-left: 2.1em; margin-top: .7em; }
+  .steps > li::before { content: counter(step); position: absolute; left: 0; top: .1em; width: 1.45em; height: 1.45em; display: grid; place-items: center; font: 500 12px/1 var(--mono); color: var(--blue); border: 1px solid currentColor; border-radius: 2px; }
+  /* What is checked, and how. */
+  .evidence { width: 100%; border-collapse: collapse; margin-top: 1em; font: 14px/1.5 var(--sans); }
+  .evidence th, .evidence td { text-align: left; vertical-align: top; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); }
+  .evidence th { font-weight: 500; white-space: nowrap; padding-right: 16px; }
+  .evidence td { overflow-wrap: anywhere; }
+  @media (max-width: 560px) { .evidence th { white-space: normal; width: 6.5em; } .evidence { font-size: 13.5px; } }
+  .downloads { list-style: none; padding: 0; margin: .8em 0 0; display: grid; gap: 6px; font: 14px/1.5 var(--sans); }
+  .downloads li::before { content: '↓ '; color: var(--blue); }
+  .downloads small { color: var(--muted); }
+  /* The other result pages, at the end of each page. */
+  .result-list { list-style: none; padding: 0; margin: .6em 0 0; display: grid; gap: 6px; font: 14.5px/1.5 var(--sans); }
+  .result-list a[aria-current] { color: var(--ink); text-decoration: none; font-weight: 500; }
+  .result-figure canvas { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); background: var(--paper); }
+  .result-figure .figure-label + canvas, .result-figure canvas + .figure-label { margin-top: 10px; }
+  .result-figure input[type=range] { width: 100%; }
+  .result-figure .verdict { margin-top: 10px; font: 14px/1.55 var(--sans); }
+  .result-figure .verdict b { font-weight: 600; }
+}
+.result-figure .tile-switch { flex-wrap: wrap; max-width: 100%; }

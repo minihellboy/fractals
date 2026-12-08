@@ -6,7 +6,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/u
 const page=await browser.newPage({viewport:{width:1300,height:1000},reducedMotion:'reduce'}),errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base))errors.push(`${r.status()} ${r.url()}`);});
-const url=base+'/open/research/contributions/';
+const url=base+'/open/research/contributions/print.html';
 const txt=id=>page.locator('#'+id).textContent();
 try{
  await page.goto(url);await page.waitForSelector('html[data-ready=true]');
@@ -19,8 +19,8 @@ try{
  await page.locator('main summary').click();assert.equal(await page.locator('main details').getAttribute('open'),'');
  const links=await page.locator('main a').evaluateAll(as=>[...new Set(as.map(a=>a.getAttribute('href')).filter(h=>!h.startsWith('http')))]);
  for(const href of links){const u=new URL(href,url),r=await page.request.get(u.href);assert.equal(r.status(),200,href);if(u.hash)assert.ok((await r.text()).includes(`id="${u.hash.slice(1)}"`),href);}
- const source=await (await page.request.get(url+'Shadows.lean')).text();assert.doesNotMatch(source,/\bsorry\b|\badmit\b/);assert.match(source,/isGδ_setOf_shadow_assouadDim_ge/);
- const log=await (await page.request.get(url+'lean-replay.log')).text();assert.match(log,/REPLAY COMPLETE/);assert.doesNotMatch(log,/sorryAx|FAILED|error:/);
+ const source=await (await page.request.get(new URL('Shadows.lean', url).href)).text();assert.doesNotMatch(source,/\bsorry\b|\badmit\b/);assert.match(source,/isGδ_setOf_shadow_assouadDim_ge/);
+ const log=await (await page.request.get(new URL('lean-replay.log', url).href)).text();assert.match(log,/REPLAY COMPLETE/);assert.doesNotMatch(log,/sorryAx|FAILED|error:/);
  await mkdir('artifacts',{recursive:true});await page.locator('#results').scrollIntoViewIfNeeded();await page.screenshot({path:'artifacts/contributions-desktop.png'});
  for(const width of [390,768,1300]){await page.setViewportSize({width,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,`overflow ${width}`);}
  await page.setViewportSize({width:390,height:844});await page.locator('#sharp').scrollIntoViewIfNeeded();await page.screenshot({path:'artifacts/contributions-mobile.png'});

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="A column with two maps and a column with three maps can have pressures that cross four times, and no more. So a Gatzouras–Lalley carpet with six maps has at most ten phase transitions, and one has exactly ten.">
+  <title>Self-similarity — Four crossings and the six-map maximum</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/typeset.css">
+  <link rel="stylesheet" href="../results.css">
+  <link rel="stylesheet" href="page.css">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/navigation.css">
+</head>
+<body class="topic-results">
+  <a class="skip-link" href="#columns">Skip to the first exhibit</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity overview"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <nav class="menus" aria-label="Book pages"><details class="menu"><summary>Theory</summary><div class="topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><a href="/data/">With data</a></div></details><details class="menu"><summary>Topics</summary><div class="topics"><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></div></details><details class="menu here"><summary>Research</summary><div class="topics"><a href="/open/research/">Research guide</a><a href="/open/research/problems/">Problem list</a><strong>Results</strong><a href="/open/research/profiles/">Which shadow profiles exist</a><a href="/open/research/fixed-dimension/">Shadows of a set of given dimension</a><a href="/open/research/local-shadows/">Local shadows and sums of finite sets</a><a href="/open/research/carpet-bounds/">How many transitions a carpet can have</a><a href="/open/research/four-crossings/" aria-current="page">Four crossings and the six-map maximum</a><strong>Short notes</strong><a href="/notes/six-maps/">Why six maps give ten transitions</a><a href="/notes/distance-bounds/">Why distance estimates work</a></div></details><details class="menu"><summary>Experiments</summary><div class="topics"><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a><a href="/experiments/distance/">Distance to a fractal</a><a href="/experiments/quaternion/">Julia sets in four dimensions</a></div></details></nav>
+    <span class="page-name">Four crossings and the six-map maximum</span>
+    <nav class="progress" aria-label="Exhibits of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+    <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </header>
+
+  <main class="atlas" id="top">
+    <header class="opening typeset">
+      <h1>Four crossings and the six-map maximum</h1>
+      <p class="lede">A self-affine carpet is built in columns, and each column has a curve, its <em>pressure</em>. The phase transitions of the carpet’s Assouad spectrum come from the places where these curves cross. How often can the pressure of a column with two maps cross the pressure of a column with three maps? Four times, and not more. So a carpet with six maps has at most ten phase transitions, and one carpet has exactly ten.</p>
+      <p class="status-key not-typeset"><span><span class="status status-proved">Proved</span>published, with a proof</span><span><span class="status status-ours">Ours</span>a proof of this project, not refereed</span><span><span class="status status-formal">Formal</span>also checked by the Lean proof assistant</span></p>
+      <nav class="contents not-typeset" aria-label="Contents"><ol>
+        <li><a href="#columns"><span class="cell-no">1</span>Columns and their pressures</a></li>
+        <li><a href="#signs"><span class="cell-no">2</span>Counting crossings by signs</a></li>
+        <li><a href="#four"><span class="cell-no">3</span>Four crossings from one touching point</a></li>
+        <li><a href="#maximum"><span class="cell-no">4</span>Four is the maximum, so f(6) = 10</a></li>
+        <li><a href="#checked"><span class="cell-no">5</span>What is checked, and what is open</a></li>
+      </ol></nav>
+    </header>
+
+    <section class="chapter exhibit" id="columns" data-short="Columns and their pressures">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">1</span>Columns and their pressures</h2>
+        <p>A <em>Gatzouras–Lalley carpet</em> is the attractor of <i>N</i> maps of the unit square. Each map shrinks the square to a rectangle that is wider than it is tall. The rectangles sit in columns: all rectangles in one column have the same width. The Assouad spectrum of the carpet is a function of a parameter θ in (0, 1). It is analytic except at finitely many points, its <em>phase transitions</em>. Let <i>f</i>(<i>N</i>) be the largest number of phase transitions of a carpet with <i>N</i> maps. Banaji, Fraser, Kolossváry and Rutar asked for this number (Question 2.5 of arXiv:2401.07168v4). The page <a href="../carpet-bounds/">How many transitions a carpet can have</a> gives the background and all known bounds.</p>
+        <p>Let a column have the width e<sup>−<i>A</i></sup> and the heights e<sup>−<i>B</i><sub>1</sub></sup>, …, e<sup>−<i>B</i><sub><i>n</i></sub></sup>, with every <i>B</i><sub><i>i</i></sub> &gt; <i>A</i>. Its <em>pressure</em> is the function</p>
+        <p class="display-math">ψ(<i>t</i>) = −log(e<sup>−<i>B</i><sub>1</sub><i>t</i></sup> + … + e<sup>−<i>B</i><sub><i>n</i></sub><i>t</i></sup>) / <i>A</i>.</p>
+        <p>In words: ψ(<i>t</i>) is the number <i>s</i> for which the <i>t</i>-th powers of the heights add up to the width to the power <i>s</i>. The pressure is increasing and concave. If all heights of a column are equal, the column is <em>homogeneous</em>, and its pressure is a straight line.</p>
+        <div class="result-card not-typeset">
+          <p><b>Corollary D of Banaji, Fraser, Kolossváry and Rutar,</b> in the form that Part II of the full proof uses.<span class="status status-proved">Proved</span></p>
+          <p>The carpet fixes an interval [<i>t</i><sub>min</sub>, <i>t</i><sub>max</sub>]. Split it into parts on which one column has the lowest pressure. Suppose that there are <i>m</i> parts, that no part belongs to a homogeneous column, and that at each change of column the two pressures have different slopes. Then the Assouad spectrum has exactly 2<i>m</i> phase transitions.</p>
+        </div>
+        <p>So to count transitions, count crossings. If two columns cross <i>k</i> times inside the interval, the lowest pressure has <i>k</i> + 1 parts, and the spectrum has 2<i>k</i> + 2 transitions. The figure shows two columns with two maps each. Move the heights of column 2 and watch the crossings come and go.</p>
+      </div>
+      <figure class="exhibit-figure result-figure not-typeset" id="fig-columns">
+        <div class="figure-label"><label for="col-b">Column 2: heights e<sup>−<i>b</i></sup> and e<sup>−<i>b</i>−0.3</sup>, <i>b</i> =</label><output id="col-b-value" for="col-b">0.90</output></div>
+        <input id="col-b" type="range" min="0.62" max="1.6" step="0.01" value="0.9" data-play="10">
+        <canvas id="col-canvas" width="760" height="380" role="img" aria-label="The pressures of two columns against t, the lowest of the two drawn thick, and a strip that shows which column is the lowest."></canvas>
+        <p class="verdict" id="col-reading" aria-live="polite"></p>
+        <figcaption>Column 1 (blue): width e<sup>−0.3</sup>, heights e<sup>−0.32</sup> and e<sup>−4.3</sup>. Column 2 (ochre): width e<sup>−0.6</sup>. The thick line is the lowest pressure; the strip below says which column it is. Only the crossings inside the carpet’s interval [<i>t</i><sub>min</sub>, <i>t</i><sub>max</sub>] count. The figure shows 0 ≤ <i>t</i> ≤ 2.5.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter exhibit" id="signs" data-short="Counting crossings by signs">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">2</span>Counting crossings by signs</h2>
+        <p>The difference of two pressures is hard to study directly. Its derivative is easier. Let <i>S</i><sub>1</sub> and <i>S</i><sub>2</sub> be the two sums inside the logarithms. Then (ψ<sub>1</sub> − ψ<sub>2</sub>)′ = <i>E</i> / (<i>A</i><sub>1</sub><i>A</i><sub>2</sub><i>S</i><sub>1</sub><i>S</i><sub>2</sub>), with</p>
+        <p class="display-math"><i>E</i>(<i>t</i>) = Σ<sub><i>i</i>, <i>l</i></sub> (<i>A</i><sub>2</sub><i>B</i><sub>1<i>i</i></sub> − <i>A</i><sub>1</sub><i>B</i><sub>2<i>l</i></sub>) e<sup>−(<i>B</i><sub>1<i>i</i></sub> + <i>B</i><sub>2<i>l</i></sub>)<i>t</i></sup>.</p>
+        <p>The denominator is positive. The numerator <i>E</i> is an <em>exponential sum</em>: a finite sum of terms <i>c</i> e<sup>−<i>rt</i></sup>, each with a <em>rate</em> <i>r</i> and a <em>coefficient</em> <i>c</i>.</p>
+        <div class="result-card not-typeset">
+          <p><b>Descartes’ rule for exponential sums</b> (Laguerre).<span class="status status-proved">Proved</span><span class="status status-formal">Formal</span></p>
+          <p>Let <i>E</i>(<i>t</i>) = <i>c</i><sub>1</sub>e<sup>−<i>r</i><sub>1</sub><i>t</i></sup> + … + <i>c</i><sub><i>n</i></sub>e<sup>−<i>r</i><sub><i>n</i></sub><i>t</i></sup> with <i>r</i><sub>1</sub> &lt; … &lt; <i>r</i><sub><i>n</i></sub> and every <i>c</i><sub><i>i</i></sub> ≠ 0. Let <i>V</i> be the number of places where <i>c</i><sub><i>i</i></sub> and <i>c</i><sub><i>i</i>+1</sub> have opposite signs. Then <i>E</i> has at most <i>V</i> real zeros.</p>
+        </div>
+        <ol class="steps">
+          <li>If <i>V</i> = 0, all terms have one sign, and <i>E</i> has no zero.</li>
+          <li>Otherwise choose a place <i>k</i> where the sign changes, and a number ρ between <i>r</i><sub><i>k</i></sub> and <i>r</i><sub><i>k</i>+1</sub>. The function <i>G</i>(<i>t</i>) = e<sup>ρ<i>t</i></sup><i>E</i>(<i>t</i>) has the same zeros as <i>E</i>.</li>
+          <li><i>G</i>′ is again an exponential sum, with the coefficients <i>c</i><sub><i>i</i></sub>(ρ − <i>r</i><sub><i>i</i></sub>). The factor ρ − <i>r</i><sub><i>i</i></sub> is positive for <i>i</i> ≤ <i>k</i> and negative for <i>i</i> &gt; <i>k</i>. So <i>G</i>′ has <i>V</i> − 1 sign changes and, by induction, at most <i>V</i> − 1 zeros.</li>
+          <li>By Rolle’s theorem, <i>G</i> has at most one zero more than <i>G</i>′.</li>
+        </ol>
+        <p>The rule also holds with zeros counted with multiplicity. Lean checks the count of distinct zeros (<code>expSum_zeros_encard_le</code> in ExpSums.lean). With Rolle’s theorem once more, ψ<sub>1</sub> − ψ<sub>2</sub> has at most <i>V</i> + 1 zeros. For two columns with two maps each, <i>E</i> has at most four terms, so the rule allows four crossings. The true maximum is two.</p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (two columns with two maps).</b><span class="status status-ours">Ours</span><span class="status status-formal">Formal</span></p>
+          <p>Let two columns have two maps each, and suppose that their pressures differ at some <i>t</i> &gt; 0. Then the pressures are equal at no more than two points <i>t</i> &gt; 0.</p>
+        </div>
+        <p>The proof divides by <i>t</i>. For a column with two maps, (ψ(<i>t</i>)/<i>t</i>)′ is the entropy of two weights, divided by <i>At</i><sup>2</sup>. The weights are 1/(1 + e<sup>−<i>ct</i></sup>) and e<sup>−<i>ct</i></sup>/(1 + e<sup>−<i>ct</i></sup>), where <i>c</i> is the difference of the two <i>B</i>. If the two columns have different differences <i>c</i>, the ratio of their entropies is strictly monotone in <i>t</i>. So the derivative of (ψ<sub>1</sub> − ψ<sub>2</sub>)/<i>t</i> is zero at most once, and Rolle’s theorem gives at most two zeros. Lean checks this (<code>twoMap_crossings_le_two</code> in TwoMap.lean). The first figure shows that two crossings occur.</p>
+      </div>
+      <figure class="exhibit-figure result-figure not-typeset" id="fig-signs">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Example sum"><span>Example</span><button data-sum="four" aria-pressed="true">Four zeros</button><button data-sum="none" aria-pressed="false">No zero</button><button data-sum="one" aria-pressed="false">One zero</button></span></div>
+        <div class="coefficients" id="sum-sliders"></div>
+        <canvas id="sum-canvas" width="760" height="360" role="img" aria-label="Graph of an exponential sum with five terms, its zeros marked, and below it the signs of its coefficients in the order of the rates, with the sign changes marked."></canvas>
+        <p class="verdict" id="sum-reading" aria-live="polite"></p>
+        <figcaption>The sum is <i>c</i><sub>0</sub> + <i>c</i><sub>1</sub>e<sup>−<i>t</i></sup> + <i>c</i><sub>2</sub>e<sup>−2<i>t</i></sup> + <i>c</i><sub>3</sub>e<sup>−3<i>t</i></sup> + <i>c</i><sub>4</sub>e<sup>−4<i>t</i></sup>. The curve is the sum divided by the sum of the absolute values of its terms: it has the same zeros and stays between −1 and 1. It is drawn on a cube-root scale, so that small lobes can be seen. The figure finds the zeros where the sum changes sign; a zero where the curve only touches 0 is not found.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter exhibit" id="four" data-short="Four crossings from one touching point">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">3</span>Four crossings from one touching point</h2>
+        <p>Now let column 1 have two maps and column 2 three. Then <i>E</i> has six terms, and the rule allows six crossings. Part II of the full proof finds four.</p>
+        <p>First a normal form. Take out the factor e<sup>−<i>Bt</i></sup> of the largest height of each column, and rescale <i>t</i>. Then <i>S</i><sub>1</sub> becomes 1 + e<sup>−<i>t</i></sup>, and <i>S</i><sub>2</sub> becomes e<sup>−<i>dt</i></sup>(1 + e<sup>−<i>pt</i></sup> + e<sup>−<i>qt</i></sup>) with 0 &lt; <i>p</i> &lt; <i>q</i>. Put α = <i>A</i><sub>2</sub>/<i>A</i><sub>1</sub>. The difference ψ<sub>1</sub> − ψ<sub>2</sub> has the sign of</p>
+        <p class="display-math"><i>F</i>(<i>t</i>) = −<i>dt</i> + log(1 + e<sup>−<i>pt</i></sup> + e<sup>−<i>qt</i></sup>) − α log(1 + e<sup>−<i>t</i></sup>).</p>
+        <ol class="steps">
+          <li><b>Cumulants.</b> Let <i>X</i> take the values 0, <i>p</i>, <i>q</i>, each with probability 1/3. Its cumulants κ<sub>1</sub>, κ<sub>2</sub>, … are the Taylor coefficients of log E e<sup><i>sX</i></sup>; κ<sub>1</sub> is the mean and κ<sub>2</sub> the variance. At <i>t</i> = 0, <i>F</i> = log 3 − α log 2, <i>F</i>′ = −<i>d</i> − (<i>p</i> + <i>q</i>)/3 + α/2, <i>F</i>″ = κ<sub>2</sub> − α/4, <i>F</i>‴ = −κ<sub>3</sub> and <i>F</i>⁗ = κ<sub>4</sub> + α/8.</li>
+          <li><b>Matching.</b> The four parameters can make the first four values zero: α = log 3/log 2, <i>q</i> = 2<i>p</i>, <i>p</i><sup>2</sup> = 3α/8 and <i>d</i> = α/2 − <i>p</i>. (With <i>q</i> = 2<i>p</i> the values of <i>X</i> are symmetric, so κ<sub>3</sub> = 0. The equation for <i>p</i> makes κ<sub>2</sub> = α/4.) Then <i>F</i>⁗(0) = α(4 − 3α)/32 ≠ 0. The two pressures touch to order four at <i>t</i> = 0.</li>
+          <li><b>Unfolding.</b> The map from (α, <i>d</i>, <i>p</i>, <i>q</i>) to the first four Taylor coefficients of <i>F</i> has an invertible derivative at this point. So a small change of the parameters moves the four coefficients independently. Choose them so that <i>F</i> has four simple zeros at small <i>t</i> &gt; 0.</li>
+          <li><b>Round numbers.</b> The point α = 1.6, <i>d</i> = 0.0004, <i>p</i> = 0.9, <i>q</i> = 1.4 is in this family. It is far enough from the touching point to allow simple fractions.</li>
+        </ol>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (ten transitions with six maps).</b><span class="status status-ours">Ours</span></p>
+          <p>Take three columns: column 0 with <i>A</i> = 1/100 and <i>B</i> = 10<sup>6</sup>; column 1 with <i>A</i> = 9/10 and <i>B</i> = 1, 1001; column 2 with <i>A</i> = 36/25 and <i>B</i> = 2, 902, 1402. Multiply all <i>A</i> and <i>B</i> by 10. The resulting carpet has six maps, and its Assouad spectrum has exactly ten phase transitions. So <i>f</i>(6) ≥ 10.</p>
+        </div>
+        <p>Here <i>A</i><sub>2</sub>/<i>A</i><sub>1</sub> = 8/5. With <i>x</i> = e<sup>−<i>t</i></sup>, the sign of ψ<sub>1</sub> − ψ<sub>2</sub> is the sign of (<i>x</i><sup>2</sup> + <i>x</i><sup>902</sup> + <i>x</i><sup>1402</sup>)<sup>5</sup> − (<i>x</i> + <i>x</i><sup>1001</sup>)<sup>8</sup>. For rational <i>x</i> this compares two rational numbers. At <i>x</i> = 9999/10000, 799/800, 9977/10000, 9967/10000 and 1991/2000 the signs are −, +, −, +, −. The coefficients of <i>E</i>, times 50/9, are −2, −4502, 7998, −7002, 3498, 998, in the order of the rates 3, 903, 1003, 1403, 1903, 2403. They change sign three times, so there are at most four crossings. Hence exactly four.</p>
+        <div class="result-card not-typeset">
+          <p><b>In Lean.</b><span class="status status-ours">Ours</span><span class="status status-formal">Formal</span></p>
+          <p>The pressures of columns 1 and 2 (before the factor 10) are equal at exactly four points <i>t</i> &gt; 0 (<code>psiTwo_psiThree_crossings_pos</code> in ExpSums.lean; the five signs are <code>exists_four_changes</code> in TenTransitions.lean).</p>
+        </div>
+        <p>Column 0 has a positive pressure for <i>t</i> &gt; 0, so it is never the lowest. The script certify_ten.py checks the rest with exact fractions: <i>t</i><sub>min</sub> lies before the first crossing and <i>t</i><sub>max</sub> after the last, and the rectangles do not touch. Corollary D then gives five parts and ten transitions. An earlier note of this project had a six-map carpet with eight transitions; the touching point raised this to ten. <a href="/notes/six-maps/">The short note</a> shows the same curve without controls.</p>
+      </div>
+      <figure class="exhibit-figure result-figure not-typeset" id="fig-cross">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Which pair of columns"><button data-mode="certified" aria-pressed="true">The certified pair</button><button data-mode="touch" aria-pressed="false">The touching point</button><button data-mode="unfold" aria-pressed="false">Unfold</button></span></div>
+        <div class="figure-label"><label for="cross-eps">Spacing of the four crossings</label><output id="cross-eps-value" for="cross-eps">—</output></div>
+        <input id="cross-eps" type="range" min="20" max="100" step="1" value="60" data-play="8">
+        <canvas id="cross-canvas" width="760" height="340" role="img" aria-label="Graph of the difference F of a two-map and a three-map column pressure against t, with its zeros marked, and a strip that shows which column is the lowest."></canvas>
+        <p class="verdict" id="cross-reading" aria-live="polite"></p>
+        <figcaption>The curve is <i>F</i>(<i>t</i>) in the normal form. Below the axis, the two-map column is the lower one (blue strip); above it, the three-map column (ochre strip). The vertical scale is the fourth root of |<i>F</i>|, so that all lobes can be seen. For the certified pair, <i>t</i> = 1 here is <i>t</i> = 1/1000 for the columns of the theorem. The figure uses floating-point numbers; the proof is the exact check and the Lean files.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter exhibit" id="maximum" data-short="Four is the maximum">
+      <div class="exhibit-lead typeset">
+        <h2><span class="cell-no">4</span>Four is the maximum, so f(6) = 10</h2>
+        <p>Why does one pair of columns decide <i>f</i>(6)? In a carpet with six maps, at least one map lies in a column that never has the lowest pressure. So the lowest pressure uses at most five maps. Two columns with two maps each give at most three parts. Six-map carpets in which a homogeneous column takes part have at most six transitions. What remains is one column with two maps and one with three. If such pressures cross at most <i>Z</i> times, then <i>f</i>(6) ≤ max(10, 2 + 2<i>Z</i>) (Part II.4 of the full proof).</p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem 24 (computer-assisted).</b><span class="status status-ours">Ours</span></p>
+          <p>Let ψ<sub>1</sub> be the pressure of a column with two maps and ψ<sub>2</sub> the pressure of a column with three maps, and suppose that ψ<sub>1</sub> and ψ<sub>2</sub> are not the same function. Then ψ<sub>1</sub>(<i>t</i>) = ψ<sub>2</sub>(<i>t</i>) at no more than four points <i>t</i> &gt; 0. Consequently <i>f</i>(6) = 10.</p>
+        </div>
+        <p>Descartes’ rule gives only six here, and it cannot give four: for some columns the coefficients of <i>E</i> change sign five times. General bounds for systems of this shape (a trinomial and a polynomial with four terms, real exponents) give 14 (Li, Rojas and Wang, Theorem 1(a)). Theorem 24 uses the special form of the pressures.</p>
+        <ol class="steps">
+          <li><b>A triangle of parameters.</b> Up to a positive factor, the difference is <i>F</i>(<i>t</i>) = <i>ut</i> + log(1 + e<sup>−<i>pt</i></sup> + e<sup>−<i>qt</i></sup>) − α log(1 + e<sup>−<i>bt</i></sup>), with <i>b</i> &gt; 0, 0 &lt; <i>p</i> &lt; <i>q</i>, α &gt; 0 and <i>u</i> real. To scale <i>b</i>, <i>p</i>, <i>q</i> and <i>u</i> by one factor only rescales <i>t</i>. So the gaps (<i>b</i>, <i>p</i>, <i>q</i> − <i>p</i>) can be scaled to the sum 1: a point of a triangle.</li>
+          <li><b>From crossings to entropies.</b> At a time <i>t</i>, give the levels 0, <i>b</i> the weights proportional to 1, e<sup>−<i>bt</i></sup>, and the levels 0, <i>p</i>, <i>q</i> the weights proportional to 1, e<sup>−<i>pt</i></sup>, e<sup>−<i>qt</i></sup>. Let <i>H</i><sub>1</sub>, <i>H</i><sub>2</sub> be the entropies of these weights and <i>V</i><sub>1</sub>, <i>V</i><sub>2</sub> the variances of the levels. Then (<i>F</i>/<i>t</i>)′ = (α<i>H</i><sub>1</sub> − <i>H</i><sub>2</sub>)/<i>t</i><sup>2</sup>. By Rolle’s theorem, <i>F</i> has at most two zeros on <i>t</i> &gt; 0 more than the ratio <i>H</i><sub>1</sub>/<i>H</i><sub>2</sub> has critical points.</li>
+          <li><b>From entropies to variances.</b> The derivative of <i>H</i><sub>1</sub>/<i>H</i><sub>2</sub> has the sign of <i>D</i> = <i>H</i><sub>1</sub> − <i>KH</i><sub>2</sub>, where <i>K</i> = <i>V</i><sub>1</sub>/<i>V</i><sub>2</sub>. Here <i>D</i>′ = −<i>K</i>′<i>H</i><sub>2</sub> and <i>D</i> → 0 as <i>t</i> → ∞. So <i>D</i> has at most as many zeros on <i>t</i> &gt; 0 as <i>K</i>′ has sign changes. The sign of <i>K</i>′ is the sign of an exponential sum with fourteen terms. Its coefficients are polynomials in <i>b</i>, <i>p</i>, <i>q</i>.</li>
+          <li><b>Signs at both ends.</b> A sharper rule works on <i>t</i> &gt; 0 only. For an exponential sum <i>f</i> and one of its rates <i>r</i>, the sum <i>g</i> = <i>f</i>′ + <i>rf</i> has one term less. On <i>t</i> &gt; 0, <i>f</i> has at most as many sign changes as <i>g</i>, plus 1 if <i>f</i> and <i>g</i> have different signs at <i>t</i> = 0, minus 1 if they have different signs as <i>t</i> → ∞. A chain of such steps, with Descartes’ rule and parity, gives at most two sign changes of <i>K</i>′. The chain works on a piece of the triangle where the order of the rates and all the signs it needs are fixed.</li>
+          <li><b>An exact cover.</b> The triangle is cut along every line where two rates are equal, into 30 pieces. Pieces are halved until the chain works. On 120 pieces it gives at most two sign changes of <i>K</i>′. Two thin pieces lie in the sector 0 &lt; <i>p</i> &lt; <i>b</i>/20, <i>b</i> &lt; <i>q</i> &lt; <i>b</i> + <i>p</i>. There a direct count of signs for <i>F</i>′ (six terms) excludes five crossings; it uses linear inequalities and 3/2 &lt; log<sub>2</sub> 3 &lt; 8/5. The areas of the 122 pieces add up to exactly 1.</li>
+          <li><b>All parameters.</b> The chain needs signs that are not zero; the exceptions have empty interior. Five sign changes of <i>F</i> would survive a small change of the parameters, into the part where the cover applies. So they cannot occur anywhere. A small shift <i>u</i> ± η turns a point where the curves touch into crossings, so the bound counts every point where the pressures are equal.</li>
+        </ol>
+        <p><b>What the computer checks.</b> The script six_map_upper.py (about 350 lines of Python) uses only integer polynomials and exact fractions. On a piece, it writes the parameters as positive combinations of the three corners. A polynomial whose coefficients then have one sign has that sign on the whole piece. The script rebuilds the 30 pieces and halves them (at most 10 times). It checks the chain on each of the 120 pieces, rules out every sign pattern that would allow five crossings in the small sector, and checks that the areas add up to exactly 1. A second backend (FLINT) repeats the same check. On 8 December 2026 the script ran in about 10 seconds and reported these numbers. Steps 1–4 and 6, and the reduction to one pair of columns, are proofs on paper. Lean does not check Theorem 24.</p>
+        <p>Two partial results came first (Part VI). If <i>p</i> ≥ <i>b</i> and <i>q</i> ≥ 2<i>p</i>, or if <i>q</i> = 2<i>p</i> and <i>p</i> ≤ <i>b</i>/2, the variance ratio is monotone and the pressures meet at most twice. This is a proof by hand (Proposition 20). For <i>b</i> = 1, 0.796 ≤ <i>p</i> ≤ 0.804 and 1.496 ≤ <i>q</i> ≤ 1.504, an interval check gives at most four (Proposition 19).</p>
+        <p>Larger carpets. Exact checks give <i>f</i>(7) ≥ 12 (a fourth map in the three-map column, five crossings; certify_ten.py), <i>f</i>(8) ≥ 16 and <i>f</i>(9) ≥ 18 (two columns with two maps and one with three or four; certify_sixteen.py). With Theorem 24, a count over pairs of columns gives the upper bounds in the table (Corollary 24a).</p>
+      </div>
+      <figure class="exhibit-figure result-figure not-typeset" id="fig-cover">
+        <div class="figure-label"><span class="tile-switch" role="group" aria-label="What to show"><span>Show</span><button data-cover="pieces" aria-pressed="true">The 122 pieces</button><button data-cover="earlier" aria-pressed="false">Earlier regions</button></span></div>
+        <canvas id="cover-canvas" width="760" height="600" role="img" aria-label="The triangle of normalised gaps (b, p, q − p), cut into the pieces of the exact verifier, with the certified example and the touching point marked."></canvas>
+        <p class="verdict" id="cover-reading" aria-live="polite"></p>
+        <table class="bounds-table" aria-label="Bounds on f(N)">
+          <thead><tr><th scope="col">Maps <i>N</i></th><th scope="col">Lower bound</th><th scope="col">Upper bound</th><th scope="col">Lower bound from</th></tr></thead>
+          <tbody id="bounds-body"></tbody>
+        </table>
+        <figcaption>Each point of the triangle is a triple (<i>b</i>, <i>p</i>, <i>q</i> − <i>p</i>) with sum 1; at a corner one of the three is 1. Blue: pieces where the variance chain works. Ochre: the two thin pieces of the direct count, along the side <i>p</i> = 0. The table uses Theorem 24 and Corollary 24a for the upper bounds and the exact certificates for the lower bounds.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter coda coda-grid" id="checked" data-short="What is checked, and what is open">
+      <div class="coda-text typeset">
+        <h2>What is checked, and what is open</h2>
+        <table class="evidence not-typeset">
+          <tr><th scope="row">Lean</th><td>Descartes’ rule for exponential sums (<code>expSum_zeros_encard_le</code>, ExpSums.lean). Two columns with two maps cross at most twice (<code>twoMap_crossings_le_two</code>, TwoMap.lean). The certified pair: the five signs (<code>exists_four_changes</code>, TenTransitions.lean) and exactly four crossings (<code>psiTwo_psiThree_crossings_pos</code>, ExpSums.lean). Only the standard axioms. Not in Lean: the spectrum formula and Corollary D, the rest of the six-map carpet, and Theorem 24.</td></tr>
+          <tr><th scope="row">Written proof</th><td>Parts II.1–II.4, VI.3, VI.4 and VII.3 of the full proof.</td></tr>
+          <tr><th scope="row">Computer certificates</th><td>All exact, with integers and fractions: certify_ten.py (six and seven maps), certify_sixteen.py (eight and nine maps), six_map_upper.py (Theorem 24), variance_region.py (Proposition 19). The figures on this page use floating-point numbers and prove nothing.</td></tr>
+          <tr><th scope="row">Referees</th><td>Helper agents of this project read the proofs. Nobody outside the project has refereed them.</td></tr>
+          <tr><th scope="row">Literature</th><td>Descartes’ rule for exponential sums is classical (Laguerre; Pólya and Szegő, Part V). The spectrum formula and Corollary D are published. The project’s searches found no later paper on <i>f</i>(<i>N</i>). This does not settle priority.</td></tr>
+        </table>
+        <h3>Still open</h3>
+        <ul>
+          <li>The exact value of <i>f</i>(7): now 12 ≤ <i>f</i>(7) ≤ 20.</li>
+          <li>Two columns with <i>n</i><sub>1</sub> and <i>n</i><sub>2</sub> maps: do their pressures cross at most <i>n</i><sub>1</sub> + <i>n</i><sub>2</sub> − 1 times? The answer is yes for two and two maps (at most two) and for two and three maps (at most four, Theorem 24).</li>
+          <li>Does <i>f</i>(<i>N</i>) grow linearly in <i>N</i>? See <a href="../carpet-bounds/">How many transitions a carpet can have</a>.</li>
+        </ul>
+        <p>The <a href="../problems/">problem list</a> states these questions exactly (Part C).</p>
+      </div>
+      <div class="coda-side typeset">
+        <h3>Downloads</h3>
+        <ul class="downloads not-typeset">
+          <li><a href="../deeper/deeper-note.pdf">Full proof (PDF)</a> <small>Parts II, VI.3–VI.4, VII.3</small></li>
+          <li><a href="../deeper/proofs.md">Full proof (Markdown source)</a> <small>Parts II, VI.3–VI.4, VII.3</small></li>
+          <li><a href="../deeper/ExpSums.lean">ExpSums.lean</a> <small>Descartes’ rule, four crossings</small></li>
+          <li><a href="../deeper/TwoMap.lean">TwoMap.lean</a> <small>two two-map columns</small></li>
+          <li><a href="../deeper/TenTransitions.lean">TenTransitions.lean</a> <small>the five signs</small></li>
+          <li><a href="../deeper/lean-build.log">Lean build log</a></li>
+          <li><a href="../deeper/certify_ten.py">certify_ten.py</a> <small>six and seven maps; needs certify_six.py</small></li>
+          <li><a href="../deeper/ten-transition-certificate.json">ten-transition-certificate.json</a></li>
+          <li><a href="../deeper/certify_sixteen.py">certify_sixteen.py</a> <small>eight and nine maps</small></li>
+          <li><a href="../deeper/sixteen-transition-certificate.json">sixteen-transition-certificate.json</a></li>
+          <li><a href="../deeper/six_map_upper.py">six_map_upper.py</a> <small>Theorem 24</small></li>
+          <li><a href="../deeper/variance_region.py">variance_region.py</a> <small>Proposition 19</small></li>
+        </ul>
+        <h3>Sources</h3>
+        <ul class="sources">
+          <li>A. Banaji, J. M. Fraser, I. Kolossváry and A. Rutar, <i>Assouad spectrum of Gatzouras–Lalley carpets</i>, Advances in Mathematics 484 (2026), arXiv:2401.07168; Corollary D, Question 2.5 (numbered as in version 4).</li>
+          <li>T.-Y. Li, J. M. Rojas and X. Wang, <i>Counting real connected components of trinomial curve intersections and m-nomial hypersurfaces</i>, arXiv:math/0212178, Theorem 1(a).</li>
+          <li>G. Pólya and G. Szegő, Part V (the rule of signs, after Laguerre).</li>
+        </ul>
+        <h3>All results</h3>
+        <ul class="result-list not-typeset">
+          <li><a href="../profiles/">Which shadow profiles exist</a></li>
+          <li><a href="../fixed-dimension/">Shadows of a set of given dimension</a></li>
+          <li><a href="../local-shadows/">Local shadows and sums of finite sets</a></li>
+          <li><a href="../carpet-bounds/">How many transitions a carpet can have</a></li>
+          <li><a href="../four-crossings/" aria-current="page">Four crossings and the six-map maximum</a></li>
+          <li><a href="../problems/">Problem list</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <noscript><p class="noscript">Turn on JavaScript to run the figures. The text can be read without it.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

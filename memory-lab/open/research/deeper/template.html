@@ -6,10 +6,8 @@
 <link rel="stylesheet" href="/navigation.css">
 </head>
 <body><a class="skip-link" href="#results">Skip to the results</a><header class="masthead">
-    <a class="brand" href="/" aria-label="Self-similarity overview"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
-    <details class="browse"><summary>Browse</summary><nav class="topics" aria-label="Book pages"><div><strong>Theory</strong><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/space/">In space</a><a href="/work/">At work</a><a href="/data/">With data</a></div><div><strong>Research</strong><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a><a href="/open/research/">Research guide</a><a href="/open/research/overview/">Research overview</a><a href="/open/research/problems/">Problem list</a><a href="/open/research/deeper/" aria-current="page">Projection profiles and carpet bounds</a><a href="/open/research/structural/">Structural proofs</a><a href="/open/research/contributions/">Earlier contributions</a><a href="/notes/six-maps/">Why six maps give ten transitions</a><a href="/notes/distance-bounds/">Why distance estimates work</a></div><div><strong>Experiments</strong><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a><a href="/experiments/distance/">Distance to a fractal</a><a href="/experiments/quaternion/">Julia sets in four dimensions</a></div></nav></details>
-    <span class="page-name">Projection profiles and carpet bounds</span>
-    <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <a class="brand" href="/"><span>Self-similarity</span></a>
+    <span class="page-name">Print source of a retired note. Read the short result pages from the <a href="/open/research/">research guide</a>.</span>
   </header>
 <main><header class="opening"><p class="eyebrow">Review and next step · 15 November 2026</p><h1>Every profile.<br>Ten transitions.</h1>
 <p class="lede">The two questions of the structural note have sharper answers. The functions that occur as dimensions of shadows are now classified completely, and Lean has checked the proof. Six maps give ten transitions, not eight, and N maps give at least 3N − 9.</p>
@@ -36,7 +34,7 @@
 </section>
 
 <section id="review"><h2>Review of the structural note</h2>
-<p>We read the three proofs of the <a href="../structural/">structural note</a> line by line and recomputed its certificate.</p>
+<p>We read the three proofs of the <a href="../structural/print.html">structural note</a> line by line and recomputed its certificate.</p>
 <ul>
 <li><b>A. Zero–one profiles.</b> The proof is correct. Its two ideas are kept in the proof below: blocks are placed by their distance from the complement of an open set, and the number of points of a block depends on the level and not on the place of the block in the list. The new theorem contains this result.</li>
 <li><b>B. The maximum 4k − 2 for two-map columns.</b> The proof is correct. Its key step, that two different two-map pressures agree at no more than two points t &gt; 0, is now proved in Lean (<a href="TwoMap.lean"><code>twoMap_crossings_le_two</code></a>, 358 lines, standard axioms only).</li>
@@ -71,7 +69,7 @@
 <p class="note">Sources for the fixed-dimension discussion: <a href="https://arxiv.org/abs/2503.21923v2">Wu, Theorem 1.15</a> (<a href="../papers/2503.21923.pdf">offline PDF</a>). The general fewnomial comparison in II.4 uses <a href="https://arxiv.org/abs/math/0212178">Li–Rojas–Wang, Theorem 1(a)</a> (<a href="../papers/math-0212178.pdf">offline PDF</a>) and <a href="https://arxiv.org/abs/1205.1015">Koiran–Portier–Tavenas, Corollary 16</a> (<a href="../papers/1205.1015v3.pdf">offline PDF</a>); 62 is not the best general bound for this small case.</p>
 <p><a href="reproduction-sources.zip">Download the scripts and Lean files</a></p>
 </section>
-<footer><p><a href="../">Return to the research frontier</a> · <a href="../structural/">Structural note</a> · <a href="../contributions/">Earlier proofs</a></p></footer></main>
+<footer><p><a href="../">Return to the research frontier</a> · <a href="../structural/print.html">Structural note</a> · <a href="../contributions/print.html">Earlier proofs</a></p></footer></main>
 
 <template id="figure-block">
 <figure class="experiment" id="block-lab"><h3>One point at a time</h3>

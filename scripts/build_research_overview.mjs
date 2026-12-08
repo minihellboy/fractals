@@ -6,7 +6,7 @@ import {mkdir, readFile, copyFile, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 
 const base = process.env.LAB_URL || 'http://127.0.0.1:8765';
-const url = base + '/open/research/overview/';
+const url = base + '/open/research/overview/print.html';
 const audit = 'research/2026-11-15-overview';
 const dest = 'memory-lab/open/research/overview';
 await mkdir(audit, {recursive: true});
@@ -43,7 +43,7 @@ try {
   }
   assert.deepEqual(errors, []);
   const hashes = {};
-  for (const name of ['index.html', 'page.css', 'overview.pdf']) {
+  for (const name of ['print.html', 'page.css', 'overview.pdf']) {
     hashes[name] = createHash('sha256').update(await readFile(`${dest}/${name}`)).digest('hex');
   }
   const report = {date: new Date().toISOString().slice(0, 10), passed: true, script: 'scripts/build_research_overview.mjs',

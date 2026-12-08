@@ -1,0 +1,14 @@
+/* Local shadows: rules for this page only. */
+@layer layout {
+  .equation { margin: .8em 0; text-align: center; overflow-x: auto; }
+  .result-card small { font: 12px/1 var(--sans); color: var(--muted); margin-left: 6px; }
+  #grid-canvas { cursor: pointer; }
+  #local-canvas { cursor: pointer; }
+  .bounds-table { width: 100%; border-collapse: collapse; margin-top: 12px; font: 13.5px/1.45 var(--sans); }
+  .bounds-table th, .bounds-table td { text-align: left; vertical-align: top; padding: 7px 8px 7px 0; border-bottom: 1px solid var(--line); }
+  .bounds-table th { font-weight: 500; color: var(--muted); }
+  .bounds-table td:nth-child(2) { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+  .bounds-table .status { font-size: 9.5px; }
+  #bounds-line { display: block; width: 100%; height: auto; }
+  .result-figure .verdict { font-variant-numeric: tabular-nums; }
+}
