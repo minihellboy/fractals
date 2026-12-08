@@ -1,12 +1,20 @@
 """Generate offline book menus and the chapter search index from pages.json."""
 from html import escape
+import hashlib
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
 
 SITE = Path(__file__).resolve().parents[1] / 'memory-lab'
-HEAD = '<script src="/theme.js"></script>\n<link rel="stylesheet" href="/navigation.css">'
+def version(name):
+    """A short hash of a shared file. It changes the address when the file changes, so no browser
+    keeps an old copy of the menu styles or script."""
+    return hashlib.sha256((SITE / name).read_bytes()).hexdigest()[:10]
+
+
+HEAD = f'<script src="/theme.js?v={version("theme.js")}"></script>\n<link rel="stylesheet" href="/navigation.css?v={version("navigation.css")}">'
+OLD_HEAD = re.compile(r'<script src="/theme\.js(?:\?v=\w+)?"></script>\n<link rel="stylesheet" href="/navigation\.css(?:\?v=\w+)?">')
 HEADER = re.compile(r'<header class="(?:masthead|proof-nav)">.*?</header>|<!-- book header -->', re.S)
 
 
@@ -57,7 +65,9 @@ def with_navigation(page, path):
     <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
   </header>'''
     page = page[:previous.start()] + header + page[previous.end():]
-    if HEAD not in page:
+    if OLD_HEAD.search(page):
+        page = OLD_HEAD.sub(lambda m: HEAD, page, count=1)
+    else:
         page = page.replace('</head>', HEAD + '\n</head>', 1)
     return page
 

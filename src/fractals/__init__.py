@@ -14,7 +14,14 @@ def main() -> None:
     parser.add_argument("--host", default="127.0.0.1", help="Bind address (loopback by default)")
     args = parser.parse_args()
     directory = Path(__file__).resolve().parents[2] / "memory-lab"
-    handler = partial(SimpleHTTPRequestHandler, directory=str(directory))
+    class Handler(SimpleHTTPRequestHandler):
+        # The book changes often while it is written. "no-cache" makes the browser ask again
+        # each time (a cheap 304 when nothing changed), so an old style sheet is never shown.
+        def end_headers(self) -> None:
+            self.send_header("Cache-Control", "no-cache")
+            super().end_headers()
+
+    handler = partial(Handler, directory=str(directory))
     with ThreadingHTTPServer((args.host, args.port), handler) as server:
         print(f"MEMORY — http://{args.host}:{args.port}", flush=True)
         print("Serving only local files. Press Ctrl+C to stop.", flush=True)
