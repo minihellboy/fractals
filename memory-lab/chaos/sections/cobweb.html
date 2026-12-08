@@ -1,61 +1,59 @@
-<section class="chapter exhibit" id="cobweb" data-short="One update, many futures">
-  <div class="exhibit-lead typeset">
-    <h2><span class="cell-no">1</span>One update, many futures</h2>
-    <p>A <em>map</em> is a rule that turns a number into a new number. The <em>logistic map</em> is <i>f</i>(<i>x</i>) = <i>rx</i>(1 − <i>x</i>), for <i>x</i> from 0 to 1 and a fixed number <i>r</i> from 0 to 4. Start with a number <i>x</i><sub>0</sub> and apply the rule again and again: <i>x</i><sub>1</sub> = <i>f</i>(<i>x</i><sub>0</sub>), <i>x</i><sub>2</sub> = <i>f</i>(<i>x</i><sub>1</sub>), and so on. The list <i>x</i><sub>0</sub>, <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, … is the <em>orbit</em> of <i>x</i><sub>0</sub>.</p>
-    <p>The figure draws the orbit as a <em>cobweb</em>. From <i>x</i><sub>0</sub>, go up to the graph of <i>f</i>. The height there is <i>x</i><sub>1</sub>. Then go across to the diagonal. This puts <i>x</i><sub>1</sub> on the horizontal axis, ready for the next step. The plot at the side shows the same values against the step <i>n</i>.</p>
-    <p>Choose a value of <i>r</i> with the buttons, and press play to draw the steps. For <i>r</i> = 2.8 the orbit settles at one value. For 3.2 it jumps between two values, for 3.5 between four values, and for 3.83 between three values. For <i>r</i> = 4 the figure finds no repeat. Drag across the picture to change <i>x</i><sub>0</sub>. The long-run behaviour stays the same for almost every start in the figure.</p>
-  </div>
-  <figure class="exhibit-figure not-typeset" id="fig-cobweb">
-    <div class="figure-label">
-      <span class="tile-switch" role="group" aria-label="Value of r"><span><i>r</i> =</span><button data-r="2.8" aria-pressed="true" title="A steady state">2.8</button><button data-r="3.2" aria-pressed="false" title="A cycle of 2">3.2</button><button data-r="3.5" aria-pressed="false" title="A cycle of 4">3.5</button><button data-r="3.83" aria-pressed="false" title="A cycle of 3">3.83</button><button data-r="4" aria-pressed="false" title="Chaos">4</button></span>
-      <span id="cobweb-hint">Drag across the picture to move <i>x</i><sub>0</sub></span>
-    </div>
-    <div class="exhibit-body">
-      <canvas id="cobweb-canvas" width="640" height="640" role="img" aria-label="The graph of the logistic map, the diagonal, and the cobweb of one orbit. The vertical lines go to the graph, the horizontal lines go to the diagonal. Drag across the picture to change the starting value."></canvas>
-      <div class="exhibit-side">
-        <div class="figure-label"><label for="cobweb-r">Parameter <i>r</i></label><output id="cobweb-r-value" for="cobweb-r"></output></div>
-        <input id="cobweb-r" type="range" min="0" max="4" step="0.001" value="2.8">
-        <div class="figure-label"><label for="cobweb-x0">Starting value <i>x</i><sub>0</sub></label><output id="cobweb-x0-value" for="cobweb-x0"></output></div>
-        <input id="cobweb-x0" type="range" min="0" max="1" step="0.001" value="0.1">
-        <div class="figure-label"><label for="cobweb-n">Steps drawn, <i>n</i></label><output id="cobweb-n-value" for="cobweb-n"></output></div>
-        <input id="cobweb-n" type="range" min="0" max="100" step="1" value="30" data-play="20">
-        <div class="exhibit-actions" id="cobweb-steps"><button id="cobweb-back" class="subtle-button" type="button">← One step back</button><button id="cobweb-next" class="subtle-button" type="button">One step on →</button></div>
-        <svg id="cobweb-plot" viewBox="0 0 300 170" role="img" aria-label="The values of the orbit against the step n, with the current step marked"></svg>
-        <dl class="readings">
-          <div><dt id="cobweb-last-label">Last values</dt><dd id="cobweb-last"></dd></div>
-          <div><dt>Fixed points, where the graph meets the diagonal</dt><dd id="cobweb-fixed"></dd></div>
-          <div><dt>After 5,000 steps</dt><dd id="cobweb-long"></dd></div>
-          <div><dt>Values of the cycle</dt><dd id="cobweb-values"></dd></div>
-          <div><dt>It repeats to 9 decimals from</dt><dd id="cobweb-from"></dd></div>
-        </dl>
+<section class="chapter" id="cobweb" data-short="A loop of one line">
+      <h2><span class="cell-no">1</span>A loop of one line</h2>
+      <p class="hook">The same line of code, run again and again, can converge, cycle or wander.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>Here is a whole program. Its state is one number <i class="k1" data-hl="x">x</i> between 0 and 1. Each pass of the loop replaces the state by a new value. The setting <i class="k2" data-hl="r">r</i> stays fixed while the program runs.</p>
+          <p class="display-math not-typeset"><i class="k1">x</i> ← <i class="k2">r</i> · <i class="k1">x</i> · (1 − <i class="k1">x</i>)</p>
+          <p>Run it with four settings and watch the list of states:</p>
+          <ol class="try">
+            <li><button class="set" data-for="cobweb-loop" data-set='{"r":2.8}'><i>r</i> = 2.8</button> The state settles on one value and stays there.</li>
+            <li><button class="set" data-for="cobweb-loop" data-set='{"r":3.2}'><i>r</i> = 3.2</button> It jumps between two values. The program is in a loop of length 2.</li>
+            <li><button class="set" data-for="cobweb-loop" data-set='{"r":3.5}'><i>r</i> = 3.5</button> A loop of length 4.</li>
+            <li><button class="set" data-for="cobweb-loop" data-set='{"r":3.9}'><i>r</i> = 3.9</button> No loop. The values do not repeat, although the rule contains no randomness.</li>
+          </ol>
+          <p>This rule is the <em>logistic map</em>. May (1976) made it famous as a model of a population from one year to the next.</p>
+        </div>
+        <figure class="live not-typeset" id="cobweb-loop" data-fig="loop" data-opts='{"r":3.2}'></figure>
       </div>
-    </div>
-    <figcaption>The blue curve is the graph of <i>f</i>. The thin grey line is the diagonal, where the height equals the position across. The grey lines are the cobweb: each step goes up or down to the graph, then across to the diagonal. Older steps are paler. The ochre lines are the last step, and the ochre dot is <i>x</i><sub><i>n</i></sub> on the diagonal. The ochre triangle marks <i>x</i><sub>0</sub>. Open circles are the fixed points. In the plot at the side, the blue dots are <i>x</i><sub>0</sub>, …, <i>x</i><sub><i>n</i></sub>, and the dashed lines are the values of the cycle that the orbit reaches, if the figure finds one. The figure looks for a repeat with a period from 1 to 64 in the last 256 of 5,000 steps.</figcaption>
-  </figure>
-  <div class="exhibit-more typeset">
-    <h3>Fixed points and cycles</h3>
-    <p>A <em>fixed point</em> is a value <i>x</i> with <i>f</i>(<i>x</i>) = <i>x</i>. Its orbit never moves. In the picture it is a point where the graph meets the diagonal. For the logistic map,</p>
-    <p class="display-math not-typeset"><i>rx</i>(1 − <i>x</i>) − <i>x</i> = −<i>rx</i> (<i>x</i> − (1 − 1/<i>r</i>)),</p>
-    <p>so the fixed points are 0 and 1 − 1/<i>r</i>. The second one is in the interval from 0 to 1 only when <i>r</i> ≥ 1. For <i>r</i> = 2.8 it is 9/14 ≈ 0.6429.</p>
-    <p>A <em>cycle of period p</em> is an orbit that comes back to its start after <i>p</i> steps, and not before. In the cobweb, a cycle is a closed loop. In the plot at the side, it is a pattern that repeats every <i>p</i> steps. A fixed point is a cycle of period 1.</p>
-    <p>An orbit can come near a fixed point and stay near it, as for <i>r</i> = 2.8. It can also move away, as for <i>r</i> = 3.2. Then it settles on a cycle of period 2 instead. The slope of the graph at the fixed point decides which of the two happens. The next exhibit, <a href="#split">A fixed point and its first split</a>, measures that slope.</p>
-    <h3>How to read a cobweb</h3>
-    <p>A vertical move applies <i>f</i>. A horizontal move to the diagonal copies the result back to the input axis. Two shapes are common near a fixed point. If the graph rises there, the cobweb is a staircase: the orbit stays on one side of the fixed point. If the graph falls there, the cobweb turns around the fixed point: the orbit is above and below it in turn. Set <i>r</i> = 1.5 and <i>r</i> = 2.8 to see the two shapes.</p>
-    <p>The highest point of the graph is <i>f</i>(½) = <i>r</i>/4. So for <i>r</i> from 0 to 4, an orbit that starts between 0 and 1 stays between 0 and 1. This is why the figure stops at <i>r</i> = 4.</p>
-    <h3>How the figure names the behaviour</h3>
-    <p>The figure computes 5,000 steps. Then it looks for the smallest <i>p</i> from 1 to 64 such that each of the last 256 values equals the value <i>p</i> steps later, to 9 decimals. If <i>p</i> = 1, the orbit settles. If no <i>p</i> works, the figure says so. This is a test, not a proof, and it can fail in two ways.</p>
-    <p class="aside not-typeset"><b>Slow approach.</b> Near <i>r</i> = 1 and <i>r</i> = 3 the orbit comes to its fixed point very slowly. At <i>r</i> = 3 the figure reports no period, but the orbit still moves toward 2/3. At <i>r</i> = 2.99 the orbit from <i>x</i><sub>0</sub> = 0.1 settles, but only after more than 1,000 steps. A cycle with a period above 64 is also reported as no period.</p>
-    <p class="aside not-typeset"><b>Exact numbers.</b> The computer stores numbers in binary. Some fixed points have an exact binary form, and then an orbit can land on them exactly. For <i>r</i> = 4, 4 · ¾ · ¼ = ¾, so <i>x</i><sub>0</sub> = 0.75 stays at 0.75. Move <i>x</i><sub>0</sub> by 0.001 and the orbit wanders. For <i>r</i> = 3.2 the start 0.3125 goes to the fixed point 0.6875 in one step and stays there. Other starts at <i>r</i> = 3.2 move away from it.</p>
-    <p>At <i>r</i> = 4 there is a formula for the orbit. Write <i>x</i><sub>0</sub> = (1 − cos θ)/2. Then</p>
-    <p class="display-math not-typeset"><i>x</i><sub><i>n</i></sub> = (1 − cos 2<sup><i>n</i></sup>θ)/2,</p>
-    <p>because 4 · (1 − cos <i>t</i>)/2 · (1 + cos <i>t</i>)/2 = (1 − cos <i>t</i>)(1 + cos <i>t</i>) = sin<sup>2</sup><i>t</i> = (1 − cos 2<i>t</i>)/2. Each step doubles the angle. So an error in θ also doubles at each step. In exact arithmetic, an error of 2<sup>−53</sup> in θ, about the size of the last binary digit of a computer number, grows to 1 in 53 steps. The exhibit <a href="#lyapunov">Measuring chaos</a> turns this into a number. The exhibit <a href="#finite">Chaos on a computer</a> explains why every computed orbit must repeat in the end.</p>
-    <h3>Period three</h3>
-    <p>At <i>r</i> = 3.83 the orbit settles on a cycle of period 3. A cycle of period 3 first appears at <i>r</i> = 1 + 2√2 ≈ 3.8284, as Myrberg showed in 1958. Gordon (1996) found the largest <i>r</i> with an attracting cycle of period 3, about 3.8415.</p>
-    <div class="theorem not-typeset"><b>Period three.</b> Let <i>F</i> be a continuous function from the real numbers to the real numbers. If <i>F</i> has a cycle of period 3, then it has a cycle of every period <i>n</i> = 1, 2, 3, …. <span class="who">Li and Yorke (1975). It is a special case of a theorem of Sharkovsky (1964).</span></div>
-    <p>So at <i>r</i> = 3.83 there are cycles of every period. The figure finds only the cycle of period 3, because the computed orbits do not stay near the others.</p>
-    <h3>A model of a population</h3>
-    <p>The name comes from the <em>logistic equation</em> d<i>x</i>/d<i>t</i> = <i>rx</i>(1 − <i>x</i>), a model of growth in continuous time. The logistic map is its version in whole steps. In the usual reading, <i>x</i><sub><i>n</i></sub> is the size of a population in year <i>n</i>, as a fraction of the largest possible size. When <i>x</i> is small, the next year has about <i>r</i> times as many. The factor 1 − <i>x</i> slows the growth as the population gets near the largest size.</p>
-    <p>In 1976 Robert May reviewed such rules in the journal <i>Nature</i>. He wrote that first-order difference equations come up in biology, economics and the social sciences. Even simple ones show stable points, a hierarchy of stable cycles that split again and again, and fluctuations that look random.</p>
-    <p class="aside not-typeset"><b>Earlier uses.</b> In the late 1940s John von Neumann suggested the map <i>x</i> ↦ 4<i>x</i>(1 − <i>x</i>) to make random numbers. Paul Stein and Stanisław Ulam studied maps of this type in detail from the 1950s.</p>
-  </div>
-</section>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Run the loop on a picture</h3>
+          <p>The <em>cobweb</em> draws the same program. The black curve is the function <i>f</i>(<i class="k1">x</i>) = <i class="k2">r</i><i class="k1">x</i>(1 − <i class="k1">x</i>). The dashed line is <i>y</i> = <i>x</i>.</p>
+          <ol class="try">
+            <li>Start at <i class="k1">x</i>₀ on the bottom edge.</li>
+            <li>Go up to the curve. That is one pass: the output <i>f</i>(<i class="k1">x</i>).</li>
+            <li>Go across to the dashed line. Now the output is the next input.</li>
+          </ol>
+          <p>Drag across the picture to change the start. Then move <i class="k2">r</i> slowly from 2.8 to 4, or press ▷.</p>
+          <p>Where the curve meets the dashed line, <i>f</i>(<i class="k4" data-hl="xs">x*</i>) = <i class="k4">x*</i>. A program that reaches such a <em>fixed point</em> stops changing. The equation <i class="k2">r</i><i>x</i>(1 − <i>x</i>) = <i>x</i> gives <i class="k4">x*</i> = 1 − 1/<i class="k2">r</i>. The purple dots mark where the loop ends.</p>
+        </div>
+        <figure id="cobweb-main" data-fig="cobweb" class="live square not-typeset" data-opts='{"r":2.8}'></figure>
+      </div>
+
+      <div class="trio">
+        <figure class="live not-typeset" data-fig="cobweb" data-opts='{"r":2.8,"mini":true}'><figcaption><b class="k2">r = 2.8</b> · converges to one fixed point</figcaption></figure>
+        <figure class="live not-typeset" data-fig="cobweb" data-opts='{"r":3.2,"mini":true}'><figcaption><b class="k2">r = 3.2</b> · a loop of length 2</figcaption></figure>
+        <figure class="live not-typeset" data-fig="cobweb" data-opts='{"r":3.9,"mini":true}'><figcaption><b class="k2">r = 3.9</b> · no loop: the path fills a region</figcaption></figure>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Why one value becomes two at <i>r</i> = 3</h3>
+          <p>Start the program a little off the fixed point, at <i class="k4">x*</i> + <i class="k2" data-hl="e">e</i>. One pass moves it to about <i class="k4">x*</i> + <i class="k3" data-hl="s">s</i> · <i class="k2">e</i>, where <i class="k3" data-hl="s">s</i> is the slope of the curve at <i class="k4">x*</i>. So each pass multiplies the error by the same number:</p>
+          <p class="display-math not-typeset"><i class="k2" data-hl="e">e</i> ← <i class="k3" data-hl="s">s</i> · <i class="k2">e</i>,&emsp;&emsp;<i class="k3">s</i> = <i>f</i> ′(<i class="k4">x*</i>) = 2 − <i>r</i></p>
+          <p>While |<i class="k3">s</i>| &lt; 1 the error shrinks, and the program converges to <i class="k4">x*</i>. At <i>r</i> = 3 the slope reaches −1. Beyond it, the error grows and changes sign on every pass: the state jumps from one side of <i class="k4">x*</i> to the other. It settles on two values, one on each side.</p>
+          <p>Compare <button class="set" data-for="cobweb-slope" data-set='{"r":2.8}'><i>r</i> = 2.8</button> <button class="set" data-for="cobweb-slope" data-set='{"r":3.0}'><i>r</i> = 3.0</button> <button class="set" data-for="cobweb-slope" data-set='{"r":3.2}'><i>r</i> = 3.2</button>.</p>
+        </div>
+        <figure class="live not-typeset" id="cobweb-slope" data-fig="slope" data-opts='{"r":2.8}'></figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The slope.</b> The derivative of <i>f</i>(<i>x</i>) = <i>r</i><i>x</i>(1 − <i>x</i>) is <i>f</i> ′(<i>x</i>) = <i>r</i>(1 − 2<i>x</i>). Put in <i>x*</i> = 1 − 1/<i>r</i>: <i>f</i> ′(<i>x*</i>) = <i>r</i>(1 − 2 + 2/<i>r</i>) = 2 − <i>r</i>.</p>
+        <p><b>The error.</b> By Taylor's theorem, <i>f</i>(<i>x*</i> + <i>e</i>) = <i>x*</i> + <i>f</i> ′(<i>x*</i>)<i>e</i> + <i>O</i>(<i>e</i>²). So for a small error, <i>e</i><sub><i>n</i></sub> ≈ <i>s</i><sup><i>n</i></sup><i>e</i><sub>0</sub>. This decides convergence when |<i>s</i>| ≠ 1.</p>
+        <p><b>The loop of length 2.</b> Its two values solve <i>f</i>(<i>f</i>(<i>x</i>)) = <i>x</i> without being fixed points: <i>x</i><sub>±</sub> = (<i>r</i> + 1 ± √((<i>r</i> − 3)(<i>r</i> + 1))) / (2<i>r</i>). They are real only for <i>r</i> ≥ 3. One pass of the loop of 2 multiplies an error by <i>f</i> ′(<i>x</i><sub>+</sub>) · <i>f</i> ′(<i>x</i><sub>−</sub>) = −<i>r</i>² + 2<i>r</i> + 4. This reaches −1 at <i>r</i> = 1 + √6 ≈ 3.449. There the loop of 2 becomes a loop of 4, for the same reason.</p>
+      </details>
+    </section>

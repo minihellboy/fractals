@@ -1,16 +1,4 @@
-/* Chaos from one rule, exhibit 7: what the figure of computed orbits adds to the shared stylesheet. */
+/* Chaos from one rule, chapter "On a computer, every run loops": a line of code shown as a displayed formula. */
 @layer layout {
-  /* The switches may break into two lines on a narrow screen. */
-  #fig-finite .tile-switch { flex-wrap: wrap; row-gap: 4px; }
-  #fig-finite .tile-switch button { white-space: nowrap; }
-  #fig-finite .tile-switch button:disabled { opacity: .45; cursor: default; }
-  #fig-finite input[type=range]:disabled { opacity: .45; }
-  /* One line that says what the map does in b bits. */
-  #finite-what { margin: 9px 0 0; min-height: 3.1em; font: 12.5px/1.55 var(--sans); color: var(--muted); }
-  #finite-what a { color: var(--blue); }
-  #fig-finite .exhibit-body { margin-top: 10px; }
-  #fig-finite .exhibit-side input[type=range] { margin-bottom: 9px; }
-  #fig-finite .exhibit-side .figure-label { align-items: center; }
-  #fig-finite .readings dd { white-space: nowrap; }
-  #finite-compare-label { line-height: 1.4; }
+  #finite .display-math code { font: 14px/1.6 var(--mono); color: var(--ink); background: var(--wash); border: 1px solid var(--line); padding: 4px 10px; white-space: pre; display: inline-block; max-width: 100%; overflow-x: auto; }
 }

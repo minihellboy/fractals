@@ -1,11 +1,7 @@
-/* Chaos from one rule, exhibit 5: what the figure of rotations and the circle map adds to the shared stylesheet. */
+/* Turning a circle: the program text under the first figure. */
 @layer layout {
-  /* The five values of Ω may break into two lines on a narrow screen. */
-  #fig-rotation > .figure-label { justify-content: flex-start; }
-  #fig-rotation .tile-switch { flex-wrap: wrap; row-gap: 4px; }
-  #fig-rotation .tile-switch button { white-space: nowrap; }
-  #fig-rotation .exhibit-side input[type=range] { margin-bottom: 6px; }
-  /* The lower plot of the canvas takes a drag sideways; the page still scrolls up and down. */
-  #rotation-canvas { cursor: ew-resize; touch-action: pan-y; }
-  #rotation-canvas:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  #rotation .rotation-code { margin: 10px 0 0; padding: 10px 14px; background: var(--wash); border: 1px solid var(--line); font: 13px/1.55 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #rotation .rotation-code b { font-weight: 600; }
+  #rotation .rotation-code .lit { background: color-mix(in oklab, currentColor 16%, transparent); }
+  #rotation .rotation-trace { color: var(--muted); font-size: 12.5px; }
 }

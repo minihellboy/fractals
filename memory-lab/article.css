@@ -1,0 +1,89 @@
+/* Article topics: one long page across the width. Text and figures follow each other down the page.
+   A row puts a short passage beside a figure (.row, or .row.flip for the figure on the left); .wide is
+   one figure over the whole width; .trio and .pair are small figures side by side; .prose is text alone.
+   Live figures are <figure class="live" data-fig="name">, built by article.mjs when they come near. */
+@layer layout {
+  /* Colours that tie a symbol in a formula to the same thing in a figure. Canvases use the light values;
+     in the dark theme the canvas filter maps them, and the text uses the mapped colours. */
+  :root { --k1: #315eb4; --k2: #a14c23; --k3: #2b7c6c; --k4: #8a4f8c; }
+  .k1 { color: var(--k1); } .k2 { color: var(--k2); } .k3 { color: var(--k3); } .k4 { color: var(--k4); }
+  [data-hl] { border-bottom: 1px dotted currentColor; cursor: help; }
+  [data-hl].is-lit { background: color-mix(in oklab, currentColor 14%, transparent); }
+  .article { width: var(--page); margin-inline: auto; padding-top: 36px; }
+  .article > .opening { max-width: 46rem; }
+  .article .chapter { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line); }
+  .article .chapter > h2 { margin-bottom: 8px; }
+  .article .chapter > .hook { max-width: 46rem; font: italic 1.13em/1.5 var(--serif); color: var(--muted); margin: 0 0 6px 42px; }
+
+  .row { display: grid; grid-template-columns: minmax(0, 33rem) minmax(0, 1fr); column-gap: clamp(28px, 4vw, 76px); align-items: center; margin: 40px 0; }
+  .row.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 33rem); }
+  .row.flip > .text { order: 2; }
+  .row.top { align-items: start; }
+  .row > .text > :first-child, .prose > :first-child { margin-top: 0; }
+  .row > figure { max-width: 900px; }
+  .row > figure.square { max-width: 580px; }
+  .row:not(.flip) > figure { justify-self: start; width: 100%; }
+  .row.flip > figure { justify-self: end; width: 100%; }
+  .prose { max-width: 42rem; margin: 32px 0; }
+  .wide { margin: 40px 0; }
+  .trio, .pair { display: grid; gap: clamp(16px, 2.2vw, 36px); margin: 40px 0; align-items: start; }
+  .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .article figure.live, .article figure.still { margin: 0; min-width: 0; }
+  /* Keep room for a figure before its code arrives, so that the page does not jump while figures are built. */
+  .article figure.live:not([data-built]) { min-height: 260px; }
+  .fig-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; margin-bottom: 8px; font: 500 12.5px/1.4 var(--sans); color: var(--muted); }
+  .fig-head b { color: var(--ink); font-weight: 500; }
+  .fig-canvas { position: relative; }
+  .fig-canvas canvas { display: block; width: 100%; height: auto; background: var(--paper); border: 1px solid var(--line-strong); touch-action: pan-y; }
+  .fig-canvas canvas.draggable { cursor: ew-resize; }
+  .article figcaption { margin-top: 9px; font: 13px/1.55 var(--sans); color: var(--muted); }
+  .article figcaption b { color: var(--ink); font-weight: 500; }
+
+  /* Controls under a figure: a few sliders and buttons in one band. */
+  .fig-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-top: 10px; }
+  .fig-slider { flex: 1 1 220px; min-width: 180px; }
+  .fig-slider input[type=range] { margin: 8px 0 6px; }
+  .fig-buttons { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+  .fig-buttons button, .fig-step { padding: 3px 10px; border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); font: 12.5px/1.4 var(--sans); border-radius: 2px; }
+  .fig-buttons button:hover, .fig-step:hover { border-color: var(--blue); color: var(--blue); }
+  .fig-buttons button[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: var(--on-accent, white); }
+  .fig-readout { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 8px; font: 12.5px/1.5 var(--sans); color: var(--muted); }
+  .fig-readout output { margin-left: 6px; font: 13px var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  /* A value in the text that sets a figure: "set r = [3.2]". */
+  .set { display: inline-block; font: 500 .82em/1.45 var(--sans); font-variant-numeric: tabular-nums; padding: 0 .4em; color: var(--blue); background: var(--blue-wash); border: 0; border-bottom: 1px solid currentColor; border-radius: 2px 2px 0 0; vertical-align: .04em; cursor: pointer; }
+  .set i { font: italic 1.12em var(--serif); }
+  .set:hover, .set:focus-visible, .set[aria-pressed=true] { background: var(--blue); color: var(--on-accent, white); }
+
+  /* Steps to try, as a short numbered list beside a figure. */
+  .try { list-style: none; counter-reset: try; padding: 0; margin: 1em 0 0; }
+  .try li { counter-increment: try; position: relative; padding-left: 30px; margin-top: .55em; }
+  .try li::before { content: counter(try); position: absolute; left: 0; top: .18em; display: grid; place-items: center; width: 19px; height: 19px; border: 1px solid var(--ink); font: 11px/1 var(--mono); }
+
+  /* The proof behind a passage, folded until asked for. */
+  details.derive { max-width: 42rem; margin: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  details.derive > summary { cursor: pointer; padding: 10px 0; font: 500 13.5px/1.4 var(--sans); color: var(--blue); list-style: none; }
+  details.derive > summary::before { content: '▸ '; }
+  details.derive[open] > summary::before { content: '▾ '; }
+  details.derive > :not(summary) { margin-left: 18px; }
+  details.derive > :last-child { margin-bottom: 16px; }
+
+  @media (max-width: 1100px) {
+    .row, .row.flip { grid-template-columns: minmax(0, 1fr); row-gap: 18px; }
+    .row.flip > .text { order: 0; }
+    .row > figure { max-width: 720px; }
+    .trio { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .trio, .pair { grid-template-columns: minmax(0, 1fr); }
+    .article .chapter > .hook { margin-left: 0; }
+  }
+}
+@media screen {
+  :root[data-theme=dark] { --k1: #88a9e5; --k2: #c99e8f; --k3: #70a6a6; --k4: #b599c6; }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { --k1: #88a9e5; --k2: #c99e8f; --k3: #70a6a6; --k4: #b599c6; }
+}

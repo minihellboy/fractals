@@ -194,34 +194,28 @@
     "url": "/chaos/"
   },
   {
-    "title": "One update, many futures",
+    "title": "A loop of one line",
     "url": "/chaos/#cobweb",
     "topic": "Chaos",
-    "terms": "One update, many futures"
+    "terms": "A loop of one line"
   },
   {
-    "title": "A fixed point and its first split",
-    "url": "/chaos/#split",
-    "topic": "Chaos",
-    "terms": "A fixed point and its first split"
-  },
-  {
-    "title": "Doubling without end",
+    "title": "Loops that double",
     "url": "/chaos/#cascade",
     "topic": "Chaos",
-    "terms": "Doubling without end"
+    "terms": "Loops that double"
   },
   {
-    "title": "Measuring chaos",
+    "title": "How fast an error grows",
     "url": "/chaos/#lyapunov",
     "topic": "Chaos",
-    "terms": "Measuring chaos"
+    "terms": "How fast an error grows"
   },
   {
-    "title": "Order without chaos",
+    "title": "Turning a circle",
     "url": "/chaos/#rotation",
     "topic": "Chaos",
-    "terms": "Order without chaos"
+    "terms": "Turning a circle"
   },
   {
     "title": "Stretch and fold",
@@ -233,7 +227,7 @@
     "title": "Chaos on a computer",
     "url": "/chaos/#finite",
     "topic": "Chaos",
-    "terms": "Chaos on a computer"
+    "terms": "On a computer, every run loops"
   },
   {
     "title": "Where this goes next, and further reading",
@@ -303,6 +297,70 @@
     "title": "Next and further reading",
     "url": "/space/#next",
     "topic": "In space",
+    "terms": "Where this goes next"
+  },
+  {
+    "title": "Scaling laws",
+    "url": "/scaling/"
+  },
+  {
+    "title": "Shrink a concert hall",
+    "url": "/scaling/#hall",
+    "topic": "Scaling laws",
+    "terms": "Shrink a concert hall"
+  },
+  {
+    "title": "Symmetry under zoom",
+    "url": "/scaling/#symmetry",
+    "topic": "Scaling laws",
+    "terms": "Symmetry under zoom"
+  },
+  {
+    "title": "Put a power law on trial",
+    "url": "/scaling/#trial",
+    "topic": "Scaling laws",
+    "terms": "Put a power law on trial"
+  },
+  {
+    "title": "Leading digits",
+    "url": "/scaling/#benford",
+    "topic": "Scaling laws",
+    "terms": "Leading digits"
+  },
+  {
+    "title": "How periods scale",
+    "url": "/scaling/#kepler",
+    "topic": "Scaling laws",
+    "terms": "How periods scale"
+  },
+  {
+    "title": "One curve from many",
+    "url": "/scaling/#collapse",
+    "topic": "Scaling laws",
+    "terms": "One curve from many"
+  },
+  {
+    "title": "Rank and frequency",
+    "url": "/scaling/#zipf",
+    "topic": "Scaling laws",
+    "terms": "Rank and frequency"
+  },
+  {
+    "title": "One rule at every fork",
+    "url": "/scaling/#branch",
+    "topic": "Scaling laws",
+    "terms": "One rule at every fork"
+  },
+  {
+    "title": "A curve rough at every scale",
+    "url": "/scaling/#rough",
+    "topic": "Scaling laws",
+    "terms": "A curve rough at every scale"
+  },
+  {
+    "title": "Where this goes next, and further reading",
+    "url": "/scaling/#more",
+    "topic": "Scaling laws",
     "terms": "Where this goes next"
   },
   {

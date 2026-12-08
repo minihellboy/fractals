@@ -1,61 +1,80 @@
-<section class="chapter exhibit" id="rotation" data-short="Order without chaos">
-  <div class="exhibit-lead typeset">
-    <h2><span class="cell-no">5</span>Order without chaos</h2>
-    <p>A <em>rotation</em> of the circle moves every point by the same angle α. Angles are measured in turns, so the rule is θ ↦ θ + α mod 1. A rotation does not stretch the circle, so it is not chaotic. Its orbits are of two kinds. If α is a fraction <i>p</i>/<i>q</i>, every orbit comes back to its start after <i>q</i> steps. If α is irrational, no orbit comes back, and every orbit comes close to every point of the circle.</p>
-    <p>The figure starts with a rotation. Move the slider for the number <i>n</i> of points, or press play. The points cut the circle into arcs, called <em>gaps</em>. Each colour is one gap length. There are never more than three colours.</p>
-    <p>Then raise <i>K</i>. The rule becomes θ ↦ θ + Ω − (<i>K</i>/2π) sin 2πθ, the <em>circle map</em>. For <i>K</i> = 0 it is the rotation by α = Ω. The lower plot shows the <em>rotation number</em>, the mean turn for each step, against Ω. For <i>K</i> &gt; 0 the plot is flat at every fraction: over a whole interval of Ω the orbit settles on a cycle. The plot becomes a <em>devil's staircase</em>. At <i>K</i> = 1 the flat steps fill almost all of the line. Zoom in to see smaller copies of the staircase between the steps.</p>
-  </div>
-  <figure class="exhibit-figure not-typeset" id="fig-rotation">
-    <div class="figure-label">
-      <span class="tile-switch" role="group" aria-label="Values of Ω"><span>Ω =</span><button data-omega="golden" aria-pressed="true">(√5 − 1)/2</button><button data-omega="root2" aria-pressed="false">√2 − 1</button><button data-omega="third" aria-pressed="false">1/3</button><button data-omega="twofifths" aria-pressed="false">2/5</button><button data-omega="locked" aria-pressed="false" title="The Ω where the rotation number is the golden mean, for the chosen K"><i>ρ</i> = (√5 − 1)/2</button></span>
-    </div>
-    <div class="exhibit-body">
-      <canvas id="rotation-canvas" width="640" height="950" tabindex="0" role="img" aria-label="Top: the first n points of one orbit on a circle, with the gaps between them coloured by length. Bottom: the rotation number against Ω, the devil's staircase, with the chosen Ω marked. Drag on the lower plot, or use the arrow keys, to choose Ω."></canvas>
-      <div class="exhibit-side">
-        <div class="figure-label"><label for="rotation-omega">Step Ω (= α when <i>K</i> = 0)</label><output id="rotation-omega-value" for="rotation-omega"></output></div>
-        <input id="rotation-omega" type="range" min="0" max="1" step="0.0005" value="0.618">
-        <div class="figure-label"><label for="rotation-n">Points of the orbit, <i>n</i></label><output id="rotation-n-value" for="rotation-n"></output></div>
-        <input id="rotation-n" type="range" min="1" max="300" step="1" value="12" data-play="12">
-        <div class="figure-label"><label for="rotation-k">Bending <i>K</i></label><output id="rotation-k-value" for="rotation-k"></output></div>
-        <input id="rotation-k" type="range" min="0" max="1" step="0.01" value="0" data-play="8">
-        <div class="figure-label"><label for="rotation-zoom">Zoom of the staircase</label><output id="rotation-zoom-value" for="rotation-zoom"></output></div>
-        <input id="rotation-zoom" type="range" min="0" max="8" step="1" value="0">
-        <svg id="rotation-tongues" viewBox="0 0 300 200" role="img" aria-label="The Arnold tongues for the fractions with denominator up to 5, in the plane of Ω across and K upward, with the chosen Ω and K marked"></svg>
-        <dl class="readings">
-          <div><dt>Rotation number <i>ρ</i></dt><dd id="rotation-rho"></dd></div>
-          <div><dt id="rotation-gaps-label">Gap lengths</dt><dd id="rotation-gaps"></dd></div>
-          <div><dt>Step that contains Ω</dt><dd id="rotation-step"></dd></div>
-          <div><dt>Part of 0 ≤ Ω ≤ 1 on steps with <i>q</i> ≤ 16</dt><dd id="rotation-cover"></dd></div>
-          <div><dt>Gap ratio near the golden mean</dt><dd id="rotation-ratio"></dd></div>
-        </dl>
+<section class="chapter" id="rotation" data-short="Turning a circle">
+      <h2><span class="cell-no">4</span>Turning a circle</h2>
+      <p class="hook">A loop that adds the same step to an angle either comes back to its start or never does, and a small bend makes it lock onto fractions.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>A <em>phase counter</em> is a program whose state <i class="k1" data-hl="theta">θ</i> is a position on a circle, counted in turns from 0 to 1. Each pass adds a fixed step <i class="k2" data-hl="alpha">α</i> and keeps the part after the point, so 0.9 + 0.3 wraps to 0.2.</p>
+          <p class="display-math not-typeset"><i class="k1" data-hl="theta">θ</i> ← (<i class="k1">θ</i> + <i class="k2" data-hl="alpha">α</i>) mod 1</p>
+          <p>After <i>n</i> passes the state is <i>n</i><i class="k2">α</i> mod 1. It is back at its start when <i>n</i><i class="k2">α</i> is a whole number.</p>
+          <ol class="try">
+            <li><button class="set" data-for="rotation-loop" data-set='{"pick":"1/3"}'><i>α</i> = 1/3</button> Back at the start after 3 passes.</li>
+            <li><button class="set" data-for="rotation-loop" data-set='{"pick":"2/5"}'><i>α</i> = 2/5</button> Back after 5 passes, and the chords draw a star.</li>
+            <li><button class="set" data-for="rotation-loop" data-set='{"pick":"golden"}'><i>α</i> = (√5 − 1)/2</button> The <em>golden mean</em> is irrational. The program never returns.</li>
+          </ol>
+          <p>If <i class="k2">α</i> = <i>p</i>/<i class="k4" data-hl="q">q</i> in lowest terms, the program runs in a loop of length <i class="k4">q</i>.</p>
+        </div>
+        <figure class="live not-typeset" id="rotation-loop" data-fig="rotation" data-opts='{"pick":"2/5"}'></figure>
       </div>
-    </div>
-    <figcaption>Top: the orbit of θ<sub>0</sub> = 0, which is the point at the right, and the points go round counterclockwise. The ochre dot is the last point, and the ochre arc is its last step. The ring outside the circle shows the gaps. For <i>K</i> = 0, the shortest length is blue, the middle length is green and the longest length is purple. For <i>K</i> &gt; 0 the gaps have many lengths and the ring is grey. When Ω is on a step, the points pile up on the <i>q</i> points of the cycle. Bottom: the rotation number <i>ρ</i> against Ω, in blue, and the staircase for <i>K</i> = 0, the diagonal, in grey. The ochre dot is the chosen Ω, and the ochre line is the step that contains it. Labels name the widest steps in view. Each of the 600 columns follows one orbit. A column is on a step if its orbit settles on a cycle of period up to 400. Otherwise <i>ρ</i> is measured from up to 40,000 steps. On the small plot, each pair of curves that meet at <i>K</i> = 0 bounds an Arnold tongue: the Ω and <i>K</i> where <i>ρ</i> is one fraction <i>p</i>/<i>q</i> with <i>q</i> ≤ 5. The dashed line is the chosen <i>K</i>. The step widths and the part of the line on steps are computed from the ends of the steps, which are found to within 10<sup>−9</sup>. The last reading is (Ω<sub><i>n</i>−1</sub> − Ω<sub><i>n</i>−2</sub>)/(Ω<sub><i>n</i></sub> − Ω<sub><i>n</i>−1</sub>) for <i>n</i> = 16, explained below.</figcaption>
-  </figure>
-  <div class="exhibit-more typeset">
-    <h3>Fractions and irrational numbers</h3>
-    <p>After <i>n</i> steps the rotation gives θ<sub><i>n</i></sub> = θ<sub>0</sub> + <i>n</i>α mod 1. The orbit is back at θ<sub>0</sub> exactly when <i>n</i>α is a whole number. If α = <i>p</i>/<i>q</i> in lowest terms, the smallest such <i>n</i> is <i>q</i>. So every orbit has period <i>q</i>, and the figure shows only <i>q</i> different points. If α is irrational, no <i>n</i> &gt; 0 makes <i>n</i>α whole, and the points of the orbit are all different.</p>
-    <p>Then every orbit is <em>dense</em>: it comes closer than any given distance to every point. The proof is short. Take a whole number <i>N</i>. Among the <i>N</i> + 1 points θ<sub>0</sub>, …, θ<sub><i>N</i></sub>, two are closer than 1/<i>N</i>, say θ<sub><i>i</i></sub> and θ<sub><i>j</i></sub> with <i>i</i> &lt; <i>j</i>. So <i>m</i> = <i>j</i> − <i>i</i> steps move every point by the same small distance <i>d</i>, with 0 &lt; <i>d</i> &lt; 1/<i>N</i>. The points θ<sub>0</sub>, θ<sub><i>m</i></sub>, θ<sub>2<i>m</i></sub>, … go round the circle in steps of <i>d</i>. So every arc longer than 1/<i>N</i> contains a point of the orbit.</p>
-    <h3>The three gap theorem</h3>
-    <div class="theorem not-typeset"><b>Three gap theorem.</b> Take a real number α and a whole number <i>N</i>. The points α, 2α, …, <i>N</i>α mod 1 cut the circle into gaps of at most three different lengths. If there are three lengths, the largest is the sum of the other two. <span class="who">Steinhaus conjectured it. Sós (1957, 1958), Surányi (1958) and Świerczkowski (1959) proved it, independently. Marklof and Strömbergsson (2016) give the history and a proof with lattices in the plane.</span></div>
-    <p>The figure shows the points 0, α, …, (<i>n</i> − 1)α. They are the points of the theorem turned back by α, so their gaps are the same. Play <i>n</i> with α = (√5 − 1)/2, the <em>golden mean</em>. Most of the time there are three colours. At some <i>n</i> the longest gaps have all been cut, and only two lengths are left. For the golden mean this happens when <i>n</i> is a Fibonacci number: 2, 3, 5, 8, 13, 21, …</p>
-    <h3>The circle map and its rotation number</h3>
-    <p>The figure computes on the line and then takes the result mod 1. On the line the rule is <i>F</i>(θ) = θ + Ω − (<i>K</i>/2π) sin 2πθ. Its slope is <i>F</i>′(θ) = 1 − <i>K</i> cos 2πθ. For 0 ≤ <i>K</i> ≤ 1 the slope is never negative, so <i>F</i> keeps the order of points on the circle. The <em>rotation number</em> is</p>
-    <p class="display-math not-typeset"><i>ρ</i> = lim<sub><i>n</i>→∞</sub> (<i>F</i><sup><i>n</i></sup>(θ) − θ) / <i>n</i>.</p>
-    <p>For these maps the limit exists, and it is the same for every θ. Each step moves a point by Ω − (<i>K</i>/2π) sin 2πθ, which is between Ω − <i>K</i>/2π and Ω + <i>K</i>/2π. So |<i>ρ</i> − Ω| ≤ <i>K</i>/2π. The rotation number does not decrease when Ω grows.</p>
-    <p>For <i>K</i> &gt; 0, the motion can be periodic in a whole interval of Ω around each fraction. This is called <em>mode locking</em>. On each flat step of the figure with <i>ρ</i> = <i>p</i>/<i>q</i>, the orbit settles on a cycle of period <i>q</i>. The simplest step is <i>ρ</i> = 0. A fixed point needs <i>F</i>(θ) = θ, that is sin 2πθ = 2πΩ/<i>K</i>. A solution exists exactly when |Ω| ≤ <i>K</i>/2π. So the step 0 has width <i>K</i>/π, which is 0.318 at <i>K</i> = 1. A similar calculation for the cycle of 2, to second order in <i>K</i>, gives a width close to <i>K</i><sup>2</sup>/4π for the step 1/2.</p>
-    <h3>Steps at every fraction</h3>
-    <div class="theorem not-typeset"><b>Below <i>K</i> = 1.</b> Take 0 &lt; <i>K</i> &lt; 1. For every fraction <i>p</i>/<i>q</i>, the Ω with <i>ρ</i> = <i>p</i>/<i>q</i> form an interval of positive length. The Ω that lie inside no such interval form a Cantor set of positive length. As <i>K</i> → 0, its length tends to 1. <span class="who">Arnold (1961) proved the limit. Herman proved the other statements. Figueras, Haro and Luque (2020) report these results.</span></div>
-    <div class="theorem not-typeset"><b>At <i>K</i> = 1.</b> The steps cover all of the line except a set of length zero. The rest has a Hausdorff dimension of at least 1/3 and less than 1. <span class="who">Świątek (1988) proved the first statement, and Graczyk and Świątek (1996) the bounds, for a class of maps that contains the circle map at <i>K</i> = 1.</span></div>
-    <p>Jensen, Bak and Bohr (1983, 1984) measured the widths of smaller and smaller steps at <i>K</i> = 1. From them they estimated the dimension of the rest as about 0.87. Their numbers suggested the same value for all maps with a <em>cubic inflection point</em>, a point where the slope is 0 and the graph bends like <i>x</i><sup>3</sup>. The circle map at <i>K</i> = 1 has one at θ = 0. This value is a measurement. It is not proved.</p>
-    <p>The fourth reading of the figure adds the exact widths of the 81 steps with <i>q</i> ≤ 16. For <i>K</i> = 0.5 they cover 19.2 % of the line, and the steps with <i>q</i> ≤ 32 add almost nothing more. For <i>K</i> = 1 they cover 65.0 %. The computation for this page gives 71.5 % with <i>q</i> ≤ 32 and 74.7 % with <i>q</i> ≤ 48. The rest shrinks, but slowly.</p>
-    <h3>Arnold tongues</h3>
-    <p>Each step, drawn for all <i>K</i> at once, is a region of the (Ω, <i>K</i>) plane. Such a region is called an <em>Arnold tongue</em>. At <i>K</i> = 0 each tongue is one point, a fraction. It widens as <i>K</i> grows. For <i>K</i> &gt; 1 the tongues overlap and the map is no longer one-to-one. This exhibit stays at <i>K</i> ≤ 1.</p>
-    <h3>Copies of the staircase</h3>
-    <p>The fractions <i>F</i><sub><i>n</i></sub>/<i>F</i><sub><i>n</i>+1</sub> of Fibonacci numbers, 1/2, 2/3, 3/5, 5/8, …, approach the golden mean. Let Ω<sub><i>n</i></sub> be the Ω where the cycle with this rotation number passes through θ = 0. For <i>K</i> = 0 the cycle is the rotation, and Ω<sub><i>n</i></sub> = <i>F</i><sub><i>n</i></sub>/<i>F</i><sub><i>n</i>+1</sub>. The numerator of <i>F</i><sub><i>n</i></sub>/<i>F</i><sub><i>n</i>+1</sub> − <i>F</i><sub><i>n</i>−1</sub>/<i>F</i><sub><i>n</i></sub> is <i>F</i><sub><i>n</i></sub><sup>2</sup> − <i>F</i><sub><i>n</i>−1</sub><i>F</i><sub><i>n</i>+1</sub> = ±1, by induction on <i>n</i>. So the differences are ±1/(<i>F</i><sub><i>n</i></sub><i>F</i><sub><i>n</i>+1</sub>), and the ratio of two successive differences tends to −φ<sup>2</sup> = −2.618…, where φ = (1 + √5)/2.</p>
-    <p>The figure finds Ω<sub><i>n</i></sub> by bisection for every <i>K</i>. Below <i>K</i> = 1 the ratio is again −2.618. At <i>K</i> = 1 it changes to −2.834. MathWorld quotes the limit −2.833 for these Ω<sub><i>n</i></sub> from Feigenbaum, Kadanoff and Shenker (1982). So near the point where <i>ρ</i> is the golden mean, the steps at <i>K</i> = 1 repeat on smaller and smaller scales: each new level of Fibonacci fractions sits in a gap about 2.83 times smaller than the one before. Choose <i>ρ</i> = (√5 − 1)/2 and <i>K</i> = 1, and zoom in.</p>
-    <p class="aside not-typeset"><b>The Cantor function.</b> The <em>Cantor function</em> is a simpler devil's staircase. The Cantor set is made by removing the open middle third of [0, 1], then the middle thirds of the two parts that are left, and so on. The Cantor function is constant on each removed interval. It rises only on the Cantor set, whose dimension is log 2/log 3 ≈ 0.63 by <a href="/ifs/#moran">Moran's equation</a>. <a href="/chance/#cantor">Random Cantor sets</a> are made in a similar way. The staircase of the circle map at <i>K</i> = 1 also rises only on a set of length zero. But its steps sit at every fraction, and the dimension of its rising set is not known exactly.</p>
-    <h3>What the figure cannot show</h3>
-    <p>A computer cannot decide if a rotation number is irrational. The figure follows each orbit for a finite number of steps. A rotation number that is measured from <i>n</i> steps can be wrong by about 1/<i>n</i>. A cycle is reported only if the orbit has settled on it, and only up to period 400. Steps that are narrower than one column are not seen. Even the numbers themselves are finite: the exhibit <a href="#finite">Chaos on a computer</a> shows that a rotation computed with <i>b</i> bits always has a period.</p>
-  </div>
-</section>
+
+      <div class="prose typeset">
+        <h3>Gaps of only three lengths</h3>
+        <p>With an irrational step the points spread evenly: the share of the first <i>n</i> points that falls in an arc tends to the length of the arc. Weyl, Sierpiński and Bohl proved this in 1909 and 1910.</p>
+        <p>A finite run has a stronger order. Stop after <i>n</i> passes: the <i>n</i> points cut the circle into <i>n</i> gaps. The <em>three-gap theorem</em> says that the gaps have at most three lengths, and if there are three, the longest is the sum of the other two. Sós, Surányi and Świerczkowski proved it in 1957 to 1959.</p>
+        <p>Compare <i>n</i> = <button class="set" data-for="rotation-gaps" data-set='{"n":12}'>12</button> <button class="set" data-for="rotation-gaps" data-set='{"n":13}'>13</button> <button class="set" data-for="rotation-gaps" data-set='{"n":14}'>14</button>. For the golden mean, the rows with two lengths are the Fibonacci numbers 2, 3, 5, 8, 13, 21, 34, 55. Another step: <button class="set" data-for="rotation-gaps" data-set='{"alpha":"pi","n":30}'><i>α</i> = π − 3</button>.</p>
+      </div>
+      <figure class="live wide not-typeset" id="rotation-gaps" data-fig="rotation-gaps" data-opts='{"alpha":"golden","n":12}'>
+        <figcaption>The circle: the first <i>n</i> points <i class="k1">θ</i>, each gap shaded by its length (see the key). The rows: one for each <i>n</i>, the circle cut open at 0. No row has a fourth shade. <b class="k4">Purple dots</b>: rows with two lengths.</figcaption>
+      </figure>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Bend the circle</h3>
+          <p>Now let the step depend on the state. The rule adds a wave of size <i class="k2" data-hl="K">K</i> to the step <i class="k2" data-hl="Omega">Ω</i>:</p>
+          <p class="display-math not-typeset"><i class="k1" data-hl="theta">θ</i> ← <i class="k1">θ</i> + <i class="k2" data-hl="Omega">Ω</i> − (<i class="k2" data-hl="K">K</i>/2π) · sin 2π<i class="k1">θ</i>&ensp;mod 1</p>
+          <p>This is the <em>circle map</em>. For <i class="k2">K</i> = 0 it is the rotation again. The left panel runs it as a cobweb, as in <a href="/chaos/#cobweb">chapter 1</a>. The <em>rotation number</em> <i class="k3" data-hl="rho">ρ</i> is the average turn per pass, measured without the wrap.</p>
+          <ol class="try">
+            <li><button class="set" data-for="rotation-bend" data-set='{"K":0,"omega":0.36}'><i>K</i> = 0, <i>Ω</i> = 0.36</button> <i class="k3">ρ</i> = 0.36 = 9/25: a loop of 25 passes.</li>
+            <li><button class="set" data-for="rotation-bend" data-set='{"K":0.5,"omega":0.36}'><i>K</i> = 0.5</button> No loop shows up, and <i class="k3">ρ</i> ≈ 0.355.</li>
+            <li><button class="set" data-for="rotation-bend" data-set='{"K":1,"omega":0.36}'><i>K</i> = 1</button> A loop of 3: <i class="k3">ρ</i> = 1/3 exactly. The bend pulls the program onto a fraction. This is <em>mode locking</em>.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="rotation-bend" data-fig="rotation-bend" data-opts='{"K":1,"omega":0.36}'>
+          <figcaption>Left: the graph of one pass, with the cobweb of the last passes from <i class="k1">θ</i> = 0. Right: the states <i class="k1">θ</i> on the circle. <b class="k4">Purple</b>: the states of the loop, if there is one.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>A staircase with a step at every fraction</h3>
+        <p>Run the program for every <i class="k2">Ω</i> from 0 to 1 and plot <i class="k3">ρ</i>. Without a bend the plot is the diagonal <i class="k3">ρ</i> = <i class="k2">Ω</i>. With a bend it is flat on a whole interval around each fraction <i>p</i>/<i class="k4">q</i>, a <em>step</em> where the program settles on a loop of length <i class="k4">q</i>. The plot is a <em>devil's staircase</em>.</p>
+        <ol class="try">
+          <li>Grow the bend: <button class="set" data-for="rotation-stair" data-set='{"K":0}'><i>K</i> = 0</button> <button class="set" data-for="rotation-stair" data-set='{"K":0.5}'>0.5</button> <button class="set" data-for="rotation-stair" data-set='{"K":1}'>1</button>, or press ▷.</li>
+          <li>At <i class="k2">K</i> = 1, zoom in <button class="set" data-for="rotation-stair" data-set='{"K":1,"view":"a"}'>between 1/3 and 1/2</button>: the widest step is 2/5. Then <button class="set" data-for="rotation-stair" data-set='{"K":1,"view":"b"}'>between 1/3 and 2/5</button>: the widest is 3/8. Then <button class="set" data-for="rotation-stair" data-set='{"K":1,"view":"c"}'>between 3/8 and 2/5</button>: 5/13.</li>
+        </ol>
+        <p>Each window looks much like the whole. In each, the widest step between <i>p</i>/<i>q</i> and <i>r</i>/<i>s</i> is (<i>p</i>&nbsp;+&nbsp;<i>r</i>)/(<i>q</i>&nbsp;+&nbsp;<i>s</i>).</p>
+      </div>
+      <figure class="live wide not-typeset" id="rotation-stair" data-fig="rotation-stair" data-opts='{"K":1,"view":"whole"}'>
+        <figcaption><b class="k3">Green</b>: the rotation number <i class="k3">ρ</i> against the step <i class="k2">Ω</i>. <b class="k4">Purple</b>: the steps, labelled <i>p</i>/<i>q</i>. Grey dashes: <i class="k2">K</i> = 0. Point at the plot to read one column.</figcaption>
+      </figure>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Steps that almost fill the line</h3>
+          <p>Draw each step for every bend at once, and it becomes an <em>Arnold tongue</em>: a region that starts as one point, its fraction, at <i class="k2">K</i> = 0 and widens as <i class="k2">K</i> grows.</p>
+          <p>For 0 &lt; <i class="k2">K</i> &lt; 1, every fraction has a step, yet the <i class="k2">Ω</i> outside all steps still have positive total length (Arnold, 1961; Herman). At <i class="k2">K</i> = 1, the steps cover the line except a set of length zero (Świątek, 1988). That set is a fractal, of dimension between 1/3 and 1 (Graczyk and Świątek, 1996).</p>
+          <p>The steps with <i class="k4">q</i> ≤ 16 alone cover 19.2 % of the line at <i class="k2">K</i> = 0.5 and 65.0 % at <i class="k2">K</i> = 1. A computer cannot see the rest: <i>n</i> passes measure <i class="k3">ρ</i> only to about 1/<i>n</i>, and a phase stored in finitely many bits always ends in a loop (<a href="#finite">chapter 6</a>).</p>
+        </div>
+        <figure class="live not-typeset" id="rotation-tongues" data-fig="rotation-tongues">
+          <figcaption><b class="k4">Purple</b>: the tongues of the fractions <i>p</i>/<i class="k4">q</i> with <i class="k4">q</i> ≤ 8, darker for smaller <i class="k4">q</i>. Ochre dashes: the bends <i class="k2">K</i> = 0.5 and 1.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The loop length.</b> After <i>n</i> passes the rotation gives θ<sub><i>n</i></sub> = θ<sub>0</sub> + <i>n</i>α mod 1, so θ<sub><i>n</i></sub> = θ<sub>0</sub> exactly when <i>n</i>α is whole. If α = <i>p</i>/<i>q</i> in lowest terms, <i>q</i> divides <i>n</i><i>p</i> only if <i>q</i> divides <i>n</i>. So the smallest such <i>n</i> is <i>q</i>.</p>
+        <p><b>Every arc is visited.</b> Let α be irrational and take a whole number <i>N</i>. Among the <i>N</i> + 1 points θ<sub>0</sub>, …, θ<sub><i>N</i></sub>, two are closer than 1/<i>N</i>, say θ<sub><i>i</i></sub> and θ<sub><i>j</i></sub> with <i>i</i> &lt; <i>j</i>. They differ, since α is irrational, so <i>m</i> = <i>j</i> − <i>i</i> passes move every point by the same small distance <i>d</i>, with 0 &lt; <i>d</i> &lt; 1/<i>N</i>. The points θ<sub>0</sub>, θ<sub><i>m</i></sub>, θ<sub>2<i>m</i></sub>, … go round the circle in steps of <i>d</i>, so every arc longer than 1/<i>N</i> holds one of them.</p>
+        <p><b>The rotation number.</b> Compute on the line, without the wrap: <i>F</i>(θ) = θ + Ω − (<i>K</i>/2π) sin 2πθ, and ρ = lim (<i>F</i><sup><i>n</i></sup>(θ) − θ)/<i>n</i>. The slope <i>F</i> ′(θ) = 1 − <i>K</i> cos 2πθ is never negative for <i>K</i> ≤ 1, so <i>F</i> keeps the order of points on the circle. For such maps the limit exists and does not depend on θ. Each pass moves the state by between Ω − <i>K</i>/2π and Ω + <i>K</i>/2π, so |ρ − Ω| ≤ <i>K</i>/2π.</p>
+        <p><b>The step at 0.</b> The step ρ = 0 needs a state that one pass does not change: <i>F</i>(θ) = θ, that is sin 2πθ = 2πΩ/<i>K</i>. A solution exists exactly when |Ω| ≤ <i>K</i>/2π. So this step has width <i>K</i>/π, which is 0.318 at <i>K</i> = 1.</p>
+        <p><b>The theorems.</b> For 0 &lt; <i>K</i> &lt; 1 the Ω outside all steps form a Cantor set of positive length, and that length tends to 1 as <i>K</i> → 0 (Arnold proved the limit, Herman the other statements). At <i>K</i> = 1 the rest has length zero (Świątek). Graczyk and Świątek proved the bounds on its Hausdorff dimension for a class of maps that contains this one. Jensen, Bak and Bohr (1983, 1984) measured it as about 0.87; that value is not proved.</p>
+      </details>
+    </section>

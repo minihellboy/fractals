@@ -1,0 +1,108 @@
+<section class="chapter" id="hall" data-short="Shrink a concert hall">
+      <h2><span class="cell-no">1</span>Shrink a concert hall</h2>
+      <p class="hook">A scale model runs the program of the hall on lengths multiplied by <i>s</i>. The echoes follow; the air does not.</p>
+
+      <div class="prose typeset">
+        <p>Acousticians test a hall before it is built, in a <em>scale model</em>: a copy with every length multiplied by one factor <i class="k2" data-hl="s">s</i>, such as 1/10. Think of the sound as a program. Its input is the room; its output is the echoes at a listener. Sound keeps its speed <i>c</i> in the model, so every time shrinks by <i class="k2">s</i>. To keep the waves in proportion, the frequency grows by 1/<i class="k2">s</i>:</p>
+        <p class="display-math not-typeset"><i>L</i>′ = <i class="k2">s</i> · <i>L</i>,&emsp;&emsp;<i class="k1" data-hl="t">t</i>′ = <i class="k2">s</i> · <i class="k1">t</i>,&emsp;&emsp;<i>f</i>′ = <i>f</i> / <i class="k2">s</i></p>
+        <ol class="try">
+          <li>Try the scale <button class="set" data-for="hall-twin" data-set='{"n":2,"scaleF":true}'>1 : 2</button> <button class="set" data-for="hall-twin" data-set='{"n":10,"scaleF":true}'>1 : 10</button> <button class="set" data-for="hall-twin" data-set='{"n":50,"scaleF":true}'>1 : 50</button>: the pictures stay the same.</li>
+          <li><button class="set" data-for="hall-twin" data-set='{"n":10,"scaleF":false}'>Keep the frequency</button>: the model holds 1.3 wavelengths instead of 13.1.</li>
+        </ol>
+      </div>
+      <figure class="live wide not-typeset" id="hall-twin" data-fig="hall-twin" data-opts='{"n":10}'></figure>
+
+      <div class="prose typeset">
+        <p>The <em>wavelength</em> is <i class="k3" data-hl="lambda">λ</i> = <i>c</i>/<i>f</i>. A wave bends around a pillar according to the pillar's size in wavelengths. So the model keeps <i class="k3">L</i>/<i class="k3">λ</i>, and <i class="k3">λ</i>′ = <i class="k2">s</i><i class="k3">λ</i> gives <i>f</i>′ = <i>f</i>/<i class="k2">s</i>.</p>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>How the program finds the echoes</h3>
+          <p>A wall reflects sound like a mirror. So an echo seems to come from an <em>image source</em>, the mirror image of the source. Images of images give echoes from two walls. The program is one loop:</p>
+          <pre class="hall-code not-typeset"><b>for each</b> image source:
+    <i data-hl="d">d</i> = distance(image, listener)
+    echo at time <span class="k1">t</span> = <i data-hl="d">d</i> / c</pre>
+          <p>Multiply every length by <i class="k2">s</i>: each <i data-hl="d">d</i> becomes <i class="k2">s</i><i>d</i>, each echo comes at <i class="k2">s</i><i class="k1">t</i>. Show <button class="set" data-for="hall-mirror" data-set='{"order":0,"t":0.06}'>the direct path</button> <button class="set" data-for="hall-mirror" data-set='{"order":1,"t":0.12}'>one wall</button> <button class="set" data-for="hall-mirror" data-set='{"order":2,"t":0.18}'>two walls</button>.</p>
+        </div>
+        <figure class="live not-typeset" id="hall-mirror" data-fig="hall-mirror" data-opts='{"order":1}'></figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Two echograms, one clock</h3>
+          <p>An <em>echogram</em> is the output: one bar per echo, at its arrival time, as high as its level.</p>
+          <p>Stretch the model's time by <i class="k2" data-hl="k">k</i> = <button class="set" data-for="hall-echo" data-set='{"k":1}'>1</button> <button class="set" data-for="hall-echo" data-set='{"k":3}'>3</button> <button class="set" data-for="hall-echo" data-set='{"k":10}'>10</button>. At <i class="k2">k</i> = 1/<i class="k2">s</i> each bar stands under its partner in the hall, at every scale.</p>
+        </div>
+        <figure class="live not-typeset" id="hall-echo" data-fig="hall-echo" data-opts='{"mode":"time","n":10}'></figure>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>What does not scale: the air</h3>
+          <p>Air takes energy from sound. The <em>attenuation coefficient</em> <i class="k1" data-hl="m">m</i>, in decibels per metre, grows fast with the frequency. A model path is <i class="k2">s</i> times as long, so its air must take 1/<i class="k2">s</i> times as much per metre, at 1/<i class="k2">s</i> times the frequency:</p>
+          <p class="display-math not-typeset"><i class="k4" data-hl="need">m</i><span class="k4">′</span>(<i>f</i>/<i class="k2">s</i>) = <i class="k1" data-hl="m">m</i>(<i>f</i>) / <i class="k2">s</i></p>
+          <p>On logarithmic axes this is a <span class="k3" data-hl="slope">shift at 45°</span> (Ishii, Hirano and Tachibana 1968). At 1 : 10 and 2 kHz, room air takes 5 times too much. Compare <button class="set" data-for="hall-air" data-set='{"n":10,"f":2000,"air":"room"}'>room air</button> <button class="set" data-for="hall-air" data-set='{"n":10,"f":2000,"air":"dry"}'>dried air</button> <button class="set" data-for="hall-air" data-set='{"n":50,"f":4000,"air":"still"}'>no relaxation at 1 : 50</button>.</p>
+        </div>
+        <figure class="live not-typeset" id="hall-air" data-fig="hall-air" data-opts='{"n":10}'></figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Dried air and nitrogen</h3>
+          <p>Late echoes travel far, so the model's are too weak: the last by 5.8 dB.</p>
+          <p>Oxygen absorbs most near its <em>relaxation frequency</em>, which water vapour sets: about 35 kHz in room air, 0.3 kHz at 2 % humidity. So model makers dry the air or use nitrogen. The 1 : 10 model of the Copenhagen Concert Hall was filled with nitrogen (Gonchar 2010).</p>
+          <p>Try <button class="set" data-for="hall-dry" data-set='{"air":"room"}'>room air</button> <button class="set" data-for="hall-dry" data-set='{"air":"dry"}'>dried air</button> <button class="set" data-for="hall-dry" data-set='{"air":"ideal"}'>corrected</button>.</p>
+        </div>
+        <figure class="live not-typeset" id="hall-dry" data-fig="hall-echo" data-opts='{"mode":"air","n":10,"air":"room"}'></figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The loss on one path.</b> In the hall a path of length <i>d</i> loses <i>m</i>(<i>f</i>) · <i>d</i> decibels. In the model it is <i>s</i><i>d</i> long and measured at <i>f</i>/<i>s</i>. Equal losses need <i>m</i>′(<i>f</i>/<i>s</i>) · <i>s</i><i>d</i> = <i>m</i>(<i>f</i>) · <i>d</i>. Ćirić and Pantić (2012) state this rule as their equation (1).</p>
+        <p><b>The formula of the standard.</b> ISO 9613-1 (1993) gives <i>m</i> as a sum of three terms. The first is the <em>classical absorption</em> from viscosity and heat conduction, proportional to <i>f</i><sup>2</sup>. The other two come from oxygen and nitrogen molecules. For oxygen at normal pressure the relaxation frequency is <i>f</i><sub>rO</sub> = 24 + 4.04 · 10<sup>4</sup> · <i>h</i>(0.02 + <i>h</i>)/(0.391 + <i>h</i>) Hz, where <i>h</i> is the molar concentration of water vapour in per cent: <i>h</i> ≈ 1.15 at 20 °C and 50 % humidity. The standard says its formulas serve also for scale models, to about ±10 % in room air and ±20 % in air as dry as 2 %.</p>
+        <p><b>Why drying has a limit.</b> Without relaxation only the classical part is left. At <i>f</i>/<i>s</i> it is 1/<i>s</i><sup>2</sup> times its value at <i>f</i>, and the rule asks for 1/<i>s</i> times. At 4 kHz and 1 : 50 it gives 6.4 dB/m, and the model needs 1.5 dB/m.</p>
+        <p><b>Other ways.</b> Ćirić and Pantić (2012) describe a numerical compensation: amplify the echoes measured in room air by the excess loss. This also amplifies the background noise. <b>History.</b> Ishii, Hirano and Tachibana (1968) report that Spandöck and the NHK laboratories used air at 2 % humidity. In a 1/10 model of a reverberation room of 195 m<sup>3</sup>, they replaced the air by nitrogen with less than 2 % oxygen. From 14 % to 78 % humidity, the reverberation times stayed within the experimental error of their prediction without oxygen absorption.</p>
+      </details>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>The rule behind every scale model</h3>
+          <p>A law of physics cannot depend on our units. So it can depend only on <em>numbers without units</em>: combinations in which the units cancel. Buckingham (1914) proved this in general.</p>
+          <div class="theorem not-typeset"><b>Buckingham's Π theorem.</b> A complete equation between <i>N</i> quantities in <i>U</i> fundamental units is a relation between <i>N</i> − <i>U</i> independent products of their powers, each without units.</div>
+          <p>The echoes have seven quantities (the pressures <i>p</i> and <i>p</i><sub>0</sub> at listener and source, <i class="k1">t</i>, <i>L</i>, <i>f</i>, <i>c</i>, <i class="k1">m</i>) in three units (metre, second, pascal). Four numbers remain:</p>
+          <p class="display-math not-typeset"><i>p</i>/<i>p</i><sub>0</sub> = Φ(<span class="k3" data-hl="pi"><i>c</i><i>t</i>/<i>L</i></span>, <span class="k3" data-hl="pi"><i>f</i><i>L</i>/<i>c</i></span>, <span class="k3" data-hl="pi"><i>m</i><i>L</i></span>)</p>
+          <p>Keep them, and the model copies the hall.</p>
+        </div>
+        <figure class="still not-typeset" id="hall-groups">
+          <table class="data-table">
+            <thead><tr><th>Number without units</th><th>Hall, 2 kHz</th><th>Model 1 : 10, 20 kHz, room air</th></tr></thead>
+            <tbody>
+              <tr><th><span class="k3"><i>c</i><i>t</i>/<i>L</i></span>, time in room crossings, at the direct sound</th><td>0.536</td><td>0.536</td></tr>
+              <tr><th><span class="k3"><i>f</i><i>L</i>/<i>c</i></span>, room length in wavelengths</th><td>209.8</td><td>209.8</td></tr>
+              <tr><th><span class="k3"><i>m</i><i>L</i></span>, decibels lost in one room length</th><td>0.36</td><td class="hall-bad">1.89</td></tr>
+            </tbody>
+          </table>
+          <figcaption>The <span class="hall-bad">third</span> number is five times too large: the late echoes lose too much.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Why scaling laws are power laws</h3>
+          <p>Suppose a law <i>y</i> = <i>F</i>(<i>x</i>) keeps its form when the unit of <i>x</i> changes by a factor <i class="k2" data-hl="k">k</i>:</p>
+          <p class="display-math not-typeset"><i>F</i>(<i class="k2">k</i><i>x</i>) = <i>g</i>(<i class="k2">k</i>) · <i>F</i>(<i>x</i>)&emsp;for all <i>x</i>.</p>
+          <p>If this holds for every <i class="k2">k</i>, then <i>F</i>(<i>x</i>) = <i>C</i> · <i>x</i><sup><i class="k3" data-hl="a">a</i></sup>, a <em>power law</em>: on logarithmic axes, a line of slope <i class="k3">a</i>.</p>
+          <p>Test <button class="set" data-for="hall-form" data-set='{"law":"power","k":2}'>a power law</button> <button class="set" data-for="hall-form" data-set='{"law":"exponential","k":2}'>an exponential</button> <button class="set" data-for="hall-form" data-set='{"law":"wiggle","k":3}'>a wave, <i>k</i> = 3</button> <button class="set" data-for="hall-form" data-set='{"law":"wiggle","k":2}'>a wave, <i>k</i> = 2</button>. The wave works only for <i>k</i> = 3, 9, …: see <a href="#symmetry">the next chapter</a>.</p>
+        </div>
+        <figure class="live not-typeset" id="hall-form" data-fig="hall-form" data-opts='{"law":"power","k":2}'></figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the proof</summary>
+        <p>Let <i>F</i> be positive and continuous, with <i>F</i>(<i>k</i><i>x</i>) = <i>g</i>(<i>k</i>)<i>F</i>(<i>x</i>) for all <i>k</i>, <i>x</i> &gt; 0. Put <i>x</i> = 1: <i>g</i>(<i>k</i>) = <i>F</i>(<i>k</i>)/<i>F</i>(1). So <i>G</i> = <i>F</i>/<i>F</i>(1) satisfies <i>G</i>(<i>k</i><i>x</i>) = <i>G</i>(<i>k</i>)<i>G</i>(<i>x</i>).</p>
+        <p>Write <i>x</i> = e<sup><i>u</i></sup> and <i>H</i>(<i>u</i>) = ln <i>G</i>(e<sup><i>u</i></sup>). Then <i>H</i>(<i>u</i> + <i>v</i>) = <i>H</i>(<i>u</i>) + <i>H</i>(<i>v</i>). With <i>a</i> = <i>H</i>(1), this gives <i>H</i>(<i>u</i>) = <i>a</i><i>u</i> for every rational <i>u</i>, and by continuity for every real <i>u</i>. So <i>F</i>(<i>x</i>) = <i>F</i>(1) · <i>x</i><sup><i>a</i></sup>.</p>
+        <p><b>The air, once more.</b> Let the absorption be a power law, <i>m</i> = <i>C</i><i>f</i><sup><i>a</i></sup>. The rule <i>m</i>′(<i>f</i>/<i>s</i>) = <i>m</i>(<i>f</i>)/<i>s</i> then asks for <i>m</i>′ = <i>s</i><sup><i>a</i>−1</sup> · <i>C</i><i>f</i><sup><i>a</i></sup>. One air serves both rooms only for <i>a</i> = 1. The classical part has <i>a</i> = 2: this is the limit of drying.</p>
+        <p>If the law holds only for the factors of a fixed set, such as 3, 9, 27, …, other solutions exist, like the wave in the figure. <a href="#trial">Put a power law on trial</a> shows how to recognise a power law in data.</p>
+      </details>
+    </section>

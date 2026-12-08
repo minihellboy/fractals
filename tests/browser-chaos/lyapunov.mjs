@@ -1,77 +1,113 @@
-// Browser check of the exhibit "Measuring chaos". It uses every control once and tests the readings.
-// Every orbit starts at 0.3, so the numbers repeat; the limits leave room for small differences between engines.
-export async function check({page, assert, text, number, pause, until, visit, ink}) {
-  const fig = '#fig-lyapunov', click = sel => page.locator(`${fig} ${sel}`).click();
-  const pressedOf = sel => page.locator(`${fig} ${sel}`).getAttribute('aria-pressed');
-  const near = (x, y, tol, what) => assert.ok(Math.abs(x - y) <= tol, `${what}: ${x} is not within ${tol} of ${y}`);
-  const picture = () => page.locator('#lyapunov-canvas').evaluate(c => c.toDataURL());
-  // the two numbers of the last reading: the step where the distance passes 0.1, and the step that the line gives
-  const cross = async () => (await text('#lyapunov-cross')).match(/[0-9.]+/g).map(Number);
+// Browser check of the chapter "How fast an error grows": the values in the text drive the figures, every control
+// changes its figure, and the readings agree with the engine.
+import {pair, firstAbove, lyapunov, stepsPerDigit, findCycle, runningMean, toBits, tentBits, commonBits, knownBits, bitsToX, hInverse} from '../../memory-lab/chaos/engine-lyapunov.mjs';
 
-  // The first drawing: r = 3.7, starting distance 10⁻¹⁰. The curve λ(r) is computed in slices.
-  await page.waitForSelector(`${fig}[data-state="done"]`);
-  assert.equal(await text('#lyapunov-r-value'), 'r = 3.700'); assert.equal(await text('#lyapunov-gap-value'), '10⁻¹⁰');
-  assert.equal(await pressedOf('[data-r="3.7"]'), 'true'); assert.equal(await pressedOf('[data-r="4"]'), 'false');
-  near(await number('#lyapunov-measured'), .356, .005, 'λ at r = 3.7');
-  assert.equal(await text('#lyapunov-exact'), 'not given here'); assert.equal(await text('#lyapunov-orbit'), 'no period up to 256');
-  near(await number('#lyapunov-digits'), Math.LN10 / await number('#lyapunov-measured'), .01, 'steps per digit');
-  let [seen, line] = await cross();
-  near(line, Math.log(1e9) / await number('#lyapunov-measured'), .2, 'the line reaches 0.1'); assert.ok(Math.abs(seen - line) < 15, `the distance passes 0.1 at ${seen}, the line at ${line}`);
-  assert.ok(await ink('#lyapunov-canvas') > 30000, 'the canvas shows the orbits, the distance, the strip and the curve');
+export async function check({page, assert, text, pause, visit, ink, picture}) {
+  const click = async (fig, label) => { await page.locator(`#lyapunov button.set[data-for="${fig}"]`, {hasText: label}).first().click(); await pause(80); };
+  const out = (fig, i) => text(`#${fig} .fig-readout span:nth-child(${i}) output`);
 
-  // r = 4: λ = ln 2, one digit every 3.32 steps; the distance 10⁻¹⁰ grows to 0.1 in about 30 steps.
-  await click('[data-r="4"]');
-  assert.equal(await pressedOf('[data-r="4"]'), 'true'); assert.equal(await pressedOf('[data-r="3.7"]'), 'false');
-  assert.equal(await text('#lyapunov-r-value'), 'r = 4.000');
-  near(await number('#lyapunov-measured'), Math.LN2, .02, 'λ at r = 4');
-  assert.match(await text('#lyapunov-exact'), /^ln 2 = 0\.6931$/);
-  [seen, line] = await cross(); near(line, Math.log(1e9) / await number('#lyapunov-measured'), .2, 'line at r = 4'); assert.ok(seen > 20 && seen < 45, `r = 4: the distance passes 0.1 at ${seen}`);
-  near(await number('#lyapunov-digits'), 3.32, .1, 'digits at r = 4');
+  // the two runs: the program shows r, the trace shows the states of the last pass
+  await visit('#lyapunov-twin');
+  for (const r of ['3.7', '4', '3.2']) {
+    await click('lyapunov-twin', `r = ${r}`);
+    const code = await text('#lyapunov-twin .lyapunov-code'), run = pair(Number(r), .3, 1e-10, 80);
+    assert.match(code, new RegExp(`r = ${r}\\n`), `the program shows r = ${r}`);
+    assert.match(code, /pass 80:/);
+    assert.ok(code.includes(`a = ${run.a[80].toFixed(12)}`) && code.includes(`b = ${run.b[80].toFixed(12)}`), `the states of pass 80 at r = ${r}`);
+    assert.equal(await page.locator('#lyapunov-twin .fig-buttons button[aria-pressed="true"]').textContent(), r === '3.2' ? 'r = 3.2' : r);
+  }
+  assert.match(await text('#lyapunov-twin .lyapunov-code'), /all 12 decimals agree/, 'at r = 3.2 the loop removes the bug');
+  assert.equal(firstAbove(pair(3.7, .3, 1e-10, 80).d, .1), 62, 'the text says pass 62');
+  await page.locator('#lyapunov-twin .fig-buttons button', {hasText: '3.7'}).click(); await pause(60);
+  const twin = await picture('#lyapunov-twin canvas');
+  await page.locator('#lyapunov-twin .fig-step').click(); await pause(60);
+  assert.ok(await ink('#lyapunov-twin canvas') > 1500, 'the two runs are drawn');
+  assert.equal(await picture('#lyapunov-twin canvas'), twin, 'run again ends in the same picture');
 
-  // The windows: cycles of period 2, 4 and 3, with λ < 0 and the value on the cycle.
-  await click('[data-r="3.2"]');
-  assert.equal(await text('#lyapunov-orbit'), 'goes to a cycle of period 2');
-  assert.match(await text('#lyapunov-exact'), /^½ ln\|4 \+ 2r − r²\| = −0\.9163$/); near(await number('#lyapunov-measured'), Math.log(.4), 1e-3, 'λ at r = 3.2');
-  assert.equal(await text('#lyapunov-digits'), 'none: λ ≤ 0'); assert.equal(await text('#lyapunov-cross'), 'not within 100');
-  await click('[data-r="3.5"]');
-  assert.equal(await text('#lyapunov-orbit'), 'goes to a cycle of period 4'); assert.match(await text('#lyapunov-exact-label'), /on the cycle/);
-  near(await number('#lyapunov-exact'), await number('#lyapunov-measured'), 2e-3, 'λ on the cycle of period 4');
-  await click('[data-r="3.83"]');
-  assert.equal(await text('#lyapunov-orbit'), 'goes to a cycle of period 3'); assert.ok(await number('#lyapunov-measured') < -.3);
-  // r = 1 + √5: ½ is on the cycle; the formula gives −∞, the computer a large negative number
-  await click('[data-r="1+√5"]');
-  assert.equal(await text('#lyapunov-r-value'), 'r = 1 + √5 ≈ 3.2361'); assert.equal(await pressedOf('[data-r="1+√5"]'), 'true');
-  assert.equal(await text('#lyapunov-exact'), 'ln 0 = −∞'); assert.ok(await number('#lyapunov-measured') < -10, 'a large negative number');
+  // the error on a log scale: buttons in the text set the first error and r; the readings follow the engine
+  await visit('#lyapunov-gap');
+  assert.equal(await out('lyapunov-gap', 1), lyapunov(3.7).toFixed(3));
+  assert.equal(await out('lyapunov-gap', 2), stepsPerDigit(lyapunov(3.7)).toFixed(2));
+  for (const k of [6, 10, 15]) {
+    await click('lyapunov-gap', `10−${k}`);
+    assert.equal(await page.locator('#lyapunov-gap input[type=range]').inputValue(), String(k));
+    assert.equal(await out('lyapunov-gap', 3), String(firstAbove(pair(3.7, .3, 10 ** -k, 100).d, .1)), `crossing for 10^-${k}`);
+  }
+  await page.locator('#lyapunov-gap input[type=range]').fill('4'); await pause(60);
+  assert.equal(await out('lyapunov-gap', 3), String(firstAbove(pair(3.7, .3, 1e-4, 100).d, .1)));
+  await click('lyapunov-gap', 'r = 3.2');
+  assert.equal(await out('lyapunov-gap', 1), lyapunov(3.2).toFixed(3));
+  assert.match(await out('lyapunov-gap', 2), /shrinks/);
+  for (const r of ['3.5', '3.9', '4']) {
+    await page.locator('#lyapunov-gap .fig-buttons button', {hasText: r}).click(); await pause(60);
+    assert.equal(await out('lyapunov-gap', 1), lyapunov(Number(r)).toFixed(3), `λ at ${r}`);
+  }
+  assert.equal(await out('lyapunov-gap', 2), '3.32', 'one decimal digit every 3.32 passes at r = 4');
+  assert.ok(await ink('#lyapunov-gap canvas') > 1500, 'the distances are drawn');
 
-  // The slider for r: r = 2.9 is a fixed point with λ = ln 0.9.
-  await page.locator('#lyapunov-r').fill('2.9');
-  assert.equal(await text('#lyapunov-r-value'), 'r = 2.900'); assert.equal(await text('#lyapunov-orbit'), 'goes to a fixed point');
-  assert.match(await text('#lyapunov-exact'), /^ln\|2 − r\| = −0\.1054$/); near(await number('#lyapunov-measured'), Math.log(.9), 1e-3, 'λ at r = 2.9');
-  assert.equal(await page.locator(`${fig} [aria-pressed="true"]`).count(), 0, 'no button for r = 2.9');
-  // r = 3: the cycle doubles, λ = 0; the measured value is a little below 0 and no period is found
-  await page.locator('#lyapunov-r').fill('3');
-  assert.match(await text('#lyapunov-exact'), /^ln 1 = 0\.0000$/); assert.equal(await text('#lyapunov-orbit'), 'no period up to 256'); const atThree = await number('#lyapunov-measured'); assert.ok(atThree <= 0 && atThree > -.01, `λ at r = 3: ${atThree}`);
+  // the running average
+  await visit('#lyapunov-average');
+  for (const r of ['3.7', '4', '3.5']) {
+    await click('lyapunov-average', `r = ${r}`);
+    assert.equal(await out('lyapunov-average', 3), lyapunov(Number(r)).toFixed(3));
+    assert.equal(await out('lyapunov-average', 2), runningMean(Number(r), .3, 200).mean[199].toFixed(3));
+  }
+  await page.locator('#lyapunov-average .fig-buttons button', {hasText: '3.83'}).click(); await pause(60);
+  assert.ok(Number(await out('lyapunov-average', 3)) < 0, 'λ < 0 in the window of period 3');
+  await page.locator('#lyapunov-average .fig-buttons button', {hasText: '3.7'}).click(); await pause(60);
+  const before = await picture('#lyapunov-average canvas');
+  await page.locator('#lyapunov-average input[type=range]').fill('0.71'); await pause(80);
+  assert.notEqual(await picture('#lyapunov-average canvas'), before, 'the start changes the bars');
+  assert.equal(await out('lyapunov-average', 2), runningMean(3.7, .71, 200).mean[199].toFixed(3));
 
-  // The slider for the starting distance: 10⁻¹⁵ at r = 4 takes about 50 steps to reach 0.1.
-  await click('[data-r="4"]'); const before = await picture();
-  await page.locator('#lyapunov-gap').fill('15');
-  assert.equal(await text('#lyapunov-gap-value'), '10⁻¹⁵'); assert.equal(await page.locator('#lyapunov-gap').getAttribute('aria-valuetext'), '10 to the power −15');
-  [seen, line] = await cross(); near(line, Math.log(1e14) / await number('#lyapunov-measured'), .2, 'line for 10⁻¹⁵'); assert.ok(seen > 35 && seen < 65, `10⁻¹⁵: the distance passes 0.1 at ${seen}`);
-  assert.notEqual(await picture(), before, 'the canvas shows the new distance');
-  await page.locator('#lyapunov-gap').fill('2');
-  assert.equal(await text('#lyapunov-gap-value'), '10⁻²'); [seen] = await cross(); assert.ok(seen < 12, `10⁻²: ${seen}`);
+  // λ against r: the buttons in the text, the slider and a click on the picture
+  await visit('#lyapunov-curve'); await pause(1500);
+  assert.ok(await ink('#lyapunov-curve canvas') > 20000, 'the diagram and the curve are drawn');
+  const loops = [['3.2', 'a loop of length 2'], ['3.5', 'a loop of length 4'], ['3.7', 'no loop of length ≤ 256 found'], ['3.74', 'a loop of length 5'], ['3.83', 'a loop of length 3'], ['4', 'no loop of length ≤ 256 found']];
+  for (const [r, run] of loops) {
+    await page.locator('#lyapunov button.set[data-for="lyapunov-curve"]', {hasText: new RegExp(`^${r.replace('.', '\\.')}$`)}).click(); await pause(60);
+    assert.equal(await out('lyapunov-curve', 1), lyapunov(Number(r)).toFixed(3), `λ at ${r}`);
+    assert.equal(await out('lyapunov-curve', 2), run, `the run at ${r}`);
+    assert.equal(findCycle(Number(r))?.period ?? null, run.startsWith('a loop') ? Number(run.split(' ').pop()) : null);
+  }
+  assert.equal(await out('lyapunov-curve', 3), stepsPerDigit(lyapunov(4)).toFixed(2));
+  await page.locator('#lyapunov-curve input[type=range]').fill('2.9'); await pause(60);
+  assert.equal(await out('lyapunov-curve', 2), 'settles on one value');
+  assert.match(await out('lyapunov-curve', 3), /none/);
+  const box = await page.locator('#lyapunov-curve canvas').boundingBox();
+  // the plot starts 46 px from the left and ends 12 px from the right; r = 3.6 lies at 2/3 of it
+  await page.mouse.click(box.x + 46 + (box.width - 58) * (3.6 - 2.8) / 1.2, box.y + box.height * .7); await pause(80);
+  assert.ok(Math.abs(Number(await page.locator('#lyapunov-curve input[type=range]').inputValue()) - 3.6) < .005, 'a click on the picture chooses r');
 
-  // Dragging across the lower part of the canvas chooses r there: the middle of the axis is r = 3.4.
-  const box = await page.locator('#lyapunov-canvas').boundingBox(), scale = box.width / 640;
-  await page.mouse.click(box.x + (66 + 280) * scale, box.y + 780 * scale);
-  near(await number('#lyapunov-r-value'), 3.4, .002, 'r chosen on the canvas'); assert.equal(await text('#lyapunov-orbit'), 'goes to a cycle of period 2');
-  near(Number(await page.locator('#lyapunov-r').inputValue()), 3.4, .002, 'the slider follows');
-  // A click in the upper part does not change r.
-  await page.mouse.click(box.x + 200 * scale, box.y + 100 * scale);
-  near(await number('#lyapunov-r-value'), 3.4, .002, 'a click on the orbits leaves r');
+  // one bit per pass: the buttons in the text, the step buttons, and the digits from the engine
+  await visit('#lyapunov-bits');
+  let runs = [toBits(hInverse(.3), 52), toBits(hInverse(.3 + 1e-10), 52)];
+  const after = n => { let r = runs; for (let k = 0; k < n; k++) r = r.map(tentBits); return r; };
+  for (const n of [0, 20, 32, 40]) {
+    await page.locator('#lyapunov button.set[data-for="lyapunov-bits"]', {hasText: new RegExp(`^${n}$`)}).click(); await pause(60);
+    const [a, b] = after(n);
+    assert.equal(await text('#lyapunov-bits .lyapunov-pass'), String(n));
+    assert.equal(await out('lyapunov-bits', 1), String(commonBits(a, b)), `common digits after ${n} passes`);
+    assert.equal(await out('lyapunov-bits', 2), String(knownBits(a)));
+    assert.equal(await text('#lyapunov-bits [data-run="a"] .lyapunov-digits'), a.map(v => v === null ? '·' : v).join(''));
+    assert.match(await text('#lyapunov-bits [data-run="b"] .lyapunov-x'), new RegExp((bitsToX(b) || 'not known').replace('.', '\\.')));
+  }
+  assert.equal(commonBits(...after(0)), 32, 'the text says 32 shared digits');
+  await page.locator('#lyapunov-bits .fig-buttons button', {hasText: 'One pass'}).click(); await pause(60);
+  assert.equal(await text('#lyapunov-bits .lyapunov-pass'), '41');
+  await page.locator('#lyapunov-bits .fig-buttons button', {hasText: 'Run to pass 52'}).click(); await pause(100);
+  assert.equal(await text('#lyapunov-bits .lyapunov-pass'), '52');
+  assert.match(await text('#lyapunov-bits [data-run="a"] .lyapunov-x'), /not known/);
+  await page.locator('#lyapunov-bits .fig-buttons button', {hasText: 'Start again'}).click(); await pause(60);
+  assert.equal(await text('#lyapunov-bits .lyapunov-pass'), '0');
+  assert.ok(await ink('#lyapunov-bits canvas') > 300, 'the tape is drawn');
 
-  // The play button stands beside the label of r. With reduced motion it goes to the end of the range, r = 4.
-  await click('.play-button');
-  assert.equal(await text('#lyapunov-r-value'), 'r = 4.000'); near(await number('#lyapunov-measured'), Math.LN2, .02, 'λ after play');
-  assert.equal(await page.locator(fig).getAttribute('data-state'), 'done');
+  // a symbol in the text lights the figures
+  const lit = await picture('#lyapunov-curve canvas');
+  await page.locator('#lyapunov [data-hl="lambda"]').first().hover(); await pause(60);
+  assert.notEqual(await picture('#lyapunov-curve canvas'), lit, 'pointing at λ thickens the curve');
+
+  // the derivation opens
+  await page.locator('#lyapunov details.derive summary').click();
+  assert.ok(await page.locator('#lyapunov details.derive').evaluate(d => d.open));
 }

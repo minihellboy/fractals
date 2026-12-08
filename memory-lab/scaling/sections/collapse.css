@@ -1,0 +1,16 @@
+/* Scaling laws, chapter 6: two canvases side by side inside one figure, and the pseudo-code of one sample. */
+@layer layout {
+  #collapse .collapse-panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 14px; align-items: start; }
+  #collapse .collapse-panels.collapse-map { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  #collapse .collapse-code { margin: 1em 0; padding: 12px 14px; background: var(--wash); border: 1px solid var(--line); font: 13px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #collapse .collapse-code b { font-weight: 600; }
+  #collapse canvas.collapse-pick { cursor: crosshair; touch-action: none; }
+  #collapse .fig-readout output { white-space: nowrap; }
+  #collapse #collapse-fit .fig-controls { max-width: 900px; }
+  @media (max-width: 680px) {
+    #collapse .trio > figure { max-width: 300px; width: 100%; justify-self: center; }
+    #collapse .collapse-panels, #collapse .collapse-panels.collapse-map { grid-template-columns: minmax(0, 1fr); }
+    #collapse .collapse-panels > .fig-canvas:first-child:not(:last-child) { max-width: 340px; }
+    #collapse .collapse-map > .fig-canvas:first-child { max-width: none; }
+  }
+}

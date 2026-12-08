@@ -1,0 +1,101 @@
+<section class="chapter" id="symmetry" data-short="Symmetry under zoom">
+      <h2><span class="cell-no">2</span>Symmetry under zoom</h2>
+      <p class="hook">Zoom a shape and lay the copy over the original: for a spiral every zoom fits, for the Cantor set only the zooms by 3, 9, 27 and so on.</p>
+
+      <div class="prose typeset">
+        <p>A <em>zoom</em> by a factor <i class="k2" data-hl="b">b</i> about the point 0 is a function on points. It multiplies every point by <i class="k2">b</i>:</p>
+        <p class="display-math not-typeset">zoom<sub><i class="k2">b</i></sub>(<i>p</i>) = <i class="k2">b</i> · <i>p</i>,&emsp;&emsp;zoom<sub><i>a</i></sub>(zoom<sub><i>b</i></sub>(<i>p</i>)) = zoom<sub><i>a</i>·<i>b</i></sub>(<i>p</i>)</p>
+        <p>So a zoom is an operation like a turn: two zooms in a row are one zoom, and the zoom by 1/<i class="k2">b</i> undoes it. A shape is <em>self-similar</em> if some zoom with <i class="k2">b</i> ≠ 1 maps it onto itself, perhaps with a turn. Such a zoom is a <em>scale symmetry</em>. Below, three shapes are tested: the program lays the zoomed copy over the original and measures the difference.</p>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>The spiral: every zoom fits, after a turn</h3>
+          <p>The <em>logarithmic spiral</em> is the curve <i>r</i> = e<sup><i>c</i>θ</sup> in polar coordinates. Here <i>c</i> = ln 3 / 2π, so each turn multiplies the radius by 3. The zoom by <i class="k2">b</i> moves the point at angle θ to the radius <i class="k2">b</i> · e<sup><i>c</i>θ</sup>, and</p>
+          <p class="display-math not-typeset"><i class="k2">b</i> · e<sup><i>c</i>θ</sup> = e<sup><i>c</i>(θ + <span class="k3" data-hl="phi">ln <i>b</i> / <i>c</i></span>)</sup></p>
+          <p>So the zoomed point is on the spiral again, <span class="k3" data-hl="phi">ln <i>b</i> / <i>c</i></span> further on. Zooming is turning, and a turn back cancels it.</p>
+          <ol class="try">
+            <li>Left: the copy seems to rotate as <i class="k2">b</i> grows. It fits only at <button class="set" data-for="symmetry-spiral" data-set='{"b":3}'><i>b</i> = 3</button> and <button class="set" data-for="symmetry-spiral" data-set='{"b":9}'><i>b</i> = 9</button>.</li>
+            <li>Right: the dots move outward; the curve stays.</li>
+            <li>Set <button class="set" data-for="symmetry-spiral" data-set='{"b":2}'><i>b</i> = 2</button>. The turn back is 227°.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="symmetry-spiral" data-fig="symmetry-spiral" data-opts='{"u":0.5}'>
+          <figcaption><b class="k1">Blue band</b>: the spiral, which Jacob Bernoulli called <i>spira mirabilis</i> (1692). <b class="k2">Ochre</b>: its copy, zoomed by <i>b</i>; the dots started on the ray to the right. <b class="k3">Green arc</b>: the turn back.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>The Cantor set: only the zooms by 3, 9, 27, …</h3>
+          <p>Start with the interval from 0 to 1. On each pass of a loop, remove the open middle third of every interval. What is never removed is the <em>middle-third Cantor set</em> <i class="k1">C</i>. Its left third is <i class="k1">C</i> shrunk by 3, so the zoom by 3 maps <i class="k1">C</i> onto itself in the window from 0 to 1.</p>
+          <p>The figure stretches the part of <i class="k1">C</i> from 0 to 1/<i class="k2">b</i> over the window. The <em>mismatch</em> <i class="mis" data-hl="d">d</i> is the largest distance from a point of one set to the nearest point of the other.</p>
+          <p>Compare <button class="set" data-for="symmetry-cantor" data-set='{"b":1.5}'><i>b</i> = 1.5</button> <button class="set" data-for="symmetry-cantor" data-set='{"b":2}'>2</button> <button class="set" data-for="symmetry-cantor" data-set='{"b":3}'>3</button> <button class="set" data-for="symmetry-cantor" data-set='{"b":4}'>4</button> <button class="set" data-for="symmetry-cantor" data-set='{"b":9}'>9</button>. Only the powers of 3 give <i class="mis">d</i> = 0.</p>
+        </div>
+        <figure class="live not-typeset" id="symmetry-cantor" data-fig="symmetry-cantor" data-opts='{"b":2}'>
+          <figcaption><b class="k1">Blue</b>: <i>C</i>. <b class="k2">Ochre</b>: the copy <i>b</i>·<i>C</i>, made from the tinted part of <i>C</i>. The bottom row shows both. <b class="mis">Red</b>: the mismatch <i>d</i>, from the point farthest from the other set to its nearest neighbour there.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>Scan every zoom</h3>
+        <p>Now loop over every <i class="k2">b</i> from 1 to 34 and plot the mismatch. For the Cantor set it is 0 only at <span class="k4" data-hl="pow"><i>b</i> = 1, 3, 9, 27</span>, and it repeats after each factor 3. The spiral <button class="set" data-for="symmetry-scan" data-set='{"kind":"spiral"}'>without the turn</button> has the same dips. <button class="set" data-for="symmetry-scan" data-set='{"kind":"turned"}'>With the turn</button>, it fits everywhere.</p>
+      </div>
+      <figure class="live wide not-typeset" id="symmetry-scan" data-fig="symmetry-scan" data-opts='{"kind":"cantor"}'>
+        <figcaption><b class="mis">Red</b>: the mismatch of the object and its copy, for each zoom <i>b</i>. <b class="k4">Purple</b>: the powers of 3. <b class="k2">Ochre</b>: the zoom under the pointer. Each object has its own measure: 0 for an exact copy, at most 1.</figcaption>
+      </figure>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>Only the powers of 3 fit the Cantor set.</b> Because 3<i>C</i> ∩ [0, 1] = <i>C</i>, the zooms by <i>b</i> and by 3<i>b</i> give the same picture in the window. So take 1 &lt; <i>b</i> &lt; 3. No gap of <i>C</i> is longer than 1/3. If <i>b</i> ≤ 3/2, the copy has the gap from <i>b</i>/3 to 2<i>b</i>/3 inside the window. Its length is <i>b</i>/3 &gt; 1/3, so the copy is not <i>C</i>. If <i>b</i> &gt; 3/2, then 1/<i>b</i> lies in the gap from 1/3 to 2/3. The copy is then (<i>b</i>/3)·<i>C</i>, which ends at <i>b</i>/3 &lt; 1, but <i>C</i> contains the point 1. So the mismatch is at least 1 − <i>b</i>/3.</p>
+        <p><b>The mismatch.</b> It is the <em>Hausdorff distance</em>: the smallest <i>d</i> such that each point of either set is within <i>d</i> of a point of the other. The figures compute it from the 8,192 ends of the intervals after twelve passes, with an error below 4 · 3<sup>−12</sup>.</p>
+        <p><b>Only three kinds of shapes.</b> The factors <i>b</i> with <i>bA</i> = <i>A</i> form a group: products and inverses of such factors are such factors. The logarithm turns the zooms into shifts, ln(<i>bx</i>) = ln <i>b</i> + ln <i>x</i>, so the numbers ln <i>b</i> form a group <i>G</i> under addition. If <i>A</i> is closed, so is <i>G</i>: a limit of symmetries is a symmetry. Let ℓ be the greatest lower bound of the positive elements of <i>G</i>. If ℓ &gt; 0, every element is a whole multiple of ℓ; otherwise some <i>g</i> − <i>k</i>ℓ would lie in <i>G</i> between 0 and ℓ. If ℓ = 0, the multiples of small elements come as close as we like to every number, and <i>G</i> is all numbers. So exactly one of these holds: only <i>b</i> = 1 fits; the fitting zooms are the powers λ<sup><i>k</i></sup> of one smallest factor λ &gt; 1; or every zoom fits.</p>
+      </details>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>A graph with the same rhythm</h3>
+          <p>A graph has a scale symmetry if a zoom by <i class="k2">b</i> along the <i>x</i> axis and by <i class="k2">b</i><sup><i class="k3">α</i></sup> upward maps it onto itself. Take</p>
+          <p class="display-math not-typeset"><i class="k1" data-hl="f">f</i>(<i>x</i>) = <i>x</i><sup><i class="k3" data-hl="alpha">α</i></sup> · <i>P</i>(log<sub>3</sub> <i>x</i>),&emsp;<i class="k3">α</i> = 1/2,&emsp;<i>P</i>(<i>t</i>) = 1 + 0.3 cos 2π<i>t</i>.</p>
+          <p><i>P</i> has period 1, so it adds a wiggle to the trend <i>x</i><sup><i class="k3">α</i></sup> that repeats after each factor 3. On log–log axes the trend is a line of slope <i class="k3">α</i>, and the copy <i class="k2">b</i><sup>−<i class="k3">α</i></sup> <i class="k1">f</i>(<i class="k2">b</i><i>x</i>) is the graph moved along it.</p>
+          <ol class="try">
+            <li><button class="set" data-for="symmetry-profile" data-set='{"b":2}'><i>b</i> = 2</button> moves it by a part of a wiggle: no fit.</li>
+            <li><button class="set" data-for="symmetry-profile" data-set='{"b":3}'><i>b</i> = 3</button> moves it by one whole wiggle: a fit.</li>
+            <li>On <button class="set" data-for="symmetry-profile" data-set='{"axes":"linear"}'>linear axes</button> the rhythm is hard to see.</li>
+          </ol>
+          <p>Its <button class="set" data-for="symmetry-scan" data-set='{"kind":"profile"}'>scan</button> has the dips of the Cantor set.</p>
+        </div>
+        <figure class="live not-typeset" id="symmetry-profile" data-fig="symmetry-profile" data-opts='{"b":2}'>
+          <figcaption><b class="k1">Blue</b>: <i>f</i>. <b class="k2">Ochre</b>: the copy <i>b</i><sup>−α</sup> <i>f</i>(<i>bx</i>). <b class="k3">Green</b>: the trend <i>x</i><sup>α</sup>. <b class="k4">Purple</b>: the tops of the wiggles, at <i>x</i> = 3<sup><i>k</i></sup>.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>One zoom gives a wiggle; every zoom gives a power law</h3>
+        <p>This form is forced. Suppose that a function has one scale symmetry, with factor <i class="k4" data-hl="lambda">λ</i> &gt; 1:</p>
+        <p class="display-math not-typeset"><i class="k1">f</i>(<i class="k4">λ</i><i>x</i>) = <i class="k4">λ</i><sup><i class="k3">α</i></sup> <i class="k1">f</i>(<i>x</i>) for every <i>x</i> &gt; 0<br>⟹&emsp;<i class="k1">f</i>(<i>x</i>) = <i>x</i><sup><i class="k3">α</i></sup> · <i>P</i>(ln <i>x</i> / ln <i class="k4">λ</i>),&emsp;with <i>P</i>(<i>t</i> + 1) = <i>P</i>(<i>t</i>).</p>
+        <p>One line of code gets <i>P</i> back from <i class="k1">f</i>: <code>P(t) = λ**(−α*t) * f(λ**t)</code>. If the symmetry holds for every <i class="k4">λ</i> &gt; 0, then <i>P</i> is constant and <i class="k1">f</i>(<i>x</i>) = <i class="k1">f</i>(1) · <i>x</i><sup><i class="k3">α</i></sup> is a pure power law. Sornette (1998) calls the first case <em>discrete scale invariance</em> and the second <em>continuous scale invariance</em>. The Cantor set and the profile are of the first kind; the spiral, with its turn, is of the second.</p>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The periodic part.</b> Put <i>P</i>(<i>t</i>) = λ<sup>−α<i>t</i></sup> <i>f</i>(λ<sup><i>t</i></sup>). Then</p>
+        <p class="display-math not-typeset"><i>P</i>(<i>t</i> + 1) = λ<sup>−α<i>t</i> − α</sup> <i>f</i>(λ · λ<sup><i>t</i></sup>) = λ<sup>−α<i>t</i> − α</sup> λ<sup>α</sup> <i>f</i>(λ<sup><i>t</i></sup>) = <i>P</i>(<i>t</i>).</p>
+        <p>For <i>x</i> = λ<sup><i>t</i></sup> we have <i>x</i><sup>α</sup> = λ<sup>α<i>t</i></sup>, so <i>f</i>(<i>x</i>) = <i>x</i><sup>α</sup> <i>P</i>(<i>t</i>) with <i>t</i> = ln <i>x</i> / ln λ. Conversely, every function of this form has the symmetry: a shift of <i>t</i> by 1 does not change <i>P</i>, and <i>x</i><sup>α</sup> becomes (λ<i>x</i>)<sup>α</sup>.</p>
+        <p><b>Every λ.</b> If <i>f</i>(λ<i>x</i>) = λ<sup>α</sup> <i>f</i>(<i>x</i>) for every λ &gt; 0, put <i>x</i> = 1: <i>f</i>(λ) = <i>f</i>(1) λ<sup>α</sup>. The exponent may also depend on the zoom: <i>f</i>(λ<i>x</i>) = μ(λ) <i>f</i>(<i>x</i>) for all λ and <i>x</i>. If <i>f</i> is continuous and <i>f</i>(1) ≠ 0, then μ(λ) = <i>f</i>(λ)/<i>f</i>(1) is continuous and μ(λλ′) = μ(λ)μ(λ′). Also μ(λ) = μ(√λ)<sup>2</sup> &gt; 0, because μ(λ)μ(1/λ) = 1. So <i>h</i>(<i>s</i>) = ln μ(e<sup><i>s</i></sup>) is continuous and <i>h</i>(<i>s</i> + <i>s</i>′) = <i>h</i>(<i>s</i>) + <i>h</i>(<i>s</i>′). This gives <i>h</i>(<i>q</i>) = <i>q</i> <i>h</i>(1) for every fraction <i>q</i>, and by continuity for every number. So μ(λ) = λ<sup>α</sup> with α = <i>h</i>(1), and <i>f</i> is a power law. A law that keeps its form under every change of units is a power law, as in <a href="#hall">the scale models of chapter 1</a>.</p>
+        <p><b>The Cantor set counts.</b> Sornette shows the same form in the Cantor set. At magnification <i>x</i>, the number of its pieces is <i>N</i><sub>1</sub> <i>x</i><sup><i>D</i></sup> <i>P</i>(ln <i>x</i> / ln 3), with <i>P</i> of period 1 and <i>D</i> = ln 2 / ln 3 (see <a href="/ifs/#moran">dimension from the ratios</a>).</p>
+      </details>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Complex exponents</h3>
+          <p>Write the wiggle as a sum of waves, <i>P</i>(<i>t</i>) = Σ <i>c</i><sub><i>m</i></sub> e<sup>2π<i>imt</i></sup>. With <i>t</i> = ln <i>x</i> / ln <i class="k4">λ</i>, every term is a power of <i>x</i>:</p>
+          <p class="display-math not-typeset"><i class="k1">f</i>(<i>x</i>) = Σ <i>c</i><sub><i>m</i></sub> <i>x</i><sup><i class="k3">α</i> + <i>i</i><i>m</i>ω</sup>,&emsp;ω = 2π / ln <i class="k4">λ</i>.</p>
+          <p>So one scale symmetry turns a power law into a sum of power laws with <em>complex exponents</em>. The real part <i class="k3" data-hl="alpha">α</i> is the slope of the trend. The imaginary part sets the wiggles: one per factor <i class="k4" data-hl="lambda">λ</i>. The profile has the exponents 1/2 and 1/2 ± 5.72<i>i</i>. Compare <button class="set" data-for="symmetry-complex" data-set='{"lambda":2}'><i>λ</i> = 2</button> <button class="set" data-for="symmetry-complex" data-set='{"lambda":3}'>3</button> <button class="set" data-for="symmetry-complex" data-set='{"lambda":10}'>10</button>.</p>
+          <p>Sornette (1998) reviews where such wiggles were reported, among them rupture in heterogeneous systems and earthquakes.</p>
+        </div>
+        <figure class="live not-typeset" id="symmetry-complex" data-fig="symmetry-complex" data-opts='{"lambda":3}'>
+          <figcaption><b class="k1">Blue</b>: <i>x</i><sup>1/2</sup> (1 + 0.3 cos(ω ln <i>x</i>)) on log–log axes. <b class="k3">Green</b>: the trend <i>x</i><sup>1/2</sup>. <b class="k4">Purple</b>: the tops, at <i>x</i> = λ<sup>−<i>k</i></sup>, one per factor λ.</figcaption>
+        </figure>
+      </div>
+    </section>

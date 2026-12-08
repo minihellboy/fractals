@@ -1,0 +1,21 @@
+/* Scaling laws, chapter 3, "Put a power law on trial": what its figures add to article.css. */
+@layer layout {
+  #trial { --trial-red: #b44436; }
+  #trial .kr { color: var(--trial-red); }
+  #trial .trial-code { margin: 0 0 12px; padding: 12px 14px; background: var(--wash); border: 1px solid var(--line); font: 12.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #trial .trial-code b { font-weight: 600; }
+  #trial .trial-note { color: var(--muted); }
+  #trial .trial-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  #trial .trial-swatch { display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: .25em; background: var(--c); }
+  #trial .trial-at { flex-basis: 100%; }
+  #trial .fig-readout i, #trial figcaption i, #trial .fig-controls i { font: italic 1.12em var(--serif); }
+  #trial .row > .text ol:not(.try) { padding-left: 1.3em; }
+  #trial .row > .text ol:not(.try) li { margin-top: .4em; }
+  @media (max-width: 680px) { #trial .trial-panels { grid-template-columns: minmax(0, 1fr); } }
+}
+@media screen {
+  :root[data-theme=dark] #trial { --trial-red: #d98a7e; }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) #trial { --trial-red: #d98a7e; }
+}

@@ -113,3 +113,46 @@ export function meanOverRandomMaps(bits, count = 400, seed = 1) {
   for (let i = 0; i < count; i++) { const r = findCycle(randomStep(bits, i + 1000 * seed), Math.floor(random() * N)); tail += r.tail; period += r.period; }
   return {tail: tail / count, period: period / count};
 }
+
+// ── Additions for the article form of the chapter ──────────────────────────────────────────────────────────
+
+// The doubling map in plain floating point: x ← (2x) % 1 on JavaScript doubles. Both operations are exact for
+// a double in [0, 1), so the run is the exact doubling of the stored number, and it reaches 0.
+export const floatDouble = x => (2 * x) % 1;
+// The run of a double x0 in [0, 1) until it reaches 0, including the 0: [x0, x1, …, 0].
+export function floatDoublingRun(x0) { const xs = [x0]; let x = x0; while (x !== 0) { x = floatDouble(x); xs.push(x); } return xs; }
+// The binary digits of a double x in [0, 1) after the point, positions 1 … count. Reading them is itself the
+// doubling map: the digit that passes the point is the next bit. Exact for doubles.
+export function binaryDigits(x, count) { const out = new Uint8Array(count); for (let i = 0; i < count; i++) { x *= 2; if (x >= 1) { out[i] = 1; x -= 1; } } return out; }
+// The position of the first and the last 1 bit of a double in (0, 1). The number of passes to 0 is the last one,
+// and a double holds at most 53 significant bits, so last − first ≤ 52.
+export function bitSpan(x) {
+  let first = 0, last = 0;
+  for (let i = 1; x !== 0 && i <= 1100; i++) { x *= 2; if (x >= 1) { x -= 1; if (!first) first = i; last = i; } }
+  return {first, last};
+}
+// The exact run of the fraction p / q under doubling: the numerators 2^n p mod q (whole numbers, so exact).
+export function exactDoubling(p, q, count) { const out = []; let a = p % q; for (let i = 0; i < count; i++) { out.push(a / q); a = (2 * a) % q; } return out; }
+
+// The tail and the loop of `count` random starts in b bits. For the logistic map all starts share the map; for the
+// random map each start gets its own map, which is the average over maps and starts that Flajolet and Odlyzko
+// estimate. toZero: the run ends at the fixed state 0.
+export function sampleRuns(map, bits, count = 24, seed = 7) {
+  const random = seededRandom(seed + 1000 * bits), N = states(map, bits), out = [];
+  for (let i = 0; i < count; i++) {
+    const f = map === 'random' ? randomStep(bits, i + 1) : step(map, bits), k = Math.floor(random() * N), {tail, period} = findCycle(f, k);
+    out.push({k, tail, period, toZero: period === 1 && cycleEntry(f, k, tail) === 0});
+  }
+  return out;
+}
+
+// The rounded logistic map at r = 4 versus the true one: a true run of x ← 4x(1 − x) is spread over [0, 1] with
+// the density 1 / (π √(x(1 − x))), whose distribution function is (2/π) arcsin √x. The share of a bin [a, b]:
+export const arcsineShare = (a, b) => 2 / Math.PI * (Math.asin(Math.sqrt(b)) - Math.asin(Math.sqrt(a)));
+// How often a run of `passes` passes of the rounded map in b bits visits each of `bins` equal bins of [0, 1].
+export function runHistogram(bits, x0, passes, bins) {
+  const f = logisticStep(bits), N = 2 ** bits, counts = new Float64Array(bins);
+  let k = startState('logistic', x0, bits);
+  for (let i = 0; i < passes; i++) { counts[Math.min(bins - 1, Math.floor(k / N * bins))]++; k = f(k); }
+  return counts;
+}

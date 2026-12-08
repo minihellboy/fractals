@@ -1,0 +1,20 @@
+/* Scaling laws, chapter 7 "Rank and frequency": the program beside its plot, the short table of ranks, the typed text. */
+@layer layout {
+  #zipf .zipf-split { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: 18px; align-items: start; }
+  #zipf .wide .zipf-split { grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: 24px; }
+  #zipf .zipf-left { display: grid; gap: 10px; align-content: start; }
+  #zipf .zipf-code, #zipf .zipf-pseudo { margin: 0; padding: 12px 14px; background: var(--wash); border: 1px solid var(--line); font: 12.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #zipf .zipf-pseudo { margin: 1em 0; }
+  #zipf .zipf-code b, #zipf .zipf-pseudo b { font-weight: 600; }
+  #zipf .zipf-note { color: var(--muted); }
+  #zipf .zipf-trace { margin: 0; font: 12.5px/1.5 var(--sans); color: var(--muted); min-height: 2.9em; }
+  #zipf .zipf-trace b { color: var(--k1); font-weight: 500; }
+  #zipf .zipf-typed { margin: 0; padding: 10px 12px; background: var(--wash); border: 1px solid var(--line); font: 12.5px/1.55 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--k1); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; }
+  #zipf .zipf-table { width: 100%; border-collapse: collapse; font: 12.5px/1.45 var(--sans); font-variant-numeric: tabular-nums; }
+  #zipf .zipf-table th { font-weight: 500; color: var(--muted); text-align: right; border-bottom: 1px solid var(--line); padding: 2px 4px; }
+  #zipf .zipf-table td { text-align: right; padding: 2px 4px; color: var(--ink); }
+  #zipf .zipf-table th:nth-child(2), #zipf .zipf-table td:nth-child(2) { text-align: left; font-family: ui-monospace, "DejaVu Sans Mono", Menlo, monospace; max-width: 7.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #zipf .zipf-table td:last-child { color: var(--k3); }
+  #zipf .fig-slider output { white-space: nowrap; }
+  @media (max-width: 760px) { #zipf .zipf-split, #zipf .wide .zipf-split { grid-template-columns: minmax(0, 1fr); } }
+}

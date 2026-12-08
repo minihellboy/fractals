@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {HENON, IKEDA, MAPS, henon, ikeda, determinant, applyParts, areaFactor, henonFixedPoints, henonEigenvalues, HENON_TRAP, HENON_FRAMES,
   ikedaFixedPoint, ikedaTrapRadius, insideConvex, squareIsSafe, squareLoop, imageOutline, squareImage, polygonArea, polygonLength,
-  accumulate, settle, lyapunov} from '../memory-lab/chaos/engine-fold.mjs';
+  accumulate, settle, lyapunov, orbitPoints, henonEigenvectors} from '../memory-lab/chaos/engine-fold.mjs';
 import {seededRandom} from '../memory-lab/engine.mjs';
 const near = (x, y, tol, what = '') => assert.ok(Math.abs(x - y) <= tol, `${what} ${x} is not within ${tol} of ${y}`);
 const random = seededRandom(6);
@@ -148,4 +148,27 @@ test('a square is moved only where no point of it can escape', () => {
   for (const [cx, cy] of points(150, 1.5)) if (squareIsSafe('henon', HENON, cx, cy, .1)) for (const [dx, dy] of [[-.05, -.05], [.05, .05], [0, 0]]) { let [s, t] = [cx + dx, cy + dy]; for (let k = 0; k < 30; k++) [s, t] = henon(s, t); assert.ok(Math.abs(s) < 2, `(${cx}, ${cy})`); }
   assert.ok(squareIsSafe('ikeda', IKEDA, 9.95, 0, .2) === false); assert.ok(squareIsSafe('ikeda', IKEDA, 7, 0, .2));
   assert.ok(insideConvex([[0, 0], [1, 0], [1, 1], [0, 1]], .5, .5)); assert.ok(!insideConvex([[0, 0], [1, 0], [1, 1], [0, 1]], 1.5, .5));
+});
+
+test('the listed states of a run are the plain loop, and a run that escapes ends early', () => {
+  const o = orbitPoints('henon', HENON, [0, 0], 1000);
+  assert.equal(o.count, 1001); assert.deepEqual([o.xs[0], o.ys[0], o.xs[1], o.ys[1]], [0, 0, 1, 0]);
+  let [x, y] = [0, 0]; for (let k = 0; k < 1000; k++) [x, y] = henon(x, y);
+  assert.equal(o.xs[1000], x); assert.equal(o.ys[1000], y);
+  const skipped = orbitPoints('henon', HENON, [0, 0], 10, 990); assert.equal(skipped.xs[10], x);
+  // the starts of the first figure stay bounded for 100,000 passes; a start far out escapes
+  for (const s of [[0, 0], [-1, .4], [.6, -.3]]) { const r = orbitPoints('henon', HENON, s, 100000); assert.equal(r.count, 100001); assert.ok(r.xs.every(v => Math.abs(v) < 1.5)); }
+  const out = orbitPoints('henon', HENON, [2, 2], 100); assert.ok(out.count < 20);
+  // the Ikeda map at u = 0.6 settles on a loop of 4
+  const ik = orbitPoints('ikeda', {u: .6}, [.1, .1], 8, 20000);
+  for (let k = 0; k < 4; k++) near(Math.hypot(ik.xs[k + 4] - ik.xs[k], ik.ys[k + 4] - ik.ys[k]), 0, 1e-9);
+  assert.ok(Math.hypot(ik.xs[2] - ik.xs[0], ik.ys[2] - ik.ys[0]) > 1e-3);
+});
+
+test('at the fixed point, one pass squeezes one direction by 0.156 and stretches the other by −1.924', () => {
+  const [[x, y]] = henonFixedPoints(), [squeeze, stretch] = henonEigenvectors(x), [A, B, C, D] = MAPS.henon.jacobian(x, y, HENON);
+  near(squeeze.value, .15594632, 5e-9); near(stretch.value, -1.92373886, 5e-9);
+  for (const {value, dir: [u, v]} of [squeeze, stretch]) { near(Math.hypot(u, v), 1, 1e-15); near(A * u + B * v, value * u, 1e-14); near(C * u + D * v, value * v, 1e-14); }
+  // a small step along each direction, through the whole map
+  for (const {value, dir: [u, v]} of [squeeze, stretch]) { const h = 1e-7, [X, Y] = henon(x + h * u, y + h * v); near((X - x) / h, value * u, 1e-6); near((Y - y) / h, value * v, 1e-6); }
 });

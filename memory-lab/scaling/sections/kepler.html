@@ -1,0 +1,98 @@
+<section class="chapter" id="kepler" data-short="How periods scale">
+      <h2><span class="cell-no">5</span>How periods scale</h2>
+      <p class="hook">Make an orbit twice as large: one exponent says how much longer each lap takes.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>A physics simulation is a loop. Its state is the position <b class="k1" data-hl="r">r</b> and the velocity <b>v</b> of a body. Each pass moves the state forward by one time step <i>dt</i>. Here the update rule is the <em>velocity Verlet method</em>, with one fixed <i>dt</i> for every run:</p>
+          <pre class="kepler-code not-typeset" aria-label="The program"><b>repeat</b>:  <span class="note"># one pass = one step dt</span>
+    v ← v + ½·dt·F(<span class="k1">r</span>)
+    <span class="k1">r</span> ← <span class="k1">r</span> + dt·v
+    v ← v + ½·dt·F(<span class="k1">r</span>)</pre>
+          <p>The force <i>F</i> pulls toward a centre. Under gravity, run two bodies on circles of radius 1 and 2. The outer body has twice as far to go, and a weaker pull. How much longer is its lap?</p>
+          <ol class="try">
+            <li>Pick a <span class="k4" data-hl="guess">guess</span> under the figure.</li>
+            <li>The outer body starts. The purple ring runs at your guess.</li>
+            <li>On the time line, each blue mark is one lap. Do they fall on your purple circles?</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="kepler-race" data-fig="kepler-race" data-opts='{"k":-1,"lambda":2}'>
+          <figcaption>Blue: the bodies, and a mark each time one completes a lap. Purple: where your guess puts the outer body. The program measures both periods.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>Three force laws</h3>
+        <p>Give the body the <em>potential energy</em> <i>V</i>(<i class="k1">r</i>) = <i class="k1">r</i><sup><i class="k2">k</i></sup>/<i class="k2">k</i>. The force toward the centre then has the size <i class="k1">r</i><sup><i class="k2">k</i> − 1</sup>. The exponent <i class="k2" data-hl="k">k</i> is the one setting of the model. Gravity is <i class="k2">k</i> = −1, a spring is <i class="k2">k</i> = 2.</p>
+      </div>
+
+      <div class="trio">
+        <figure class="live not-typeset" id="kepler-gravity" data-fig="kepler-race" data-opts='{"k":-1,"lambda":2,"mini":true}'><figcaption><b class="k2">k = −1</b>, gravity: ratio 2<sup>3/2</sup>, so <i>T</i><sup>2</sup> ∝ <i>r</i><sup>3</sup>. This is Kepler's third law.</figcaption></figure>
+        <figure class="live not-typeset" id="kepler-constant" data-fig="kepler-race" data-opts='{"k":1,"lambda":2,"mini":true}'><figcaption><b class="k2">k = 1</b>, a force of constant size: ratio 2<sup>1/2</sup>.</figcaption></figure>
+        <figure class="live not-typeset" id="kepler-spring" data-fig="kepler-race" data-opts='{"k":2,"lambda":2,"mini":true}'><figcaption><b class="k2">k = 2</b>, a spring: ratio 1. The bodies stay side by side.</figcaption></figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Scale a whole run</h3>
+          <p>One rule gives all three ratios. Take any run, round or not, with the path <b class="k1" data-hl="r">r</b>(<i>t</i>). Make it <i class="k2" data-hl="lam">λ</i> times larger, and run its clock <i class="k3" data-hl="tau">τ</i> times slower:</p>
+          <p class="display-math not-typeset"><b class="k1">R</b>(<i>t</i>) = <i class="k2">λ</i> · <b class="k1">r</b>(<i>t</i> / <i class="k3">τ</i>)</p>
+          <p>This path is again a run of the same program when the clock factor is</p>
+          <p class="display-math not-typeset"><i class="k3" data-hl="tau">τ</i> = <i class="k2">λ</i><sup>1 − <i class="k2">k</i>/2</sup>.</p>
+          <p>Then every period grows by the factor <i class="k3">τ</i>, so <i>T</i> ∝ <i class="k1">r</i><sup>1 − <i class="k2">k</i>/2</sup>. This is <em>mechanical similarity</em> (Landau and Lifshitz, <i>Mechanics</i>, §10).</p>
+          <p>The figure runs the loop from (1, 0) and, separately, from (<i class="k2">λ</i>, 0). The <span class="k4" data-hl="pred">purple dots</span> are the prediction. Try <i class="k2">λ</i> = <button class="set" data-for="kepler-similar" data-set='{"lambda":0.5}'>0.5</button> <button class="set" data-for="kepler-similar" data-set='{"lambda":3}'>3</button> and <i class="k2">k</i> = <button class="set" data-for="kepler-similar" data-set='{"k":-1}'>−1</button> <button class="set" data-for="kepler-similar" data-set='{"k":2}'>2</button>. The dots stay on the large run. The small gap comes from the finite <i>dt</i>.</p>
+        </div>
+        <figure class="live not-typeset" id="kepler-similar" data-fig="kepler-similar" data-opts='{"k":-1,"lambda":2}'>
+          <figcaption>Blue: the two runs, and their <i>x</i>-coordinates against time. Purple: <i class="k2">λ</i> · <b class="k1">r</b>(<i>t</i>/<i class="k3">τ</i>). Green: the first lap time <i>T</i> of the small run, and <i class="k3">τ</i><i>T</i>.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The equation of motion.</b> Take a body of mass 1. The potential <i>V</i>(<b>r</b>) = <i>r</i><sup><i>k</i></sup>/<i>k</i> gives the force −∇<i>V</i> = −<i>r</i><sup><i>k</i> − 2</sup><b>r</b>. So a run of the program approximates a solution of <b>r</b>″ = −<i>r</i><sup><i>k</i> − 2</sup><b>r</b>.</p>
+        <p><b>The scaled path.</b> Let <b>R</b>(<i>t</i>) = λ<b>r</b>(<i>t</i>/τ). Each time derivative brings a factor 1/τ, so <b>R</b>″(<i>t</i>) = (λ/τ<sup>2</sup>) <b>r</b>″(<i>t</i>/τ) = −(λ/τ<sup>2</sup>) <i>r</i><sup><i>k</i> − 2</sup><b>r</b>. The force at the new position is −<i>R</i><sup><i>k</i> − 2</sup><b>R</b> = −λ<sup><i>k</i> − 1</sup><i>r</i><sup><i>k</i> − 2</sup><b>r</b>. The two agree when λ/τ<sup>2</sup> = λ<sup><i>k</i> − 1</sup>, that is, τ<sup>2</sup> = λ<sup>2 − <i>k</i></sup> and τ = λ<sup>1 − <i>k</i>/2</sup>. The velocity is <b>R</b>′(<i>t</i>) = (λ/τ) <b>r</b>′(<i>t</i>/τ). This is why the large run starts with λ/τ times the velocity.</p>
+        <p><b>The circle in one line.</b> On a circle the force supplies the acceleration toward the centre: <i>v</i><sup>2</sup>/<i>r</i> = <i>r</i><sup><i>k</i> − 1</sup>. So <i>v</i> = <i>r</i><sup><i>k</i>/2</sup> and <i>T</i> = 2π<i>r</i>/<i>v</i> = 2π<i>r</i><sup>1 − <i>k</i>/2</sup>. For the spring the outer body moves twice as fast on a path twice as long.</p>
+        <p><b>Why it works.</b> The change multiplies the kinetic and the potential energy by the same factor λ<sup><i>k</i></sup>. A constant factor on the whole Lagrangian, kinetic minus potential energy, does not change the equations of motion. This is the argument of Landau and Lifshitz, in the form of Fowler's lecture notes.</p>
+        <p><b>What the program checks.</b> Both runs use the same <i>dt</i>. A step in proportion to each period would put the law into the method. For the spring, the force is linear, and the two runs agree to rounding.</p>
+      </details>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Measure the exponent</h3>
+          <p>A power law <i>T</i> = <i>C</i> · <i class="k1">r</i><sup><i class="k3" data-hl="p">p</i></sup> is a straight line of slope <i class="k3">p</i> on log–log axes, because log <i>T</i> = log <i>C</i> + <i class="k3">p</i> · log <i class="k1">r</i>. The figure runs nine circles, from <i class="k1">r</i> = 1/4 to 4. Each dot is one measured <span data-hl="T">period</span>. A least-squares fit estimates the slope.</p>
+          <ol class="try">
+            <li><button class="set" data-for="kepler-loglog" data-set='{"k":-1}'><i>k</i> = −1</button> The slope is 3/2, so <i>T</i><sup>2</sup> ∝ <i class="k1">r</i><sup>3</sup>. Kepler published it in 1619.</li>
+            <li><button class="set" data-for="kepler-loglog" data-set='{"k":1}'><i>k</i> = 1</button> slope 1/2; <button class="set" data-for="kepler-loglog" data-set='{"k":2}'><i>k</i> = 2</button> slope 0.</li>
+            <li>Move the slider to any <i class="k2">k</i>. The fitted slope follows 1 − <i class="k2">k</i>/2 to four decimals.</li>
+          </ol>
+          <p>The third reading is the cost: with a fixed <i>dt</i>, a lap costs <i>T</i>/<i>dt</i> passes. The same test on data is in <a href="#trial">Put a power law on trial</a>.</p>
+        </div>
+        <figure class="live not-typeset" id="kepler-loglog" data-fig="kepler-loglog" data-opts='{"k":-1}'>
+          <figcaption>Blue: periods measured by the program. Green: the line of slope 1 − <i class="k2">k</i>/2 through (1, 2π). Grey: the other two laws.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>Two averages that agree</h3>
+        <p>Scaling also fixes an average. Run an orbit that is not a circle. Let <i class="k1" data-hl="K">K</i> = <i>v</i><sup>2</sup>/2 be the <em>kinetic energy</em>. Along the orbit, 2<i class="k1">K</i> and <i class="k2">k</i><i class="k3" data-hl="V">V</i> swing up and down. Add two running sums to the loop:</p>
+        <pre class="kepler-code not-typeset" aria-label="Two running sums">sum2K ← sum2K + 2<span class="k1">K</span>·dt
+sumkV ← sumkV + <span class="k2">k</span><span class="k3">V</span>·dt
+<span class="note"># mean = sum / t</span></pre>
+        <p>The two means converge to one <span class="k4" data-hl="lim">limit</span>:</p>
+        <p class="display-math not-typeset">2⟨<i class="k1">K</i>⟩ = <i class="k2">k</i>⟨<i class="k3">V</i>⟩</p>
+        <p>This is the <em>virial theorem</em> (Clausius, 1870, in a general form). Try the start speed <i class="k2">s</i> = <button class="set" data-for="kepler-virial" data-set='{"speed":0.5}'>0.5</button> <button class="set" data-for="kepler-virial" data-set='{"speed":1}'>1.0</button> <button class="set" data-for="kepler-virial" data-set='{"speed":1.2}'>1.2</button>. At <i class="k2">s</i> = 1 the orbit is a circle and the lines are flat. With <button class="set" data-for="kepler-virial" data-set='{"k":1,"speed":0.7}'><i>k</i> = 1</button> the path does not repeat, but the means still meet.</p>
+      </div>
+      <figure class="live wide not-typeset" id="kepler-virial" data-fig="kepler-virial" data-opts='{"k":-1,"speed":0.7}'>
+        <figcaption>Pale: 2<i class="k1">K</i> (blue) and <i class="k2">k</i><i class="k3">V</i> (green) at each moment. Thick: their running means. Purple: the limit 2<i class="k2">k</i><i>E</i>/(<i class="k2">k</i> + 2), with <i>E</i> the energy.</figcaption>
+      </figure>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>One line.</b> Let <b>p</b> = <b>r</b>′ be the momentum. The product <b>r</b>·<b>p</b> changes at the rate</p>
+        <p class="display-math not-typeset">(<b>r</b>·<b>p</b>)′ = <b>r</b>′·<b>p</b> + <b>r</b>·<b>p</b>′ = <i>p</i><sup>2</sup> − <b>r</b>·∇<i>V</i> = 2<i>K</i> − <i>kV</i>.</p>
+        <p>The last step is Euler's rule for a function with <i>V</i>(λ<b>r</b>) = λ<sup><i>k</i></sup><i>V</i>(<b>r</b>): differentiate in λ and set λ = 1, to get <b>r</b>·∇<i>V</i> = <i>kV</i>.</p>
+        <p><b>The mean.</b> Integrate from 0 to <i>t</i> and divide by <i>t</i>: ⟨2<i>K</i>⟩ − ⟨<i>kV</i>⟩ = (<b>r</b>·<b>p</b>(<i>t</i>) − <b>r</b>·<b>p</b>(0))/<i>t</i>. If the body and its speed stay bounded, the right side goes to 0 like 1/<i>t</i>. In the figure <b>r</b>·<b>p</b>(0) = 0, because the body starts at right angles to the radius.</p>
+        <p><b>The limit.</b> The energy <i>E</i> = <i>K</i> + <i>V</i> is constant, so ⟨<i>K</i>⟩ + ⟨<i>V</i>⟩ = <i>E</i>. With the theorem, ⟨<i>V</i>⟩ = 2<i>E</i>/(<i>k</i> + 2) and ⟨<i>K</i>⟩ = <i>kE</i>/(<i>k</i> + 2). For the spring the two means are equal. For gravity ⟨<i>K</i>⟩ = −<i>E</i>, so a bounded orbit has negative energy. In the figure <i>E</i> = <i>s</i><sup>2</sup>/2 + 1/<i>k</i>.</p>
+        <p><b>History.</b> Clausius read his paper on 13 June 1870 and named the virial after the Latin <i>vis</i>, force.</p>
+      </details>
+    </section>

@@ -1,0 +1,88 @@
+<section class="chapter" id="collapse" data-short="One curve from many">
+      <h2><span class="cell-no">6</span>One curve from many</h2>
+      <p class="hook">Four noisy curves, one for each grid size, fall onto one curve after one change of scale.</p>
+
+      <div class="prose typeset">
+        <p>Take an <i>L</i> × <i>L</i> grid of cells. Each cell is <em>open</em> with probability <i class="k2" data-hl="p">p</i>, independently. In code: give each cell a random number <i>v</i> in [0, 1), and open it if <i>v</i> &lt; <i class="k2">p</i>. Open cells that share a side form a <em>cluster</em>. The grid <em>spans</em> if a cluster joins the top row to the bottom row. This model is <a href="/work/#percolation">site percolation</a>. Below is one grid of side 48, with the same random numbers at three settings.</p>
+      </div>
+      <div class="trio">
+        <figure class="live not-typeset" id="collapse-low" data-fig="collapse-grid" data-opts='{"p":0.5}'><figcaption><b class="k2">p = 0.5</b> · no span. Grey: open cells. Pale blue: the largest cluster.</figcaption></figure>
+        <figure class="live not-typeset" id="collapse-mid" data-fig="collapse-grid" data-opts='{"p":0.59}'><figcaption><b class="k2">p = 0.59</b> · the blue cluster just spans. It has holes of every size.</figcaption></figure>
+        <figure class="live not-typeset" id="collapse-high" data-fig="collapse-grid" data-opts='{"p":0.7}'><figcaption><b class="k2">p = 0.7</b> · the spanning cluster holds most open cells.</figcaption></figure>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>One pass answers every <i>p</i></h3>
+          <p>As <i class="k2">p</i> grows, cells open one at a time, in the order of their random numbers. So one random order holds the grids for all <i class="k2">p</i>. Newman and Ziff (2000) built a fast program on this idea. A <em>union–find</em> structure stores each cluster as a tree. Its root keeps two bits: touches the top, touches the bottom.</p>
+          <pre class="collapse-code not-typeset" aria-label="One sample"><b>for</b> <span class="k2">n</span>, s <b>in</b> enumerate(shuffled(cells), 1):
+    open(s); union(s, t) <b>for</b> each open neighbour t
+    <b>if</b> top(find(s)) <b>and</b> bottom(find(s)): <b>return</b> <span class="k4">n</span></pre>
+          <p>The result is the sample's threshold <i class="k4" data-hl="star">n*</i>: with <i class="k2" data-hl="n">n</i> open cells the grid spans exactly when <i class="k2">n</i> ≥ <i class="k4">n*</i>.</p>
+          <ol class="try">
+            <li>Watch one sample run until it spans, at the purple dot.</li>
+            <li>Set <button class="set" data-for="collapse-order" data-set='{"n":500}'><i>n</i> = 500</button>. The blue cluster breaks apart. Go back to <button class="set" data-for="collapse-order" data-set='{"n":"star"}'><i>n</i> = <i>n*</i></button>.</li>
+            <li>Press <b>+ 50 samples</b>. The blue staircase is <i class="k1" data-hl="R">R</i><sub><i>n</i></sub>, the share of samples that span at <i class="k2">n</i>.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="collapse-order" data-fig="collapse-order">
+          <figcaption>Grid: the first <i class="k2">n</i> cells of a random order are open; blue is a spanning cluster. Plot: spans or not, against <i class="k2">n</i>/<i>N</i>. Grey steps: earlier samples. Blue staircase: their average.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>From a count of cells to a probability</h3>
+          <p>With independent cells, the number of open cells is binomial. So one sum turns the shares <i class="k1">R</i><sub><i>n</i></sub> into the spanning probability, for every <i class="k2">p</i> (<i>N</i> = <i>L</i><sup>2</sup>):</p>
+          <p class="display-math not-typeset"><i class="k1">R</i><sub><i>L</i></sub>(<i class="k2">p</i>) = Σ<sub><i>n</i></sub> C(<i>N</i>, <i>n</i>) <i class="k2">p</i><sup><i>n</i></sup> (1 − <i class="k2">p</i>)<sup><i>N</i> − <i>n</i></sup> <i class="k1">R</i><sub><i>n</i></sub></p>
+          <p>The figure runs 10,000 samples per size while it is on the screen. Look for two things:</p>
+          <ol class="try">
+            <li>Each curve rises from 0 to 1, and larger grids rise more steeply.</li>
+            <li>They cross near the <em>percolation threshold</em> <i class="k4" data-hl="pc">p</i><sub class="k4">c</sub> ≈ 0.5927, at about ½.</li>
+          </ol>
+          <p>The width of the rise shrinks like <i>L</i><sup>−1/ν</sup> for a constant ν (Newman and Ziff 2001). The next figures measure ν.</p>
+        </div>
+        <figure class="live not-typeset" id="collapse-curves" data-fig="collapse">
+          <figcaption>Spanning probability <i class="k1">R</i><sub><i>L</i></sub> against <i class="k2">p</i>: light blue <i>L</i> = 8 to dark blue <i>L</i> = 64. Purple: <i class="k4">p</i><sub>c</sub>; the reading gives the four values there.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>A warm-up: curves made from one curve</h3>
+          <p>Suppose every curve is one function Φ, read on a rescaled axis:</p>
+          <p class="display-math not-typeset"><i class="k1">R</i><sub><i>L</i></sub>(<i class="k2">p</i>) = Φ(<i>u</i>),&emsp;<i>u</i> = (<i class="k2">p</i> − <i class="k4">p</i><sub class="k4">c</sub>) · <i>L</i><sup class="k3" data-hl="nu">1/ν</sup></p>
+          <p>Then all curves, plotted against <i>u</i>, are one curve: a <em>data collapse</em>. The figure uses made-up curves of exactly this form, with <i class="k4">p</i><sub class="k4">c</sub> = 0.6 and <i class="k3">1/ν</i> = 0.5. The <em>mismatch</em> <i class="k2" data-hl="m">m</i> is the root mean square distance of the curves from their mean, at 100 values of <i>u</i>.</p>
+          <ol class="try">
+            <li>Set <button class="set" data-for="collapse-warm" data-set='{"a":0}'><i>1/ν</i> = 0</button>. These are the raw curves. Press ▷.</li>
+            <li>At <button class="set" data-for="collapse-warm" data-set='{"a":0.5,"c":0.6}'><i>1/ν</i> = 0.5</button> the band is gone and <i class="k2">m</i> = 0.</li>
+            <li>Try <button class="set" data-for="collapse-warm" data-set='{"a":0.5,"c":0.58}'><i>p</i><sub>c</sub> = 0.58</button> or <button class="set" data-for="collapse-warm" data-set='{"a":0.75,"c":0.6}'><i>1/ν</i> = 0.75</button>. Only the true pair gives <i class="k2">m</i> = 0.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="collapse-warm" data-fig="collapse-fit" data-opts='{"family":"warm"}'>
+          <figcaption>Made-up curves for <i>L</i> = 8 to 64, against <i>u</i> with the settings of the sliders. Ochre band: the spread of the curves. Purple dashes: <i>u</i> = 0, that is <i class="k2">p</i> = <i class="k4">p</i><sub>c</sub>.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>The same test on the simulation</h3>
+        <p>Now the percolation curves. Make the ochre band thin with the sliders, or drag on the map of <i class="k2">m</i>. Try <button class="set" data-for="collapse-fit" data-set='{"known":true}'>the known values</button> <i class="k4">p</i><sub class="k4">c</sub> = 0.5927 and <i class="k3">1/ν</i> = 3/4, then <button class="set" data-for="collapse-fit" data-set='{"best":true}'>the least mismatch</button>, then <button class="set" data-for="collapse-fit" data-set='{"from":16,"best":true}'>the least mismatch without <i>L</i> = 8</button>.</p>
+      </div>
+      <figure class="live wide not-typeset" id="collapse-fit" data-fig="collapse-fit" data-opts='{"family":"perc"}'>
+        <figcaption>Curves: the simulation against <i>u</i>, ochre band their spread. Map: <i class="k2">m</i> for each pair (<i class="k4">p</i><sub>c</sub>, <i class="k3">1/ν</i>); the ochre fades where <i class="k2">m</i> is small. Ring: the sliders. Purple cross: the known values. Black dot: the least <i class="k2">m</i>.</figcaption>
+      </figure>
+
+      <div class="prose typeset">
+        <h3>What a small simulation can tell</h3>
+        <p>The least mismatch is at about <i class="k4">p</i><sub class="k4">c</sub> ≈ 0.595 and <i class="k3">1/ν</i> ≈ 0.72, not at 0.5927 and 0.75. Three other seeds give almost the same point, so noise is not the main cause. The scaling form is only the leading term. Small grids have corrections, and <i>L</i> = 8 has the largest. Without it, the best point moves to about 0.594 and 0.73.</p>
+        <p>Newman and Ziff (2000) used grids up to <i>L</i> = 256, with at least 3 × 10<sup>8</sup> samples each, and found <i class="k4">p</i><sub class="k4">c</sub> = 0.59274621 ± 0.00000013. The value ν = 4/3 is proved for the triangular lattice (Smirnov and Werner 2001). For the square grid it is expected, not proved.</p>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>Why a random order gives every <i>p</i>.</b> In a uniformly random order, the first <i>n</i> cells are a uniformly random set of <i>n</i> cells. Independent cells with probability <i>p</i> give such a set, with <i>n</i> binomial. That is the sum above. With weighted union and path compression, each step takes very nearly constant time, so one sample costs time linear in <i>N</i> (Newman and Ziff 2001).</p>
+        <p><b>Why one curve.</b> Near <i>p</i><sub>c</sub>, clusters have a typical size, the <em>correlation length</em> ξ ∼ |<i>p</i> − <i>p</i><sub>c</sub>|<sup>−ν</sup>. A grid of side <i>L</i> only sees the ratio <i>L</i>/ξ, and the side of <i>p</i><sub>c</sub>. This ratio is a function of (<i>p</i> − <i>p</i><sub>c</sub>) · <i>L</i><sup>1/ν</sup>. So the width of the rise shrinks like <i>L</i><sup>−1/ν</sup> (Newman and Ziff 2001). This is the usual reasoning of physicists, not a proof. Fisher and Barber (1972) set up a scaling theory of this kind.</p>
+        <p><b>A collapse fixes both numbers.</b> Suppose <i>R</i><sub><i>L</i></sub>(<i>p</i>) = Φ((<i>p</i> − <i>p</i><sub>c</sub>) · <i>L</i><sup>1/ν</sup>) exactly, with Φ strictly increasing, and two sizes <i>L</i><sub>1</sub> ≠ <i>L</i><sub>2</sub> agree on an interval of the axis <i>u</i> = (<i>p</i> − <i>c</i>) · <i>L</i><sup><i>a</i></sup>. At <i>u</i>, size <i>L</i> is read at <i>p</i> = <i>c</i> + <i>u</i> · <i>L</i><sup>−<i>a</i></sup>, so its value is Φ((<i>c</i> − <i>p</i><sub>c</sub>) · <i>L</i><sup>1/ν</sup> + <i>u</i> · <i>L</i><sup>1/ν − <i>a</i></sup>). Equal values mean equal arguments, for every <i>u</i> of the interval. Both sides are linear in <i>u</i>. Equal slopes give <i>L</i><sub>1</sub><sup>1/ν − <i>a</i></sup> = <i>L</i><sub>2</sub><sup>1/ν − <i>a</i></sup>, so <i>a</i> = 1/ν. Equal constants then give <i>c</i> = <i>p</i><sub>c</sub>. ∎ The warm-up uses Φ(<i>u</i>) = 1/(1 + e<sup>−<i>u</i>/0.06</sup>).</p>
+        <p><b>The theorem.</b> For site percolation on the triangular lattice, where <i>p</i><sub>c</sub> = 1/2, the correlation length satisfies ξ(<i>p</i>) = |<i>p</i> − 1/2|<sup>−4/3 + o(1)</sup> as <i>p</i> → 1/2 (Smirnov and Werner 2001, Theorem 1). Physicists had predicted ν = 4/3 before; Smirnov and Werner name den Nijs (1979) and Nienhuis and coworkers. They list other lattices as an open question. Ziff (1992) found that <i>R</i><sub><i>L</i></sub>(<i>p</i><sub>c</sub>) tends to 1/2 on the square grid.</p>
+      </details>
+    </section>

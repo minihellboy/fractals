@@ -1,15 +1,9 @@
-/* Chaos from one rule, exhibit 1: what the figure of the cobweb adds to the shared stylesheet. */
 @layer layout {
-  #fig-cobweb > .figure-label:first-child { justify-content: space-between; gap: 6px 18px; }
-  #fig-cobweb .tile-switch button { white-space: nowrap; min-width: 2.6em; }
-  #cobweb-hint { font-weight: 400; letter-spacing: 0; }
-  /* Dragging across the picture moves the starting value. Vertical swipes still scroll the page. */
-  #cobweb-canvas { cursor: ew-resize; touch-action: pan-y; }
-  #fig-cobweb .exhibit-side .figure-label { align-items: center; }
-  #fig-cobweb .exhibit-side input[type=range] { margin-bottom: 8px; }
-  #fig-cobweb output { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  #cobweb-steps { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; margin: -4px 0 2px; }
-  #cobweb-steps .subtle-button { padding: 3px 0; font-size: 12.5px; }
-  #fig-cobweb .readings > div { padding: 7px 0; }
-  #fig-cobweb .readings dd { font-variant-numeric: tabular-nums; }
+  .loop-figure { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+  .loop-code { margin: 0; padding: 14px 16px; background: var(--wash); border: 1px solid var(--line); font: 13.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  .loop-code b { font-weight: 600; }
+  .loop-code .lit { background: color-mix(in oklab, currentColor 16%, transparent); }
+  .loop-trace { color: var(--muted); font-size: 12.5px; }
+  .row > .pair { margin: 0; }
+  @media (max-width: 680px) { .loop-figure { grid-template-columns: minmax(0, 1fr); } }
 }

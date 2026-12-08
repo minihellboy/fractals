@@ -1,69 +1,59 @@
-<section class="chapter exhibit" id="cascade" data-short="Doubling without end">
-  <div class="exhibit-lead typeset">
-    <h2><span class="cell-no">3</span>Doubling without end</h2>
-    <p>In <a href="#split">the second exhibit</a> the steady state of the logistic map splits into a cycle of 2 at <i>r</i> = 3. At <i>r</i> = 1 + √6 the cycle of 2 splits into a cycle of 4. The splits go on, to cycles of 8, 16, 32 and more. Each split comes sooner than the one before. This sequence of splits is the <em>period-doubling cascade</em>.</p>
-    <p>The figure is a <em>bifurcation diagram</em>. Each column of pixels is one value of <i>r</i>. The column shows the values of <i>x</i> that one orbit visits after a long start. Drag a rectangle on the diagram to zoom in, or click to zoom in by 2. The slider zooms toward the end of the cascade. The table lists the parameters <i>R</i><sub><i>n</i></sub> where the cycle of period 2<sup><i>n</i></sup> passes through <i>x</i> = ½.</p>
-    <p>Look at the last column of the table. The gaps between the parameters shrink, and the ratio of two successive gaps approaches 4.6692… Then choose the sine map. Its parameters are different, but the ratio approaches the same number. Under the diagram, the same columns show a strip of the <a href="/julia/#inside">Mandelbrot set</a>.</p>
-  </div>
-  <figure class="exhibit-figure not-typeset" id="fig-cascade">
-    <div class="figure-label">
-      <span class="tile-switch" role="group" aria-label="Map"><span>Map</span><button data-map="logistic" aria-pressed="true"><i>rx</i>(1 − <i>x</i>)</button><button data-map="sine" aria-pressed="false"><i>a</i> sin(π<i>x</i>)</button></span>
-      <span class="tile-switch" role="group" aria-label="View"><span>View</span><button data-view="whole" aria-pressed="true">Whole diagram</button><button data-view="three" aria-pressed="false">Window of period 3</button></span>
-      <span class="exhibit-actions"><button id="cascade-back" class="subtle-button" type="button">← Back</button></span>
-    </div>
-    <div class="exhibit-body">
-      <canvas id="cascade-canvas" width="720" height="520" role="img" aria-label="Top: the bifurcation diagram, with the parameter across and the long-run values of x upward. Bottom: a strip of the Mandelbrot set around the real axis, in the same columns."></canvas>
-      <div class="exhibit-side">
-        <div id="cascade-controls">
-          <div class="figure-label"><label for="cascade-k">Zoom toward the end of the cascade, step <i>k</i></label><output id="cascade-k-value" for="cascade-k"></output></div>
-          <input id="cascade-k" type="range" min="0" max="5" step="0.01" value="0" data-play="12">
-          <dl class="readings">
-            <div><dt id="cascade-view-p-label">View in r</dt><dd id="cascade-view-p"></dd></div>
-            <div><dt>View in <i>x</i></dt><dd id="cascade-view-x"></dd></div>
-            <div><dt>Magnification across and upward</dt><dd id="cascade-magnification"></dd></div>
-            <div><dt id="cascade-chosen-label">Chosen row</dt><dd id="cascade-chosen"></dd></div>
-            <div><dt id="cascade-end-label">End of the cascade, from the table</dt><dd id="cascade-end"></dd></div>
-            <div><dt id="cascade-ratio-label">Ratio of the last two gaps</dt><dd id="cascade-ratio"></dd></div>
-            <div><dt>Feigenbaum's δ, OEIS A006890</dt><dd id="cascade-delta">4.669202</dd></div>
-          </dl>
-        </div>
-        <table class="data-table" id="cascade-table">
-          <thead><tr><th scope="col"><i>n</i></th><th scope="col" id="cascade-param-head"><i>R</i><sub><i>n</i></sub></th><th scope="col">Gap to <i>R</i><sub><i>n</i>−1</sub></th><th scope="col">Ratio of gaps</th></tr></thead>
-          <tbody><tr data-n="0"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R0 in the diagram">0</button></th><td></td><td></td><td></td></tr><tr data-n="1"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R1 in the diagram">1</button></th><td></td><td></td><td></td></tr><tr data-n="2"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R2 in the diagram">2</button></th><td></td><td></td><td></td></tr><tr data-n="3"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R3 in the diagram">3</button></th><td></td><td></td><td></td></tr><tr data-n="4"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R4 in the diagram">4</button></th><td></td><td></td><td></td></tr><tr data-n="5"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R5 in the diagram">5</button></th><td></td><td></td><td></td></tr><tr data-n="6"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R6 in the diagram">6</button></th><td></td><td></td><td></td></tr><tr data-n="7"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R7 in the diagram">7</button></th><td></td><td></td><td></td></tr><tr data-n="8"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R8 in the diagram">8</button></th><td></td><td></td><td></td></tr><tr data-n="9"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R9 in the diagram">9</button></th><td></td><td></td><td></td></tr><tr data-n="10"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R10 in the diagram">10</button></th><td></td><td></td><td></td></tr><tr data-n="11"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R11 in the diagram">11</button></th><td></td><td></td><td></td></tr><tr data-n="12"><th scope="row"><button type="button" aria-pressed="false" aria-label="Mark R12 in the diagram">12</button></th><td></td><td></td><td></td></tr></tbody>
-        </table>
+<section class="chapter" id="cascade" data-short="Loops that double">
+      <h2><span class="cell-no">2</span>Loops that double</h2>
+      <p class="hook">Turn <i>r</i> up slowly. The loop length doubles again and again, faster each time, and then the loops are gone.</p>
+
+      <div class="prose typeset">
+        <p>Now run the experiment for every setting at once. Each column of pixels gets its own value of <i class="k2" data-hl="r">r</i>. For each column, run the program for a few hundred passes, so that it forgets where it started. Then plot the states it keeps visiting, upward. A column with one dot is a program that converges. Two dots mean a loop of length 2. A grey band means no loop.</p>
       </div>
-    </div>
-    <figcaption>Top: the bifurcation diagram. For each column the figure follows one orbit. It ignores about the first 2,000 steps and counts the next several thousand. A pixel is dark blue where the orbit spends much of its time and light blue where it spends little. The dashed grey lines mark <i>r</i> = 3 and <i>r</i> = 1 + √6, where the period doubles; <i>R</i><sub>∞</sub>, where the cascade ends; and <i>r</i> = 1 + √8, where the window of period 3 opens. The ochre line marks the chosen row of the table, and the ochre dot is <i>x</i> = ½ on that line. Bottom: the Mandelbrot set near the real axis, in the same columns, with <i>c</i> = <i>r</i>/2 − <i>r</i>²/4. Grey is inside the set. Outside, a fainter grey shows where the orbit of 0 escapes slowly. The dark horizontal line is the real axis, which is inside the set. The strip has the same scale upward as across in its middle. For the sine map the dashed lines mark <i>R</i><sub>∞</sub> and the start of its window of period 3, which the figure finds by bisection. In the table, the ratio in row <i>n</i> is the gap of row <i>n</i> − 1 divided by the gap of row <i>n</i>. Choose a row to mark it. The slider at step <i>k</i> shows a view around (<i>R</i><sub>∞</sub>, ½) that is δ<sup><i>k</i></sup> times narrower across and |α|<sup><i>k</i></sup> times lower than the whole diagram.</figcaption>
-  </figure>
-  <div class="exhibit-more typeset">
-    <h3>Superstable parameters</h3>
-    <p>A cycle that passes through <i>x</i> = ½ is called <em>superstable</em>. The slope of the logistic map is 0 at ½. By the chain rule, the slope of <i>f</i><sup><i>q</i></sup> along a cycle of period <i>q</i> is the product of the slopes at its points. So this product, the <em>multiplier</em> of the cycle, is 0. Nearby orbits approach a superstable cycle very fast.</p>
-    <p>Each cycle of the cascade has a superstable parameter. A cycle of period 2<sup><i>n</i></sup> is born with multiplier 1, when the cycle of half its period has multiplier −1. It loses its attraction when its own multiplier reaches −1. The multiplier changes continuously with <i>r</i>, so it passes 0 between these two moments. Call the first such parameter <i>R</i><sub><i>n</i></sub>. The first two are exact. <i>R</i><sub>0</sub> = 2, because <i>f</i>(½) = <i>r</i>/4 = ½ there. <i>R</i><sub>1</sub> solves <i>f</i>(<i>f</i>(½)) = ½, that is</p>
-    <p class="display-math not-typeset"><i>r</i>³ − 4<i>r</i>² + 8 = (<i>r</i> − 2)(<i>r</i>² − 2<i>r</i> − 4) = 0,</p>
-    <p>so <i>R</i><sub>1</sub> = 1 + √5. For the later parameters the figure uses Newton's method on <i>F</i>(<i>r</i>) = <i>f</i><sup>2<sup><i>n</i></sup></sup>(½) − ½. It carries the derivative of the orbit with respect to <i>r</i> along the orbit, by the chain rule. The first guess continues the last gap, divided by the last ratio. A worse guess can lead Newton's method to <i>R</i><sub><i>n</i>−1</sub>, which is also a root of <i>F</i>: a cycle of period 2<sup><i>n</i>−1</sup> also returns after 2<sup><i>n</i></sup> steps.</p>
-    <h3>Feigenbaum's constant</h3>
-    <p>The gaps <i>R</i><sub><i>n</i></sub> − <i>R</i><sub><i>n</i>−1</sub> shrink by a factor that approaches a limit:</p>
-    <p class="display-math not-typeset">δ = lim (<i>R</i><sub><i>n</i></sub> − <i>R</i><sub><i>n</i>−1</sub>) / (<i>R</i><sub><i>n</i>+1</sub> − <i>R</i><sub><i>n</i></sub>) = 4.669 201 609 102 990 …</p>
-    <p>This is the <em>Feigenbaum constant</em>. MathWorld defines it with the parameters where the period doubles. The same limit appears for the superstable parameters, as the table shows. If the gaps shrink by the factor δ, the parameters approach the limit <i>R</i><sub>∞</sub> = <i>R</i><sub><i>n</i></sub> + (<i>R</i><sub><i>n</i></sub> − <i>R</i><sub><i>n</i>−1</sub>)/(δ − 1), the sum of a geometric series. From the last two rows this gives 3.569 945 671 87 for the logistic map. The OEIS gives 3.569 945 671 870 944 9… It is not known whether δ is algebraic.</p>
-    <p>A second constant measures the scale in <i>x</i>. At <i>R</i><sub><i>n</i></sub>, let <i>d</i><sub><i>n</i></sub> be the signed distance from ½ to the nearest other point of the cycle. Then <i>d</i><sub><i>n</i></sub>/<i>d</i><sub><i>n</i>+1</sub> approaches α = −2.502 907 875 … Feigenbaum describes the sign: from one doubling to the next, the nearest point changes to the other side of ½. So a zoom around the point (<i>R</i><sub>∞</sub>, ½) by δ across and by |α| upward shows the same picture again, upside down. The slider makes this zoom. Compare the picture at <i>k</i> = 1 with the picture at <i>k</i> = 2.</p>
-    <div class="theorem not-typeset"><b>Universality.</b> Feigenbaum found that δ and α do not depend on the details of the map. Any smooth family of maps of an interval with one quadratic maximum that goes through the cascade shows the same two numbers. <span class="who">Found numerically by Feigenbaum in 1975 and published in 1978, and found independently by Coullet and Tresser in 1978. Lanford (1982) proved Feigenbaum's conjectures with a computer-assisted proof. Lyubich (1999) gave the first proof of the scaling law for the parameters without a computer. These proofs have conditions on the family that this page does not state.</span></div>
-    <p>The sine map <i>x</i> ↦ <i>a</i> sin(π<i>x</i>) also has one quadratic maximum, at <i>x</i> = ½. Its first superstable parameter is <i>a</i> = ½. The figure finds that its cascade ends near <i>a</i> = 0.865 579. The table shows that its ratios approach the same δ. The constants depend on the kind of maximum: for a maximum like −|<i>x</i>|<sup>4</sup>, MathWorld gives δ = 7.284 686 …</p>
-    <h3>The same cascade in the Mandelbrot set</h3>
-    <p>Put <i>z</i> = <i>r</i>/2 − <i>rx</i>. Then <i>x</i> = ½ − <i>z</i>/<i>r</i>, so <i>x</i>(1 − <i>x</i>) = ¼ − <i>z</i>²/<i>r</i>². One step of the logistic map gives</p>
-    <p class="display-math not-typeset"><i>z</i>′ = <i>r</i>/2 − <i>r</i> · <i>rx</i>(1 − <i>x</i>) = <i>r</i>/2 − <i>r</i>²/4 + <i>z</i>² = <i>z</i>² + <i>c</i>, with <i>c</i> = <i>r</i>/2 − <i>r</i>²/4 = (1 − (<i>r</i> − 1)²)/4.</p>
-    <p>So the logistic map with parameter <i>r</i> is the map <i>z</i> ↦ <i>z</i>² + <i>c</i> in another coordinate. The point <i>x</i> = ½ becomes <i>z</i> = 0. For 0 ≤ <i>r</i> ≤ 4 the orbit of ½ stays in [0, 1], so the orbit of 0 under <i>z</i>² + <i>c</i> stays bounded, and <i>c</i> is in the Mandelbrot set. The form (1 − (<i>r</i> − 1)²)/4 turns <i>r</i> = 1 + √<i>m</i> into <i>c</i> = (1 − <i>m</i>)/4:</p>
-    <ul>
-      <li><i>r</i> = 3 gives <i>c</i> = −3/4, where the main cardioid of the Mandelbrot set meets the disc of period 2.</li>
-      <li><i>R</i><sub>1</sub> = 1 + √5 gives <i>c</i> = −1, the centre of that disc: 0 ↦ −1 ↦ 0.</li>
-      <li><i>r</i> = 1 + √6 gives <i>c</i> = −5/4, where the disc of period 2 meets the next part of the set, of period 4.</li>
-      <li><i>R</i><sub>∞</sub> gives <i>c</i> = −1.401 155 189 …, the <em>Myrberg point</em> (OEIS A218453). The figure computes this value from <i>R</i><sub>∞</sub> to 15 digits.</li>
-      <li><i>r</i> = 1 + √8 gives <i>c</i> = −7/4, and <i>r</i> = 4 gives <i>c</i> = −2, the left end of the set.</li>
-    </ul>
-    <p>Between −5/4 and the Myrberg point the strip shows smaller and smaller round parts. On the real axis, each part is the interval of <i>c</i> where a cycle of period 2<sup><i>n</i></sup> attracts. So their lengths shrink in the same rhythm as the gaps of the table. Lyubich (1999) proved conjectures of Milnor on the self-similarity of the Mandelbrot set near such points. See <a href="/julia/#inside">what lies inside the Mandelbrot set</a>.</p>
-    <h3>The window of period 3</h3>
-    <p>Beyond <i>R</i><sub>∞</sub> most columns look like noise, but there are windows of order. The widest one opens at <i>r</i> = 1 + √8 ≈ 3.828 427, with a cycle of period 3. MathWorld credits this value to Myrberg in 1958. The cycle of 3 attracts up to about <i>r</i> = 3.841 499. Then it doubles to periods 6, 12, 24 and so on, in a cascade of its own. Choose <b>Window of period 3</b>. The middle band of the window looks like a small copy of the whole diagram, upside down.</p>
-    <h3>History</h3>
-    <p>Feigenbaum worked at the Los Alamos Scientific Laboratory. He found δ in 1975 and computed with a programmable pocket calculator, the HP-65. Coullet and Tresser, in Nice, applied the ideas of the renormalisation group to maps with one hump, independently and at the same time. Both published in 1978. Lanford's proof appeared in 1982. Briggs computed δ to 84 digits in 1991.</p>
-    <p class="aside not-typeset"><b>What the figure does not show.</b> Each column is one orbit with a finite start. Close to a doubling, orbits settle slowly, so the branches look blurred near each split. A window of a period that is narrower than one column does not appear. The diagram cannot separate the late doublings: the gap after <i>R</i><sub>8</sub> is about 5 × 10<sup>−6</sup>, so the slider is needed to see them. The table stops at <i>n</i> = 12. Beyond that, the gaps are near 10<sup>−8</sup>, and rounding to 16 digits spoils the ratios. On rounding see <a href="#finite">Chaos on a computer</a>.</p>
-  </div>
-</section>
+      <figure class="live wide not-typeset" id="cascade-whole" data-fig="bifurcation" data-opts='{"view":"whole"}'>
+        <figcaption>Point at a column to read its <i class="k2">r</i> and the length of its loop. The green lines mark the first doublings, at <i>r</i> = 3 and <i>r</i> = 1 + √6, the end of all doublings, <i>r</i>∞, and the start of a loop of length 3, at <i>r</i> = 1 + √8. This picture is called the <em>bifurcation diagram</em>.</figcaption>
+      </figure>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Each doubling comes 4.669 times sooner</h3>
+          <p>Let <i>R</i><sub><i>n</i></sub> be the setting where the loop of length 2<sup><i>n</i></sup> passes through <i>x</i> = ½, the top of the curve. The <span class="k2" data-hl="gap">gaps</span> between neighbours shrink fast: 1.236, 0.262, 0.056, 0.012, …</p>
+          <p class="display-math not-typeset">(<i>R</i><sub><i>n</i></sub> − <i>R</i><sub><i>n</i>−1</sub>) / (<i>R</i><sub><i>n</i>+1</sub> − <i>R</i><sub><i>n</i></sub>) → <i class="k3" data-hl="delta">δ</i> = 4.669 201 609 …</p>
+          <p>The number <i class="k3">δ</i> is the <em>Feigenbaum constant</em>. Because the gaps shrink like a geometric series, their sum is finite. So the doublings end at a finite setting, <i>r</i>∞ = 3.569 945 67…. An infinite number of doublings fits into a finite interval.</p>
+          <p>Feigenbaum found <i class="k3">δ</i> in 1975 with a programmable pocket calculator.</p>
+        </div>
+        <figure class="live not-typeset" id="cascade-gaps" data-fig="gaps">
+          <figcaption>Left: the gaps on a logarithmic scale. They lie on a straight line, so each is a fixed factor shorter than the last. Right: that factor, for each <i>n</i>. It settles at <i class="k3">δ</i>. The values of <i>R</i><sub><i>n</i></sub> come from Newton's method, run in your browser.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>The picture repeats inside itself</h3>
+          <p>Zoom into the point where the doublings end. Each zoom step enlarges the picture by <i class="k3">δ</i> ≈ 4.669 across and by about 2.503 upward. After each whole step, the same picture comes back, turned upside down.</p>
+          <p>Try <button class="set" data-for="cascade-zoom" data-set='{"view":"zoom","k":1}'>one step</button> <button class="set" data-for="cascade-zoom" data-set='{"view":"zoom","k":2}'>two steps</button> <button class="set" data-for="cascade-zoom" data-set='{"view":"zoom","k":3}'>three steps</button>, or press ▷ to zoom continuously.</p>
+          <p>This is self-similarity at one point, the theme of this book. The same happens in the windows beyond <i>r</i>∞: the window of <button class="set" data-for="cascade-zoom" data-set='{"view":"three"}'>period 3</button> holds a small copy of the whole diagram, upside down.</p>
+        </div>
+        <figure class="live not-typeset" id="cascade-zoom" data-fig="bifurcation" data-opts='{"view":"zoom","aspect":0.8}'></figure>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Another curve, the same <i>δ</i></h3>
+          <p>Replace the parabola by a sine curve, <i class="k1">x</i> ← <i>a</i> sin(π<i class="k1">x</i>). The details of the diagram change. The rhythm of the doublings does not: the gaps shrink by the same factor <i class="k3">δ</i>.</p>
+          <p>Feigenbaum found that <i class="k3">δ</i> is the same for every smooth map of an interval with one rounded hump that goes through the doublings. Coullet and Tresser found this at the same time. Lanford (1982) proved it with the help of a computer. The proofs have conditions on the map that this page does not state.</p>
+        </div>
+        <div class="pair">
+          <figure class="live not-typeset" data-fig="bifurcation" data-opts='{"map":"logistic","compact":true}'><figcaption><i class="k1">x</i> ← <i>r</i><i class="k1">x</i>(1 − <i class="k1">x</i>), <i>r</i> from 2.8 to 4</figcaption></figure>
+          <figure class="live not-typeset" data-fig="bifurcation" data-opts='{"map":"sine","compact":true}'><figcaption><i class="k1">x</i> ← <i>a</i> sin(π<i class="k1">x</i>), <i>a</i> from 0.7 to 1</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="prose typeset">
+        <h3>The same loop in the complex numbers</h3>
+        <p>Rename the state: <i>z</i> = <i>r</i>/2 − <i>r</i><i class="k1">x</i>. Then one pass of the logistic map becomes one pass of <i>z</i> ← <i>z</i>² + <i>c</i>, with <i>c</i> = <i>r</i>/2 − <i>r</i>²/4. That is the loop of the <a href="/julia/">Mandelbrot set</a>. So each setting <i class="k2">r</i> of this chapter is a point <i>c</i> on the real axis of the Mandelbrot set. Below, each column of the diagram sits above its own <i>c</i>. Each doubling is the edge of one round part of the set.</p>
+      </div>
+      <figure class="live wide not-typeset" data-fig="bifurcation" data-opts='{"view":"whole","compact":true,"mandel":true,"marks":true,"aspect":0.42}'>
+        <figcaption>Top: the bifurcation diagram. Bottom: the Mandelbrot set near its real axis, stretched sideways so that each column has the <i>c</i> of the <i>r</i> above it.</figcaption>
+      </figure>
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p>Let <i>z</i> = <i>r</i>/2 − <i>r</i><i>x</i>. The next state is <i>z</i>′ = <i>r</i>/2 − <i>r</i> · <i>r</i><i>x</i>(1 − <i>x</i>) = <i>r</i>/2 − <i>r</i>²<i>x</i> + <i>r</i>²<i>x</i>².</p>
+        <p>On the other side, <i>z</i>² + <i>c</i> = (<i>r</i>/2 − <i>r</i><i>x</i>)² + <i>r</i>/2 − <i>r</i>²/4 = <i>r</i>²/4 − <i>r</i>²<i>x</i> + <i>r</i>²<i>x</i>² + <i>r</i>/2 − <i>r</i>²/4. The terms <i>r</i>²/4 cancel, and what is left is <i>z</i>′.</p>
+      </details>
+    </section>

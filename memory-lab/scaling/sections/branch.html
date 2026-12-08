@@ -1,0 +1,100 @@
+<section class="chapter" id="branch" data-short="One rule at every fork">
+      <h2><span class="cell-no">8</span>One rule at every fork</h2>
+      <p class="hook">A tree is a recursive function. One line of it sets the thickness of every branch.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>The function <code>fork</code> draws one branch of <em>diameter</em> <i class="k1" data-hl="d">d</i>. Then it calls itself twice, once for each thinner branch.</p>
+          <p>Each branch carries a flow: water in a tree, blood in an artery. At a fork the left branch takes the share <i class="k2" data-hl="p">p</i> of the flow, the right branch the rest. Let the flow be proportional to <i class="k1">d</i><sup><i class="k2">Δ</i></sup>. Then no flow is lost at a fork exactly when</p>
+          <p class="display-math not-typeset"><i class="k1">d</i><sub>0</sub><sup><i class="k2" data-hl="delta">Δ</i></sup> = <i class="k1">d</i><sub>1</sub><sup><i class="k2">Δ</i></sup> + <i class="k1">d</i><sub>2</sub><sup><i class="k2">Δ</i></sup></p>
+          <p>The number <i class="k2" data-hl="delta">Δ</i> is the <em>branching exponent</em>. Each call computes its children from it: <i class="k1">d</i><sub>1</sub> = <i class="k2">p</i><sup>1/<i class="k2">Δ</i></sup> · <i class="k1">d</i><sub>0</sub>.</p>
+          <ol class="try">
+            <li><button class="set" data-for="branch-code" data-set='{"delta":2,"run":true}'><i>Δ</i> = 2</button> Watch the order of the calls: the whole left half comes first.</li>
+            <li><button class="set" data-for="branch-code" data-set='{"delta":3}'><i>Δ</i> = 3</button> The same skeleton, with thicker branches.</li>
+            <li><button class="set" data-for="branch-code" data-set='{"p":0.25}'><i>p</i> = 0.25</button> An uneven split.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="branch-code" data-fig="branch-code" data-opts='{"delta":3}'>
+          <figcaption>Left: the program and its current call. Right: the branches drawn so far, as wide as their diameter <i class="k1">d</i>. Purple: the branch of the current call.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <p>The same program three times, with <i class="k2">p</i> = ½ and seven levels. Only <i class="k2">Δ</i> changes.</p>
+      </div>
+      <div class="trio">
+        <figure class="live not-typeset" id="branch-t15" data-fig="branch" data-opts='{"delta":1.5}'><figcaption><b class="k2">Δ = 1.5</b> · all tips together: 0.20 of the trunk’s cross-section</figcaption></figure>
+        <figure class="live not-typeset" id="branch-t2" data-fig="branch" data-opts='{"delta":2}'><figcaption><b class="k2">Δ = 2</b> · <em>Leonardo’s rule</em>: the cross-section is kept</figcaption></figure>
+        <figure class="live not-typeset" id="branch-t3" data-fig="branch" data-opts='{"delta":3}'><figcaption><b class="k2">Δ = 3</b> · <em>Murray’s law</em>: all tips together, 5.04 times the trunk’s</figcaption></figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Why blood vessels use Δ = 3</h3>
+          <p>Murray (1926) asked which diameter makes a vessel cheapest to run. He added two costs per unit of length:</p>
+          <ul>
+            <li><b>Pumping.</b> By Poiseuille’s law, the power to push the flow <i class="k2" data-hl="Q">Q</i> through the vessel is proportional to <i class="k2">Q</i>²/<i class="k1">d</i>⁴.</li>
+            <li><b>Keeping.</b> The body must maintain the blood in the vessel. This cost is proportional to the volume, so to <i class="k1">d</i>².</li>
+          </ul>
+          <p>The <span class="k3" data-hl="cost">sum</span> has one minimum, at the best diameter <i class="k4" data-hl="dstar">d*</i>. Move <i class="k2">Q</i>: <button class="set" data-for="branch-cost" data-set='{"Q":0.3}'><i>Q</i> = 0.3</button> <button class="set" data-for="branch-cost" data-set='{"Q":1}'>1</button> <button class="set" data-for="branch-cost" data-set='{"Q":3}'>3</button>. The minimum moves, but <i class="k2">Q</i>/<i class="k4">d*</i>³ stays the same:</p>
+          <p class="display-math not-typeset"><i class="k2">Q</i> ∝ <i class="k4">d*</i>³</p>
+          <p>Put this into the rule of the fork: Δ = 3. This is <em>Murray’s law</em>. Murray notes that it does not hold for the largest arteries, where most of the work accelerates the blood at each beat.</p>
+        </div>
+        <figure class="live not-typeset" id="branch-cost" data-fig="branch-cost" data-opts='{"Q":1}'>
+          <figcaption>Ochre dashes: pumping. Dotted: keeping the blood. Green: their sum. Purple: the minimum <i class="k4">d*</i>, and its path as <i class="k2">Q</i> changes.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The two costs.</b> For steady flow in a tube of radius <i>r</i> and length <i>l</i>, Poiseuille’s equation gives the pressure difference Δ<i>P</i> = 8η<i>lQ</i>/(π<i>r</i>⁴), with the viscosity η. The power lost to friction is Δ<i>P</i> · <i>Q</i>. Murray lets the blood cost <i>b</i> units of power per unit of volume. The cost per unit of length is</p>
+        <p class="display-math not-typeset"><i>E</i>(<i>r</i>) = 8η<i>Q</i>²/(π<i>r</i>⁴) + <i>b</i>π<i>r</i>².</p>
+        <p><b>The minimum.</b> Set the derivative to zero: −32η<i>Q</i>²/(π<i>r</i>⁵) + 2<i>b</i>π<i>r</i> = 0. So <i>Q</i>² = π²<i>b</i><i>r</i>⁶/(16η), that is <i>Q</i> = (π/4)√(<i>b</i>/η) · <i>r</i>³. At this radius the friction term is <i>b</i>π<i>r</i>²/2, half the cost of the blood. The figure shows this ratio, 0.5, for every <i>Q</i>. It uses <i>b</i> = 1 and η = π²/1024, so that <i>d*</i> = <i>Q</i><sup>1/3</sup>.</p>
+        <p><b>The fork.</b> The flow into a fork equals the flow out: <i>Q</i><sub>0</sub> = <i>Q</i><sub>1</sub> + <i>Q</i><sub>2</sub>. With <i>Q</i> = <i>c</i> · <i>r</i>³ in every vessel, divide by <i>c</i>: <i>r</i><sub>0</sub>³ = <i>r</i><sub>1</sub>³ + <i>r</i><sub>2</sub>³. Murray states this in a second paper of 1926. The same argument with <i>Q</i> ∝ <i>d</i><sup>Δ</sup> gives the general rule of this chapter.</p>
+        <p><b>The wall.</b> The shear stress at the wall, a force per unit of area, is τ = 4η<i>Q</i>/(π<i>r</i>³). Where <i>Q</i> ∝ <i>r</i>³ it is the same in every vessel: τ = √(<i>b</i>η). Sherman (1981) reviews the law and writes that a large part of the vessels of the circulatory and respiratory systems of mammals obeys it.</p>
+      </details>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>What Δ does to the flow speed</h3>
+          <p>The trunk is generation 0, its children generation 1, and so on. Add the <span class="k1" data-hl="area">cross-sections</span> of one generation. Each fork multiplies this total by</p>
+          <p class="display-math not-typeset">σ = <i class="k2">p</i><sup>2/<i class="k2">Δ</i></sup> + (1 − <i class="k2">p</i>)<sup>2/<i class="k2">Δ</i></sup></p>
+          <p>Every generation carries the whole flow. The <span class="k3" data-hl="u">mean speed</span> is flow divided by cross-section, so each fork divides it by σ.</p>
+          <ol class="try">
+            <li><button class="set" data-for="branch-flow" data-set='{"delta":2}'><i>Δ</i> = 2</button> σ = 1: the speed stays the same.</li>
+            <li><button class="set" data-for="branch-flow" data-set='{"delta":3}'><i>Δ</i> = 3</button> σ = 2<sup>1/3</sup>: the flow slows down. After <i>n</i> forks its speed is 2<sup>−<i>n</i>/3</sup>.</li>
+            <li><button class="set" data-for="branch-flow" data-set='{"delta":1.5}'><i>Δ</i> = 1.5</button> The flow speeds up.</li>
+          </ol>
+          <p>West, Brown and Enquist (1997) apply this to blood vessels. About 10¹⁰ capillaries give a speed of about 10⁻³ times the speed in the aorta, in reasonable agreement with data.</p>
+        </div>
+        <figure class="live not-typeset" id="branch-flow" data-fig="branch-flow" data-opts='{"delta":3}'>
+          <figcaption>Equal split, <i class="k2">p</i> = ½. Blue: the total cross-section of generation <i>n</i>. Green: the mean speed there. Both as multiples of the trunk, on a logarithmic scale.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The factor σ.</b> A branch of diameter <i>d</i> has the children <i>p</i><sup>1/Δ</sup><i>d</i> and (1 − <i>p</i>)<sup>1/Δ</sup><i>d</i>. The sum of their squared diameters is σ<i>d</i>². Add this over all branches of generation <i>n</i>: the sum in generation <i>n</i> + 1 is σ times the sum in generation <i>n</i>. By induction, generation <i>n</i> has σ<sup><i>n</i></sup> times the cross-section of the trunk.</p>
+        <p><b>When σ = 1.</b> Let <i>g</i>(<i>t</i>) = <i>p</i><sup><i>t</i></sup> + (1 − <i>p</i>)<sup><i>t</i></sup> for 0 &lt; <i>p</i> &lt; 1. Both terms fall as <i>t</i> grows, and <i>g</i>(1) = 1. Here <i>t</i> = 2/Δ. So σ = 1 exactly for Δ = 2, σ &gt; 1 for Δ &gt; 2, and σ &lt; 1 for Δ &lt; 2.</p>
+        <p><b>One branch.</b> The speed in one branch is proportional to <i>Q</i>/<i>d</i>², so to <i>d</i><sup>Δ − 2</sup>. With Δ = 2 every branch has the speed of the trunk. With Δ = 3 the speed is proportional to <i>d</i>: thin vessels carry slow flow.</p>
+      </details>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>The angle of a fork</h3>
+          <p>Murray (1926) also found the <span class="k3" data-hl="angle">angles</span> of least cost. A parent of radius <i>r</i><sub>0</sub> splits into radii <i>r</i><sub>1</sub> and <i>r</i><sub>2</sub>. The first branch turns away from the parent’s direction by the angle <i class="k3">x</i> with</p>
+          <p class="display-math not-typeset">cos <i class="k3">x</i> = (<i>r</i><sub>0</sub>⁴ + <i>r</i><sub>1</sub>⁴ − <i>r</i><sub>2</sub>⁴) / (2<i>r</i><sub>0</sub>²<i>r</i><sub>1</sub>²)</p>
+          <p>The thicker branch turns less. The trees above use these angles. Compare <button class="set" data-for="branch-angle" data-set='{"p":0.5}'><i>p</i> = 0.5</button> <button class="set" data-for="branch-angle" data-set='{"p":0.8}'>0.8</button> <button class="set" data-for="branch-angle" data-set='{"p":0.95}'>0.95</button>. Equal branches open by 74.9°, the smallest angle of a fork with Murray’s law.</p>
+        </div>
+        <figure class="live not-typeset" id="branch-angle" data-fig="branch-angle" data-opts='{"p":0.5}'>
+          <figcaption>A fork with Murray’s law. Dashed: the direction of the parent. Green: the angles of least cost.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>Trees, arteries and the tips</h3>
+        <p>Leonardo da Vinci wrote that “all the branches of a tree at every stage of its height when put together are equal in thickness to the trunk”. Eloy (2011) reads this as Δ = 2. He reports 1.8 &lt; Δ &lt; 2.3 for a large number of species, and explains the rule by the stresses from the wind.</p>
+        <p>One network can use both rules. In the model of West, Brown and Enquist (1997), the large arteries have Δ = 2, which stops pressure waves from reflecting at the forks. The small vessels have Δ = 3.</p>
+        <p>The lengths make a fractal too. A branch with the share <i>q</i> of the flow has the length <i>q</i><sup>1/<i>D</i></sup>, here with <i>D</i> = 2. So each half of the tree is a scaled copy of the whole. The dimension <i>s</i> of the tips solves <a href="/ifs/#moran">Moran’s equation</a> <i>p</i><sup><i>s</i>/<i>D</i></sup> + (1 − <i>p</i>)<sup><i>s</i>/<i>D</i></sup> = 1, so <i>s</i> = <i>D</i> for every <i>p</i>.</p>
+      </div>
+    </section>

@@ -1,63 +1,85 @@
-<section class="chapter exhibit" id="lyapunov" data-short="Measuring chaos">
-  <div class="exhibit-lead typeset">
-    <h2><span class="cell-no">4</span>Measuring chaos</h2>
-    <p>Two orbits of a chaotic map that start very close move apart. Suppose that after <i>n</i> steps their distance is about <i>e</i><sup>λ<i>n</i></sup> times the starting distance. The rate λ is the <em>Lyapunov exponent</em>. A positive λ is <em>sensitive dependence on initial conditions</em>: a small error at the start grows until it is as large as the whole interval.</p>
-    <p>At the top, the figure follows two orbits of the logistic map that start 10<sup>−10</sup> apart. Below them is their distance on a logarithmic scale. On this scale, growth like <i>e</i><sup>λ<i>n</i></sup> is a straight line. The lower part gives λ for each <i>r</i> from 2.8 to 4, under a strip of the bifurcation diagram. Move <i>r</i> with the slider or the buttons, or drag across the lower part.</p>
-    <p>Look for three things. Where the strip shows a cycle, λ is negative and the distance shrinks. Where a cycle splits in two, λ comes up to 0. Where the strip is a cloud of points, λ is mostly positive, but narrow windows of cycles cut into it.</p>
-  </div>
-  <figure class="exhibit-figure not-typeset" id="fig-lyapunov">
-    <div class="figure-label">
-      <span class="tile-switch" role="group" aria-label="Values of r"><span><i>r</i> =</span><button data-r="3.2" aria-pressed="false">3.2</button><button data-r="1+√5" aria-pressed="false">1 + √5</button><button data-r="3.5" aria-pressed="false">3.5</button><button data-r="3.7" aria-pressed="true">3.7</button><button data-r="3.83" aria-pressed="false">3.83</button><button data-r="4" aria-pressed="false">4</button></span>
-    </div>
-    <div class="exhibit-body">
-      <canvas id="lyapunov-canvas" width="640" height="944" role="img" aria-label="Top: the first 100 values of two orbits that start close. Middle: the distance between the two orbits on a logarithmic scale, with a dashed line of slope λ. Bottom: a strip of the bifurcation diagram and, under it, the Lyapunov exponent against r, with a mark at the chosen r."></canvas>
-      <div class="exhibit-side">
-        <div class="figure-label"><label for="lyapunov-r">Parameter <i>r</i></label><output id="lyapunov-r-value" for="lyapunov-r"></output></div>
-        <input id="lyapunov-r" type="range" min="2.8" max="4" step="0.001" value="3.7" data-play="24">
-        <div class="figure-label"><label for="lyapunov-gap">Starting distance</label><output id="lyapunov-gap-value" for="lyapunov-gap"></output></div>
-        <input id="lyapunov-gap" type="range" min="2" max="15" step="1" value="10">
-        <dl class="readings">
-          <div><dt>λ measured over 10,000 steps</dt><dd id="lyapunov-measured"></dd></div>
-          <div><dt id="lyapunov-exact-label">λ from a formula</dt><dd id="lyapunov-exact"></dd></div>
-          <div><dt>The orbit</dt><dd id="lyapunov-orbit"></dd></div>
-          <div><dt>Steps to lose one decimal digit, ln 10 / λ</dt><dd id="lyapunov-digits"></dd></div>
-          <div><dt>Step where the distance passes 0.1</dt><dd id="lyapunov-cross"></dd></div>
-        </dl>
+<section class="chapter" id="lyapunov" data-short="How fast an error grows">
+      <h2><span class="cell-no">3</span>How fast an error grows</h2>
+      <p class="hook">Run one program twice from almost the same start, and measure how fast the two runs move apart.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>Run the program of chapter 1 twice. The second copy has one tiny bug: its start differs in the 10th decimal. Call the two states <i class="k1" data-hl="x">a</i> and <i class="k2" data-hl="e">b</i>.</p>
+          <ol class="try">
+            <li><button class="set" data-for="lyapunov-twin" data-set='{"r":3.7}'><i>r</i> = 3.7</button> The runs share 9 decimals. The digits that differ (coloured) creep in from the right. From pass 62 on, the runs have nothing in common.</li>
+            <li><button class="set" data-for="lyapunov-twin" data-set='{"r":4}'><i>r</i> = 4</button> The same happens in half the time.</li>
+            <li><button class="set" data-for="lyapunov-twin" data-set='{"r":3.2}'><i>r</i> = 3.2</button> The runs stay together: the loop of length 2 removes the bug.</li>
+          </ol>
+          <p>The rule has no randomness. Each pass makes the difference larger.</p>
+        </div>
+        <figure class="live not-typeset" id="lyapunov-twin" data-fig="lyapunov-twin" data-opts='{"r":3.7}'>
+          <figcaption>Left: the program and the states of the current pass. Right: run <b class="k1">a</b> (blue) and run <b class="k2">b</b> (ochre). While they agree, blue covers ochre. The dashed line: the first pass where they differ by more than 0.1.</figcaption>
+        </figure>
       </div>
-    </div>
-    <figcaption>Top: the blue orbit starts at a point <i>x</i><sub>0</sub> that the orbit of 0.3 reaches after 1,000 steps. The ochre orbit starts at <i>x</i><sub>0</sub> plus the starting distance. Middle: each blue dot is the distance between the two orbits at step <i>n</i>, on a logarithmic scale. A hollow dot on the bottom edge means that the two computed values are equal. The dashed grey line starts at the starting distance and has the slope of the measured λ. The dotted line is the distance 0.1. Bottom: the grey points are the values of <i>x</i> at steps 500 to 799 of the orbit of 0.3, for each <i>r</i>. The blue curve is λ, measured over the 1,500 steps after step 500, for 1,120 values of <i>r</i>. The dashed line is λ = 0, and the thin grey line is λ = ln 2. Values below −1.5 are drawn on the bottom edge. The ochre line marks the chosen <i>r</i>, and the ochre dot its measured λ.</figcaption>
-  </figure>
-  <div class="exhibit-more typeset">
-    <h3>The exponent from the chain rule</h3>
-    <p>Take a start <i>x</i><sub>0</sub> and a second start <i>x</i><sub>0</sub> + δ<sub>0</sub> with a small δ<sub>0</sub>. After one step the difference is about <i>f</i>′(<i>x</i><sub>0</sub>)·δ<sub>0</sub>. By the chain rule, after <i>n</i> steps it is about</p>
-    <p class="display-math not-typeset">δ<sub><i>n</i></sub> ≈ <i>f</i>′(<i>x</i><sub><i>n</i>−1</sub>) ··· <i>f</i>′(<i>x</i><sub>1</sub>)·<i>f</i>′(<i>x</i><sub>0</sub>)·δ<sub>0</sub>.</p>
-    <p>Take logarithms and divide by <i>n</i>. The <em>Lyapunov exponent</em> of the orbit is the limit</p>
-    <p class="display-math not-typeset">λ = lim<sub><i>n</i>→∞</sub> (1/<i>n</i>)·(ln|<i>f</i>′(<i>x</i><sub>0</sub>)| + ln|<i>f</i>′(<i>x</i><sub>1</sub>)| + … + ln|<i>f</i>′(<i>x</i><sub><i>n</i>−1</sub>)|).</p>
-    <p>For the logistic map, <i>f</i>′(<i>x</i>) = <i>r</i>(1 − 2<i>x</i>). The figure ignores the first 1,000 steps of the orbit of 0.3 and takes the mean over the next 10,000 steps. The approximation δ<sub><i>n</i></sub> ≈ … holds only while δ<sub><i>n</i></sub> is small. So the distance in the figure follows the dashed line only up to about 0.1. Then it stops growing, because two points of [0, 1] are never more than 1 apart.</p>
-    <h3>Digits lost in each step</h3>
-    <p>If λ &gt; 0, an error grows by the factor <i>e</i><sup>λ</sup> in each step. It grows by the factor 10 in ln 10 / λ steps. So the orbit loses one correct decimal digit every ln 10 / λ steps. At <i>r</i> = 4 the exponent is ln 2. Then one decimal digit is lost every 3.32 steps, which is one binary digit in each step.</p>
-    <p>A JavaScript number has 53 binary digits, which is about 15 to 17 decimal digits. Start the figure at <i>r</i> = 4 with the distance 10<sup>−15</sup>: after about 50 steps the two orbits have nothing in common. A computed orbit has the same problem, because each step rounds the result. The exhibit <a href="#finite">Chaos on a computer</a> asks what such orbits can still show.</p>
-    <h3>Cycles: λ negative, zero, or −∞</h3>
-    <p>Suppose that the orbit goes to an attracting cycle <i>x</i><sub>1</sub>, …, <i>x</i><sub><i>p</i></sub>. Then the terms of the mean repeat in the limit, and</p>
-    <p class="display-math not-typeset">λ = (1/<i>p</i>)·ln|<i>f</i>′(<i>x</i><sub>1</sub>) ··· <i>f</i>′(<i>x</i><sub><i>p</i></sub>)|.</p>
-    <p>The product is the <a href="#split">multiplier</a> of the cycle. The cycle attracts when the multiplier is between −1 and 1, so λ &lt; 0. For 1 &lt; <i>r</i> &lt; 3 the orbit goes to the fixed point 1 − 1/<i>r</i>, where <i>f</i>′ = 2 − <i>r</i>. So λ = ln|2 − <i>r</i>|. For 3 &lt; <i>r</i> &lt; 1 + √6 the orbit goes to the cycle of period 2, with the multiplier −<i>r</i><sup>2</sup> + 2<i>r</i> + 4. So λ = ½·ln|4 + 2<i>r</i> − <i>r</i><sup>2</sup>|. For other cycles the figure finds the cycle and computes the same mean over it.</p>
-    <p>Where a cycle doubles, its multiplier is −1, and so λ = 0. This happens at <i>r</i> = 3 and at <i>r</i> = 1 + √6. Near such <i>r</i> the orbit comes to the cycle slowly. Then the measured λ is a little below 0, and the figure finds no period.</p>
-    <p>If ½ is on the cycle, the multiplier is 0, because <i>f</i>′(½) = 0. Then λ = −∞. Such a cycle is <em>superstable</em>. At <i>r</i> = 2, ½ is the fixed point. At <i>r</i> = 1 + √5, <i>f</i>(<i>f</i>(½)) = ½. To see this, note that <i>f</i>(½) = <i>r</i>/4, so <i>f</i>(<i>f</i>(½)) = ½ means <i>r</i><sup>2</sup>(4 − <i>r</i>) = 8, that is (<i>r</i> − 2)(<i>r</i><sup>2</sup> − 2<i>r</i> − 4) = 0. The figure cannot show −∞. Rounding keeps the orbit a tiny distance from ½, so the measured λ is a large negative number.</p>
-    <h3>Exactly ln 2 at <i>r</i> = 4</h3>
-    <p>Put <i>x</i> = <i>h</i>(θ) = sin<sup>2</sup>(πθ/2) for θ in [0, 1]. Then</p>
-    <p class="display-math not-typeset">4<i>x</i>(1 − <i>x</i>) = 4 sin<sup>2</sup>(πθ/2) cos<sup>2</sup>(πθ/2) = sin<sup>2</sup>(πθ) = <i>h</i>(<i>T</i>(θ)).</p>
-    <p>Here <i>T</i> is the <em>tent map</em>: <i>T</i>(θ) = 2θ for θ ≤ ½ and <i>T</i>(θ) = 2 − 2θ for θ ≥ ½. The last equality holds because sin<sup>2</sup>(π − <i>u</i>) = sin<sup>2</sup> <i>u</i>. So the change of variable turns the logistic map at <i>r</i> = 4 into the tent map: <i>f</i>(<i>h</i>(θ)) = <i>h</i>(<i>T</i>(θ)).</p>
-    <p>Differentiate this equation: <i>f</i>′(<i>h</i>(θ))·<i>h</i>′(θ) = <i>h</i>′(<i>T</i>(θ))·<i>T</i>′(θ), and |<i>T</i>′| = 2. Multiply these equations along an orbit θ<sub>0</sub>, θ<sub>1</sub> = <i>T</i>(θ<sub>0</sub>), … . The factors in the middle cancel, and with <i>h</i>′(θ) = (π/2)·sin(πθ),</p>
-    <p class="display-math not-typeset">(1/<i>n</i>)·ln|<i>f</i>′(<i>x</i><sub>0</sub>) ··· <i>f</i>′(<i>x</i><sub><i>n</i>−1</sub>)| = ln 2 + (1/<i>n</i>)·ln(sin(πθ<sub><i>n</i></sub>) / sin(πθ<sub>0</sub>)).</p>
-    <p>The last term goes to 0 unless the orbit comes extremely close to 0 or 1. That is rare. The tent map keeps lengths: the points that <i>T</i> maps into an interval of length ℓ fill two intervals of length ℓ/2. Fix ε &gt; 0. Because sin(πθ) ≥ 2θ for θ ≤ ½, the starts with sin(πθ<sub><i>n</i></sub>) &lt; <i>e</i><sup>−ε<i>n</i></sup> fill a length less than <i>e</i><sup>−ε<i>n</i></sup>. These lengths have a finite sum. By the Borel–Cantelli lemma, almost every start has sin(πθ<sub><i>n</i></sub>) &lt; <i>e</i><sup>−ε<i>n</i></sup> for only finitely many <i>n</i>. So λ = ln 2 for almost every start in [0, 1]. Some starts are exceptions. For example, 0 is a fixed point with <i>f</i>′(0) = 4, so its λ is ln 4.</p>
-    <p class="aside not-typeset"><b>The same value from a density.</b> If θ is spread evenly over [0, 1], then <i>x</i> = <i>h</i>(θ) has the density 1/(π√(<i>x</i>(1 − <i>x</i>))). Because 1 − 2<i>x</i> = cos(πθ), the mean of ln|<i>f</i>′(<i>x</i>)| for this density is the integral of ln|4 cos(πθ)| over [0, 1]. It is ln 4 − ln 2 = ln 2, because the integral of ln|cos(πθ)| over [0, 1] is −ln 2.</p>
-    <p>The change of variable is old. Von Neumann (1951) wrote <i>x</i> = sin<sup>2</sup>(πα) for the map <i>x</i> ↦ 4<i>x</i>(1 − <i>x</i>), and noted that α ↦ 2α (mod 1). Stein and Ulam (1964) used <i>h</i><sup>−1</sup>(<i>x</i>) = (2/π)·arcsin √<i>x</i> to turn the map into the tent map.</p>
-    <h3>What the curve does not show</h3>
-    <p>The figure computes λ for 1,120 values of <i>r</i>. It shows a window of cycles only when the window is wide enough to hit one of them. Two theorems describe the true curve. Call <i>r</i> <em>regular</em> if the map has an attracting cycle.</p>
-    <div class="theorem not-typeset"><b>Dense windows.</b> The regular values of <i>r</i> form an open set that is dense: every interval of values of <i>r</i> contains an interval of regular values. <span class="who">Lyubich (1997) and Graczyk and Świątek (1997), as Avila, Lyubich and de Melo (2001) state it.</span></div>
-    <div class="theorem not-typeset"><b>Positive exponents.</b> For a set of values of <i>r</i> of positive length, the map has an invariant measure with a density and a positive Lyapunov exponent: for almost every <i>x</i>, |(<i>f</i><sup><i>n</i></sup>)′(<i>x</i>)| grows exponentially fast. <span class="who">Jakobson (1981), as Avila and Moreira (2000) state it.</span></div>
-    <p>So the positive parts of the curve are not intervals: windows with λ &lt; 0 cut every one of them. But the values of <i>r</i> with λ &gt; 0 do not shrink to nothing. Lyubich (2002) proved more: almost every <i>r</i> is regular, or the map has an invariant measure with a density. This statement is in the form of Avila, Lyubich and de Melo (2001).</p>
-    <h3>History</h3>
-    <p>Lyapunov defended his thesis <i>The general problem of the stability of motion</i> at the University of Moscow in 1892. Oseledets (1968) proved the <em>multiplicative ergodic theorem</em>. For a map that keeps a measure, and under a mild condition, it says that the limits that define the exponents exist at almost every point. For a map of a line, the exponent is the mean of ln|<i>f</i>′| above. Wolf, Swift, Swinney and Vastano (1985) gave a method to estimate the largest exponent from an experimental record. The exhibit <a href="/data/#attractor">The dimension of an attractor from one record</a> estimates another number from one record.</p>
-  </div>
-</section>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>The error on a log scale</h3>
+          <p>Let <i class="k2" data-hl="e">e</i><sub><i>n</i></sub> = |<i>a</i><sub><i>n</i></sub> − <i>b</i><sub><i>n</i></sub>| be the <em>error</em> after pass <i>n</i>. On a logarithmic scale the dots follow a straight line, up to about 0.1. So each pass multiplies the error by the same factor, on average. Call this factor e<sup><i class="k3">λ</i></sup>:</p>
+          <p class="display-math not-typeset"><i class="k2" data-hl="e">e</i><sub><i>n</i></sub> ≈ <i class="k2">e</i><sub>0</sub> · e<sup><i class="k3" data-hl="lambda">λ</i> <i>n</i></sup></p>
+          <p>The slope <i class="k3" data-hl="lambda">λ</i> is the <em>Lyapunov exponent</em> of the run, after A. M. Lyapunov (thesis, 1892). The error grows tenfold every ln 10 / <i class="k3">λ</i> passes. So the run loses one correct decimal every ln 10 / <i class="k3">λ</i> = 6.5 passes at <i>r</i> = 3.7. A JavaScript number holds about 16 decimals: after about 100 passes, none is left.</p>
+          <p>Shrink the bug: <button class="set" data-for="lyapunov-gap" data-set='{"k":6}'>10<sup>−6</sup></button> <button class="set" data-for="lyapunov-gap" data-set='{"k":10}'>10<sup>−10</sup></button> <button class="set" data-for="lyapunov-gap" data-set='{"k":15}'>10<sup>−15</sup></button>. The slope stays the same: a smaller bug only buys time. Try <button class="set" data-for="lyapunov-gap" data-set='{"r":3.2}'><i>r</i> = 3.2</button>: the line goes down, because <i class="k3">λ</i> &lt; 0.</p>
+        </div>
+        <figure class="live not-typeset" id="lyapunov-gap" data-fig="lyapunov-gap" data-opts='{"r":3.7,"k":10}'>
+          <figcaption>Ochre: the <b class="k2">error</b> after each pass (hollow dots: below 10<sup>−16</sup> or exactly 0). Green dashed line: slope <b class="k3">λ</b>, from 10,000 passes. The green step: the passes that make the error ten times larger.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Each pass multiplies the error</h3>
+          <p>Near the state <i class="k1" data-hl="x">x</i><sub><i>n</i></sub>, one pass acts like a straight line with slope <i class="k3" data-hl="stretch">f ′</i>(<i class="k1">x</i><sub><i>n</i></sub>) = <i class="k2" data-hl="r">r</i>(1 − 2<i class="k1">x</i><sub><i>n</i></sub>). So it multiplies a small error by |<i class="k3">f ′</i>(<i class="k1">x</i><sub><i>n</i></sub>)|, the <em>stretch</em> of the pass:</p>
+          <p class="display-math not-typeset"><i class="k2" data-hl="e">e</i><sub><i>n</i></sub> ≈ |<i class="k3" data-hl="stretch">f ′</i>(<i class="k1">x</i><sub><i>n</i>−1</sub>)| ··· |<i class="k3">f ′</i>(<i class="k1">x</i><sub>1</sub>)| · |<i class="k3">f ′</i>(<i class="k1">x</i><sub>0</sub>)| · <i class="k2">e</i><sub>0</sub></p>
+          <p>A logarithm turns the product into a sum. So <i class="k3" data-hl="lambda">λ</i> is the average of ln|<i class="k3" data-hl="stretch">f ′</i>(<i class="k1">x</i><sub><i>n</i></sub>)| over the run:</p>
+<pre class="lyapunov-text-code not-typeset">s = 0
+<b>repeat</b> N times:
+    s = s + log(abs(<span class="k2">r</span> * (1 - 2 * <span class="k1">x</span>)))
+    <span class="k1">x</span> = <span class="k2">r</span> * <span class="k1">x</span> * (1 - <span class="k1">x</span>)
+<span class="k3">λ</span> ≈ s / N</pre>
+          <p>Some passes shrink the error (bars below 0); more stretch it. Compare <button class="set" data-for="lyapunov-average" data-set='{"r":3.7}'><i>r</i> = 3.7</button> <button class="set" data-for="lyapunov-average" data-set='{"r":4}'><i>r</i> = 4</button> <button class="set" data-for="lyapunov-average" data-set='{"r":3.5}'><i>r</i> = 3.5</button>. Then move the start <i class="k1">x</i><sub>0</sub>: a typical start gives the same <i class="k3">λ</i>.</p>
+        </div>
+        <figure class="live not-typeset" id="lyapunov-average" data-fig="lyapunov-average" data-opts='{"r":3.7}'>
+          <figcaption>Top: the <b class="k3">stretch</b> ln|<i>f</i> ′(<i>x</i><sub><i>n</i></sub>)| of each pass (cut at −4). Bottom: the running average of the bars. It settles at <b class="k3">λ</b>, the dashed line.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3><i>λ</i> for every setting</h3>
+        <p>Now measure <i class="k3" data-hl="lambda">λ</i> for each setting <i class="k2" data-hl="r">r</i>, under the bifurcation diagram of <a href="#cascade">chapter 2</a>. Where the program converges or loops, <i class="k3">λ</i> &lt; 0: a bug dies out. Where the diagram is a band, <i class="k3">λ</i> is mostly above 0: a bug grows. At each doubling, <i class="k3">λ</i> touches 0.</p>
+        <p>Try <button class="set" data-for="lyapunov-curve" data-set='{"r":3.2}'>3.2</button> <button class="set" data-for="lyapunov-curve" data-set='{"r":3.5}'>3.5</button> <button class="set" data-for="lyapunov-curve" data-set='{"r":3.7}'>3.7</button> <button class="set" data-for="lyapunov-curve" data-set='{"r":3.74}'>3.74</button> <button class="set" data-for="lyapunov-curve" data-set='{"r":3.83}'>3.83</button> <button class="set" data-for="lyapunov-curve" data-set='{"r":4}'>4</button>. At 3.74 and 3.83 a window of loops cuts into the band.</p>
+      </div>
+      <figure class="live wide not-typeset" id="lyapunov-curve" data-fig="lyapunov-curve" data-opts='{"r":3.7}'>
+        <figcaption>Top: the states the run keeps visiting. Bottom: <b class="k3">λ</b> for each <i>r</i> (green, 1,500 passes); ochre above 0, blue below. Purple: <b class="k4">ln 2</b>. Drag across the picture to choose <b class="k2">r</b>.</figcaption>
+      </figure>
+      <div class="prose typeset">
+        <p>Every interval of settings contains such a window (Lyubich 1997; Graczyk and Świątek 1997). Still, the settings with <i class="k3">λ</i> &gt; 0 fill a set of positive length (Jakobson 1981).</p>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>At <i>r</i> = 4: one bit per pass</h3>
+          <p>At <i class="k2">r</i> = 4, <i class="k3">λ</i> = <i class="k4" data-hl="ln2">ln 2</i> exactly, for almost every start. Each pass doubles the error: the run uses up one bit of its start per pass.</p>
+          <p>You can see the bits. Write <i class="k1">x</i> = sin²(π<i class="k1" data-hl="theta">θ</i>/2). Then one pass is one pass of the <em>tent map</em> on <i class="k1">θ</i>: double <i class="k1">θ</i>, and fold a result above 1 back to 2 − 2<i class="k1">θ</i>. In binary, doubling shifts the digits left, and the fold flips them. The first digit falls out.</p>
+          <p>The two starts share 32 binary digits. Show the runs after <button class="set" data-for="lyapunov-bits" data-set='{"n":0}'>0</button> <button class="set" data-for="lyapunov-bits" data-set='{"n":20}'>20</button> <button class="set" data-for="lyapunov-bits" data-set='{"n":32}'>32</button> <button class="set" data-for="lyapunov-bits" data-set='{"n":40}'>40</button> passes. After 32 passes the shared digits are used up.</p>
+          <p>A JavaScript number stores 52 binary digits after its leading 1, and each pass rounds. At <i>r</i> = 4 a rounding error fills the interval in about 50 passes (see <a href="#finite">chapter 6</a>).</p>
+        </div>
+        <figure class="live not-typeset" id="lyapunov-bits" data-fig="lyapunov-bits">
+          <figcaption>The runs at <i>r</i> = 4 as binary digits of <b class="k1">θ</b>, and the decimals of <i>x</i> still sure. Below, one row per pass: <b class="k1">blue</b>, shared digits; <b class="k2">ochre</b>, digits from the first that differs; empty, never stored.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The product.</b> By Taylor's theorem, <i>f</i>(<i>x</i> + <i>e</i>) = <i>f</i>(<i>x</i>) + <i>f</i> ′(<i>x</i>)<i>e</i> + <i>O</i>(<i>e</i>²). So for a small error, <i>e</i><sub><i>n</i>+1</sub> ≈ |<i>f</i> ′(<i>x</i><sub><i>n</i></sub>)| <i>e</i><sub><i>n</i></sub>, and λ = lim<sub><i>n</i>→∞</sub> (1/<i>n</i>) Σ<sub><i>k</i>&lt;<i>n</i></sub> ln|<i>f</i> ′(<i>x</i><sub><i>k</i></sub>)|. For a map that keeps a measure, the limit exists at almost every start (Oseledets 1968).</p>
+        <p><b>Loops.</b> If the run goes to a loop <i>x</i><sub>1</sub>, …, <i>x</i><sub><i>p</i></sub>, the terms repeat, and λ = (1/<i>p</i>) ln|<i>f</i> ′(<i>x</i><sub>1</sub>) ··· <i>f</i> ′(<i>x</i><sub><i>p</i></sub>)|. An attracting loop has |product| &lt; 1, so λ &lt; 0. At a doubling the product is −1, so λ = 0.</p>
+        <p><b>Exactly ln 2 at <i>r</i> = 4.</b> Put <i>x</i> = <i>h</i>(θ) = sin²(πθ/2). Then 4<i>x</i>(1 − <i>x</i>) = 4 sin²(πθ/2) cos²(πθ/2) = sin²(πθ) = <i>h</i>(<i>T</i>(θ)), where <i>T</i>(θ) = 2θ for θ ≤ ½ and 2 − 2θ for θ ≥ ½. (Use sin²(π − <i>u</i>) = sin² <i>u</i>.) Differentiate: |<i>f</i> ′(<i>h</i>(θ))| <i>h</i> ′(θ) = 2 <i>h</i> ′(<i>T</i>(θ)), with <i>h</i> ′(θ) = (π/2) sin(πθ). Multiply along the run θ<sub>0</sub>, θ<sub>1</sub> = <i>T</i>(θ<sub>0</sub>), …; the middle factors cancel:</p>
+        <p class="display-math not-typeset">(1/<i>n</i>) ln|<i>f</i> ′(<i>x</i><sub>0</sub>) ··· <i>f</i> ′(<i>x</i><sub><i>n</i>−1</sub>)| = ln 2 + (1/<i>n</i>) ln(sin πθ<sub><i>n</i></sub> / sin πθ<sub>0</sub>)</p>
+        <p><i>T</i> keeps lengths, so the starts with sin πθ<sub><i>n</i></sub> &lt; e<sup>−ε<i>n</i></sup> fill a length below e<sup>−ε<i>n</i></sup>. These lengths have a finite sum, so by the Borel–Cantelli lemma the last term goes to 0 for almost every start, and λ = ln 2. The fixed point 0 is an exception: there <i>f</i> ′ = 4 and λ = ln 4.</p>
+        <p><b>The bits.</b> If θ = 0.<i>b</i><sub>1</sub><i>b</i><sub>2</sub><i>b</i><sub>3</sub>… in binary, then 2θ = <i>b</i><sub>1</sub>.<i>b</i><sub>2</sub><i>b</i><sub>3</sub>…, and 2 − 2θ = 1 − 0.<i>b</i><sub>2</sub><i>b</i><sub>3</sub>… flips every digit. The substitution is old: von Neumann (1951) used it, and Stein and Ulam (1964) used it to turn the map into the tent map.</p>
+      </details>
+    </section>

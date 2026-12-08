@@ -14,14 +14,14 @@ try {
  assert.equal(await page.locator('h1').textContent(),'Self-similarity');assert.equal(await page.locator('.topics [aria-current]').count(),0);
  assert.equal(await page.locator('.brand').getAttribute('aria-current'),'page');
  const tiles=await page.locator('.feed .tile').count(),pictures=await page.locator('canvas[data-anim]').count(),films=await page.locator('.tile video').count();
- assert.ok(tiles>=38,`${tiles} tiles`);assert.equal(pictures+films,tiles-3,'every tile but the three notes has a picture or a film');assert.equal(films,3);
+ assert.ok(tiles>=38,`${tiles} tiles`);assert.equal(pictures+films,tiles-4,'every tile but the four notes has a picture or a film');assert.equal(films,3);
  assert.equal(await page.locator('#motion').getAttribute('aria-pressed'),'false');assert.match(await page.locator('#motion').textContent(),/Run the pictures/);
  // every tile leads to a chapter that exists
  const links=await page.locator('.feed a').evaluateAll(list=>list.map(a=>a.getAttribute('href')));assert.ok(links.length>=50);
  for(const href of new Set(links)){const [path,id]=href.split('#');const html=await (await page.request.get(base+path)).text();assert.ok(!id||html.includes(`id="${id}"`),`${href} has no target`);}
  // the tiles are dealt into columns in reading order: the first row starts with the contents and the film
  const columns=await page.locator('.feed-column').count();assert.ok(columns>=4,`${columns} columns`);
- assert.match(await page.locator('.feed-column').nth(0).locator('.tile').first().textContent(),/Twelve topics/);assert.match(await page.locator('.feed-column').nth(1).locator('.tile').first().textContent(),/forbidden things/);
+ assert.match(await page.locator('.feed-column').nth(0).locator('.tile').first().textContent(),/Thirteen topics/);assert.match(await page.locator('.feed-column').nth(1).locator('.tile').first().textContent(),/forbidden things/);
  // scroll through the page: every picture is drawn, and none is empty
  const height=await page.evaluate(()=>document.documentElement.scrollHeight);for(let y=0;y<height;y+=700){await page.evaluate(v=>scrollTo(0,v),y);await page.waitForTimeout(350);}
  assert.equal(await page.locator('canvas[data-drawn]').count(),pictures);

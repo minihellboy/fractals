@@ -1,71 +1,100 @@
-<section class="chapter exhibit" id="finite" data-short="Chaos on a computer">
-  <div class="exhibit-lead typeset">
-    <h2><span class="cell-no">7</span>Chaos on a computer</h2>
-    <p>A computer keeps each number with a fixed number of binary digits, or <em>bits</em>. In this exhibit a number between 0 and 1 has <i>b</i> bits after the binary point. So it is one of the fractions <i>k</i>/2<sup><i>b</i></sup>. After each step of a map, the computer rounds the result to the nearest of these fractions.</p>
-    <p>There are only finitely many such numbers. So a computed orbit must come back to a value that it had before. From then on it repeats the same values for ever. The orbit is <em>eventually periodic</em>. It has a <em>tail</em> of <i>t</i> steps, and then a <em>cycle</em> of <i>p</i> values. The number <i>p</i> is the <em>period</em>. Drawn on paper, the tail and the cycle make the Greek letter ρ.</p>
-    <p>In the figure, choose a map, the number of bits <i>b</i> and the start <i>x</i><sub>0</sub>. The figure finds the tail and the cycle of the orbit. The plot shows their lengths for every <i>b</i> from 8 to 30.</p>
-    <p>Compare the maps. The rotation has no tail. The doubling map reaches 0 within <i>b</i> steps. For the logistic map at <i>r</i> = 4 and for a random map, the lengths grow roughly like 2<sup><i>b</i>/2</sup>, the square root of the number of states. This is much less than 2<sup><i>b</i></sup>.</p>
-  </div>
-  <figure class="exhibit-figure not-typeset" id="fig-finite">
-    <div class="figure-label">
-      <span class="tile-switch" role="group" aria-label="Map"><span>Map</span><button data-map="rotation" aria-pressed="false">Rotation</button><button data-map="doubling" aria-pressed="false">Doubling</button><button data-map="logistic" aria-pressed="true">Logistic, <i>r</i> = 4</button><button data-map="random" aria-pressed="false">Random map</button></span>
-    </div>
-    <p id="finite-what"></p>
-    <div class="exhibit-body">
-      <canvas id="finite-canvas" width="640" height="660" role="img" aria-label="Top: the values of the computed orbit against the step. Bottom: the tail and the cycle of the orbit, drawn to scale as the letter rho."></canvas>
-      <div class="exhibit-side">
-        <div class="figure-label"><label for="finite-bits">Bits after the point, <i>b</i></label><output id="finite-bits-value" for="finite-bits"></output></div>
-        <input id="finite-bits" type="range" min="8" max="30" step="1" value="19" data-play="8">
-        <div class="figure-label"><label for="finite-x0">Start <i>x</i><sub>0</sub></label><output id="finite-x0-value" for="finite-x0"></output></div>
-        <input id="finite-x0" type="range" min="0" max="1" step="0.001" value="0.3">
-        <div class="figure-label"><label for="finite-alpha">Angle of the rotation, α</label><output id="finite-alpha-value" for="finite-alpha"></output></div>
-        <input id="finite-alpha" type="range" min="0" max="1" step="0.001" value="0.618">
-        <div class="figure-label"><span class="tile-switch" role="group" aria-label="Angle of the rotation"><span>α</span><button data-alpha="golden" aria-pressed="true">(√5 − 1)/2</button><button data-alpha="root2" aria-pressed="false">√2 − 1</button><button data-alpha="third" aria-pressed="false">1/3</button><button data-alpha="eighths" aria-pressed="false">3/8</button></span></div>
-        <svg id="finite-plot" viewBox="0 0 300 210" role="img" aria-label="Plot of the period and the tail against the number of bits b, on a logarithmic scale, with the estimate or the formula as a dashed line"></svg>
-        <dl class="readings">
-          <div><dt id="finite-states-label">How many numbers</dt><dd id="finite-states"></dd></div>
-          <div><dt>Tail, <i>t</i></dt><dd id="finite-tail"></dd></div>
-          <div><dt>Period, <i>p</i></dt><dd id="finite-period"></dd></div>
-          <div><dt>Where the orbit ends</dt><dd id="finite-end"></dd></div>
-          <div><dt id="finite-compare-label"></dt><dd id="finite-compare"></dd></div>
-        </dl>
+<section class="chapter" id="finite" data-short="Chaos on a computer">
+      <h2><span class="cell-no">6</span>On a computer, every run loops</h2>
+      <p class="hook">A computer has finitely many states, so every chaotic run ends in a loop. Only the length of the loop is open.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>On a computer, the endless run of <a href="#cobweb">chapter 1</a> at <i>r</i> = 3.9 is impossible. Take a toy computer that keeps <i class="k1" data-hl="x">x</i> with <i class="k2" data-hl="b">b</i> bits after the binary point, and rounds after each pass:</p>
+          <p class="display-math not-typeset"><i class="k1">x</i> ← round(2<sup><i class="k2">b</i></sup> · 4<i class="k1">x</i>(1 − <i class="k1">x</i>)) / 2<sup><i class="k2">b</i></sup></p>
+          <p>The program has <i>N</i> = 2<sup><i class="k2">b</i></sup> + 1 states. After <i>N</i> passes it has seen <i>N</i> + 1 states, so two are equal (the <em>pigeonhole principle</em>). Each state fixes the next, so from the first repeat on, the run cycles forever. It has a <em>tail</em> of <i class="k1" data-hl="t">t</i> passes and a <em>loop</em> of <i class="k4" data-hl="p">p</i> states: the letter ρ.</p>
+          <ol class="try">
+            <li><button class="set" data-for="finite-rho" data-set='{"bits":8,"x0":0.3}'><i>b</i> = 8</button> Tail 5, then a loop of 8.</li>
+            <li><button class="set" data-for="finite-rho" data-set='{"bits":13,"x0":0.3}'><i>b</i> = 13</button> Tail 14, loop 20.</li>
+            <li><button class="set" data-for="finite-rho" data-set='{"bits":10,"x0":0.3}'><i>b</i> = 10</button> The run dies in the state 0.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="finite-rho" data-fig="finite-rho" data-opts='{"bits":8,"x0":0.3}'>
+          <figcaption>Top: the state after each pass. Blue: the tail. Purple: the loop, first time round. Grey: repeats. Bottom: the same run as the letter ρ, one unit per pass, from the ring.</figcaption>
+        </figure>
       </div>
-    </div>
-    <figcaption>Top: the computed orbit, its value against the step <i>n</i>. Blue dots are the tail, ochre dots are the first run through the cycle, and grey dots repeat the cycle. The dashed lines mark the start of the cycle and the first repeat. Bottom: the same orbit as the letter ρ, to scale. The blue line is the tail, one unit for each step, from the start (ring). The ochre circle is the cycle, one unit for each value. The ochre dot is the first value that comes back. A cycle of one value is drawn as a small circle. On the plot, the axis upward is logarithmic. Filled dots are the period and rings are the tail, for each <i>b</i>. Ochre marks the chosen <i>b</i>. The dashed line is the formula (rotation and doubling) or the estimate √(π<i>N</i>/8) for a random map of <i>N</i> numbers. A tail of 0 is not drawn.</figcaption>
-  </figure>
-  <div class="exhibit-more typeset">
-    <h3>Every computed orbit repeats</h3>
-    <p>Let a map act on a set of <i>N</i> numbers. Look at the first <i>N</i> + 1 values of an orbit. Two of them are equal, because there are only <i>N</i> numbers. Say that <i>x</i><sub><i>i</i></sub> = <i>x</i><sub><i>j</i></sub> with <i>i</i> &lt; <i>j</i>. Each value fixes the next one. So <i>x</i><sub><i>i</i>+1</sub> = <i>x</i><sub><i>j</i>+1</sub>, and so on for every later step. Let <i>t</i> be the first step whose value comes back, and let <i>p</i> be the smallest return time. Then</p>
-    <p class="display-math not-typeset"><i>x</i><sub><i>n</i>+<i>p</i></sub> = <i>x</i><sub><i>n</i></sub> for every <i>n</i> ≥ <i>t</i>, and <i>t</i> + <i>p</i> ≤ <i>N</i>.</p>
-    <p>A map that is <em>one-to-one</em> sends different numbers to different numbers. Such a map has no tail. Suppose that <i>t</i> &gt; 0. The values <i>x</i><sub><i>t</i>−1</sub> and <i>x</i><sub><i>t</i>+<i>p</i>−1</sub> are different, because <i>t</i> is the first step that comes back. But they have the same image <i>x</i><sub><i>t</i></sub> = <i>x</i><sub><i>t</i>+<i>p</i></sub>. A one-to-one map cannot do this. So <i>t</i> = 0, and the orbit returns to its start.</p>
-    <p>The figure does not store the orbit. It uses a method of Brent (1980), which improves a method of Floyd. One value runs along the orbit. A second value waits, and jumps to the first one after 1, 2, 4, 8, … steps. When the two are equal, the steps since the last jump are the period <i>p</i>. Then two copies of the orbit, <i>p</i> steps apart, run together. They first meet at step <i>t</i>. Brent reports that his method is about 36 percent faster than Floyd's, on average.</p>
 
-    <h3>A rotation in <i>b</i> bits</h3>
-    <p>The <a href="#rotation">rotation</a> θ ↦ θ + α mod 1 becomes a step on whole numbers. Write θ = <i>k</i>/2<sup><i>b</i></sup> and <i>A</i> = round(α · 2<sup><i>b</i></sup>). Then</p>
-    <p class="display-math not-typeset"><i>k</i> ↦ <i>k</i> + <i>A</i> mod 2<sup><i>b</i></sup>.</p>
-    <p>This step is one-to-one, so the orbit has no tail.</p>
-    <div class="theorem not-typeset"><b>Period of a rotation in <i>b</i> bits.</b> Every orbit has the period 2<sup><i>b</i></sup>/gcd(<i>A</i>, 2<sup><i>b</i></sup>). If <i>A</i> ends with <i>z</i> zero bits, the period is 2<sup><i>b</i>−<i>z</i></sup>. If <i>A</i> is odd, the orbit visits all 2<sup><i>b</i></sup> numbers.</div>
-    <p><i>Proof.</i> After <i>n</i> steps the orbit is at <i>k</i> + <i>nA</i> mod 2<sup><i>b</i></sup>. It is back at <i>k</i> exactly when 2<sup><i>b</i></sup> divides <i>nA</i>. Let <i>g</i> = gcd(<i>A</i>, 2<sup><i>b</i></sup>). Then 2<sup><i>b</i></sup>/<i>g</i> divides <i>n</i> · <i>A</i>/<i>g</i>. The numbers 2<sup><i>b</i></sup>/<i>g</i> and <i>A</i>/<i>g</i> have no common factor. So 2<sup><i>b</i></sup>/<i>g</i> divides <i>n</i>, and the smallest such <i>n</i> is 2<sup><i>b</i></sup>/<i>g</i>. The divisor <i>g</i> of 2<sup><i>b</i></sup> is a power of 2, namely 2<sup><i>z</i></sup>. ∎</p>
-    <p>On paper, an irrational α gives an orbit that never repeats. On the computer it repeats after at most 2<sup><i>b</i></sup> steps. A rational α can also change. For α = 3/8 the computer gives the period 8, as on paper. For α = 1/3 the period on paper is 3. But 1/3 has no finite binary expansion. The number 2<sup><i>b</i></sup> is 1 or 2 more than a multiple of 3, so round(2<sup><i>b</i></sup>/3) is (2<sup><i>b</i></sup> − 1)/3 or (2<sup><i>b</i></sup> + 1)/3. Both are odd. So the computer gives the period 2<sup><i>b</i></sup>.</p>
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The shape ρ.</b> Let a map <i>f</i> act on <i>N</i> states, and let <i>x</i><sub><i>n</i>+1</sub> = <i>f</i>(<i>x</i><sub><i>n</i></sub>). Among <i>x</i><sub>0</sub>, …, <i>x</i><sub><i>N</i></sub>, two are equal: <i>x</i><sub><i>i</i></sub> = <i>x</i><sub><i>j</i></sub> with <i>i</i> &lt; <i>j</i>. Then <i>x</i><sub><i>i</i>+1</sub> = <i>f</i>(<i>x</i><sub><i>i</i></sub>) = <i>x</i><sub><i>j</i>+1</sub>, and so on. Let <i>t</i> be the first pass whose state comes back, and <i>p</i> the smallest return time. Then <i>x</i><sub><i>n</i>+<i>p</i></sub> = <i>x</i><sub><i>n</i></sub> for every <i>n</i> ≥ <i>t</i>, and <i>t</i> + <i>p</i> ≤ <i>N</i>.</p>
+        <p><b>No tail for a one-to-one map.</b> If <i>t</i> &gt; 0, the states <i>x</i><sub><i>t</i>−1</sub> and <i>x</i><sub><i>t</i>+<i>p</i>−1</sub> differ, but both go to <i>x</i><sub><i>t</i></sub>. A one-to-one map cannot do that, so <i>t</i> = 0.</p>
+        <p><b>Finding <i>t</i> and <i>p</i> without memory.</b> The figures do not store the run. They use the cycle-finding method of Brent (1980), an improvement of a method of Floyd. One pointer runs along the run. A second pointer waits, and jumps to the first after 1, 2, 4, 8, … passes. When the two are equal, the passes since the last jump are <i>p</i>. Then two pointers <i>p</i> passes apart start at <i>x</i><sub>0</sub> and run together. They first meet at pass <i>t</i>. Brent reports that his method is about 36 percent faster than Floyd's on average.</p>
+      </details>
 
-    <h3>The doubling map loses one bit per step</h3>
-    <p>The <em>doubling map</em> is θ ↦ 2θ mod 1. In binary, doubling moves every digit one place to the left. The digit that passes the point is dropped. A number with <i>b</i> bits after the point therefore reaches 0 after at most <i>b</i> steps. If <i>k</i> ≠ 0 ends with <i>z</i> zero bits, the tail is exactly <i>b</i> − <i>z</i> steps. Then the orbit stays at the fixed point 0.</p>
-    <p>On paper the doubling map is chaotic. Each step doubles a small distance, so its <a href="#lyapunov">Lyapunov exponent</a> is ln 2. Each step uses one more binary digit of the start. The computer has only <i>b</i> of them.</p>
-    <p>The logistic map at <i>r</i> = 4 is the doubling map in other coordinates. Put <i>x</i> = sin²(πθ). Then</p>
-    <p class="display-math not-typeset">4<i>x</i>(1 − <i>x</i>) = 4 sin²(πθ) cos²(πθ) = sin²(2πθ).</p>
-    <p>So one step of the logistic map is one doubling of θ. But the computer rounds <i>x</i>, not θ. The figure shows that the rounded logistic map behaves differently. Its tails and cycles grow roughly like 2<sup><i>b</i>/2</sup>, not like <i>b</i>.</p>
+      <div class="prose typeset">
+        <h3>A double loses one bit per pass</h3>
+        <p>JavaScript stores a number as an IEEE 754 <em>double</em>: 64 bits, of which the significand holds 53. Run the <em>doubling map</em> <i class="k1">x</i> ← 2<i class="k1">x</i> mod 1, chaotic on paper (<a href="#lyapunov">chapter 3</a>), in floating point:</p>
+        <p class="display-math not-typeset"><code>let <span class="k1">x</span> = 0.3;
+while (<span class="k1">x</span> !== 0) <span class="k1">x</span> = (2 * <span class="k1">x</span>) % 1;</code></p>
+        <p>On paper, 0.3 goes to 0.6, 0.2, 0.4, 0.8, 0.6, … a loop of 4 forever. On the computer, <i class="k1">x</i> is exactly 0 after 54 passes. In binary, doubling shifts every bit one place left and drops the bit that passes the point. The double held only <span class="k2" data-hl="bits">53 significant bits</span>, so after about 53 passes nothing is left. Try <button class="set" data-for="finite-bits" data-set='{"start":"0.1"}'>0.1</button> <button class="set" data-for="finite-bits" data-set='{"start":"1/3"}'>1/3</button> <button class="set" data-for="finite-bits" data-set='{"start":"pi"}'>π − 3</button> <button class="set" data-for="finite-bits" data-set='{"start":"random"}'>Math.random()</button>.</p>
+      </div>
+      <figure class="live wide not-typeset" id="finite-bits" data-fig="finite-bits" data-opts='{"start":"0.3"}'>
+        <figcaption>One row per pass, in binary; blue cells are 1 bits. Ochre band: the 53 bits stored at the start. Ochre frame: the bit that the next pass drops. Point at a row to read its value.</figcaption>
+      </figure>
 
-    <h3>Random maps and the square root</h3>
-    <p>A <em>random map</em> of <i>N</i> numbers sends each number to one of the <i>N</i> numbers, chosen at random and independently. Flajolet and Odlyzko (1990) computed the averages over all such maps and all starts. For large <i>N</i>, the mean tail and the mean period are both about</p>
-    <p class="display-math not-typeset">√(π<i>N</i>/8).</p>
-    <p>The mean of <i>t</i> + <i>p</i> is about √(π<i>N</i>/2). For <i>N</i> = 2<sup><i>b</i></sup> this is a multiple of 2<sup><i>b</i>/2</sup>. Flajolet and Odlyzko list a related classical fact: a random number generator of a “random” design, with ℓ digits, is likely to cycle after about 2<sup>ℓ/2</sup> steps.</p>
-    <p>The random map of the figure is one fixed map for each <i>b</i>. A scrambling of the bits chooses the image of each number. One map is not an average, so its lengths scatter around the estimate. In the unit tests of this page, the mean over 2,000 such maps is within a few percent of √(π<i>N</i>/8).</p>
-    <p>Grebogi, Ott and Yorke (1988) studied this effect for chaotic attractors. Because of rounding, a computed orbit on an attractor always becomes periodic. They found that the expected period grows like ε<sup>−<i>d</i>/2</sup>. Here ε is the size of the rounding and <i>d</i> is the <a href="/data/#attractor">correlation dimension</a> of the attractor. With ε = 2<sup>−<i>b</i></sup> and <i>d</i> = 1 this is 2<sup><i>b</i>/2</sup>, the same growth as for a random map.</p>
-    <p class="aside not-typeset"><b>The logistic map is not a random map.</b> It sends <i>k</i> and 2<sup><i>b</i></sup> − <i>k</i> to the same number, so the starts <i>x</i><sub>0</sub> and 1 − <i>x</i><sub>0</sub> give the same orbit after one step. Its graph is also flat near <i>x</i> = ½. With <i>N</i> = 2<sup><i>b</i></sup>, the identity 4<i>k</i>(<i>N</i> − <i>k</i>) = <i>N</i><sup>2</sup> − (<i>N</i> − 2<i>k</i>)<sup>2</sup> shows that <i>k</i> is rounded to 1 exactly when (<i>N</i> − 2<i>k</i>)<sup>2</sup> ≤ <i>N</i>/2. That is about √(<i>N</i>/2) numbers. The number 1 goes to the fixed point 0. So many orbits of the figure end at 0, and the lengths are often below the estimate.</p>
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Rounded chaos: loops of about √<i>N</i></h3>
+          <p>The logistic map at <i>r</i> = 4 is the doubling map in other coordinates. But the first program rounds <i class="k1">x</i>, so its runs do not die after <i class="k2">b</i> passes.</p>
+          <p>A <em>random map</em> sends each of the <i>N</i> states to a state chosen at random. Flajolet and Odlyzko (1990) proved that its mean <span class="k1" data-hl="t">tail</span> and mean <span class="k4" data-hl="p">loop</span> are both about <i class="k3" data-hl="est">√(π<i>N</i>/8)</i>: they grow like 2<sup><i class="k2">b</i>/2</sup>. Grebogi, Ott and Yorke (1988) predicted the same growth for rounded chaotic maps.</p>
+          <p>But many runs of the rounded logistic map end at 0: <button class="set" data-for="finite-growth" data-set='{"map":"logistic","bits":16}'><i>b</i> = 16</button> <button class="set" data-for="finite-growth" data-set='{"map":"logistic","bits":19}'><i>b</i> = 19</button> <button class="set" data-for="finite-growth" data-set='{"map":"random","bits":19}'>random map</button>.</p>
+        </div>
+        <figure class="live not-typeset" id="finite-growth" data-fig="finite-growth" data-opts='{"map":"logistic","bits":19}'>
+          <figcaption>Length, on a logarithmic scale. Purple dots: the loop of each of 24 runs; purple line: their mean. Blue: the mean tail. Green dashes: √(π<i>N</i>/8). Grey bars: runs that end at 0.</figcaption>
+        </figure>
+      </div>
 
-    <h3>Why the pictures can still be trusted</h3>
-    <p>A computed orbit makes a small error at each step. Such a sequence is a <em>pseudo-orbit</em>. In a chaotic map the true orbit from the same start soon differs completely from it. A true orbit <em>shadows</em> the pseudo-orbit if it stays close to it at every step. It may start at a slightly different point.</p>
-    <p>A map is <em>uniformly hyperbolic</em> if at every point it stretches some directions and shrinks the others, by factors that are bounded away from 1. For such maps a shadowing orbit exists for all time. Hammel, Yorke and Grebogi (1987) studied maps that are not uniformly hyperbolic, such as the logistic map and the <a href="#fold">Hénon map</a>. They still found shadowing orbits for long times. For the logistic map with <i>r</i> = 3.8, and a computed orbit of 10<sup>7</sup> steps from 0.4, a true orbit stays within 10<sup>−8</sup> of it. They found similar results for the Hénon map. They conjectured a rule: for an error δ at each step, a true orbit stays within √δ for about 1/√δ steps. In 1988 they reported such results for the Hénon map and the Ikeda map. Grebogi, Hammel, Yorke and Sauer (1990) described a rigorous procedure in two parts, which they call containment and refinement. They applied it to the standard map and to a driven pendulum.</p>
-    <p class="aside not-typeset"><b>What shadowing does not say.</b> Shadowing is about a stretch of orbit of a given length. It says that each such stretch is close to some true orbit. It does not say that the cycles of this figure exist on paper. For a rotation by an irrational α they do not. The cycles come from the rounding alone.</p>
-  </div>
-</section>
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>Why √<i>N</i>.</b> Run a random map from a random start. While the states are new, each next state is a fresh random choice. It hits one of the <i>k</i> states seen so far with chance <i>k</i>/<i>N</i>. So the first <i>k</i> states are all different with chance (1 − 1/<i>N</i>)(1 − 2/<i>N</i>) ⋯ (1 − (<i>k</i> − 1)/<i>N</i>) ≈ exp(−<i>k</i>²/2<i>N</i>). This is small once <i>k</i> is a few times √<i>N</i>. Theorem 3 of Flajolet and Odlyzko gives the exact means for large <i>N</i>: tail and loop √(π<i>N</i>/8) each, and tail plus loop √(π<i>N</i>/2). They note the classical consequence: a random number generator of “random” design with ℓ digits is likely to cycle after about 2<sup>ℓ/2</sup> steps.</p>
+        <p><b>The doubling map in disguise.</b> Put <i>x</i> = sin²(πθ). Then 4<i>x</i>(1 − <i>x</i>) = 4 sin²(πθ) cos²(πθ) = sin²(2πθ). So one pass of the logistic map at <i>r</i> = 4 doubles θ. The program rounds <i>x</i>, not θ, so it does not inherit the exact shifting of bits.</p>
+        <p><b>Why so many runs end at 0.</b> With <i>N</i> = 2<sup><i>b</i></sup>, write <i>x</i> = <i>k</i>/<i>N</i>. Since 4<i>k</i>(<i>N</i> − <i>k</i>) = <i>N</i>² − (<i>N</i> − 2<i>k</i>)², the state <i>k</i> is rounded to <i>x</i> = 1 exactly when (<i>N</i> − 2<i>k</i>)² ≤ <i>N</i>/2. That is about √(<i>N</i>/2) states near ½. The state 1 goes to 0, and 0 stays. A random map has no such trap.</p>
+        <p><b>Grebogi, Ott and Yorke.</b> For a chaotic attractor with rounding of size ε, they found that the expected loop length grows like ε<sup>−<i>d</i>/2</sup>, where <i>d</i> is the <a href="/data/#attractor">correlation dimension</a>. With ε = 2<sup>−<i>b</i></sup> and <i>d</i> = 1 this is 2<sup><i>b</i>/2</sup>.</p>
+      </details>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>A rotation loops exactly</h3>
+          <p>With <i>b</i> bits, the rotation <i class="k1">x</i> ← <i class="k1">x</i> + α mod 1 of <a href="#rotation">chapter 4</a> becomes <i>k</i> ← <i>k</i> + <i class="k2" data-hl="A">A</i> mod 2<sup><i>b</i></sup>, with <i class="k2">A</i> = round(α · 2<sup><i>b</i></sup>). This step is one-to-one, so there is no tail, and the loop length is exact:</p>
+          <p class="display-math not-typeset"><i class="k4" data-hl="p">p</i> = 2<sup><i>b</i></sup> / gcd(<i class="k2">A</i>, 2<sup><i>b</i></sup>)</p>
+                    <ol class="try">
+            <li><button class="set" data-for="finite-rotation" data-set='{"alpha":"golden","bits":6}'>α = (√5 − 1)/2, <i>b</i> = 6</button> On paper it never repeats. Here <i class="k2">A</i> = 101000<sub>2</sub>: a loop of 8.</li>
+            <li><button class="set" data-for="finite-rotation" data-set='{"alpha":"third","bits":8}'>α = 1/3</button> On paper a loop of 3. Here <i class="k2">A</i> is odd: a loop of all 256 states.</li>
+            <li><button class="set" data-for="finite-rotation" data-set='{"alpha":"eighths","bits":8}'>α = 3/8</button> Exact in binary: a loop of 8, as on paper.</li>
+          </ol>
+        </div>
+        <figure class="live square not-typeset" id="finite-rotation" data-fig="finite-rotation" data-opts='{"alpha":"golden","bits":6}'>
+          <figcaption>The 2<sup><i>b</i></sup> states on a circle. Blue: one chord per pass, from 0. Purple: the states of the loop.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p>After <i>n</i> passes the run is at <i>k</i> + <i>nA</i> mod 2<sup><i>b</i></sup>. It is back at <i>k</i> exactly when 2<sup><i>b</i></sup> divides <i>nA</i>. Let <i>g</i> = gcd(<i>A</i>, 2<sup><i>b</i></sup>). Then 2<sup><i>b</i></sup>/<i>g</i> divides <i>n</i> · <i>A</i>/<i>g</i>, and the two numbers 2<sup><i>b</i></sup>/<i>g</i> and <i>A</i>/<i>g</i> have no common factor. So 2<sup><i>b</i></sup>/<i>g</i> divides <i>n</i>, and the smallest such <i>n</i> is 2<sup><i>b</i></sup>/<i>g</i>. As a divisor of 2<sup><i>b</i></sup>, <i>g</i> is a power of 2, namely 2<sup><i>z</i></sup>, where <i>z</i> is the number of zero bits at the end of <i>A</i>. So <i>p</i> = 2<sup><i>b</i>−<i>z</i></sup>.</p>
+        <p>For α = 1/3: 2<sup><i>b</i></sup> is 1 or 2 more than a multiple of 3, so round(2<sup><i>b</i></sup>/3) is (2<sup><i>b</i></sup> − 1)/3 or (2<sup><i>b</i></sup> + 1)/3. Both are odd, so <i>g</i> = 1 and <i>p</i> = 2<sup><i>b</i></sup>.</p>
+      </details>
+
+      <div class="prose typeset">
+        <h3>What a simulation of chaos is</h3>
+        <p>So every simulation of chaos is a loop. When the loop is long, its statistics can still be right. Below, the rounded logistic map runs 10,000 passes from <i class="k1">x</i><sub>0</sub> = 0.3, and the bars count where it goes. The green steps are where a true run spends its time, from the density <span class="k3" data-hl="rho">1 / (π√(<i>x</i>(1 − <i>x</i>)))</span>. With a loop of 1 or 416 states the bars are wrong; with 11,970 they follow the curve.</p>
+      </div>
+      <div class="trio">
+        <figure class="live not-typeset" data-fig="finite-hist" data-opts='{"bits":16}'><figcaption><b class="k2">b = 16</b> · the run dies at 0</figcaption></figure>
+        <figure class="live not-typeset" data-fig="finite-hist" data-opts='{"bits":19}'><figcaption><b class="k2">b = 19</b> · tail 382, loop 416</figcaption></figure>
+        <figure class="live not-typeset" data-fig="finite-hist" data-opts='{"bits":30}'><figcaption><b class="k2">b = 30</b> · tail 2,120, loop 11,970</figcaption></figure>
+      </div>
+
+      <div class="prose typeset">
+        <p>Hammel, Yorke and Grebogi (1987) ran <i class="k1">x</i> ← 3.8<i class="k1">x</i>(1 − <i class="k1">x</i>) for 10<sup>7</sup> passes from 0.4. A true run from a slightly different start stayed within 10<sup>−8</sup> of it. This is <em>shadowing</em>. It does not make the loops real.</p>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The green curve.</b> The doubling map keeps a uniform θ uniform: the points of [0, 1) that double into an interval of length <i>L</i> form two intervals of length <i>L</i>/2. Through <i>x</i> = sin²(πθ), a uniform θ gives <i>x</i> the distribution function P(<i>x</i> ≤ <i>s</i>) = (2/π) arcsin √<i>s</i>. Its derivative is the density 1 / (π√(<i>s</i>(1 − <i>s</i>))). The green steps are this function's share of each bin.</p>
+        <p><b>Shadowing.</b> If a map stretches some directions and shrinks the others at every point, by factors bounded away from 1 (<em>uniformly hyperbolic</em>), a true run stays close to a computed run for all time. The logistic map is not of this kind. Hammel, Yorke and Grebogi still found shadowing runs for long times, and they stated a conjecture: for an error δ in each pass, a true run stays within √δ for about 1/√δ passes. Grebogi, Hammel, Yorke and Sauer (1990) later described a rigorous procedure in two parts, containment and refinement.</p>
+      </details>
+    </section>

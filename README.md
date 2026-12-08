@@ -1,6 +1,6 @@
 # Self-similarity — an interactive book
 
-A local interactive book with an overview page and eleven topics in two parts, and an
+A local interactive book with an overview page and thirteen topics in two parts, and an
 accompanying Manim film.
 The first part builds the theory. The second part, *Research*, reports current
 mathematics and says how settled each statement is.
@@ -111,6 +111,9 @@ The carpet argument is a written local proof, not a Lean-certified or refereed r
   Ikeda maps, and what a computer with finitely many numbers can show.
 - **In space** (`/space/`): the same theory in three dimensions, with shadows, slices
   and ray-marched solids.
+- **Scaling laws** (`/scaling/`): laws that keep their form when the units change, from
+  a scale model of a concert hall to leading digits, word counts, branching trees and a
+  curve rough at every scale.
 - **At work** (`/work/`): measurement, physics and computing. Box counting, growth by
   diffusion, percolation, the Lorenz attractor, fractal image compression, the Hilbert
   order, and terrain.
@@ -424,30 +427,40 @@ exhibits, one each, from a common brief; each statement with a name, a year or a
 was checked against a source, and the list "Further reading" on the page says how far
 each source was read.
 
-## The chaos topic
+## The article topics: chaos and scaling laws
 
-`/chaos/` has seven exhibits in the layout of `/data/`. Its models and derivations started
-from the user's "Fractal Atlas" (after Schroeder, *Fractals, Chaos, Power Laws*); the text,
-figures and sources were rewritten for the book.
+`/chaos/` (six chapters) and `/scaling/` (nine chapters) are long articles. Text and
+figures alternate down one wide page, with the figure left, right or full width, and
+several small figures per chapter. Their models and derivations started from the user's
+"Fractal Atlas" (after Schroeder, *Fractals, Chaos, Power Laws*); the text, figures and
+sources were rewritten for the book, in the words of programs: a state, a pass of a
+loop, a loop of length p, an error that each pass multiplies, a seeded random sample.
 
-- **One update, many futures.** The cobweb of the logistic map, its orbit against time,
-  and an honest test for the period of the orbit.
-- **A fixed point and its first split.** The slope test with its proof, f and f∘f, the
-  cycle of 2 and its multiplier −r² + 2r + 4.
-- **Doubling without end.** The bifurcation diagram with zoom, the superstable parameters
-  by Newton's method, Feigenbaum's δ for two maps, and the strip of the Mandelbrot set
-  under c = r/2 − r²/4.
-- **Measuring chaos.** Two orbits 10⁻¹⁰ apart, λ(r) under a bifurcation strip, and λ = ln 2
-  at r = 4 through the tent map.
-- **Order without chaos.** Rotations and the three gap theorem, the circle map, its
-  devil's staircase, Arnold tongues, and the Fibonacci scaling at K = 1.
-- **Stretch and fold.** A square under the Hénon map step by step, Hénon's own magnified
-  frames, and the Ikeda map.
-- **Chaos on a computer.** Tails and cycles in b bits for a rotation, the doubling map,
-  the logistic map and a random map, against √(πN/8), and what shadowing says.
+The shared parts are `memory-lab/article.css` and `memory-lab/article.mjs`:
 
-The page is assembled with `python scripts/build_exhibit_page.py chaos`. Seven helper
-agents wrote the exhibits from a common brief, as for `/data/`.
+- `<figure class="live" data-fig="name">` loads `/<topic>/figs/name.mjs` when it comes near
+  the screen; the module's `build(el, opts)` returns `{set, highlight}`.
+- `<button class="set" data-for="id" data-set='{...}'>` in the text sets a figure.
+- Four colours keep one meaning in formula, text and figure: `.k1` blue (the state),
+  `.k2` ochre (a setting or an error), `.k3` green (a rate or a slope), `.k4` purple
+  (special points). Pointing at a symbol with `data-hl` lights the same thing in the figures.
+- `details.derive` folds a proof; `.try` lists numbered things to try.
+
+Chaos: a loop of one line (the cobweb), loops that double (the cascade and Feigenbaum's δ),
+how fast an error grows (the Lyapunov exponent, one bit per pass at r = 4), turning a
+circle (three gaps, the devil's staircase, Arnold tongues), stretch and fold (Hénon and
+Ikeda), and why every run on a computer ends in a loop.
+
+Scaling laws: a scale model of a concert hall, symmetry under zoom, a power law on trial
+(three estimates of an exponent and a log-normal impostor), leading digits on a wheel,
+how periods scale with the size of an orbit, data collapse in percolation, rank and
+frequency in *Alice's Adventures in Wonderland* and for a random typist, one rule at
+every fork (Murray's law), and the Weierstrass curve.
+
+Each page is assembled with `python scripts/build_exhibit_page.py <topic>`, which detects
+the article form and checks figure modules, `data-for` targets, ids and links. The
+browser checks run through `tests/article-harness.mjs`; `dev.html?x=<key>` shows one
+chapter alone.
 
 ## The research topics
 

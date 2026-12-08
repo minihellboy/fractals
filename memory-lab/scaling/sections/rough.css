@@ -1,0 +1,11 @@
+/* Scaling laws, chapter 9 "A curve rough at every scale": the program beside the first figure. */
+@layer layout {
+  #rough .rough-loop { display: grid; grid-template-columns: minmax(0, 19.5rem) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+  #rough .rough-code { margin: 0; padding: 14px 16px; background: var(--wash); border: 1px solid var(--line); font: 12.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #rough .rough-code b { font-weight: 600; }
+  #rough .rough-code .lit { background: color-mix(in oklab, currentColor 16%, transparent); }
+  #rough .rough-code .muted, #rough .rough-trace { color: var(--muted); }
+  #rough .rough-line { margin: 14px 0; padding: 9px 14px; }
+  #rough .fig-readout output { font-variant-numeric: tabular-nums; }
+  @media (max-width: 680px) { #rough .rough-loop { grid-template-columns: minmax(0, 1fr); } }
+}

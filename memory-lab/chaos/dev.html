@@ -2,24 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Development page for one exhibit</title>
+  <title>Development page for one chapter</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/typeset.css">
+  <link rel="stylesheet" href="/article.css">
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="/navigation.css">
 </head>
-<body class="topic-chaos">
-  <!-- Shows one section of this topic by itself: dev.html?x=cobweb. The page of the book is index.html,
+<body class="topic-chaos" data-figs="chaos/figs">
+  <!-- Shows one chapter of this topic by itself: dev.html?x=cobweb. The page of the book is index.html,
        which scripts/build_exhibit_page.py chaos makes from template.html and the files in sections/. -->
-  <main class="atlas" id="top"></main>
+  <header class="masthead"><nav class="progress"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav></header>
+  <main class="article" id="top"></main>
   <script type="module">
-    import {exhibit, playable} from '../exhibit.mjs';
     const key = new URLSearchParams(location.search).get('x');
-    document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="sections/${key}.css">`);
+    const css = await fetch(`sections/${key}.css`);
+    if (css.ok) document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="sections/${key}.css">`);
     document.querySelector('main').innerHTML = await (await fetch(`sections/${key}.html`)).text();
-    const {build} = await import(`./fig-${key}.mjs`);
-    exhibit(`#fig-${key}`, async el => { await build(el); playable(); el.dataset.built = "true"; document.documentElement.dataset.ready = "true"; });
+    const {startArticle} = await import('/article.mjs');
+    startArticle();
   </script>
 </body>
 </html>

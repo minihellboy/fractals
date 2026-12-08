@@ -1,78 +1,104 @@
-// Browser check of the exhibit "Chaos on a computer". It uses every control once and tests the readings.
-// The maps are exact whole-number maps, so the numbers are the same on every machine. The engine gives the expected values.
-import {tailAndPeriod, rotationIncrement, randomMapEstimate, trailingZeros} from '../../memory-lab/chaos/engine-finite.mjs';
+// Browser check of the chapter "On a computer, every run loops": the values in the text drive the figures, every
+// control works, and the readings agree with the engine.
+import {logisticStep, startState, findCycle, floatDoublingRun, rotationIncrement, rotationPeriod, gcd, randomMapEstimate, sampleRuns, states} from '../../memory-lab/chaos/engine-finite.mjs';
 
-export async function check({page, assert, text, number, pause, until, visit, ink}) {
-  const fig = '#fig-finite', click = sel => page.locator(`${fig} ${sel}`).click();
-  const pressedOf = sel => page.locator(`${fig} ${sel}`).getAttribute('aria-pressed');
-  const picture = () => page.locator('#finite-canvas').evaluate(c => c.toDataURL());
-  const reads = async () => ({tail: await number('#finite-tail'), period: await number('#finite-period'), end: await text('#finite-end'), compare: await number('#finite-compare')});
-  const golden = (Math.sqrt(5) - 1) / 2;
+const fmt = n => Math.round(n).toLocaleString('en-US');
+// the same sample of 24 runs per b as the figure of loop length against b
+const table = map => Array.from({length: 23}, (_, i) => {
+  const bits = 8 + i, runs = sampleRuns(map, bits, 24), mean = key => runs.reduce((s, r) => s + r[key], 0) / runs.length;
+  return {bits, tail: mean('tail'), period: mean('period'), zero: runs.filter(r => r.toZero).length, N: states(map, bits)};
+});
+const rho = (bits, x0) => findCycle(logisticStep(bits), startState('logistic', x0, bits));
 
-  // The first drawing: the logistic map at r = 4 with 19 bits, from x0 = 0.3.
-  assert.equal(await pressedOf('[data-map="logistic"]'), 'true'); assert.equal(await pressedOf('[data-map="rotation"]'), 'false');
-  assert.equal(await text('#finite-bits-value'), 'b = 19'); assert.equal(await text('#finite-x0-value'), 'x₀ = 0.300'); assert.equal(await text('#finite-alpha-value'), 'α = 0.618034');
-  assert.match(await text('#finite-what'), /Logistic map at r = 4/);
-  assert.deepEqual(await reads(), {tail: 382, period: 416, end: 'a cycle', compare: 454});
-  assert.equal(await number('#finite-states'), 2 ** 19 + 1); assert.match(await text('#finite-states-label'), /2b \+ 1/);
-  assert.match(await text('#finite-compare-label'), /Random-map estimate/);
-  assert.ok(await ink('#finite-canvas') > 6000, 'the canvas shows the orbit and the letter rho');
-  // the plot: 23 periods, 23 tails that are not 0, and the dashed estimate
-  assert.equal(await page.locator('#finite-plot circle').count(), 46); assert.equal(await page.locator('#finite-plot polyline').count(), 1);
-  assert.equal(await page.locator('#finite-alpha').isDisabled(), true, 'α belongs to the rotation only');
-  assert.equal(await page.locator('#fig-finite [data-alpha="third"]').isDisabled(), true);
+export async function check({page, assert, text, number, pause, visit, ink, picture}) {
+  // the letter ρ: the three settings in the text, then both sliders
+  await visit('#finite-rho');
+  const reading = i => text(`#finite-rho .fig-readout span:nth-child(${i}) output`);
+  for (const bits of [8, 13, 10]) {
+    await page.locator('#finite button.set[data-for="finite-rho"]', {hasText: `b = ${bits}`}).click(); await pause(80);
+    const {tail, period} = rho(bits, .3);
+    assert.equal(await reading(1), fmt(2 ** bits + 1)); assert.equal(await reading(2), fmt(tail)); assert.equal(await reading(3), fmt(period));
+  }
+  assert.deepEqual(rho(8, .3), {tail: 5, period: 8}); assert.deepEqual(rho(13, .3), {tail: 14, period: 20}); assert.deepEqual(rho(10, .3), {tail: 39, period: 1});
+  const sliders = page.locator('#finite-rho input[type=range]');
+  await sliders.nth(0).fill('14'); await pause(80);
+  assert.equal(await reading(3), fmt(rho(14, .3).period));
+  await sliders.nth(1).fill('0.45'); await pause(80);
+  assert.equal(await reading(2), fmt(rho(14, .45).tail)); assert.equal(await reading(3), fmt(rho(14, .45).period));
+  assert.ok(await ink('#finite-rho canvas') > 1500, 'the run and the letter ρ are drawn');
 
-  // The slider for b. With 16 bits the orbit falls through 1 to the fixed point 0.
-  let before = await picture();
-  await page.locator('#finite-bits').fill('16');
-  assert.equal(await text('#finite-bits-value'), 'b = 16');
-  assert.deepEqual(await reads(), {tail: 225, period: 1, end: 'fixed point 0', compare: Math.round(randomMapEstimate(2 ** 16 + 1))});
-  assert.notEqual(await picture(), before, 'the canvas changes with b');
-  // The play button runs b to the end of its range. With reduced motion it jumps there.
-  await click('.play-button');
-  assert.equal(await text('#finite-bits-value'), 'b = 30'); assert.equal(await page.locator('#finite-bits').inputValue(), '30');
-  assert.deepEqual(await reads(), {tail: 2120, period: 11970, end: 'a cycle', compare: 20534});
-  assert.equal(await number('#finite-states'), 2 ** 30 + 1);
+  // the bits of a double: the starts in the text and in the figure, and the number of passes to 0
+  await visit('#finite-bits');
+  const passes = async () => Number((await text('#finite-bits .fig-readout span:nth-child(1) output')).split(' of ')[1]);
+  assert.equal(await passes(), 54, '0.3 reaches 0 after 54 passes');
+  for (const [key, x, label] of [['0.1', .1, '0.1'], ['1/3', 1 / 3, '1/3'], ['pi', Math.PI - 3, 'π − 3']]) {
+    await page.locator('#finite button.set[data-for="finite-bits"]', {hasText: label}).click(); await pause(80);
+    assert.equal(await passes(), floatDoublingRun(x).length - 1, `passes for ${key}`);
+  }
+  assert.equal(await text('#finite-bits .fig-readout span:nth-child(2) output'), '0', 'the last row is 0');
+  await page.locator('#finite button.set[data-for="finite-bits"]', {hasText: 'Math.random()'}).click(); await pause(80);
+  const n = await passes(); assert.ok(n >= 1 && n <= 1074, `Math.random() reaches 0 after ${n} passes`);
+  await page.locator('#finite-bits .fig-buttons button', {hasText: '0.3'}).click(); await pause(80);
+  assert.equal(await passes(), 54);
+  await page.locator('#finite-bits .fig-step').click(); await pause(80);
+  // point at row 2: on the computer 0.19999999999999996, on paper 0.2
+  const box = await page.locator('#finite-bits canvas').boundingBox();
+  const rows = (box.height - 34 - 26) / 57;
+  await page.mouse.move(box.x + box.width / 2, box.y + 34 + rows * 2.5); await pause(80);
+  assert.equal(await text('#finite-bits .fig-readout span:nth-child(1) output'), '2 of 54');
+  assert.equal(await text('#finite-bits .fig-readout span:nth-child(2) output'), String(floatDoublingRun(.3)[2]));
+  assert.equal(await text('#finite-bits .fig-readout span:nth-child(3) output'), '0.2');
+  await page.mouse.move(0, 0);
+  assert.ok(await ink('#finite-bits canvas') > 3000, 'the rows of bits are drawn');
 
-  // The start. x0 and 1 − x0 have the same image, so 0.7 gives the same lengths as 0.3.
-  await page.locator('#finite-x0').fill('0.7');
-  assert.equal(await text('#finite-x0-value'), 'x₀ = 0.700'); assert.deepEqual(await reads(), {tail: 2120, period: 11970, end: 'a cycle', compare: 20534});
-  await page.locator('#finite-x0').fill('0.123');
-  assert.deepEqual(await reads(), {tail: 6755, period: 7159, end: 'a cycle', compare: 20534});
+  // loop length against b: the values in the text, the slider and the map buttons
+  await visit('#finite-growth');
+  const g = i => text(`#finite-growth .fig-readout span:nth-child(${i}) output`);
+  for (const [map, bits, label] of [['logistic', 16, 'b = 16'], ['logistic', 19, 'b = 19'], ['random', 19, 'random map']]) {
+    await page.locator('#finite button.set[data-for="finite-growth"]', {hasText: label}).click(); await pause(120);
+    const o = table(map).find(r => r.bits === bits);
+    assert.equal(await g(2), `${fmt(o.tail)} · ${fmt(o.period)} (√(πN/8) = ${fmt(randomMapEstimate(o.N))})`);
+    assert.equal(await g(3), `${o.zero} of 24`);
+  }
+  assert.ok(table('logistic').find(r => r.bits === 16).zero >= 20, 'at b = 16 most runs end at 0');
+  await page.locator('#finite-growth .fig-buttons button', {hasText: 'Rounded logistic'}).click(); await pause(120);
+  await page.locator('#finite-growth input[type=range]').fill('30'); await pause(80);
+  assert.equal(await g(1), '2³⁰ + 1');
+  const before = await picture('#finite-growth canvas');
+  const gb = await page.locator('#finite-growth canvas').boundingBox();
+  await page.mouse.move(gb.x + 44 + 3.5 / 23 * (gb.width - 56), gb.y + gb.height / 2); await pause(80);
+  assert.match(await g(1), /^2¹¹/, 'pointing at a column chooses its b');
+  assert.notEqual(await picture('#finite-growth canvas'), before);
+  await page.mouse.move(0, 0);
 
-  // The rotation: no tail, and the period of the formula. The control for α comes alive.
-  await click('[data-map="rotation"]');
-  assert.equal(await pressedOf('[data-map="rotation"]'), 'true'); assert.equal(await pressedOf('[data-map="logistic"]'), 'false');
-  assert.equal(await page.locator('#finite-alpha').isDisabled(), false); assert.match(await text('#finite-what'), /Rotation of the circle/);
-  const A = rotationIncrement(golden, 30), expected = 2 ** (30 - Math.min(30, trailingZeros(A)));
-  let r = await reads();
-  assert.equal(r.tail, 0); assert.equal(r.period, expected); assert.equal(r.compare, expected); assert.equal(r.end, 'a cycle');
-  assert.equal(await number('#finite-states'), 2 ** 30); assert.ok((await text('#finite-compare-label')).includes(A.toLocaleString('en')), 'the label names A');
-  assert.equal(await pressedOf('[data-alpha="golden"]'), 'true');
-  // α = 1/3 has period 3 on paper, but A is odd, so the computer gives the period 2^30.
-  await click('[data-alpha="third"]');
-  assert.equal(await pressedOf('[data-alpha="third"]'), 'true'); assert.equal(await pressedOf('[data-alpha="golden"]'), 'false');
-  assert.equal(await number('#finite-period'), 2 ** 30); assert.equal(await text('#finite-alpha-value'), 'α = 0.333333');
-  await click('[data-alpha="eighths"]'); assert.equal(await number('#finite-period'), 8); assert.equal(await number('#finite-tail'), 0);
-  await click('[data-alpha="root2"]'); assert.equal(await number('#finite-period'), tailAndPeriod('rotation', 30, .123, Math.SQRT2 - 1).period);
-  // The slider for α: 0.5 gives A = 2^29 and the period 2.
-  await page.locator('#finite-alpha').fill('0.5');
-  assert.equal(await text('#finite-alpha-value'), 'α = 0.500000'); assert.equal(await number('#finite-period'), 2);
-  for (const name of ['golden', 'root2', 'third', 'eighths']) assert.equal(await pressedOf(`[data-alpha="${name}"]`), 'false');
-  // the dashed line of the plot is the period 2^b of an odd A; there is no tail
-  assert.equal(await page.locator('#finite-plot circle').count(), 23);
+  // the rotation: the three settings in the text, the slider and the buttons; the loop is 2^b / gcd(A, 2^b)
+  await visit('#finite-rotation');
+  const q = i => text(`#finite-rotation .fig-readout span:nth-child(${i}) output`);
+  for (const [alpha, a, bits, label] of [['golden', (Math.sqrt(5) - 1) / 2, 6, '(√5 − 1)/2'], ['third', 1 / 3, 8, 'α = 1/3'], ['eighths', 3 / 8, 8, 'α = 3/8']]) {
+    await page.locator('#finite button.set[data-for="finite-rotation"]', {hasText: label}).click(); await pause(80);
+    const A = rotationIncrement(a, bits);
+    assert.equal(await q(1), `${fmt(A)} = ${A.toString(2)}₂`); assert.equal(await q(2), fmt(gcd(A, 2 ** bits))); assert.equal(await q(3), fmt(rotationPeriod(A, bits)));
+  }
+  assert.equal(await q(3), '8');
+  await page.locator('#finite-rotation .fig-buttons button', {hasText: '√2 − 1'}).click(); await pause(80);
+  await page.locator('#finite-rotation input[type=range]').fill('10'); await pause(80);
+  assert.equal(await q(3), fmt(rotationPeriod(rotationIncrement(Math.SQRT2 - 1, 10), 10)));
+  await page.locator('#finite-rotation .fig-buttons button', {hasText: '(√5 − 1)/2'}).click(); await pause(80);
+  assert.equal(await q(3), fmt(rotationPeriod(rotationIncrement((Math.sqrt(5) - 1) / 2, 10), 10)));
 
-  // The doubling map: the orbit reaches 0 after b minus the zero bits of k steps.
-  await click('[data-map="doubling"]');
-  assert.equal(await page.locator('#finite-alpha').isDisabled(), true);
-  assert.deepEqual(await reads(), {tail: 28, period: 1, end: 'fixed point 0', compare: 28});
-  assert.match(await text('#finite-compare-label'), /zero bits/);
+  // the three histograms are drawn, with the loops that the text names
+  const hists = page.locator('#finite .trio figure');
+  for (const [i, period] of [[0, 1], [1, 416], [2, 11970]]) {
+    assert.equal(Number(await hists.nth(i).getAttribute('data-period')), period);
+    assert.ok(await ink(`#finite .trio figure:nth-child(${i + 1}) canvas`) > 600, `histogram ${i + 1} is drawn`);
+  }
 
-  // The random map: its lengths for this start and b = 30.
-  await click('[data-map="random"]');
-  const random = tailAndPeriod('random', 30, .123);
-  r = await reads(); assert.equal(r.tail, random.tail); assert.equal(r.period, random.period); assert.equal(r.compare, 20534);
-  assert.equal(await number('#finite-states'), 2 ** 30); assert.match(await text('#finite-what'), /Random map/);
-  assert.equal(await pressedOf('[data-map="random"]'), 'true');
-  assert.equal(await page.locator(fig).getAttribute('data-state'), 'done');
+  // a symbol in the text lights the figures
+  await page.locator('#finite [data-hl="est"]').first().hover(); await pause(60);
+  assert.ok(await page.locator('#finite [data-hl="est"].is-lit').count() > 0);
+  await page.mouse.move(0, 0);
+
+  // the derivations open
+  for (const d of await page.locator('#finite details.derive summary').all()) await d.click();
+  assert.equal(await page.locator('#finite details.derive[open]').count(), 4);
 }

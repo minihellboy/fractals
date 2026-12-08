@@ -8,23 +8,24 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/typeset.css">
+  <link rel="stylesheet" href="/article.css">
   <link rel="stylesheet" href="page.css">
 <script src="/theme.js?v=606e532c4a"></script>
 <link rel="stylesheet" href="/navigation.css?v=63f02570f3">
 </head>
-<body class="topic-chaos">
+<body class="topic-chaos" data-figs="chaos/figs">
   <!-- This page is made by scripts/build_exhibit_page.py chaos from template.html and the files in sections/.
        Change those files and run the script. Do not edit index.html. -->
-  <a class="skip-link" href="#cobweb">Skip to the first exhibit</a>
+    <a class="skip-link" href="#cobweb">Skip to the first chapter</a>
   <header class="masthead">
     <a class="brand" href="/" aria-label="Self-similarity overview"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
-    <nav class="menus" aria-label="Book pages"><details class="menu here"><summary>Theory</summary><div class="topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/chaos/" aria-current="page">Chaos</a><a href="/space/">In space</a><a href="/work/">At work</a><a href="/data/">With data</a></div></details><details class="menu"><summary>Topics</summary><div class="topics"><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></div></details><details class="menu"><summary>Research</summary><div class="topics"><a href="/open/research/">Research guide</a><a href="/open/research/problems/">Problem list</a><strong>Results</strong><a href="/open/research/profiles/">Which shadow profiles exist</a><a href="/open/research/fixed-dimension/">Shadows of a set of given dimension</a><a href="/open/research/local-shadows/">Local shadows and sums of finite sets</a><a href="/open/research/carpet-bounds/">How many transitions a carpet can have</a><a href="/open/research/four-crossings/">Four crossings and the six-map maximum</a><strong>Short notes</strong><a href="/notes/six-maps/">Why six maps give ten transitions</a><a href="/notes/distance-bounds/">Why distance estimates work</a></div></details><details class="menu"><summary>Experiments</summary><div class="topics"><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a><a href="/experiments/distance/">Distance to a fractal</a><a href="/experiments/quaternion/">Julia sets in four dimensions</a></div></details></nav>
+    <nav class="menus" aria-label="Book pages"><details class="menu here"><summary>Theory</summary><div class="topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/chaos/" aria-current="page">Chaos</a><a href="/space/">In space</a><a href="/scaling/">Scaling laws</a><a href="/work/">At work</a><a href="/data/">With data</a></div></details><details class="menu"><summary>Topics</summary><div class="topics"><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></div></details><details class="menu"><summary>Research</summary><div class="topics"><a href="/open/research/">Research guide</a><a href="/open/research/problems/">Problem list</a><strong>Results</strong><a href="/open/research/profiles/">Which shadow profiles exist</a><a href="/open/research/fixed-dimension/">Shadows of a set of given dimension</a><a href="/open/research/local-shadows/">Local shadows and sums of finite sets</a><a href="/open/research/carpet-bounds/">How many transitions a carpet can have</a><a href="/open/research/four-crossings/">Four crossings and the six-map maximum</a><strong>Short notes</strong><a href="/notes/six-maps/">Why six maps give ten transitions</a><a href="/notes/distance-bounds/">Why distance estimates work</a></div></details><details class="menu"><summary>Experiments</summary><div class="topics"><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a><a href="/experiments/distance/">Distance to a fractal</a><a href="/experiments/quaternion/">Julia sets in four dimensions</a></div></details></nav>
     <span class="page-name">Chaos</span>
-    <nav class="progress" aria-label="Exhibits of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+    <nav class="progress" aria-label="Chapters of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
     <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
   </header>
 
-  <main class="atlas" id="top">
+  <main class="article" id="top">
     <header class="opening typeset">
       <h1>Chaos from one rule</h1>
       <!-- lede -->
@@ -51,7 +52,7 @@
     <footer class="footer"><a href="/">Self-similarity · overview of the book</a><a href="#top">Back to top ↑</a></footer>
   </main>
   <div id="toast" class="toast" role="status"></div>
-  <noscript><p class="noscript">The exhibits need JavaScript. You can read the text without it.</p></noscript>
-  <script type="module" src="app.mjs"></script>
+  <noscript><p class="noscript">The figures need JavaScript. You can read the text without it.</p></noscript>
+  <script type="module">import {startArticle} from '/article.mjs'; startArticle();</script>
 </body>
 </html>

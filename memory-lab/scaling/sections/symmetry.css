@@ -1,0 +1,6 @@
+/* Scaling laws, chapter 2, "Symmetry under zoom": the colour of the mismatch, which the figures draw in red. */
+@layer layout {
+  #symmetry .mis { color: var(--red); }
+  #symmetry b.mis { font-weight: 500; }
+  #symmetry .display-math code, #symmetry p code { font-size: .86em; white-space: nowrap; }
+}

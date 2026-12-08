@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {B_MIN, B_MAX, gcd, trailingZeros, rotationIncrement, rotationStep, rotationPeriod, doublingStep, doublingTail, logisticRound, logisticStep, randomStep, scramble, states, step, startState, findCycle, findCycleByMemory, orbit, tailAndPeriod, lengthsByBits, cycleEntry, countToOne, randomMapEstimate, meanOverRandomMaps} from '../memory-lab/chaos/engine-finite.mjs';
+import {B_MIN, B_MAX, gcd, trailingZeros, rotationIncrement, rotationStep, rotationPeriod, doublingStep, doublingTail, logisticRound, logisticStep, randomStep, scramble, states, step, startState, findCycle, findCycleByMemory, orbit, tailAndPeriod, lengthsByBits, cycleEntry, countToOne, randomMapEstimate, meanOverRandomMaps, floatDouble, floatDoublingRun, binaryDigits, bitSpan, exactDoubling, sampleRuns, arcsineShare, runHistogram} from '../memory-lab/chaos/engine-finite.mjs';
 import {seededRandom} from '../memory-lab/engine.mjs';
 const near = (x, y, tol, what = '') => assert.ok(Math.abs(x - y) <= tol, `${what} ${x} is not within ${tol} of ${y}`);
 
@@ -128,4 +128,54 @@ test('the lengths for every b, as the plot shows them, and the default orbit of 
   assert.deepEqual(lengthsByBits('logistic', .7), rows);
   for (const r of lengthsByBits('rotation', .3, (Math.sqrt(5) - 1) / 2)) assert.equal(r.period, 2 ** (r.bits - Math.min(r.bits, trailingZeros(rotationIncrement((Math.sqrt(5) - 1) / 2, r.bits)))));
   assert.equal(startState('rotation', 1, 10), 0); assert.equal(startState('logistic', 1, 10), 1024);
+});
+
+test('doubling in floating point: each pass shifts the bits one place left, and the run reaches 0 at the last 1 bit', () => {
+  for (const x0 of [.1, .3, 1 / 3, 2 / 3, Math.PI - 3, Math.SQRT2 - 1, .5, 2 ** -1074]) {
+    const run = floatDoublingRun(x0), {first, last} = bitSpan(x0);
+    assert.equal(run.at(-1), 0); assert.equal(run.length - 1, last, `passes for ${x0}`);
+    assert.ok(last - first <= 52, 'a double holds at most 53 significant bits');
+    for (let n = 0; n + 1 < Math.min(run.length, 60); n++) {
+      const a = binaryDigits(run[n], 70), b = binaryDigits(run[n + 1], 70);
+      for (let i = 0; i + 1 < 70; i++) assert.equal(b[i], a[i + 1]);
+      // the pass is exact: 2x is exact, and subtracting 1 from a value in [1, 2) is exact
+      assert.equal(run[n + 1], 2 * run[n] >= 1 ? 2 * run[n] - 1 : 2 * run[n]);
+    }
+  }
+  assert.deepEqual([...binaryDigits(.625, 4)], [1, 0, 1, 0]);
+  assert.equal(floatDoublingRun(.3).length - 1, 54); assert.equal(floatDoublingRun(.1).length - 1, 55); assert.equal(floatDoublingRun(Math.PI - 3).length - 1, 48);
+  assert.equal(floatDouble(.75), .5);
+  // on paper 3/10 loops 0.6, 0.2, 0.4, 0.8 for ever
+  assert.deepEqual(exactDoubling(3, 10, 6), [.3, .6, .2, .4, .8, .6]);
+  for (let n = 0; n < 30; n++) near(floatDoublingRun(.3)[n], exactDoubling(3, 10, 31)[n], 2 ** (n - 53), `pass ${n}`);
+});
+
+test('the sample of runs agrees with Brent and marks the runs that end at 0', () => {
+  for (const map of ['logistic', 'random']) for (const bits of [10, 16]) {
+    const runs = sampleRuns(map, bits, 12);
+    assert.equal(runs.length, 12);
+    for (const r of runs) {
+      const f = map === 'random' ? null : step(map, bits);
+      if (f) { assert.deepEqual(findCycleByMemory(f, r.k), {tail: r.tail, period: r.period}); assert.equal(r.toZero, r.period === 1 && cycleEntry(f, r.k, r.tail) === 0); }
+    }
+    assert.deepEqual(sampleRuns(map, bits, 12), runs, 'the sample is fixed by its seed');
+  }
+  // the logistic map: at b = 10 nearly all runs end at 0; the random map never has a fixed 0 here
+  assert.ok(sampleRuns('logistic', 10).filter(r => r.toZero).length >= 20);
+  assert.equal(sampleRuns('random', 20).filter(r => r.toZero).length, 0);
+  // averaged over starts and maps, the random map is near √(πN/8)
+  const runs = sampleRuns('random', 14, 600), e = randomMapEstimate(2 ** 14);
+  near(runs.reduce((s, r) => s + r.period, 0) / runs.length / e, 1, .12, 'loop'); near(runs.reduce((s, r) => s + r.tail, 0) / runs.length / e, 1, .12, 'tail');
+});
+
+test('the arcsine law, and the histograms of the trio', () => {
+  near(arcsineShare(0, 1), 1, 1e-12); near(arcsineShare(0, .5), .5, 1e-12);
+  // the shares agree with the integral of 1 / (π √(x(1 − x)))
+  let s = 0; const a = .2, b = .3, m = 20000; for (let i = 0; i < m; i++) { const x = a + (i + .5) * (b - a) / m; s += 1 / (Math.PI * Math.sqrt(x * (1 - x))); }
+  near(s * (b - a) / m, arcsineShare(a, b), 1e-8);
+  const h16 = runHistogram(16, .3, 10000, 40), h30 = runHistogram(30, .3, 10000, 40);
+  assert.equal(h16.reduce((p, v) => p + v, 0), 10000);
+  assert.ok(h16[0] >= 10000 - 226, 'at b = 16 the run dies at 0 after 225 passes');
+  let worst = 0; for (let i = 0; i < 40; i++) worst = Math.max(worst, Math.abs(h30[i] / 10000 - arcsineShare(i / 40, (i + 1) / 40)));
+  assert.ok(worst < .02, `at b = 30 the histogram follows the arcsine law: ${worst}`);
 });

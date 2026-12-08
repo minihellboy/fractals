@@ -109,3 +109,36 @@ test('the curve made in slices equals single measurements, and the strip holds t
   // at r = 2.8 every long-run value is the fixed point 1 − 1/r, in one row
   const row = Math.floor((1 - (1 - 1 / 2.8)) * 50); assert.equal(maker.strip[row * 61], 300);
 });
+
+test('the running mean of ln|f′| is the measured exponent, and does not depend on the start', async () => {
+  const {runningMean} = await import('../memory-lab/chaos/engine-lyapunov.mjs');
+  const {xs, terms, mean} = runningMean(3.7, .3, 50);
+  near(xs[1], logistic(3.7, .3), 0); near(terms[0], Math.log(Math.abs(slope(3.7, .3))), 0);
+  near(mean[49], terms.reduce((s, v) => s + v, 0) / 50, 1e-14);
+  for (const x0 of [.1, .3, .77]) near(runningMean(3.7, x0, 200000).mean[199999], lyapunov(3.7, {n: 200000}), .01, `start ${x0}`);
+  near(runningMean(4, .3, 200000).mean[199999], Math.LN2, .01);
+  assert.ok(runningMean(3.5, .3, 5000).mean[4999] < -.8);
+});
+
+test('at r = 4 one pass drops one binary digit of θ, and the digits give x', async () => {
+  const {toBits, tentBits, knownBits, commonBits, bitsInterval, sureDigits, bitsToX} = await import('../memory-lab/chaos/engine-lyapunov.mjs');
+  // the digits of θ = h⁻¹(0.3); a pass on the digits is the tent map, and h of the result is one pass of 4x(1 − x)
+  let a = toBits(hInverse(.3), 52), b = toBits(hInverse(.3 + 1e-10), 52), x = .3;
+  assert.equal(knownBits(a), 52); assert.equal(commonBits(a, b), 32, 'the two starts share 32 digits');
+  for (let n = 1; n <= 20; n++) {
+    // the tent map sends the open interval of θ onto the next one (turned round when the first digit is 1)
+    const [lo, hi] = bitsInterval(a), next = tentBits(a), [lo2, hi2] = bitsInterval(next), ends = [tent(lo), tent(hi)].sort((u, v) => u - v);
+    near(ends[0], lo2, 1e-15); near(ends[1], hi2, 1e-15);
+    a = next; b = tentBits(b); x = logistic(4, x);
+    assert.equal(knownBits(a), 52 - n, 'one digit is lost in each pass');
+    assert.equal(commonBits(a, b), Math.max(0, 32 - n), 'the shared digits move to the front');
+    const [l, hh] = bitsInterval(a); assert.ok(h(l) <= x + 1e-9 && x - 1e-9 <= h(hh), `pass ${n}: x is in the interval`);
+  }
+  // after 32 passes the first digits differ; after 52 nothing is known
+  for (let n = 21; n <= 52; n++) { a = tentBits(a); b = tentBits(b); }
+  assert.equal(knownBits(a), 0); assert.equal(bitsToX(a), '');
+  // the sure decimals
+  assert.equal(sureDigits(.312345, .312399), '0.312'); assert.equal(sureDigits(.2999999999999998, .3000000000000002), '0.300000000000000'); assert.equal(sureDigits(.2, .45), '0'); assert.equal(sureDigits(.2, .9), '');
+  assert.match(bitsToX(toBits(hInverse(.3), 52)), /^0\.3000000000000/);
+  assert.match(bitsToX(toBits(hInverse(.3 + 1e-10), 52)), /^0\.3000000001000/);
+});

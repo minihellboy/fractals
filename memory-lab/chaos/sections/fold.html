@@ -1,63 +1,89 @@
-<section class="chapter exhibit" id="fold" data-short="Stretch and fold">
-  <div class="exhibit-lead typeset">
-    <h2><span class="cell-no">6</span>Stretch and fold</h2>
-    <p>The maps of the earlier exhibits act on a line. A map of the plane can do more. It can stretch a region in one direction, squeeze it in the other direction, and fold it back onto itself. Hénon (1976) wrote down a simple map that does this:</p>
-    <p class="display-math not-typeset">(<i>x</i>, <i>y</i>) ↦ (1 − <i>a</i><i>x</i><sup>2</sup> + <i>y</i>, <i>b</i><i>x</i>), &nbsp; <i>a</i> = 1.4, &nbsp; <i>b</i> = 0.3.</p>
-    <p>The figure starts with a small square around a <em>fixed point</em>, a point that the map does not move. Move the slider for <i>n</i>, or press play, to apply the map again and again. The slider shows each step in three parts. You can drag the square to another place, or select the picture and move the square with the arrow keys.</p>
-    <p>At each step the image of the square gets longer and thinner, and it comes closer to a fixed set: the <em>attractor</em>. In the lower panel, the strands of the image split into more strands. Then show the attractor and magnify it. Each line of the attractor is made of more lines.</p>
-  </div>
-  <figure class="exhibit-figure not-typeset" id="fig-fold">
-    <div class="figure-label">
-      <span class="tile-switch" role="group" aria-label="Map"><span>Map</span><button data-map="henon" aria-pressed="true">Hénon</button><button data-map="ikeda" aria-pressed="false">Ikeda</button></span>
-      <span class="tile-switch" role="group" aria-label="What the picture shows"><span>Show</span><button data-show="images" aria-pressed="true">Square and image</button><button data-show="attractor" aria-pressed="false">Attractor</button></span>
-      <span class="exhibit-actions"><button id="fold-reset" class="subtle-button">Square back to the start</button></span>
-    </div>
-    <p id="fold-what"></p>
-    <div class="exhibit-body">
-      <canvas id="fold-canvas" width="640" height="880" tabindex="0" role="img" aria-label="Top: the plane with the attractor, the square and its image after the chosen number of steps. Drag here, or use the arrow keys, to move the square. Bottom: the ochre frame of the top panel, magnified."></canvas>
-      <div class="exhibit-side">
-        <div class="figure-label"><label for="fold-k">Steps, <i>n</i></label><output id="fold-k-value" for="fold-k"></output></div>
-        <input id="fold-k" type="range" min="0" max="30" step="1" value="9" data-play="15">
-        <div class="figure-label"><label for="fold-zoom">Magnification of the frame</label><output id="fold-zoom-value" for="fold-zoom"></output></div>
-        <input id="fold-zoom" type="range" min="1" max="3" step="1" value="1">
-        <div class="figure-label" id="fold-u-row" hidden><label for="fold-u">Ikeda map, factor <i>u</i></label><output id="fold-u-value" for="fold-u"></output></div>
-        <input id="fold-u" type="range" min="0.5" max="0.9" step="0.005" value="0.9" hidden>
-        <svg id="fold-plot" viewBox="0 0 300 200" role="img" aria-label="Plot against the number of steps: the logarithm of the area of the image, a straight line, and of the length of its outline"></svg>
-        <dl class="readings">
-          <div><dt>Area of the image ÷ area of the square</dt><dd id="fold-area"></dd></div>
-          <div><dt>Length of the outline ÷ its first length</dt><dd id="fold-length"></dd></div>
-          <div><dt>Points of one orbit</dt><dd id="fold-points"></dd></div>
-          <div><dt>Of them in the ochre frame</dt><dd id="fold-hits"></dd></div>
-          <div><dt>Largest Lyapunov exponent, measured</dt><dd id="fold-lyap"></dd></div>
-          <div><dt id="fold-sum-label">Sum of the two exponents</dt><dd id="fold-sum"></dd></div>
-        </dl>
+<section class="chapter" id="fold" data-short="Stretch and fold">
+      <h2><span class="cell-no">5</span>Stretch and fold</h2>
+      <p class="hook">A loop with two numbers of state draws a curve that splits into more curves each time you zoom in.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>Earlier programs kept one number. This one keeps two, <i class="k1" data-hl="x">x</i> and <i class="k1" data-hl="x">y</i>. The settings <i class="k2" data-hl="a">a</i> = 1.4 and <i class="k2" data-hl="b">b</i> = 0.3 stay fixed.</p>
+          <p class="display-math not-typeset">(<i class="k1">x</i>, <i class="k1">y</i>) ← (1 − <i class="k2">a</i><i class="k1">x</i>² + <i class="k1">y</i>, <i class="k2">b</i><i class="k1">x</i>)</p>
+<pre class="fold-code not-typeset">x, y = 0, 0
+repeat 100000 times:
+    <span class="fold-comment"># both new values use the old x</span>
+    x, y = 1 - a*x*x + y, b*x
+    plot(x, y)</pre>
+          <p>This update is the <em>Hénon map</em>. Hénon (1976) wrote it as a simple model of the stretching and folding in the <a href="/work/#lorenz">Lorenz system</a>.</p>
+          <ol class="try">
+            <li>Watch the first passes: each state jumps far from the one before.</li>
+            <li>Then the passes speed up to 100,000. The dots do not fill a region. They fall on a thin, curved band: the <em>attractor</em>, the set that long runs approach.</li>
+            <li>Start from <button class="set" data-for="fold-cloud" data-set='{"start":"-1,0.4"}'>(−1, 0.4)</button> or <button class="set" data-for="fold-cloud" data-set='{"start":"0.6,-0.3"}'>(0.6, −0.3)</button>. The first jumps change. The band does not.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="fold-cloud" data-fig="fold" data-opts='{"start":"0,0"}'>
+          <figcaption>Blue dots: the states of one run. Grey arrows join the first twelve. The large dot is the current state. The <i>y</i> axis is drawn about 1.6 times larger than the <i>x</i> axis.</figcaption>
+        </figure>
       </div>
-    </div>
-    <figcaption>Top: the whole picture, with the same scale on both axes. The blue region is the image of the square after <i>n</i> steps. The dotted square is where it started. Grey points are one long orbit, which draws the attractor. The small black ring is the fixed point. For the Hénon map, the dashed line is Hénon's trapping region: no point inside it ever leaves. The square can be moved only to places from which it comes into this region within three steps, so that no part of it escapes. Bottom: the ochre frame, magnified. For the Hénon map the three frames are those of Hénon's Figures 4, 5 and 6. A pixel with more points of the orbit is darker. On the plot, the blue line is the logarithm of the exact area, and the grey dots are the length of the outline, measured after each whole step. The ochre dots are the current <i>n</i>. The area follows from the determinant of the map. The figure does not measure it, because the image soon becomes thinner than the outline can resolve.</figcaption>
-  </figure>
-  <div class="exhibit-more typeset">
-    <h3>One step in three parts</h3>
-    <p>Hénon built the map from three simpler maps. He took the idea from numerical results of Pomeau on the <a href="/work/#lorenz">Lorenz system</a>: in one turn, a volume is stretched in one direction and folded over itself.</p>
-    <p class="display-math not-typeset">fold: (<i>x</i>, <i>y</i>) ↦ (<i>x</i>, 1 − <i>a</i><i>x</i><sup>2</sup> + <i>y</i>)<br>squeeze: (<i>x</i>, <i>y</i>) ↦ (<i>b</i><i>x</i>, <i>y</i>)<br>flip: (<i>x</i>, <i>y</i>) ↦ (<i>y</i>, <i>x</i>)</p>
-    <p>The fold moves each point up or down by an amount that depends only on <i>x</i>. It bends a long horizontal strip into an arch. The squeeze makes the arch narrow. The flip lays it down along the <i>x</i>-axis again. Do the three in this order and you get the Hénon map. Hénon aimed for a model with the main properties of the Lorenz system that is faster to compute. He did most of the exploratory work on a programmable pocket computer, the HP-65.</p>
-    <h3>Areas shrink by the factor <i>b</i></h3>
-    <p>The <em>Jacobian matrix</em> of a map of the plane holds the four partial derivatives of its two coordinates. For the Hénon map its rows are (−2<i>a</i><i>x</i>, 1) and (<i>b</i>, 0). Its <em>determinant</em> is</p>
-    <p class="display-math not-typeset">det <i>J</i> = (−2<i>a</i><i>x</i>) · 0 − 1 · <i>b</i> = −<i>b</i>.</p>
-    <p>Near each point the map acts like its Jacobian matrix, and a linear map multiplies areas by the absolute value of its determinant. So each step multiplies every area by 0.3, at every point. The three parts show the same thing. The fold only slides points along vertical lines, so it keeps areas. The squeeze multiplies areas by <i>b</i>. The flip keeps areas and reverses the orientation, which gives the minus sign. After 8 steps the image of the square has 0.3<sup>8</sup> ≈ 0.000066 of its area.</p>
-    <p>The map is one-to-one, with the inverse (<i>x</i>′, <i>y</i>′) ↦ (<i>y</i>′/<i>b</i>, <i>x</i>′ − 1 + <i>a</i><i>y</i>′<sup>2</sup>/<i>b</i><sup>2</sup>). So the image of the edge of the square is the edge of the image. The figure draws the image from its edge alone, and adds points to the edge wherever it bends.</p>
-    <h3>A region that no point leaves</h3>
-    <p>Hénon proved that the quadrilateral with corners (−1.33, 0.42), (1.32, 0.133), (1.245, −0.14) and (−1.06, −0.5) is mapped into itself. Its image is bounded by four arcs of parabolas. A short argument then shows that the attractor has area zero. After <i>n</i> steps the quadrilateral becomes a set with 0.3<sup><i>n</i></sup> times its area, and each of these sets contains the next. Every orbit that starts in the quadrilateral approaches the points that lie in all of them. That set has area zero. The pictures suggest that it is the attractor.</p>
-    <p>Points outside the quadrilateral can escape. For some of them the orbit runs off to infinity, because the term −<i>a</i><i>x</i><sup>2</sup> wins for large <i>x</i>.</p>
-    <h3>Lines that split into lines</h3>
-    <p>Hénon plotted 10,000 points of one orbit. They seemed to lie on a few curves. He magnified a small square, with 10<sup>5</sup> points, and some curves became two or more. He magnified twice more, with 10<sup>6</sup> and 5 × 10<sup>6</sup> points, and saw the same again. The structure looked the same at each level except for the scale. He concluded that the attractor appears to be the product of a curve and a <a href="/ifs/">Cantor set</a>. The figure uses his three frames and an orbit of 2 × 10<sup>7</sup> points.</p>
-    <p>All his frames contain the fixed point (0.63135448…, 0.18940634…). The Jacobian matrix there has the two <em>eigenvalues</em> 0.15594632… and −1.92373886…: directions that the map shrinks and stretches by these factors. Hénon used them to explain the repeated structure near this point. At each step the distances across the curves are multiplied by about 0.156, while points move apart along the curves.</p>
-    <p class="aside not-typeset"><b>Two exponents.</b> Along a whole orbit, the average rates of stretching are the two <a href="#lyapunov">Lyapunov exponents</a>. Each step multiplies areas by exactly 0.3, so the two exponents add up to ln 0.3 ≈ −1.204. The figure measures the largest exponent and finds about 0.42. It is positive, so close orbits separate, and the other exponent is then about −1.62. Sprott describes the same way to get the second exponent of a map from the determinant.</p>
-    <h3>What is proved, and what is not</h3>
-    <p>A figure shows a long orbit, not a proof. Benedicks and Carleson (1991) proved that the Hénon map has a strange attractor for small <i>b</i> and for a set of values of <i>a</i> of positive length. For Hénon's values <i>a</i> = 1.4, <i>b</i> = 0.3 the question is open. Galias and Tucker (2015) found attracting periodic orbits of low period for parameters extremely close to these values. So the attractor of the figure could be a long periodic orbit. They conclude that, even if this were true, it would be practically impossible to establish it by computing orbits. The <a href="/data/#attractor">dimension of the Hénon attractor</a> can be estimated from one record of the orbit.</p>
-    <h3>The Ikeda map</h3>
-    <p>Ikeda (1979) studied light that goes round a ring of mirrors, a <em>ring cavity</em>, with a nonlinear medium inside. A simplified version of his model is a map of the plane (Hammel, Jones and Moloney, 1985). With <i>z</i> = <i>x</i> + i<i>y</i>, the version in the figure is</p>
-    <p class="display-math not-typeset"><i>z</i> ↦ 1 + <i>u</i> <i>z</i> e<sup>i<i>t</i></sup>, &nbsp; <i>t</i> = 0.4 − 6/(1 + <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup>).</p>
-    <p>In coordinates, <i>x</i>′ = 1 + <i>u</i>(<i>x</i> cos <i>t</i> − <i>y</i> sin <i>t</i>) and <i>y</i>′ = <i>u</i>(<i>x</i> sin <i>t</i> + <i>y</i> cos <i>t</i>). Ray, Rakshit, Ghosh and Dana describe the factor <i>u</i> as the reflectivity of the partially reflecting mirrors of the cavity. Here too one step has three parts. The twist turns each point about 0 by the angle <i>t</i>. The angle depends only on the distance to 0, so each circle about 0 turns as a rigid whole, and areas are kept. The twist turns points near 0 much more than points far away: this is the stretch. The shrink multiplies areas by <i>u</i><sup>2</sup>, and the shift keeps them. So each step multiplies areas by <i>u</i><sup>2</sup>, which is 0.81 for <i>u</i> = 0.9.</p>
-    <p>No point escapes. Since |1 + <i>u</i><i>z</i>e<sup>i<i>t</i></sup>| ≤ 1 + <i>u</i>|<i>z</i>|, the disc |<i>z</i>| ≤ 1/(1 − <i>u</i>) is mapped into itself. Move the slider for <i>u</i> and watch the measured exponent. For some values it is negative. For <i>u</i> = 0.85 the orbit of the figure settles on a cycle of 10 points.</p>
-  </div>
-</section>
+
+      <div class="prose typeset">
+        <h3>One pass in three parts</h3>
+        <p>Run the update on a whole square of start states at once. Hénon built one pass from three steps:</p>
+        <ol class="try">
+          <li><button class="set" data-for="fold-parts" data-set='{"part":1}'>Fold</button> Each state moves up or down by 1 − <i class="k2" data-hl="a">a</i><i class="k1">x</i>². Vertical lines stay vertical, so the area does not change.</li>
+          <li><button class="set" data-for="fold-parts" data-set='{"part":2}'>Squeeze</button> <i class="k1">x</i> is multiplied by <i class="k2" data-hl="b">b</i>, and so is the area.</li>
+          <li><button class="set" data-for="fold-parts" data-set='{"part":3}'>Flip</button> <i class="k1">x</i> and <i class="k1">y</i> change places. The shape is turned over, like a page.</li>
+        </ol>
+      </div>
+      <figure class="live wide not-typeset" id="fold-parts" data-fig="fold-parts">
+        <figcaption>Dashed: the shape before each step. Blue: the shape after it. The thick edge and the black dot mark the top edge and a corner of the square.</figcaption>
+      </figure>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Repeat: thinner and longer</h3>
+                    <ol class="try">
+            <li><button class="set" data-for="fold-square" data-set='{"n":1}'><i>n</i> = 1</button> The square becomes a narrow arch.</li>
+            <li><button class="set" data-for="fold-square" data-set='{"n":3}'><i>n</i> = 3</button> The arch is folded back onto itself.</li>
+            <li><button class="set" data-for="fold-square" data-set='{"n":8}'><i>n</i> = 8</button> A long, thin curve, folded many times, lies on the attractor.</li>
+          </ol>
+          <p>After <i>n</i> passes the <span class="k3" data-hl="area">area</span> is 0.3<sup><i>n</i></sup> of the start: it goes to 0. The <span class="k1" data-hl="L">outline</span> gets about 1.6 times longer with each pass. The stretch makes the shape long, the squeeze makes it thin, and the fold keeps it in a bounded region.</p>
+        </div>
+        <figure class="live not-typeset" id="fold-square" data-fig="fold-square" data-opts='{"n":6}'>
+          <figcaption>Top: the square (dashed), its image after <i>n</i> passes (blue) and the attractor (grey). Bottom, on a log scale: the area, exactly 0.3<sup><i>n</i></sup> (green), and the measured length of the outline (blue).</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>Area.</b> The <em>Jacobian matrix</em> of the update holds its four partial derivatives. Its rows are (−2<i>a</i><i>x</i>, 1) and (<i>b</i>, 0), so its determinant is (−2<i>a</i><i>x</i>) · 0 − 1 · <i>b</i> = −<i>b</i>. Near each point, one pass acts like this matrix, and a linear map multiplies areas by the absolute value of its determinant. So every pass multiplies every area by 0.3. The three steps give the same product: the fold keeps areas (factor 1), the squeeze multiplies them by <i>b</i>, the flip keeps them and reverses the orientation (factor −1).</p>
+        <p><b>The outline is enough.</b> The update is one-to-one. Its inverse is (<i>x</i>′, <i>y</i>′) ↦ (<i>y</i>′/<i>b</i>, <i>x</i>′ − 1 + <i>a</i><i>y</i>′²/<i>b</i>²). So the image of the edge of the square is the edge of its image, and the figure computes only the edge.</p>
+        <p><b>A region that no state leaves.</b> Hénon proved that the quadrilateral with corners (−1.33, 0.42), (1.32, 0.133), (1.245, −0.14) and (−1.06, −0.5) is mapped into itself. After <i>n</i> passes it becomes a set with 0.3<sup><i>n</i></sup> of its area, and each of these sets holds the next. Every run that starts in the quadrilateral comes close to the states that lie in all of them, and that set has area zero.</p>
+        <p><b>Two exponents.</b> Along a run, the largest <a href="#lyapunov">Lyapunov exponent</a> measures about 0.42. Since each pass multiplies areas by exactly 0.3, the two exponents add up to ln 0.3 ≈ −1.204. So the other one is about −1.62.</p>
+      </details>
+
+      <div class="prose typeset">
+        <h3>Zoom into one strand</h3>
+        <p>One run of 50 million passes is counted into four views. The last three are Hénon's own frames, each 10 times smaller than the one before. Compare <button class="set" data-for="fold-zoom" data-set='{"lit":0}'>the whole</button> <button class="set" data-for="fold-zoom" data-set='{"lit":1}'>20 ×</button> <button class="set" data-for="fold-zoom" data-set='{"lit":2}'>200 ×</button> <button class="set" data-for="fold-zoom" data-set='{"lit":3}'>2,000 ×</button>.</p>
+        <p>One strand at one scale is several strands at the next, and each of those splits again. Hénon concluded that the attractor appears to be the product of a curve and a <a href="/ifs/">Cantor set</a>: smooth along the strands, with gaps at every scale across them.</p>
+      </div>
+      <figure class="live wide not-typeset" id="fold-zoom" data-fig="fold-zoom">
+        <figcaption>One run, counted into four views with equal scales on both axes. A darker pixel holds more states. The dashed box is the next view. The purple ring is the fixed point.</figcaption>
+      </figure>
+      <div class="prose typeset">
+        <p>All four views contain the <span class="k4" data-hl="fp">fixed point</span> (0.6314, 0.1894), a state that the update does not change. Near it, one pass multiplies distances <span class="k3" data-hl="stretch">along the strands by −1.924</span> and <span class="k3" data-hl="squeeze">across them by 0.156</span> (point at them to see the directions). So the squeeze packs each folded copy close to the others, and the same pattern comes back at smaller scales.</p>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>The same recipe in another map</h3>
+          <p>Ikeda (1979) modelled light that goes round a ring of mirrors. In a simplified form, one pass turns the state about 0, shrinks it by <i class="k2" data-hl="u">u</i> and shifts it by 1. States near 0 turn more than states far away: that is the stretch.</p>
+          <p>Try <button class="set" data-for="fold-ikeda" data-set='{"u":0.9}'><i>u</i> = 0.9</button> for a band of strands, <button class="set" data-for="fold-ikeda" data-set='{"u":0.85}'>0.85</button> for a loop of length 10, and <button class="set" data-for="fold-ikeda" data-set='{"u":0.6}'>0.6</button> for a loop of length 4. The <a href="#lyapunov">exponent</a> <i class="k3" data-hl="lambda">λ</i> is positive only for the band.</p>
+        </div>
+        <figure class="live not-typeset" id="fold-ikeda" data-fig="fold-ikeda" data-opts='{"u":0.9}'>
+          <figcaption>30,000 states of one run (blue), after 2,000 passes. A loop of a few states has large dots. <i class="k3">λ</i> is the largest Lyapunov exponent along the run.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>What is proved, and what is not</h3>
+        <p>A picture of a run is not a proof: the program rounds every number and stops after finitely many passes (<a href="#finite">chapter 6</a>). Benedicks and Carleson (1991) proved that for small <i>b</i> and for a set of values of <i>a</i> of positive length, the Hénon map has a <em>strange attractor</em>: an attractor on which nearby runs separate. For Hénon's values <i>a</i> = 1.4, <i>b</i> = 0.3 the question is open. Galias and Tucker (2015) found attracting loops of short length for settings extremely close to these. So the band could be a very long loop. They conclude that, even if it were, it would be practically impossible to show this by running the map.</p>
+      </div>
+    </section>

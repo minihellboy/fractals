@@ -115,3 +115,46 @@ export function curveMaker(r0, r1, count, {rows = 120, skip = 500, n = 1500, kee
     }
   };
 }
+
+// The running mean along one run from x0: terms[k] = ln|f′(x_k)|, the stretch of pass k, and
+// mean[k] = (terms[0] + … + terms[k]) / (k + 1). Also the states xs[0..n].
+export function runningMean(r, x0, n) {
+  const xs = new Float64Array(n + 1), terms = new Float64Array(n), mean = new Float64Array(n);
+  xs[0] = x0; let sum = 0;
+  for (let k = 0; k < n; k++) {
+    terms[k] = Math.log(Math.abs(slope(r, xs[k]))); sum += terms[k]; mean[k] = sum / (k + 1);
+    xs[k + 1] = logistic(r, xs[k]);
+  }
+  return {xs, terms, mean};
+}
+
+// The run at r = 4 in the coordinate θ = h⁻¹(x), as a list of binary digits. A bit is 0, 1 or null (not known).
+// toBits(θ, n): the first n binary digits of θ in [0, 1).
+export function toBits(theta, n) {
+  const bits = []; let t = theta;
+  for (let i = 0; i < n; i++) { t *= 2; if (t >= 1) { bits.push(1); t -= 1; } else bits.push(0); }
+  return bits;
+}
+// One pass of the tent map on the digits: drop the first digit; if it was 1, flip the others (2 − 2θ).
+// The new last digit was never stored: it is not known.
+export function tentBits(bits) {
+  const [first, ...rest] = bits;
+  return [...(first ? rest.map(b => b === null ? null : 1 - b) : rest), null];
+}
+// The number of leading digits that are known, and the number of leading digits two lists have in common.
+export const knownBits = bits => { let k = 0; while (k < bits.length && bits[k] !== null) k++; return k; };
+export const commonBits = (a, b) => { let k = 0; while (k < a.length && a[k] !== null && a[k] === b[k]) k++; return k; };
+// The interval of θ that the known digits leave open: [lo, lo + 2^−k].
+export function bitsInterval(bits) {
+  const k = knownBits(bits); let lo = 0;
+  for (let i = 0; i < k; i++) lo += bits[i] * 2 ** -(i + 1);
+  return [lo, lo + 2 ** -k];
+}
+// The decimals of x that are sure when x lies in [lo, hi]: the most places p (at most `places`) at which lo and hi
+// round to the same decimal number. '' when they do not agree even when rounded to a whole number.
+export function sureDigits(lo, hi, places = 15) {
+  for (let p = places; p >= 0; p--) if (lo.toFixed(p) === hi.toFixed(p)) return lo.toFixed(p);
+  return '';
+}
+// The x of a list of digits at r = 4, as the sure decimals of h over the open interval of θ.
+export const bitsToX = bits => { const [lo, hi] = bitsInterval(bits); return sureDigits(h(lo), h(Math.min(1, hi))); };

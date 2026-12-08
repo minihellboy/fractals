@@ -1,0 +1,15 @@
+/* Scaling laws, chapter 4 "Leading digits": what the figures and the text of this chapter add to article.css. */
+@layer layout {
+  #benford .bf-tally { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+  #benford .bf-code { margin: 0; padding: 14px 16px; background: var(--wash); border: 1px solid var(--line); font: 13px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #benford .text .bf-code, #benford .prose .bf-code { margin: 1em 0; }
+  #benford .bf-note { color: var(--muted); }
+  #benford .bf-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: center; }
+  #benford .bf-table { width: auto; min-width: 22rem; }
+  #benford .bf-table td:first-child, #benford .bf-table th:first-child { text-align: center; }
+  @media (max-width: 680px) {
+    #benford .bf-tally { grid-template-columns: minmax(0, 1fr); }
+    #benford .bf-table { min-width: 0; width: 100%; }
+  }
+  @media (max-width: 480px) { #benford .bf-duo { grid-template-columns: minmax(0, 1fr); } }
+}

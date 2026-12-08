@@ -183,3 +183,23 @@ export function lyapunov(kind, p, {steps = 100000, skip = 1000, start = [.1, .1]
   const largest = sum / steps, total = Math.log(Math.abs(determinant(kind, p)));
   return {largest, smallest: total - largest, total};
 }
+
+// The states of one run of the loop, for plotting: the start and the next `count` states (count + 1 points), after
+// `skip` passes that are not kept. A state that runs off to infinity ends the list early.
+export function orbitPoints(kind, p, start, count, skip = 0) {
+  const step = MAPS[kind].step; let [x, y] = start;
+  for (let k = 0; k < skip; k++) [x, y] = step(x, y, p);
+  const xs = new Float64Array(count + 1), ys = new Float64Array(count + 1);
+  let n = 0;
+  for (; n <= count; n++) {
+    if (!Number.isFinite(x) || Math.abs(x) > 1e6) break;
+    xs[n] = x; ys[n] = y; [x, y] = step(x, y, p);
+  }
+  return {xs: xs.subarray(0, n), ys: ys.subarray(0, n), count: n};
+}
+// The two directions at a point that one pass multiplies by the eigenvalues λ of the Hénon map's Jacobian matrix:
+// the vector (λ, b) for each λ, set to length 1. At the fixed point on the attractor, the first one (|λ| < 1) is the
+// direction that is squeezed, the second (|λ| > 1) the direction that is stretched.
+export function henonEigenvectors(x, p = HENON) {
+  return henonEigenvalues(x, p).map(l => { const n = Math.hypot(l, p.b); return {value: l, dir: [l / n, p.b / n]}; });
+}

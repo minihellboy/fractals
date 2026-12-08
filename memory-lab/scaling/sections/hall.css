@@ -1,0 +1,13 @@
+/* Scaling laws, chapter 1: the program beside the plan, and the table of numbers without units. */
+@layer layout {
+  #hall .hall-code { margin: 14px 0; padding: 12px 16px; background: var(--wash); border: 1px solid var(--line); font: 13.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #hall .hall-code b { font-weight: 600; }
+  #hall .hall-code i { font-style: normal; }
+  #hall .hall-bad { color: #b44436; }
+  #hall #hall-groups .data-table th:first-child { white-space: normal; }
+  #hall #hall-groups .data-table td { vertical-align: top; }
+  #hall .theorem { font-size: 15.5px; }
+  @media (max-width: 680px) { #hall #hall-groups .data-table th, #hall #hall-groups .data-table td { white-space: normal; padding-inline: 6px; } }
+}
+@media screen { :root[data-theme=dark] #hall .hall-bad { color: #e08a7e; } }
+@media screen and (prefers-color-scheme: dark) { :root:not([data-theme]) #hall .hall-bad { color: #e08a7e; } }

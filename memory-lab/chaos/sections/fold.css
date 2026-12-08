@@ -1,12 +1,19 @@
-/* Chaos from one rule, exhibit 6: what the figure of the Hénon and Ikeda maps adds to the shared stylesheet. */
+/* Chaos from one rule, chapter 5 "Stretch and fold": what its figures add to article.css. */
 @layer layout {
-  #fig-fold .tile-switch { flex-wrap: wrap; row-gap: 4px; }
-  #fig-fold .tile-switch button { white-space: nowrap; }
-  /* One line that says which map is shown. */
-  #fold-what { margin: 9px 0 0; min-height: 3.1em; font: 12.5px/1.55 var(--sans); color: var(--muted); }
-  /* The square is dragged in the upper panel; a vertical swipe still scrolls the page. */
-  #fold-canvas { cursor: crosshair; touch-action: pan-y; }
-  #fold-canvas:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  #fig-fold .exhibit-side input[type=range] { margin-bottom: 9px; }
-  #fig-fold .readings dd { white-space: nowrap; }
+  #fold .fold-code { margin: 1em 0; padding: 12px 16px; background: var(--wash); border: 1px solid var(--line); font: 13.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #fold .fold-comment { color: var(--muted); }
+  #fold .fig-label { font: 12.5px/1.4 var(--sans); color: var(--muted); margin-right: -14px; }
+  /* one pass in three parts: three square panels side by side */
+  #fold .fold-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 32px); }
+  #fold .fold-panel-cap { margin: 7px 0 0; font: 15px/1.4 var(--serif); text-align: center; color: var(--ink); }
+  /* the zoom: four views in a grid of two by two */
+  #fold .fold-zoom-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px clamp(16px, 2.4vw, 36px); }
+  #fold .fold-zoom-title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin: 0 0 5px; font: 12.5px/1.4 var(--sans); color: var(--muted); }
+  #fold .fold-zoom-title b { font-weight: 500; color: var(--muted); }
+  #fold .fold-zoom-cell.is-lit .fold-zoom-title b { color: var(--ink); font-weight: 600; }
+  #fold-ikeda { max-width: 430px; }
+  @media (max-width: 680px) {
+    #fold .fold-panels, #fold .fold-zoom-grid { grid-template-columns: minmax(0, 1fr); }
+    #fold .fold-panel { max-width: 360px; justify-self: center; width: 100%; }
+  }
 }

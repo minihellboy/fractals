@@ -1,8 +1,0 @@
-/* Chaos from one rule, exhibit 2: what the figure of the first split adds to the shared stylesheet. */
-@layer layout {
-  /* The two switches may break into two lines on a narrow screen. */
-  #fig-split > .figure-label { justify-content: flex-start; gap: 6px 18px; }
-  #fig-split .tile-switch { flex-wrap: wrap; row-gap: 4px; }
-  #fig-split .tile-switch button { white-space: nowrap; }
-  #fig-split .exhibit-side input[type=range] { margin-bottom: 6px; }
-}

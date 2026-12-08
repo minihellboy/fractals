@@ -1,0 +1,98 @@
+<section class="chapter" id="trial" data-short="Put a power law on trial">
+      <h2><span class="cell-no">3</span>Put a power law on trial</h2>
+      <p class="hook">Three curves on three kinds of axes, then a random sample and three ways to estimate its exponent.</p>
+
+      <div class="prose typeset">
+        <p>A <em>power law</em> is a function <i class="k1" data-hl="power">y</i> = <i>C</i> · <i>x</i><sup><i class="k3" data-hl="s">a</i></sup>. Take logarithms:</p>
+        <p class="display-math not-typeset">ln <i class="k1">y</i> = ln <i>C</i> + <i class="k3">a</i> · ln <i>x</i></p>
+        <p>So on <em>log–log axes</em> (ln <i>y</i> against ln <i>x</i>) a <span class="k1" data-hl="power">power law</span> is a straight line with the slope <i class="k3">a</i>. An <span class="kr" data-hl="exponential">exponential</span> is straight on <em>semilog axes</em>, where only <i>y</i> has a log scale. A <span class="k4" data-hl="broken">broken power law</span> has one exponent below a break and another above it.</p>
+      </div>
+
+      <div class="trio">
+        <figure class="live not-typeset" id="trial-linear" data-fig="trial" data-opts='{"axes":"linear"}'><figcaption>On linear axes all three fall and flatten. None is straight.</figcaption></figure>
+        <figure class="live not-typeset" id="trial-semilog" data-fig="trial" data-opts='{"axes":"semilog"}'><figcaption>On semilog axes the exponential is straight.</figcaption></figure>
+        <figure class="live not-typeset" id="trial-loglog" data-fig="trial" data-opts='{"axes":"loglog"}'><figcaption>On log–log axes the power law is straight. The broken one has two straight pieces, joined at the <b class="k4" data-hl="x0">dot</b>.</figcaption></figure>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>The local slope, a probe you drag</h3>
+          <p>The slope of a curve at one point on log–log axes is its <em>local slope</em>:</p>
+          <p class="display-math not-typeset"><i class="k3" data-hl="s">s</i>(<i class="k4" data-hl="probe">x</i>) = d ln <i>y</i> / d ln <i>x</i> = <i>x</i> · <i>y</i>′(<i>x</i>) / <i>y</i>(<i>x</i>)</p>
+          <p>For a power law, <i class="k3">s</i> = <i class="k3">a</i> at every <i class="k4">x</i>. Only a power law has a constant local slope. Drag the probe, or set it:</p>
+          <ol class="try">
+            <li>Power law <button class="set" data-for="trial-probe" data-set='{"curve":"power","x":3}'><i>x</i> = 3</button> <button class="set" data-for="trial-probe" data-set='{"curve":"power","x":60}'><i>x</i> = 60</button>. The slope is −1.5 at both.</li>
+            <li>Exponential <button class="set" data-for="trial-probe" data-set='{"curve":"exponential","x":5}'><i>x</i> = 5</button> <button class="set" data-for="trial-probe" data-set='{"curve":"exponential","x":60}'><i>x</i> = 60</button>. Here <i>y</i> = e<sup>−(<i>x</i> − 1)/20</sup>, so <i class="k3">s</i> = −<i>x</i>/20.</li>
+            <li>Broken power law <button class="set" data-for="trial-probe" data-set='{"curve":"broken","x":10}'><i>x</i> = 10</button> <button class="set" data-for="trial-probe" data-set='{"curve":"broken","x":40}'><i>x</i> = 40</button>. The slope jumps from −0.5 to −2 at the <span class="k4" data-hl="x0">break</span>. One line across it fits neither part.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="trial-probe" data-fig="trial-probe" data-opts='{"curve":"power","x":3}'>
+          <figcaption>Top: one curve on log–log axes, the probe (circle) and its tangent (<b class="k3">green</b>). Bottom: the local slope <i class="k3">s</i> along the curve. Grey: the other curves.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>A constant slope gives a power law.</b> Suppose d ln <i>y</i> / d ln <i>x</i> = <i>a</i> on an interval. Integrate with respect to ln <i>x</i>: ln <i>y</i> = <i>a</i> ln <i>x</i> + <i>c</i>. So <i>y</i> = e<sup><i>c</i></sup> · <i>x</i><sup><i>a</i></sup> there. A straight piece on log–log axes is a piece of a power law, and its slope is the exponent.</p>
+        <p><b>The exponential.</b> For <i>y</i> = <i>C</i> e<sup>−<i>x</i>/ℓ</sup>, ln <i>y</i> = ln <i>C</i> − <i>x</i>/ℓ. So d ln <i>y</i> / d<i>x</i> = −1/ℓ at every <i>x</i>: a straight line on semilog axes. On log–log axes the slope is <i>x</i> · (−1/ℓ) = −<i>x</i>/ℓ, which changes with <i>x</i>.</p>
+        <p><b>No scale.</b> Change the unit of <i>x</i> by a factor λ: <i>C</i> · (λ<i>x</i>)<sup><i>a</i></sup> = λ<sup><i>a</i></sup> · <i>C</i> · <i>x</i><sup><i>a</i></sup>. The curve keeps its form, and only the constant changes. The exponential has no such property: in the new unit its scale is ℓ/λ. The chapter <a href="#symmetry">Symmetry under zoom</a> studies this.</p>
+        <p><b>A line across the break.</b> On log–log axes the chord from <i>x</i><sub>A</sub> &lt; 20 to <i>x</i><sub>B</sub> &gt; 20 has the slope (−0.5 · ln(20/<i>x</i><sub>A</sub>) − 2 · ln(<i>x</i><sub>B</sub>/20)) / ln(<i>x</i><sub>B</sub>/<i>x</i><sub>A</sub>). This is an average of the two exponents, weighted by the length of each piece on the log scale.</p>
+      </details>
+
+      <div class="prose typeset">
+        <h3>From a curve to a sample</h3>
+        <p>Data are a list of numbers, not a curve. To test a method, generate numbers from a known power law and see if the method finds the exponent. A random number <i class="k1">X</i> has a <em>power-law distribution</em> with exponent <i class="k2" data-hl="alpha">α</i> &gt; 1 if its density is <i>p</i>(<i>x</i>) = (<i class="k2">α</i> − 1) · <i>x</i><sup>−<i class="k2">α</i></sup> for <i>x</i> ≥ <i>x</i><sub>min</sub> = 1. A seeded random number generator gives numbers <i>u</i>, uniform in [0, 1). One line turns each <i>u</i> into a value:</p>
+        <p class="display-math not-typeset"><i class="k1" data-hl="x">x</i> = <i>x</i><sub>min</sub> · (1 − <i>u</i>)<sup>−1/(<i class="k2">α</i> − 1)</sup></p>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Three estimates of <i class="k2">α</i></h3>
+          <ol>
+            <li><span class="kr" data-hl="hist">Histogram.</span> Count the values in bins of equal width on the log scale. Fit a line to the counts on log–log axes; its slope is −<i class="k2">α</i>.</li>
+            <li><b data-hl="ccdf">Complementary distribution.</b> <i>P</i>(<i>x</i>), the fraction of values ≥ <i>x</i>, falls like <i>x</i><sup>−(<i class="k2">α</i> − 1)</sup>. Fit a line to it.</li>
+            <li><span class="k3" data-hl="mle">Maximum likelihood</span>, one line of code: <i class="k3">α̂</i> = 1 + <i>n</i> / Σ ln(<i class="k1">x</i><sub><i>i</i></sub> / <i>x</i><sub>min</sub>).</li>
+          </ol>
+          <ol class="try">
+            <li>Set <button class="set" data-for="trial-fit" data-set='{"n":100,"alpha":2.5,"seed":1}'><i>n</i> = 100</button> <button class="set" data-for="trial-fit" data-set='{"n":1000,"alpha":2.5,"seed":1}'>1,000</button> <button class="set" data-for="trial-fit" data-set='{"n":100000,"alpha":2.5,"seed":1}'>100,000</button>. The histogram line stays too flat.</li>
+            <li>Press ↻ New seed a few times. <i class="k3">α̂</i> moves least.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="trial-fit" data-fig="trial-fit" data-opts='{"n":1000,"alpha":2.5,"seed":1}'>
+          <figcaption><b class="k1">Blue</b>: the sample. <b class="k2">Ochre, dashed</b>: the true law. <b class="kr">Red</b>: the line through the histogram. <span class="trial-swatch" style="--c: var(--ink)"></span> the line through <i>P</i>(<i>x</i>). <b class="k3">Green</b>: the law with the exponent <i class="k3">α̂</i>.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Many seeds, growing samples</h3>
+          <p>One sample can be lucky. So repeat the experiment with 24 seeds for each sample size <i>n</i>.</p>
+          <p>The <span class="k3" data-hl="mle">α̂</span> line sits on the true <i class="k2" data-hl="alpha">α</i>, and its band narrows like 1/√<i>n</i>. The <span data-hl="ccdf">line through <i>P</i>(<i>x</i>)</span> is low for small samples, then joins it. The <span class="kr" data-hl="hist">histogram line</span> stays low at every <i>n</i>. The derivation below says why. Compare <button class="set" data-for="trial-converge" data-set='{"alpha":2}'><i>α</i> = 2.0</button> <button class="set" data-for="trial-converge" data-set='{"alpha":2.5}'>2.5</button> <button class="set" data-for="trial-converge" data-set='{"alpha":3}'>3.0</button>.</p>
+        </div>
+        <figure class="live not-typeset" id="trial-converge" data-fig="trial-converge" data-opts='{"alpha":2.5}'>
+          <figcaption>Each line joins the means of 24 estimates. The band is one standard deviation each side. <b class="kr">Red</b>: histogram line. <span class="trial-swatch" style="--c: var(--ink)"></span> line through <i>P</i>(<i>x</i>). <b class="k3">Green</b>: <i class="k3">α̂</i>. <b class="k2">Ochre</b>: the true <i class="k2">α</i>.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The generator.</b> For the uniform <i>u</i>, <i>x</i> ≥ <i>t</i> exactly when 1 − <i>u</i> ≤ (<i>t</i>/<i>x</i><sub>min</sub>)<sup>−(α − 1)</sup>. This has the probability (<i>t</i>/<i>x</i><sub>min</sub>)<sup>−(α − 1)</sup> = <i>P</i>(<i>t</i>), the integral of the density from <i>t</i> to infinity. Clauset, Shalizi and Newman call this the <em>transformation method</em>.</p>
+        <p><b>The estimate.</b> The log-likelihood of an exponent α is the sum of ln <i>p</i>(<i>x</i><sub><i>i</i></sub>): <i>L</i>(α) = <i>n</i> ln(α − 1) − <i>n</i> ln <i>x</i><sub>min</sub> − α Σ ln(<i>x</i><sub><i>i</i></sub>/<i>x</i><sub>min</sub>). Its derivative, <i>n</i>/(α − 1) − Σ ln(<i>x</i><sub><i>i</i></sub>/<i>x</i><sub>min</sub>), is zero at α̂. The second derivative −<i>n</i>/(α − 1)² is negative: a maximum. Clauset, Shalizi and Newman (2009) give this derivation and note that α̂ is equivalent to the Hill estimator.</p>
+        <p><b>Why it converges.</b> The number ln(<i>X</i>/<i>x</i><sub>min</sub>) has Pr(≥ <i>t</i>) = e<sup>−(α − 1)<i>t</i></sup>, an exponential distribution with mean 1/(α − 1). By the law of large numbers, the mean of the <i>n</i> logarithms tends to 1/(α − 1), so α̂ tends to α. Its standard error is about (α̂ − 1)/√<i>n</i>.</p>
+        <p><b>The same in the literature.</b> Clauset, Shalizi and Newman (2009) report that for 10,000 values with α = 2.5, a line through a histogram with logarithmic bins gave 1.19, and maximum likelihood gave 2.50 ± 0.02. The error bar of a fitted line gives no warning of such a bias.</p>
+        <p><b>Why the histogram line is too flat.</b> Far out, a bin that is not empty holds at least one value, even where the expected count is much less than one. Empty bins are left out. So the last points lie above the true line. The plot of <i>P</i>(<i>x</i>) needs no bins and keeps every value (Newman, 2005). But its neighbouring points are strongly correlated, so the usual error of its slope is not valid.</p>
+        <p><b>How far a sample reaches.</b> The largest of <i>n</i> values has the median <i>m</i> with log<sub>10</sub>(<i>m</i>/<i>x</i><sub>min</sub>) ≈ log<sub>10</sub>(<i>n</i>/ln 2)/(α − 1). For α = 2.5, 1,000 values cover about 2.1 decades, and each further decade needs 10<sup>1.5</sup> ≈ 32 times as many values.</p>
+      </details>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Straight is not enough</h3>
+          <p>The <span class="k1" data-hl="power">blue</span> sample comes from a power law with <i class="k2">α</i> = 2.5. The <span class="kr" data-hl="lognormal">red</span> one comes from a <em>log-normal</em> distribution: ln <i>X</i> is Gaussian, with mean −8 and standard deviation 2.5, and only values <i>x</i> ≥ 1 are kept.</p>
+          <p>With <button class="set" data-for="trial-impostor" data-set='{"n":1000}'><i>n</i> = 1,000</button> both look roughly straight, both lines have <i>r</i>² above 0.99, and <i class="k3">α̂</i> is about 2.5 for both. With <button class="set" data-for="trial-impostor" data-set='{"n":100000}'><i>n</i> = 100,000</button> the red sample bends, but its <i>r</i>² is still 0.997.</p>
+          <p>So a straight line on log–log axes is necessary for a power law, but not sufficient (Clauset, Shalizi and Newman, 2009). Their test compares the power law with alternatives such as the log-normal.</p>
+        </div>
+        <figure class="live not-typeset" id="trial-impostor" data-fig="trial-impostor" data-opts='{"n":1000}'>
+          <figcaption>Each dot is one value <i>x</i> and the fraction of the sample at or above it. <b class="k1">Blue</b>: power law. <b class="kr">Red</b>: log-normal. Dashed: the line fitted to each.</figcaption>
+        </figure>
+      </div>
+    </section>

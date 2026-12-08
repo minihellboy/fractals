@@ -1,0 +1,100 @@
+<section class="chapter" id="benford" data-short="Leading digits">
+      <h2><span class="cell-no">4</span>Leading digits</h2>
+      <p class="hook">Wind the logarithm around a wheel, and you see why almost one number in three starts with 1.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>The <em>first digit</em> of a number is its leftmost digit that is not 0: 3 for 3841.2, 4 for 0.0417. The program in the figure counts the first digits of a list. A fair guess is 11% for each digit. The bars show otherwise:</p>
+          <ol class="try">
+            <li><button class="set" data-for="benford-tally" data-set='{"data":"random"}'>random numbers</button> Numbers from a seeded generator, spread over six powers of ten: about 30% start with 1, under 5% with 9.</li>
+            <li><button class="set" data-for="benford-tally" data-set='{"data":"powers"}'>powers of 2</button> 1, 2, 4, 8, 16, …, computed exactly: almost the same counts.</li>
+          </ol>
+          <p>The green marks are <em>Benford's law</em> for the first digit <i class="k4" data-hl="d">d</i>:</p>
+          <p class="display-math not-typeset"><i class="k3" data-hl="P">P</i>(<i class="k4">d</i>) = log<sub>10</sub>(1 + 1/<i class="k4">d</i>),&emsp;<i class="k4">d</i> = 1, 2, …, 9</p>
+          <p>Newcomb noticed it in 1881 in worn tables of logarithms. Benford tested it in 1938 on more than 20,000 numbers from 20 tables (Hill 1995).</p>
+        </div>
+        <figure class="live not-typeset" id="benford-tally" data-fig="benford-tally" data-opts='{"data":"random"}'></figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Wind the logarithm around a wheel</h3>
+          <p>A floating-point number in base 10 stores <i class="k1" data-hl="x">x</i> = <i>S</i> · 10<sup><i>k</i></sup>: an integer <em>exponent</em> <i data-hl="k">k</i> and a <em>significand</em> 1 ≤ <i>S</i> &lt; 10. The integer part of <i>S</i> is the first digit. Take the logarithm:</p>
+          <p class="display-math not-typeset">log<sub>10</sub> <i class="k1">x</i> = <i data-hl="k">k</i> + <i class="k1" data-hl="u">u</i>,&emsp;<i class="k1">u</i> = log<sub>10</sub> <i>S</i>,&emsp;0 ≤ <i class="k1">u</i> &lt; 1</p>
+          <p>The figure winds the axis of log<sub>10</sub> <i class="k1">x</i> into a spiral, one turn for each power of ten. The exponent <i data-hl="k">k</i> picks the turn. The position <i class="k1" data-hl="u">u</i> in the turn picks the digit. Try <button class="set" data-for="benford-spiral" data-set='{"x":2}'><i>x</i> = 2</button> <button class="set" data-for="benford-spiral" data-set='{"x":20}'>20</button> <button class="set" data-for="benford-spiral" data-set='{"x":200}'>200</button>: one ray, one digit.</p>
+          <p>Digit <i class="k4" data-hl="d">d</i> owns the arc from log<sub>10</sub> <i class="k4">d</i> to log<sub>10</sub>(<i class="k4">d</i> + 1), its <em>sector</em>. The length of the sector is log<sub>10</sub>(1 + 1/<i class="k4">d</i>) = <i class="k3" data-hl="P">P</i>(<i class="k4">d</i>). Compare <button class="set" data-for="benford-spiral" data-set='{"x":1.5}'>1.5</button> and <button class="set" data-for="benford-spiral" data-set='{"x":9.5}'>9.5</button>.</p>
+          <pre class="bf-code">k = floor(log10(x))   <span class="bf-note"># which turn</span>
+u = log10(x) - k      <span class="bf-note"># where in the turn</span>
+d = floor(10 ** u)    <span class="bf-note"># first digit</span></pre>
+        </div>
+        <figure class="live square not-typeset" id="benford-spiral" data-fig="benford-spiral" data-opts='{"x":200}'>
+          <figcaption>Spiral: the axis of log<sub>10</sub> <i class="k1">x</i> from 1 to 1000. Blue arc: the position <i class="k1">u</i>. Outer ring: the wheel; the sector of the first digit <i class="k4">d</i> is purple.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <p>If a list covers the wheel evenly, each digit gets the length of its sector: that is the law. Below are three lists of 1,000 random numbers. Each dot is one number at its position <i class="k1" data-hl="u">u</i>.</p>
+      </div>
+      <div class="trio">
+        <figure class="live not-typeset" id="benford-six" data-fig="benford-wheel" data-opts='{"data":"lognormal","mini":true}'><figcaption><b>Six decades</b> (log<sub>10</sub> <i class="k1">x</i> normal, mean 3, standard deviation 1): an even cover. The bars follow the law.</figcaption></figure>
+        <figure class="live not-typeset" id="benford-even" data-fig="benford-wheel" data-opts='{"data":"uniform","mini":true}'><figcaption><b>Even from 0 to 10<sup>6</sup>:</b> the dots crowd toward the end of the turn. Each digit gets 1/9.</figcaption></figure>
+        <figure class="live not-typeset" id="benford-narrow" data-fig="benford-wheel" data-opts='{"data":"narrow","mini":true}'><figcaption><b>120 to 190:</b> one short arc. Every number starts with 1.</figcaption></figure>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>A change of units turns the wheel</h3>
+          <p>Other units multiply every number by one factor <i class="k2" data-hl="a">a</i>. The logarithm grows by log<sub>10</sub> <i class="k2">a</i>, so every dot turns by the same angle:</p>
+          <p class="display-math not-typeset"><i class="k1" data-hl="u">u</i> ← (<i class="k1">u</i> + log<sub>10</sub> <i class="k2" data-hl="a">a</i>) mod 1</p>
+          <ol class="try">
+            <li><button class="set" data-for="benford-units" data-set='{"data":"lognormal","a":1}'>six decades</button>, then press ▷: the dots turn, the bars stay.</li>
+            <li><button class="set" data-for="benford-units" data-set='{"data":"narrow","a":1}'>120 to 190</button> then <button class="set" data-for="benford-units" data-set='{"data":"narrow","a":2}'><i>a</i> = 2</button>: 240 to 380, first digits 2 and 3.</li>
+            <li><button class="set" data-for="benford-units" data-set='{"data":"uniform","a":1}'>even</button> then <button class="set" data-for="benford-units" data-set='{"data":"uniform","a":2}'><i>a</i> = 2</button>: the 1s jump from 11% to 56%.</li>
+          </ol>
+          <p>A law that holds in every unit must survive every turn, and only the even distribution does. Hill (1995) proved that Benford's law is the only distribution of digits that no change of scale alters.</p>
+        </div>
+        <figure class="live not-typeset" id="benford-units" data-fig="benford-wheel" data-opts='{"data":"lognormal"}'>
+          <figcaption>Blue: 1,000 numbers at their positions <i class="k1">u</i>. Ochre arc: the turn log<sub>10</sub> <i class="k2">a</i>. Bars: first digits after the change of units; green marks: the law.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>From the wheel to the law.</b> The first digit is <i>d</i> exactly when <i>d</i> ≤ <i>S</i> &lt; <i>d</i> + 1, that is, when log<sub>10</sub> <i>d</i> ≤ <i>u</i> &lt; log<sub>10</sub>(<i>d</i> + 1). If <i>u</i> is uniform between 0 and 1, this has the probability log<sub>10</sub>(<i>d</i> + 1) − log<sub>10</sub> <i>d</i> = log<sub>10</sub>(1 + 1/<i>d</i>). The converse holds too. A random number <i>X</i> follows the law for all its significant digits if and only if the fractional part of log<sub>10</sub> |<i>X</i>| is uniform (Berger and Hill 2011, Theorem 4.2).</p>
+        <p><b>Only the even distribution survives every turn.</b> Let μ be a distribution on the wheel that every turn leaves unchanged. A turn moves any arc onto any other arc of the same length, so such arcs have the same weight. In the same way all single points have the same weight, and it is 0, because infinitely many of them fit into the total weight 1. Cut the wheel into <i>q</i> equal arcs: each has weight 1/<i>q</i>, so an arc of length <i>p</i>/<i>q</i> has weight <i>p</i>/<i>q</i>. An arc of any length <i>t</i> lies between arcs of rational length just below and just above <i>t</i>, so its weight is <i>t</i>. So μ is uniform.</p>
+        <p><b>Why digits and not numbers.</b> No distribution of the numbers themselves is unchanged by every change of scale: the interval (0, 1) would need the same probability as every interval (0, <i>s</i>). Hill's idea was to ask this only of the digits, which cannot tell 2 from 20 (Berger and Hill 2011).</p>
+        <p><b>The even spread.</b> For <i>X</i> uniform between 0 and 1, the first digit is 1 with probability 1/9; for 2<i>X</i> it is 5/9 (Berger and Hill 2011). The list from 0 to 10<sup>6</sup> has the same digits as <i>X</i>, because 10<sup>6</sup> is six whole turns.</p>
+      </details>
+
+      <div class="prose typeset">
+        <h3>The powers of 2 walk around the wheel</h3>
+        <p>Doubling adds log<sub>10</sub> 2 = <i class="k3" data-hl="step">0.30103…</i> to the logarithm, so 2<sup><i>n</i></sup> sits at <i class="k1" data-hl="u">u</i> = <i>n</i> · log<sub>10</sub> 2 mod 1. The position is a counter that steps by a fixed amount and wraps at 1: the rotation of a circle in <a href="/chaos/#rotation">Chaos from one rule</a>.</p>
+        <pre class="bf-code">x = 1                  <span class="bf-note"># BigInt: exact</span>
+for n in 1, 2, 3, …:
+    x = 2 * x
+    u = n * log10(2) % 1   <span class="bf-note"># wheel</span></pre>
+        <p>The step is irrational: log<sub>10</sub> 2 = <i>p</i>/<i>q</i> would give 2<sup><i>q</i></sup> = 10<sup><i>p</i></sup>, but 10<sup><i>p</i></sup> has the factor 5. By Weyl's theorem (1916) the counter then fills the wheel evenly in the limit, so 2<sup><i>n</i></sup> follows the law. The powers of 10 do not: all sit at <i class="k1">u</i> = 0.</p>
+      </div>
+      <figure class="live wide not-typeset" id="benford-powers" data-fig="benford-powers">
+        <figcaption>Left: 2<sup><i>n</i></sup> on the wheel, further out for larger <i>n</i>; green: the last step. Right: first digits of 2<sup><i>n</i></sup>, blue 1, purple 9, grey 2 to 8. Point at a cell.</figcaption>
+      </figure>
+
+      <div class="prose typeset">
+        <p>Read a row. Ten doublings multiply by 1024, a little more than 10<sup>3</sup>, and move the counter only 0.0103 of a turn. So a row crawls once around the wheel in about 97 columns, and its bands have the sector lengths: about 29 cells of 1s, 4 of 9s. See <button class="set" data-for="benford-powers" data-set='{"n":46}'><i>n</i> = 46</button>, where the row of 6s turns into 7.</p>
+        <p>The law is a limit; a finite list deviates a little. OEIS sequence A008952 reports the counts for <i>n</i> = 0 to 999,999, and the tests of this book get the same numbers from the wheel:</p>
+        <table class="data-table bf-table">
+          <thead><tr><th>First digit <i class="k4">d</i></th><th>Counted (A008952)</th><th>10<sup>6</sup> · <i class="k3">P</i>(<i class="k4">d</i>)</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>301,030</td><td>301,030.0</td></tr>
+            <tr><td>2</td><td>176,093</td><td>176,091.3</td></tr>
+            <tr><td>3</td><td>124,937</td><td>124,938.7</td></tr>
+            <tr><td>4</td><td>96,911</td><td>96,910.0</td></tr>
+            <tr><td>5</td><td>79,182</td><td>79,181.3</td></tr>
+            <tr><td>6</td><td>66,947</td><td>66,946.8</td></tr>
+            <tr><td>7</td><td>57,990</td><td>57,992.0</td></tr>
+            <tr><td>8</td><td>51,154</td><td>51,152.5</td></tr>
+            <tr><td>9</td><td>45,756</td><td>45,757.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>

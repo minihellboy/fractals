@@ -1,0 +1,100 @@
+<section class="chapter" id="zipf" data-short="Rank and frequency">
+  <h2><span class="cell-no">7</span>Rank and frequency</h2>
+  <p class="hook">Count the words of a book and sort them: a straight line appears. A random typist that knows no words draws a similar line.</p>
+
+  <div class="row">
+    <div class="text typeset">
+      <p>A program reads a text and counts each word in a hash map. Then it sorts the words by count. The most frequent word gets <em>rank</em> <i class="k1" data-hl="r">r</i> = 1, the next word rank 2, and so on. The count of a word is its <em>frequency</em> <i class="k1" data-hl="f">f</i>. The figure runs this program on <i>Alice's Adventures in Wonderland</i> (26,689 words).</p>
+      <ol class="try">
+        <li><button class="set" data-for="zipf-count" data-set='{"axes":"linear","all":true}'>linear axes</button> The counts drop fast and then crawl along the bottom.</li>
+        <li><button class="set" data-for="zipf-count" data-set='{"axes":"log","all":true}'>log–log axes</button> The same counts lie close to a straight line of slope −1.</li>
+      </ol>
+      <p>Slope −1 means <i class="k1">f</i> ≈ <i class="k3" data-hl="C">C</i> / <i class="k1">r</i>: rank times frequency is about constant. This is <em>Zipf's law</em>. Zipf (1949) showed it for James Joyce's <i>Ulysses</i> (260,430 words). There the word of rank 10 occurs 2,653 times, and the word of rank 100 occurs 265 times. The <span class="k4" data-hl="U">purple points</span> are his table.</p>
+    </div>
+    <figure class="live not-typeset" id="zipf-count" data-fig="zipf-count">
+      <figcaption><b class="k1">Blue</b>: the counts of <i>Alice</i>; words with equal counts share one flat step. <b class="k3">Green</b>: the best line of slope −1. <b class="k4">Purple</b>: Zipf's table for <i>Ulysses</i>, a longer book.</figcaption>
+    </figure>
+  </div>
+
+  <div class="prose typeset">
+    <h3>A program that means nothing</h3>
+    <p>Now replace the writer by a seeded random number generator. Miller (1957) called it a <em>monkey</em> at a typewriter. It types one of <i class="k2" data-hl="M">M</i> equally likely letters. After each letter it types a space with probability <i class="k2" data-hl="q">q</i>. A <em>word</em> is a run of letters between two spaces.</p>
+    <pre class="zipf-pseudo not-typeset"><span class="zipf-note">// one word per pass</span>
+<b>repeat</b> N <b>times</b>:
+    <b>do</b>: append 1 random letter of <span class="k2">M</span>
+    <b>until</b> random() &lt; <span class="k2">q</span></pre>
+    <p>The same counting program ranks the monkey's words. Try <button class="set" data-for="zipf-monkey" data-set='{"M":5,"q":0.2}'><i>M</i> = 5, <i>q</i> = 0.2</button> <button class="set" data-for="zipf-monkey" data-set='{"M":26,"q":0.18}'><i>M</i> = 26, <i>q</i> = 0.18</button> <button class="set" data-for="zipf-monkey" data-set='{"M":2,"q":0.3333333333333333}'><i>M</i> = 2, <i>q</i> = 1/3</button>. The counts make a staircase along a line. In a text of <button class="set" data-for="zipf-monkey" data-set='{"n":3}'>1,000 words</button>, most words occur once, and the tail is flat.</p>
+  </div>
+  <figure class="live wide not-typeset" id="zipf-monkey" data-fig="zipf-monkey">
+    <figcaption><b class="k1">Blue</b>: the counts of the typed text. <b>Thin dark</b>: the expected counts, one step per word length. <b class="k3">Green</b>: a curve of slope close to −<i class="k3">a</i>. <b class="k4">Purple</b>: the last rank of each length.</figcaption>
+  </figure>
+
+  <div class="row flip">
+    <div class="text typeset">
+      <h3>Two exponentials make a power law</h3>
+      <p>The monkey types a word of <i>n</i> given letters with probability</p>
+      <p class="display-math not-typeset"><i class="k1" data-hl="p">p</i>(<i>n</i>) = <i class="k2">q</i>(1 − <i class="k2">q</i>)<sup><i>n</i>−1</sup> / <i class="k2">M</i><sup><i>n</i></sup></p>
+      <p>All <i class="k2">M</i><sup><i>n</i></sup> words of length <i>n</i> share one step, and shorter words come first. One more letter does two things:</p>
+      <ol class="try">
+        <li><i class="k2" data-hl="M">M</i> times as many words: the step ends about <i class="k2">M</i> times further right.</li>
+        <li>Each word is (1 − <i class="k2" data-hl="q">q</i>)/<i class="k2">M</i> times as probable: the step is lower.</li>
+      </ol>
+      <p>So the <span class="k4" data-hl="R">corners</span> lie on a line of slope −fall/run:</p>
+      <p class="display-math not-typeset"><i class="k3" data-hl="a">a</i> = (ln <i class="k2">M</i> − ln(1 − <i class="k2">q</i>)) / ln <i class="k2">M</i> = 1 − ln(1 − <i class="k2">q</i>)/ln <i class="k2">M</i></p>
+      <p>Compare <button class="set" data-for="zipf-steps" data-set='{"q":0.05}'><i>q</i> = 0.05</button> <button class="set" data-for="zipf-steps" data-set='{"q":0.5}'><i>q</i> = 0.5</button>.</p>
+    </div>
+    <figure class="live not-typeset" id="zipf-steps" data-fig="zipf-steps">
+      <figcaption>Exact probabilities, no random text. <b>Black</b>: one step per length <i>n</i>. <b class="k2">Ochre</b>: run and fall between two <b class="k4">purple</b> corners. <b class="k3">Green</b>: the curve through the corners.</figcaption>
+    </figure>
+  </div>
+
+  <details class="derive typeset">
+    <summary>Work through the derivation</summary>
+    <p><b>Ranks.</b> The words of <i>n</i> letters take the ranks after all shorter words. They end at <i>R</i>(<i>n</i>) = <i>M</i> + <i>M</i><sup>2</sup> + … + <i>M</i><sup><i>n</i></sup> = <i>M</i>(<i>M</i><sup><i>n</i></sup> − 1)/(<i>M</i> − 1). With <i>B</i> = <i>M</i>/(<i>M</i> − 1) this is exactly <i>R</i>(<i>n</i>) + <i>B</i> = <i>B</i> · <i>M</i><sup><i>n</i></sup>.</p>
+    <p><b>The exponent.</b> Write <i>M</i><sup>−<i>a</i></sup> = (1 − <i>q</i>)/<i>M</i>. Then <i>p</i>(<i>n</i>) = (<i>q</i>/(1 − <i>q</i>)) · (<i>M</i><sup><i>n</i></sup>)<sup>−<i>a</i></sup> = <i>C</i>(<i>R</i>(<i>n</i>) + <i>B</i>)<sup>−<i>a</i></sup>, with <i>C</i> = (<i>q</i>/(1 − <i>q</i>)) · <i>B</i><sup><i>a</i></sup>. Take logarithms of <i>M</i><sup>−<i>a</i></sup> = (1 − <i>q</i>)/<i>M</i> to get <i>a</i> = 1 − ln(1 − <i>q</i>)/ln <i>M</i>.</p>
+    <p><b>Every rank.</b> Let the word of rank <i>r</i> have <i>n</i> letters, so <i>R</i>(<i>n</i> − 1) &lt; <i>r</i> ≤ <i>R</i>(<i>n</i>). Add <i>B</i> and divide by <i>B</i>: <i>M</i><sup><i>n</i>−1</sup> &lt; (<i>r</i> + <i>B</i>)/<i>B</i> ≤ <i>M</i><sup><i>n</i></sup>. Raise to the power −<i>a</i>, which turns the inequalities around, and multiply by <i>q</i>/(1 − <i>q</i>):</p>
+    <p class="display-math not-typeset"><i>p</i>(<i>n</i>) ≤ <i>C</i>(<i>r</i> + <i>B</i>)<sup>−<i>a</i></sup> &lt; <i>p</i>(<i>n</i> − 1).</p>
+    <p>So the steps lie under the green curve and touch it at each corner. Li (1992) proved these bounds for the typist that hits all <i>M</i> + 1 keys with the same probability, that is <i>q</i> = 1/(<i>M</i> + 1). The same steps work for every <i>q</i>. The unit tests of this page check the bounds at every rank for eight typists. Li noted that <i>C</i>(<i>r</i> + <i>B</i>)<sup>−<i>a</i></sup> is the form that Mandelbrot called the generalized Zipf law. Since <i>a</i> &gt; 1, the shares can add up to 1. For <i>a</i> = 1 they could not, because the sum of 1/<i>r</i> diverges.</p>
+  </details>
+
+  <div class="prose typeset">
+    <h3>Why the slope is close to −1</h3>
+    <p>The formula gives <i class="k3">a</i> − 1 = −ln(1 − <i class="k2">q</i>)/ln <i class="k2">M</i>. This is positive, and it goes to 0 as the alphabet grows. Miller took <i class="k2">M</i> = 26 and <i class="k2">q</i> = 0.18 from English and found <i class="k3">a</i> = 1.06. Three typists, 100,000 words each:</p>
+  </div>
+  <div class="trio">
+    <figure class="live not-typeset" data-fig="zipf-monkey" data-opts='{"mini":true,"M":2,"q":0.3333333333333333}'><figcaption><b class="k2"><i>M</i> = 2, <i>q</i> = 1/3</b> · <i class="k3">a</i> = 1.585. Li's typist: steeper than −1.</figcaption></figure>
+    <figure class="live not-typeset" data-fig="zipf-monkey" data-opts='{"mini":true,"M":5,"q":0.2}'><figcaption><b class="k2"><i>M</i> = 5, <i>q</i> = 0.2</b> · <i class="k3">a</i> = 1.139.</figcaption></figure>
+    <figure class="live not-typeset" data-fig="zipf-monkey" data-opts='{"mini":true,"M":26,"q":0.18}'><figcaption><b class="k2"><i>M</i> = 26, <i>q</i> = 0.18</b> · <i class="k3">a</i> = 1.06. Miller's typist.</figcaption></figure>
+  </div>
+
+  <div class="row">
+    <div class="text typeset">
+      <h3>A fitted slope is not the exponent</h3>
+      <p>The usual estimate of <i class="k3">a</i> is a least-squares line through the points on log–log axes. The figure fits the exact steps, with no noise at all. The error is still large.</p>
+      <ol class="try">
+        <li><button class="set" data-for="zipf-fit" data-set='{"M":2,"W":1}'>1 decade</button> <button class="set" data-for="zipf-fit" data-set='{"M":2,"W":3}'>3 decades</button> <button class="set" data-for="zipf-fit" data-set='{"M":2,"W":7}'>7 decades</button> With two letters, the fit slowly approaches −<i class="k3">a</i>.</li>
+        <li><button class="set" data-for="zipf-fit" data-set='{"M":26,"W":1.4}'><i>M</i> = 26 over 1.4 decades</button> All ranks are on one step. The fitted slope is 0.</li>
+      </ol>
+      <p>The error falls only like 1/<i>W</i>, for <i>W</i> decades. Real counts are also random, and their tail is flat. So the fits in the figures above use only words that occur at least 5 times. Compare <a href="#trial">Put a power law on trial</a>.</p>
+    </div>
+    <figure class="live not-typeset" id="zipf-fit" data-fig="zipf-fit">
+      <figcaption><b>Black</b>: the exact steps; the shaded ranks enter the fit. <b class="k2">Ochre</b>: the fitted points and line. <b class="k3">Green</b>: the curve of slope close to −<i class="k3">a</i>.</figcaption>
+    </figure>
+  </div>
+
+  <details class="derive typeset">
+    <summary>Work through the bound on the error</summary>
+    <p>Write log <i>p</i> = −<i>a</i> log <i>r</i> + <i>h</i>. By the bounds above, <i>h</i> varies by at most a fixed amount <i>c</i>, about <i>a</i> · log(<i>M</i>(1 + <i>B</i>)). The least-squares slope is −<i>a</i> plus the covariance of log <i>r</i> and <i>h</i>, divided by the variance of log <i>r</i>.</p>
+    <p>For points spread evenly over <i>W</i> decades, the standard deviation of log <i>r</i> is about <i>W</i>/√12. A quantity that varies by at most <i>c</i> has a standard deviation of at most <i>c</i>/2. By the Cauchy–Schwarz inequality, the error is at most about √3 · <i>c</i>/<i>W</i>. The unit tests check this bound for eight typists up to 3 million ranks. For two letters the steps are tall, so <i>c</i> is large and many decades are needed.</p>
+  </details>
+
+  <div class="prose typeset">
+    <h3>What the monkey does not explain</h3>
+    <p>Li (1992) concluded that Zipf's law “is not a deep law in natural language”. Later tests found clear differences between random and real texts.</p>
+    <ul>
+      <li>The monkey gives all words of one length the same expected count. Ferrer i Cancho and Solé (2002) took only the 5-letter words of <i>Moby Dick</i>. Their counts still follow a Zipf-like law.</li>
+      <li>Ferrer-i-Cancho and Elvevåg (2010) compared random texts with ten English texts by three statistical tests. The ranks were inconsistent, even with the parameters and the letter probabilities taken from the real text.</li>
+    </ul>
+    <p>The monkey shows one thing only: a straight line on a rank plot is weak evidence for any particular mechanism.</p>
+  </div>
+</section>

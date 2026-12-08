@@ -1,0 +1,150 @@
+/* Scaling laws: what this topic adds to the shared stylesheet.
+   Made by scripts/build_exhibit_page.py from the files in sections/. */
+/* Shrink a concert hall */
+/* Scaling laws, chapter 1: the program beside the plan, and the table of numbers without units. */
+@layer layout {
+  #hall .hall-code { margin: 14px 0; padding: 12px 16px; background: var(--wash); border: 1px solid var(--line); font: 13.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #hall .hall-code b { font-weight: 600; }
+  #hall .hall-code i { font-style: normal; }
+  #hall .hall-bad { color: #b44436; }
+  #hall #hall-groups .data-table th:first-child { white-space: normal; }
+  #hall #hall-groups .data-table td { vertical-align: top; }
+  #hall .theorem { font-size: 15.5px; }
+  @media (max-width: 680px) { #hall #hall-groups .data-table th, #hall #hall-groups .data-table td { white-space: normal; padding-inline: 6px; } }
+}
+@media screen { :root[data-theme=dark] #hall .hall-bad { color: #e08a7e; } }
+@media screen and (prefers-color-scheme: dark) { :root:not([data-theme]) #hall .hall-bad { color: #e08a7e; } }
+
+/* Symmetry under zoom */
+/* Scaling laws, chapter 2, "Symmetry under zoom": the colour of the mismatch, which the figures draw in red. */
+@layer layout {
+  #symmetry .mis { color: var(--red); }
+  #symmetry b.mis { font-weight: 500; }
+  #symmetry .display-math code, #symmetry p code { font-size: .86em; white-space: nowrap; }
+}
+
+/* Put a power law on trial */
+/* Scaling laws, chapter 3, "Put a power law on trial": what its figures add to article.css. */
+@layer layout {
+  #trial { --trial-red: #b44436; }
+  #trial .kr { color: var(--trial-red); }
+  #trial .trial-code { margin: 0 0 12px; padding: 12px 14px; background: var(--wash); border: 1px solid var(--line); font: 12.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #trial .trial-code b { font-weight: 600; }
+  #trial .trial-note { color: var(--muted); }
+  #trial .trial-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  #trial .trial-swatch { display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: .25em; background: var(--c); }
+  #trial .trial-at { flex-basis: 100%; }
+  #trial .fig-readout i, #trial figcaption i, #trial .fig-controls i { font: italic 1.12em var(--serif); }
+  #trial .row > .text ol:not(.try) { padding-left: 1.3em; }
+  #trial .row > .text ol:not(.try) li { margin-top: .4em; }
+  @media (max-width: 680px) { #trial .trial-panels { grid-template-columns: minmax(0, 1fr); } }
+}
+@media screen {
+  :root[data-theme=dark] #trial { --trial-red: #d98a7e; }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) #trial { --trial-red: #d98a7e; }
+}
+
+/* Leading digits */
+/* Scaling laws, chapter 4 "Leading digits": what the figures and the text of this chapter add to article.css. */
+@layer layout {
+  #benford .bf-tally { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+  #benford .bf-code { margin: 0; padding: 14px 16px; background: var(--wash); border: 1px solid var(--line); font: 13px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #benford .text .bf-code, #benford .prose .bf-code { margin: 1em 0; }
+  #benford .bf-note { color: var(--muted); }
+  #benford .bf-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: center; }
+  #benford .bf-table { width: auto; min-width: 22rem; }
+  #benford .bf-table td:first-child, #benford .bf-table th:first-child { text-align: center; }
+  @media (max-width: 680px) {
+    #benford .bf-tally { grid-template-columns: minmax(0, 1fr); }
+    #benford .bf-table { min-width: 0; width: 100%; }
+  }
+  @media (max-width: 480px) { #benford .bf-duo { grid-template-columns: minmax(0, 1fr); } }
+}
+
+/* How periods scale */
+/* Scaling laws, chapter 5 "How periods scale": the program as code, and figures made of two canvases side by side. */
+@layer layout {
+  #kepler .kepler-code { margin: 1em 0; padding: 12px 16px; background: var(--wash); border: 1px solid var(--line); font: 13.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #kepler .kepler-code b { font-weight: 600; }
+  #kepler .kepler-code .note { color: var(--muted); }
+  #kepler .kepler-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 12px; align-items: start; }
+  #kepler .kepler-two.wide-right { grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); }
+  #kepler .kepler-ask { font: 12.5px/1.4 var(--sans); color: var(--muted); }
+  #kepler .fig-buttons sup { line-height: 0; }
+  @media (max-width: 680px) {
+    #kepler .kepler-two, #kepler .kepler-two.wide-right { grid-template-columns: minmax(0, 1fr); }
+    #kepler .kepler-two > .fig-canvas:first-child { max-width: 300px; }
+  }
+}
+
+/* One curve from many */
+/* Scaling laws, chapter 6: two canvases side by side inside one figure, and the pseudo-code of one sample. */
+@layer layout {
+  #collapse .collapse-panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 14px; align-items: start; }
+  #collapse .collapse-panels.collapse-map { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  #collapse .collapse-code { margin: 1em 0; padding: 12px 14px; background: var(--wash); border: 1px solid var(--line); font: 13px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #collapse .collapse-code b { font-weight: 600; }
+  #collapse canvas.collapse-pick { cursor: crosshair; touch-action: none; }
+  #collapse .fig-readout output { white-space: nowrap; }
+  #collapse #collapse-fit .fig-controls { max-width: 900px; }
+  @media (max-width: 680px) {
+    #collapse .trio > figure { max-width: 300px; width: 100%; justify-self: center; }
+    #collapse .collapse-panels, #collapse .collapse-panels.collapse-map { grid-template-columns: minmax(0, 1fr); }
+    #collapse .collapse-panels > .fig-canvas:first-child:not(:last-child) { max-width: 340px; }
+    #collapse .collapse-map > .fig-canvas:first-child { max-width: none; }
+  }
+}
+
+/* Rank and frequency */
+/* Scaling laws, chapter 7 "Rank and frequency": the program beside its plot, the short table of ranks, the typed text. */
+@layer layout {
+  #zipf .zipf-split { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: 18px; align-items: start; }
+  #zipf .wide .zipf-split { grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: 24px; }
+  #zipf .zipf-left { display: grid; gap: 10px; align-content: start; }
+  #zipf .zipf-code, #zipf .zipf-pseudo { margin: 0; padding: 12px 14px; background: var(--wash); border: 1px solid var(--line); font: 12.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #zipf .zipf-pseudo { margin: 1em 0; }
+  #zipf .zipf-code b, #zipf .zipf-pseudo b { font-weight: 600; }
+  #zipf .zipf-note { color: var(--muted); }
+  #zipf .zipf-trace { margin: 0; font: 12.5px/1.5 var(--sans); color: var(--muted); min-height: 2.9em; }
+  #zipf .zipf-trace b { color: var(--k1); font-weight: 500; }
+  #zipf .zipf-typed { margin: 0; padding: 10px 12px; background: var(--wash); border: 1px solid var(--line); font: 12.5px/1.55 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--k1); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; }
+  #zipf .zipf-table { width: 100%; border-collapse: collapse; font: 12.5px/1.45 var(--sans); font-variant-numeric: tabular-nums; }
+  #zipf .zipf-table th { font-weight: 500; color: var(--muted); text-align: right; border-bottom: 1px solid var(--line); padding: 2px 4px; }
+  #zipf .zipf-table td { text-align: right; padding: 2px 4px; color: var(--ink); }
+  #zipf .zipf-table th:nth-child(2), #zipf .zipf-table td:nth-child(2) { text-align: left; font-family: ui-monospace, "DejaVu Sans Mono", Menlo, monospace; max-width: 7.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #zipf .zipf-table td:last-child { color: var(--k3); }
+  #zipf .fig-slider output { white-space: nowrap; }
+  @media (max-width: 760px) { #zipf .zipf-split, #zipf .wide .zipf-split { grid-template-columns: minmax(0, 1fr); } }
+}
+
+/* One rule at every fork */
+@layer layout {
+  #branch .branch-code-fig { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+  #branch .branch-code { margin: 0; padding: 14px 16px; background: var(--wash); border: 1px solid var(--line); font: 12.5px/1.65 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #branch .branch-code b { font-weight: 600; }
+  #branch .branch-code sup { font-size: .78em; line-height: 0; }
+  #branch .branch-code .lit { background: color-mix(in oklab, currentColor 16%, transparent); }
+  #branch .branch-trace { color: var(--muted); }
+  #branch .text ul { padding-left: 1.2em; }
+  #branch .text ul li { margin-top: .4em; }
+  @media (max-width: 1100px) and (min-width: 681px) { #branch .branch-code-fig { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  @media (max-width: 680px) { #branch .branch-code-fig { grid-template-columns: minmax(0, 1fr); } }
+}
+@layer layout {
+  #branch #branch-angle { max-width: 640px; }
+}
+
+/* A curve rough at every scale */
+/* Scaling laws, chapter 9 "A curve rough at every scale": the program beside the first figure. */
+@layer layout {
+  #rough .rough-loop { display: grid; grid-template-columns: minmax(0, 19.5rem) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+  #rough .rough-code { margin: 0; padding: 14px 16px; background: var(--wash); border: 1px solid var(--line); font: 12.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #rough .rough-code b { font-weight: 600; }
+  #rough .rough-code .lit { background: color-mix(in oklab, currentColor 16%, transparent); }
+  #rough .rough-code .muted, #rough .rough-trace { color: var(--muted); }
+  #rough .rough-line { margin: 14px 0; padding: 9px 14px; }
+  #rough .fig-readout output { font-variant-numeric: tabular-nums; }
+  @media (max-width: 680px) { #rough .rough-loop { grid-template-columns: minmax(0, 1fr); } }
+}

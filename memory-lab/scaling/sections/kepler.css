@@ -1,0 +1,14 @@
+/* Scaling laws, chapter 5 "How periods scale": the program as code, and figures made of two canvases side by side. */
+@layer layout {
+  #kepler .kepler-code { margin: 1em 0; padding: 12px 16px; background: var(--wash); border: 1px solid var(--line); font: 13.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #kepler .kepler-code b { font-weight: 600; }
+  #kepler .kepler-code .note { color: var(--muted); }
+  #kepler .kepler-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 12px; align-items: start; }
+  #kepler .kepler-two.wide-right { grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); }
+  #kepler .kepler-ask { font: 12.5px/1.4 var(--sans); color: var(--muted); }
+  #kepler .fig-buttons sup { line-height: 0; }
+  @media (max-width: 680px) {
+    #kepler .kepler-two, #kepler .kepler-two.wide-right { grid-template-columns: minmax(0, 1fr); }
+    #kepler .kepler-two > .fig-canvas:first-child { max-width: 300px; }
+  }
+}

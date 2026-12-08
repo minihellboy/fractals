@@ -1,112 +1,82 @@
 /* Chaos from one rule: what this topic adds to the shared stylesheet.
    Made by scripts/build_exhibit_page.py from the files in sections/. */
-/* One update, many futures */
-/* Chaos from one rule, exhibit 1: what the figure of the cobweb adds to the shared stylesheet. */
+/* A loop of one line */
 @layer layout {
-  #fig-cobweb > .figure-label:first-child { justify-content: space-between; gap: 6px 18px; }
-  #fig-cobweb .tile-switch button { white-space: nowrap; min-width: 2.6em; }
-  #cobweb-hint { font-weight: 400; letter-spacing: 0; }
-  /* Dragging across the picture moves the starting value. Vertical swipes still scroll the page. */
-  #cobweb-canvas { cursor: ew-resize; touch-action: pan-y; }
-  #fig-cobweb .exhibit-side .figure-label { align-items: center; }
-  #fig-cobweb .exhibit-side input[type=range] { margin-bottom: 8px; }
-  #fig-cobweb output { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  #cobweb-steps { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; margin: -4px 0 2px; }
-  #cobweb-steps .subtle-button { padding: 3px 0; font-size: 12.5px; }
-  #fig-cobweb .readings > div { padding: 7px 0; }
-  #fig-cobweb .readings dd { font-variant-numeric: tabular-nums; }
+  .loop-figure { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+  .loop-code { margin: 0; padding: 14px 16px; background: var(--wash); border: 1px solid var(--line); font: 13.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  .loop-code b { font-weight: 600; }
+  .loop-code .lit { background: color-mix(in oklab, currentColor 16%, transparent); }
+  .loop-trace { color: var(--muted); font-size: 12.5px; }
+  .row > .pair { margin: 0; }
+  @media (max-width: 680px) { .loop-figure { grid-template-columns: minmax(0, 1fr); } }
 }
 
-/* A fixed point and its first split */
-/* Chaos from one rule, exhibit 2: what the figure of the first split adds to the shared stylesheet. */
+/* How fast an error grows */
+/* Chaos from one rule, chapter 3 "How fast an error grows": the program run twice, small code blocks in the
+   text, and the binary digits of the two runs at r = 4. */
 @layer layout {
-  /* The two switches may break into two lines on a narrow screen. */
-  #fig-split > .figure-label { justify-content: flex-start; gap: 6px 18px; }
-  #fig-split .tile-switch { flex-wrap: wrap; row-gap: 4px; }
-  #fig-split .tile-switch button { white-space: nowrap; }
-  #fig-split .exhibit-side input[type=range] { margin-bottom: 6px; }
+  #lyapunov .lyapunov-split { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+  #lyapunov .lyapunov-code, #lyapunov pre.lyapunov-text-code { margin: 0; padding: 14px 16px; background: var(--wash); border: 1px solid var(--line); font: 13px/1.6 var(--mono); color: var(--ink); white-space: pre; overflow-x: auto; }
+  #lyapunov pre.lyapunov-text-code { margin: 1em 0; font-size: 13.5px; }
+  #lyapunov .lyapunov-code b, #lyapunov pre.lyapunov-text-code b { font-weight: 600; }
+  #lyapunov .lyapunov-code .lit { background: color-mix(in oklab, currentColor 16%, transparent); }
+  #lyapunov .loop-trace { color: var(--muted); }
+
+  /* the binary digits of the two runs */
+  #lyapunov .lyapunov-bits { padding: 14px 16px 12px; background: var(--wash); border: 1px solid var(--line); font-family: var(--mono); }
+  #lyapunov .lyapunov-bits-head { display: flex; flex-wrap: wrap; gap: 4px 22px; font: 12.5px/1.4 var(--sans); color: var(--muted); margin-bottom: 8px; }
+  #lyapunov .lyapunov-bits-head b { font: 13px var(--mono); color: var(--ink); }
+  #lyapunov .lyapunov-arrow { margin-left: 10px; }
+  #lyapunov .lyapunov-bitrow { display: grid; grid-template-columns: 1.4em minmax(0, 1fr); column-gap: 6px; align-items: baseline; margin-top: 8px; }
+  #lyapunov .lyapunov-name { font: italic 17px/1 var(--serif); }
+  #lyapunov .lyapunov-digits { display: grid; grid-template-columns: repeat(52, minmax(0, 1fr)); font-size: clamp(8px, 1.05vw, 14px); line-height: 1.9; color: var(--ink); border: 1px solid var(--line-strong); background: var(--paper); }
+  #lyapunov .lyapunov-digits span { text-align: center; border-left: 1px solid var(--line); }
+  #lyapunov .lyapunov-digits span:first-child { border-left: 0; }
+  #lyapunov .lyapunov-digits .first { outline: 2px solid var(--ink); outline-offset: -2px; }
+  #lyapunov .lyapunov-digits .unknown { color: var(--line-strong); }
+  #lyapunov .lyapunov-digits .after { opacity: .7; }
+  #lyapunov .lyapunov-digits .differ { font-weight: 700; background: color-mix(in oklab, currentColor 14%, transparent); }
+  #lyapunov .lyapunov-bits[data-lit="e"] .differ { background: color-mix(in oklab, currentColor 34%, transparent); }
+  #lyapunov .lyapunov-bits[data-lit="theta"] .same { background: color-mix(in oklab, var(--k1) 18%, transparent); }
+  #lyapunov .lyapunov-x { grid-column: 2; font-size: 13px; color: var(--muted); margin-top: 2px; }
+  #lyapunov .lyapunov-tape { margin-top: 12px; }
+  #lyapunov .lyapunov-x i { font: italic 15px var(--serif); }
+
+  @media (max-width: 680px) { #lyapunov .lyapunov-split { grid-template-columns: minmax(0, 1fr); } }
 }
 
-/* Doubling without end */
-/* Chaos from one rule, exhibit 3: a wide diagram, and under it the controls beside the table. */
+/* Turning a circle */
+/* Turning a circle: the program text under the first figure. */
 @layer layout {
-  #fig-cascade > .figure-label { justify-content: flex-start; gap: 6px 18px; }
-  #fig-cascade .tile-switch { flex-wrap: wrap; row-gap: 4px; }
-  #fig-cascade .tile-switch button { white-space: nowrap; }
-  #fig-cascade > .figure-label .exhibit-actions { margin-left: auto; }
-  #cascade-back:disabled { color: var(--muted); opacity: .5; text-decoration: none; cursor: default; }
-  /* The diagram needs width: it takes the whole width of the figure at every size. */
-  #fig-cascade .exhibit-body { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  #cascade-canvas { cursor: crosshair; touch-action: pan-y; }
-  #fig-cascade .exhibit-side input[type=range] { margin: 8px 0 4px; }
-  #fig-cascade .exhibit-side .figure-label { align-items: center; }
-  #fig-cascade output { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  #fig-cascade .readings > div { padding: 6px 0; gap: 12px; }
-  #fig-cascade .readings dd { white-space: nowrap; font-size: 12.5px; }
-  #cascade-table { margin-top: 4px; }
-  #cascade-table th, #cascade-table td { padding: 3px 0 3px 8px; font-size: 12px; }
-  #cascade-table thead th { font-size: 11.5px; white-space: normal; vertical-align: bottom; }
-  #cascade-table th:first-child { padding-left: 0; width: 2.2em; }
-  #cascade-table tbody th button { min-width: 1.8em; text-align: left; }
-  #cascade-table tr.active td, #cascade-table tr.active th button { color: var(--ochre); font-weight: 500; }
-  /* Where the figure is wide enough, the controls and the table stand side by side. */
-  @container exhibit (min-width: 600px) {
-    #fig-cascade .exhibit-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 0 24px; align-items: start; }
-  }
-}
-
-/* Measuring chaos */
-/* Chaos from one rule, exhibit 4: what the figure of the Lyapunov exponent adds to the shared stylesheet. */
-@layer layout {
-  /* The buttons for r may break into two lines on a narrow screen. */
-  #fig-lyapunov .tile-switch { flex-wrap: wrap; row-gap: 4px; }
-  #fig-lyapunov .tile-switch button { white-space: nowrap; }
-  /* Dragging across the lower part of the canvas chooses r; vertical swipes still scroll the page. */
-  #lyapunov-canvas { cursor: crosshair; touch-action: pan-y; }
-  #fig-lyapunov .exhibit-side input[type=range] { margin-bottom: 9px; }
-}
-
-/* Order without chaos */
-/* Chaos from one rule, exhibit 5: what the figure of rotations and the circle map adds to the shared stylesheet. */
-@layer layout {
-  /* The five values of Ω may break into two lines on a narrow screen. */
-  #fig-rotation > .figure-label { justify-content: flex-start; }
-  #fig-rotation .tile-switch { flex-wrap: wrap; row-gap: 4px; }
-  #fig-rotation .tile-switch button { white-space: nowrap; }
-  #fig-rotation .exhibit-side input[type=range] { margin-bottom: 6px; }
-  /* The lower plot of the canvas takes a drag sideways; the page still scrolls up and down. */
-  #rotation-canvas { cursor: ew-resize; touch-action: pan-y; }
-  #rotation-canvas:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  #rotation .rotation-code { margin: 10px 0 0; padding: 10px 14px; background: var(--wash); border: 1px solid var(--line); font: 13px/1.55 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #rotation .rotation-code b { font-weight: 600; }
+  #rotation .rotation-code .lit { background: color-mix(in oklab, currentColor 16%, transparent); }
+  #rotation .rotation-trace { color: var(--muted); font-size: 12.5px; }
 }
 
 /* Stretch and fold */
-/* Chaos from one rule, exhibit 6: what the figure of the Hénon and Ikeda maps adds to the shared stylesheet. */
+/* Chaos from one rule, chapter 5 "Stretch and fold": what its figures add to article.css. */
 @layer layout {
-  #fig-fold .tile-switch { flex-wrap: wrap; row-gap: 4px; }
-  #fig-fold .tile-switch button { white-space: nowrap; }
-  /* One line that says which map is shown. */
-  #fold-what { margin: 9px 0 0; min-height: 3.1em; font: 12.5px/1.55 var(--sans); color: var(--muted); }
-  /* The square is dragged in the upper panel; a vertical swipe still scrolls the page. */
-  #fold-canvas { cursor: crosshair; touch-action: pan-y; }
-  #fold-canvas:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  #fig-fold .exhibit-side input[type=range] { margin-bottom: 9px; }
-  #fig-fold .readings dd { white-space: nowrap; }
+  #fold .fold-code { margin: 1em 0; padding: 12px 16px; background: var(--wash); border: 1px solid var(--line); font: 13.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #fold .fold-comment { color: var(--muted); }
+  #fold .fig-label { font: 12.5px/1.4 var(--sans); color: var(--muted); margin-right: -14px; }
+  /* one pass in three parts: three square panels side by side */
+  #fold .fold-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 32px); }
+  #fold .fold-panel-cap { margin: 7px 0 0; font: 15px/1.4 var(--serif); text-align: center; color: var(--ink); }
+  /* the zoom: four views in a grid of two by two */
+  #fold .fold-zoom-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px clamp(16px, 2.4vw, 36px); }
+  #fold .fold-zoom-title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin: 0 0 5px; font: 12.5px/1.4 var(--sans); color: var(--muted); }
+  #fold .fold-zoom-title b { font-weight: 500; color: var(--muted); }
+  #fold .fold-zoom-cell.is-lit .fold-zoom-title b { color: var(--ink); font-weight: 600; }
+  #fold-ikeda { max-width: 430px; }
+  @media (max-width: 680px) {
+    #fold .fold-panels, #fold .fold-zoom-grid { grid-template-columns: minmax(0, 1fr); }
+    #fold .fold-panel { max-width: 360px; justify-self: center; width: 100%; }
+  }
 }
 
-/* Chaos on a computer */
-/* Chaos from one rule, exhibit 7: what the figure of computed orbits adds to the shared stylesheet. */
+/* On a computer, every run loops */
+/* Chaos from one rule, chapter "On a computer, every run loops": a line of code shown as a displayed formula. */
 @layer layout {
-  /* The switches may break into two lines on a narrow screen. */
-  #fig-finite .tile-switch { flex-wrap: wrap; row-gap: 4px; }
-  #fig-finite .tile-switch button { white-space: nowrap; }
-  #fig-finite .tile-switch button:disabled { opacity: .45; cursor: default; }
-  #fig-finite input[type=range]:disabled { opacity: .45; }
-  /* One line that says what the map does in b bits. */
-  #finite-what { margin: 9px 0 0; min-height: 3.1em; font: 12.5px/1.55 var(--sans); color: var(--muted); }
-  #finite-what a { color: var(--blue); }
-  #fig-finite .exhibit-body { margin-top: 10px; }
-  #fig-finite .exhibit-side input[type=range] { margin-bottom: 9px; }
-  #fig-finite .exhibit-side .figure-label { align-items: center; }
-  #fig-finite .readings dd { white-space: nowrap; }
-  #finite-compare-label { line-height: 1.4; }
+  #finite .display-math code { font: 14px/1.6 var(--mono); color: var(--ink); background: var(--wash); border: 1px solid var(--line); padding: 4px 10px; white-space: pre; display: inline-block; max-width: 100%; overflow-x: auto; }
 }

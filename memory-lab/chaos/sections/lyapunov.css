@@ -1,9 +1,32 @@
-/* Chaos from one rule, exhibit 4: what the figure of the Lyapunov exponent adds to the shared stylesheet. */
+/* Chaos from one rule, chapter 3 "How fast an error grows": the program run twice, small code blocks in the
+   text, and the binary digits of the two runs at r = 4. */
 @layer layout {
-  /* The buttons for r may break into two lines on a narrow screen. */
-  #fig-lyapunov .tile-switch { flex-wrap: wrap; row-gap: 4px; }
-  #fig-lyapunov .tile-switch button { white-space: nowrap; }
-  /* Dragging across the lower part of the canvas chooses r; vertical swipes still scroll the page. */
-  #lyapunov-canvas { cursor: crosshair; touch-action: pan-y; }
-  #fig-lyapunov .exhibit-side input[type=range] { margin-bottom: 9px; }
+  #lyapunov .lyapunov-split { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+  #lyapunov .lyapunov-code, #lyapunov pre.lyapunov-text-code { margin: 0; padding: 14px 16px; background: var(--wash); border: 1px solid var(--line); font: 13px/1.6 var(--mono); color: var(--ink); white-space: pre; overflow-x: auto; }
+  #lyapunov pre.lyapunov-text-code { margin: 1em 0; font-size: 13.5px; }
+  #lyapunov .lyapunov-code b, #lyapunov pre.lyapunov-text-code b { font-weight: 600; }
+  #lyapunov .lyapunov-code .lit { background: color-mix(in oklab, currentColor 16%, transparent); }
+  #lyapunov .loop-trace { color: var(--muted); }
+
+  /* the binary digits of the two runs */
+  #lyapunov .lyapunov-bits { padding: 14px 16px 12px; background: var(--wash); border: 1px solid var(--line); font-family: var(--mono); }
+  #lyapunov .lyapunov-bits-head { display: flex; flex-wrap: wrap; gap: 4px 22px; font: 12.5px/1.4 var(--sans); color: var(--muted); margin-bottom: 8px; }
+  #lyapunov .lyapunov-bits-head b { font: 13px var(--mono); color: var(--ink); }
+  #lyapunov .lyapunov-arrow { margin-left: 10px; }
+  #lyapunov .lyapunov-bitrow { display: grid; grid-template-columns: 1.4em minmax(0, 1fr); column-gap: 6px; align-items: baseline; margin-top: 8px; }
+  #lyapunov .lyapunov-name { font: italic 17px/1 var(--serif); }
+  #lyapunov .lyapunov-digits { display: grid; grid-template-columns: repeat(52, minmax(0, 1fr)); font-size: clamp(8px, 1.05vw, 14px); line-height: 1.9; color: var(--ink); border: 1px solid var(--line-strong); background: var(--paper); }
+  #lyapunov .lyapunov-digits span { text-align: center; border-left: 1px solid var(--line); }
+  #lyapunov .lyapunov-digits span:first-child { border-left: 0; }
+  #lyapunov .lyapunov-digits .first { outline: 2px solid var(--ink); outline-offset: -2px; }
+  #lyapunov .lyapunov-digits .unknown { color: var(--line-strong); }
+  #lyapunov .lyapunov-digits .after { opacity: .7; }
+  #lyapunov .lyapunov-digits .differ { font-weight: 700; background: color-mix(in oklab, currentColor 14%, transparent); }
+  #lyapunov .lyapunov-bits[data-lit="e"] .differ { background: color-mix(in oklab, currentColor 34%, transparent); }
+  #lyapunov .lyapunov-bits[data-lit="theta"] .same { background: color-mix(in oklab, var(--k1) 18%, transparent); }
+  #lyapunov .lyapunov-x { grid-column: 2; font-size: 13px; color: var(--muted); margin-top: 2px; }
+  #lyapunov .lyapunov-tape { margin-top: 12px; }
+  #lyapunov .lyapunov-x i { font: italic 15px var(--serif); }
+
+  @media (max-width: 680px) { #lyapunov .lyapunov-split { grid-template-columns: minmax(0, 1fr); } }
 }
