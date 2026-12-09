@@ -1,0 +1,44 @@
+# Publishes the book (memory-lab/) on GitHub Pages at https://minihellboy.github.io/fractals/.
+# The films are not in Git: they come from the release "site-media" (media/ and assets/film-poster.png).
+# Without them the overview shows live pictures in place of the films.
+name: Pages
+on:
+  push:
+    branches: [main]
+    paths: ['memory-lab/**', 'scripts/build_pages_site.py', 'research/2026-11-15-open-problems/manifest.json', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Films from the release site-media
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release download site-media --pattern site-media.tar.gz --dir /tmp; then
+            tar -xzf /tmp/site-media.tar.gz -C memory-lab
+          else
+            echo "No release site-media: the book is published without its films."
+          fi
+      - name: Copy the book under /fractals/
+        run: python3 scripts/build_pages_site.py --base /fractals/ --out _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
