@@ -1,0 +1,43 @@
+<section class="chapter" id="spectrum" data-short="The spectrum">
+      <h2><span class="cell-no">5</span>The spectrum</h2>
+      <p class="hook">Tying the window to a power of the mesh, <i>R</i> = <i>r</i><sup>θ</sup>, replaces one extreme number with a curve that reveals which scales produce the crowding.</p>
+
+      <div class="prose typeset">
+        <p>The Assouad dimension lets the <span class="k2" data-hl="R">window <i>R</i></span> and the <span class="k1" data-hl="r">mesh <i>r</i></span> vary independently, so one severe pair of scales decides the whole value. Fraser and Yu (2018) locked the two scales together: fix a number <i class="k4" data-hl="theta">θ</i> between 0 and 1 and allow only windows of size</p>
+        <p class="display-math not-typeset"><i class="k2" data-hl="R">R</i> = <i class="k1" data-hl="r">r</i><sup><i class="k4" data-hl="theta">θ</i></sup>,&emsp;&emsp;dim<sub>B</sub> <i>F</i> ≤ dim<sub>A</sub><sup><i class="k4" data-hl="theta">θ</i></sup> <i>F</i> ≤ min { dim<sub>B</sub> <i>F</i> / (1 − <i class="k4" data-hl="theta">θ</i>),&ensp;dim<sub>A</sub> <i>F</i> }</p>
+        <p>The resulting exponent is the <em>Assouad spectrum</em> dim<sub>A</sub><sup><i class="k4">θ</i></sup> <i>F</i>. Why does the universal ceiling dim<sub>B</sub> / (1 − <i class="k4">θ</i>) hold for <em>every</em> set? One line: covering the window <i>B</i>(<i>x</i>, <i class="k1">r</i><sup><i class="k4">θ</i></sup>) ∩ <i>F</i> costs at most covering the whole set <i>F</i>, which takes about <i class="k1">r</i><sup>−dim<sub>B</sub></sup> = (<i class="k2">R</i>/<i class="k1">r</i>)<sup>dim<sub>B</sub>/(1−<i class="k4">θ</i>)</sup> boxes.</p>
+        <p>On the sequence 1/<i>n</i> of chapter 2, the rule <i class="k2">R</i> = <i class="k1">r</i><sup><i class="k4">θ</i></sup> has an immediate picture. Recall the <span class="k4">fusion boundary</span> <i>x*</i>(<i class="k1">r</i>) ≈ <i class="k1">r</i><sup><i>p</i>/(1+<i>p</i>)</sup>: everything left of <i>x*</i> is fused solid at mesh <i class="k1">r</i>. Comparing <i class="k2">R</i> = <i class="k1">r</i><sup><i class="k4">θ</i></sup> with <i>x*</i> gives three regimes for <i>p</i> = 1:</p>
+      </div>
+
+      <div class="trio">
+        <figure class="live not-typeset" data-fig="spec-scales" data-opts='{"p":1,"theta":0.2}'><figcaption><b class="k4">θ = 0.2</b> · window wider than <i>x*</i>: isolated points dominate</figcaption></figure>
+        <figure class="live not-typeset" data-fig="spec-scales" data-opts='{"p":1,"theta":0.5}'><figcaption><b class="k4">θ = 0.5</b> · window hits <i>x*</i> exactly: <b>the corner</b></figcaption></figure>
+        <figure class="live not-typeset" data-fig="spec-scales" data-opts='{"p":1,"theta":0.8}'><figcaption><b class="k4">θ = 0.8</b> · window inside fused tail: solid bar, dim 1</figcaption></figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>A ray in log-scale space</h3>
+        <p>Write the two scales logarithmically as (log 1/<i class="k2">R</i>, log 1/<i class="k1">r</i>). Fixing <i class="k4">θ</i> restricts you to a single <em>ray of slope 1/<i class="k4">θ</i></em>: the vertical axis (<i class="k4">θ</i> = 0) is box dimension, and sweeping <i class="k4">θ</i> from 0 toward 1 rotates the ray toward the diagonal <i class="k2">R</i> = <i class="k1">r</i>.</p>
+        <p>Compare <button class="set" data-for="spectrum-main" data-set='{"set":"sequence","p":1,"theta":0.5}'>1/<i>n</i> at its corner θ = 0.5</button>, <button class="set" data-for="spectrum-main" data-set='{"set":"sequence","p":2,"theta":0.66}'>1/<i>n</i><sup>2</sup> (corner 2/3)</button>, <button class="set" data-for="spectrum-main" data-set='{"set":"mcmullen","theta":0.63}'>McMullen's 2 × 3 carpet (corner log 2 / log 3)</button>, and <button class="set" data-for="spectrum-main" data-set='{"set":"own","theta":0.4}'>your carpet from chapter 4</button>. On a carpet, the corner θ = log <i>m</i> / log <i>n</i> is literally where <i>k</i> = <i>L</i> on chapter 4's digit tape and the middle zone vanishes.</p>
+      </div>
+      <figure class="live wide not-typeset" id="spectrum-main" data-fig="spec-plot" data-opts='{"set":"sequence","p":1,"theta":0.4}'>
+        <figcaption>Left: the Assouad spectrum (blue), universal ceiling dim<sub>B</sub> / (1 − θ) (dashed), and measured exponents (hollow dots for the sequence). Right: the log-scale plane (log 1/<b class="k2">R</b>, log 1/<b class="k1">r</b>) showing the active <b class="k4">θ-ray</b> entering the maximally crowded wedge (shaded).</figcaption>
+      </figure>
+
+      <div class="prose typeset">
+        <h3>When the spectrum never reaches the top</h3>
+        <p>As <i class="k4">θ</i> → 1<sup>−</sup>, the spectrum approaches a limit called the <em>quasi-Assouad dimension</em> dim<sub>qA</sub> <i>F</i> ≤ dim<sub>A</sub> <i>F</i> (Lü and Xi, 2016). It detects every crowding visible at polynomial scale separation <i>R</i> = <i>r</i><sup>θ</sup>, yet it can stay strictly below dim<sub>A</sub> <i>F</i>.</p>
+        <p>The cleanest witness is the sub-exponential sequence <i>F</i> = {0} ∪ {e<sup>−√<i>n</i></sup>}. Its gaps shrink like <i>R</i> / (2 ln(1/<i>R</i>))—faster than <i>R</i>, so a microscope tuned to that gap still sees a solid segment and dim<sub>A</sub> = 1, yet slower than any power <i>R</i><sup>1/θ</sup>! On the log-scale plane, its fusion boundary hugs the diagonal <i>r</i> = <i>R</i> beneath every ray of slope 1/θ &gt; 1, forcing dim<sub>A</sub><sup>θ</sup> = 0 for every θ ∈ (0, 1). Compare all three sequences below:</p>
+        <p>Try <button class="set" data-for="spectrum-gap" data-set='{"pick":"poly"}'>1/<i>n</i> (polynomial)</button>, <button class="set" data-for="spectrum-gap" data-set='{"pick":"sub"}'>e<sup>−√<i>n</i></sup> (sub-exponential)</button>, and <button class="set" data-for="spectrum-gap" data-set='{"pick":"exp"}'>2<sup>−<i>n</i></sup> (exponential)</button>.</p>
+        <p class="aside not-typeset"><b>Beyond one corner.</b> For Gatzouras–Lalley carpets, whose columns differ in width and cells differ in height, Banaji, Fraser, Kolossváry and Rutar (2026) proved that the spectrum can be smooth and strictly concave with no corner at all. And Feng and Fraser (preprint, 2026) build graphs of functions with dim<sub>A</sub> = 2 yet dim<sub>A</sub><sup>θ</sup> = 1 throughout.</p>
+      </div>
+      <figure class="live wide not-typeset" id="spectrum-gap" data-fig="spec-gap" data-opts='{"pick":"sub"}'>
+        <figcaption>Three sequences side by side: their fusion curves in log-scale space (top) and their Assouad spectra (bottom). For <b>e<sup>−√<i>n</i></sup></b> the fusion curve stays trapped beneath every straight ray of slope 1/θ &gt; 1, so dim<sub>qA</sub> = 0 even though dim<sub>A</sub> = 1.</figcaption>
+      </figure>
+
+      <details class="derive typeset">
+        <summary>Work through the ceiling and the sub-exponential gap</summary>
+        <p><b>Universal ceiling.</b> For any bounded set <i>F</i>, any <i>x</i> ∈ <i>F</i>, and <i>R</i> = <i>r</i><sup>θ</sup>, we have <i>B</i>(<i>x</i>, <i>r</i><sup>θ</sup>) ∩ <i>F</i> ⊆ <i>F</i>. Therefore <i>N<sub>r</sub></i>(<i>B</i>(<i>x</i>, <i>r</i><sup>θ</sup>) ∩ <i>F</i>) ≤ <i>N<sub>r</sub></i>(<i>F</i>). For any <i>s</i> &gt; dim<sub>B</sub> <i>F</i>, <i>N<sub>r</sub></i>(<i>F</i>) ≤ <i>C</i> <i>r</i><sup>−<i>s</i></sup> = <i>C</i> (<i>r</i><sup>θ</sup> / <i>r</i>)<sup><i>s</i>/(1−θ)</sup>, which gives dim<sub>A</sub><sup>θ</sup> <i>F</i> ≤ dim<sub>B</sub> <i>F</i> / (1 − θ).</p>
+        <p><b>Why e<sup>−√<i>n</i></sup> has dim<sub>A</sub> = 1 but dim<sub>qA</sub> = 0.</b> At <i>R<sub>n</sub></i> = e<sup>−√<i>n</i></sup>, the gap to the next point is <i>r<sub>n</sub></i> = e<sup>−√<i>n</i></sup> − e<sup>−√(<i>n</i>+1)</sup> ≈ <i>R<sub>n</sub></i> / (2√<i>n</i>). Thus <i>R<sub>n</sub></i> / <i>r<sub>n</sub></i> ≈ 2√<i>n</i> → ∞ while every gap in [0, <i>R<sub>n</sub></i>] is at most <i>r<sub>n</sub></i>, so <i>N</i><sub><i>r<sub>n</sub></i></sub>([0, <i>R<sub>n</sub></i>] ∩ <i>F</i>) ≥ <i>R<sub>n</sub></i> / (2<i>r<sub>n</sub></i>) and dim<sub>A</sub> <i>F</i> = 1. Yet for any <i>r</i> &gt; 0, only points with e<sup>−√<i>n</i></sup> ≥ <i>r</i>—that is <i>n</i> ≤ (ln 1/<i>r</i>)<sup>2</sup>—lie outside [0, <i>r</i>], so <i>N<sub>r</sub></i>(<i>F</i>) ≤ 1 + (ln 1/<i>r</i>)<sup>2</sup>. Because a power of log(1/<i>r</i>) grows slower than any power <i>r</i><sup>−ε</sup>, dim<sub>B</sub> <i>F</i> = 0, and by the universal ceiling dim<sub>A</sub><sup>θ</sup> <i>F</i> ≤ 0 / (1 − θ) = 0 for every θ ∈ (0, 1).</p>
+      </details>
+    </section>

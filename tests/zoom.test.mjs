@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {coverCount, sequenceCover, sequenceGap, sequenceIndex, sequenceDimensions, sequenceSpectrum, sequenceTransition, measuredSequenceSpectrum, carpet, carpetDimensions, carpetSpectrum, rasterCarpet, rasterCantor, rasterProduct, squareLevel, countApproximateSquares, approximateSquareFormula, rasterOverlap, overlapShare, nearCoincidences, similarityDimension, KOCH_EXPONENT, kochPoint, snowflakeRatio, heisenbergProduct, lift, pathLength, verticalDistance, heisenbergBalls} from '../memory-lab/zoom/engine.mjs';
+import {coverCount, sequenceCover, sequenceGap, sequenceIndex, sequenceDimensions, sequenceSpectrum, sequenceTransition, measuredSequenceSpectrum, carpet, carpetDimensions, carpetSpectrum, conformalAssouad, runWindow, runSet, rasterCarpet, rasterCantor, rasterProduct, squareLevel, countApproximateSquares, approximateSquareFormula, rasterOverlap, overlapShare, nearCoincidences, similarityDimension, KOCH_EXPONENT, kochPoint, snowflakeRatio, heisenbergProduct, lift, pathLength, verticalDistance, heisenbergBalls, expCover, subexpIndex, subexpGap, subexpCover, sequenceFusion, hausdorffDistance, dyadicCrowding, frostmanCheck, rasterPlanarLift, biHolderFactor, cantorPoint, cantorExponent, cantorDimension, cantorSamples, snowflakeApex, heisenbergBallProfile} from '../memory-lab/zoom/engine.mjs';
 import {boxCounts, boxDimension} from '../memory-lab/work/engine.mjs';
 import {seededRandom} from '../memory-lab/engine.mjs';
 const near = (x, y, tol) => assert.ok(Math.abs(x - y) < tol, `${x} is not within ${tol} of ${y}`);
@@ -145,4 +145,97 @@ test('the Heisenberg group: height is swept area, and balls grow like the fourth
   near(point[2], lift(path).at(-1), 1e-12);
   const balls = heisenbergBalls(24); assert.deepEqual(balls.slice(0, 5), [1, 5, 17, 53, 135]);
   near(Math.log2(balls[24] / balls[12]), 4, .02); assert.ok(Math.log2(balls[12] / balls[6]) < Math.log2(balls[24] / balls[12]));
+});
+
+test('conformal Assouad dimension of a carpet: 0 for dust, the Assouad dimension when a column is full or every column is used (Mackay 2011)', () => {
+  const dust = carpet(3, 4, [[0, 0], [0, 1], [0, 3], [1, 2]]), full = carpet(3, 4, [[0, 0], [0, 1], [0, 2], [0, 3], [1, 2]]);
+  assert.deepEqual(conformalAssouad(dust), {value: 0, reason: 'dust'});
+  assert.deepEqual(conformalAssouad(full), {value: carpetDimensions(full).assouad, reason: 'column'});
+  assert.deepEqual(conformalAssouad(mcmullen), {value: carpetDimensions(mcmullen).assouad, reason: 'shadow'});
+  assert.equal(conformalAssouad(carpet(2, 3, [[1, 1]])).value, 0, 'one cell is a point');
+  near(conformalAssouad(carpet(2, 3, [[0, 0], [0, 1], [0, 2]])).value, 1, 1e-12, 'a full column alone is a segment');
+  assert.equal(conformalAssouad(carpet(2, 2, [[0, 0], [1, 0], [0, 1]])), null, 'the theorem is for m < n');
+});
+
+test('the runs of Le Donne and Rajala: windows at 0 keep a gap of about half, windows on the runs fill up', () => {
+  for (let k = 1; k <= 30; k++) {
+    const fixed = runWindow('fixed', k), roam = runWindow('roam', k);
+    assert.equal(roam.points.length, k + 1); near(roam.gap, 1 / k, 1e-12);
+    assert.ok(fixed.points.every(x => x >= 0 && x < 1)); assert.ok(fixed.gap >= .25 && fixed.gap <= .5 + 1e-12);
+    if (k >= 10) near(fixed.gap, .5, 1e-2);
+    // the window really is a window of the set: scaled back, its points are points of the set
+    const set = new Set(runSet(Math.min(k + 3, 40)).map(x => x.toPrecision(12)));
+    for (const x of roam.points) assert.ok(set.has((roam.lo + x * roam.width).toPrecision(12)));
+  }
+  const whole = runSet(5); assert.equal(whole.length, 1 + 2 + 3 + 4 + 5 + 6); assert.equal(whole[0], 0); assert.equal(whole.at(-1), .75);
+});
+
+test('exponential and sub-exponential sequences: 2^-n grows logarithmically, exp(-sqrt(n)) has dim_qA = 0 yet dim_A = 1', () => {
+  // 2^-n needs ~ log2(1/r) intervals (dim_B = dim_A = 0)
+  for (const k of [8, 16, 24]) {
+    const n = expCover(0, 1, 2 ** -k);
+    assert.ok(n >= k - 1 && n <= k + 3, `expCover at 2^-${k} gave ${n}`);
+  }
+  // sub-exponential: gap at R = exp(-sqrt(n)) shrinks like R/(2 sqrt(n)), so local covering approaches slope 1
+  const R = Math.exp(-Math.sqrt(400)), gap = subexpGap(R);
+  near(subexpIndex(R), 400, 1);
+  const N = subexpCover(0, R, gap);
+  assert.ok(N >= R / (2 * gap) && N <= R / gap + 2, `subexpCover ${N} vs ${R / gap}`);
+  // yet whole-set count grows only like (log(1/r))^2, giving box & spectrum dim 0
+  assert.ok(subexpCover(0, 1, 1e-6) < 250);
+  near(sequenceFusion(1, .01), .1, 1e-12);
+});
+
+test('Hausdorff distance captures both directed distances and their asymmetry', () => {
+  const A = [[0, 0], [1, 0], [5, 0]], B = [[0, 0], [1, 0]];
+  const res = hausdorffDistance(A, B);
+  near(res.dAB, 4, 1e-12); near(res.dBA, 0, 1e-12); near(res.dH, 4, 1e-12);
+  const sym = hausdorffDistance(B, A);
+  near(sym.dH, res.dH, 1e-12);
+});
+
+test('dyadic crowding is submultiplicative and Frostman re-centering finds and resolves heavy subsquares', () => {
+  const grid = rasterCarpet(mcmullen, 0, 0, 1, 64);
+  const crowd = dyadicCrowding(grid, 64);
+  assert.equal(crowd.length, 6);
+  for (let i = 0; i < crowd.length; i++) for (let j = 0; j < crowd.length; j++) {
+    const sum = crowd[i].n + crowd[j].n;
+    if (sum <= crowd.length) assert.ok(crowd[sum - 1].Dn <= crowd[i].Dn * crowd[j].Dn, `D_${sum} ≤ D_${i + 1}·D_${j + 1}`);
+  }
+  // At s = 1.35 on the whole carpet, there is an over-heavy subsquare; zooming into the dense corner (0, 0) balances it
+  const first = frostmanCheck(grid, 64, 1.35);
+  assert.equal(first.balanced, false);
+  assert.ok(first.worst.mass > first.worst.limit);
+  const corner = rasterCarpet(mcmullen, 0, 0, 3 ** -6, 64);
+  const deep = frostmanCheck(corner, 64, 1.35);
+  assert.equal(deep.balanced, true, 'deep thick corner is Frostman-balanced at s = 1.35');
+});
+
+test('separated planar lift projects onto the overlapping 1D set', () => {
+  const grid = rasterPlanarLift(1 / 3, 1 / 4, 1 / 4, 128);
+  const shadow = new Uint8Array(128);
+  for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) if (grid[y * 128 + x]) shadow[x] = 1;
+  const direct = rasterOverlap(1 / 3, 1 / 4, 1 / 4, 0, 128);
+  let agree = 0;
+  for (let x = 0; x < 128; x++) if (shadow[x] === direct[x]) agree++;
+  assert.ok(agree >= 120, `planar shadow agreed on ${agree}/128 columns`);
+});
+
+test('bi-Hölder factor, Cantor bending, snowflake apex, and exact Heisenberg ball profile', () => {
+  near(biHolderFactor(1, 1, .8), 1, 1e-12);
+  near(biHolderFactor(.5, .5, .9), 2, 1e-12); // snowflake cancels (1 - θ)
+  assert.ok(biHolderFactor(.7, 1.3, .95) > 10); // general bi-Hölder explodes as θ → 1
+  near(cantorDimension(1 / 3), Math.log(2) / Math.log(3), 1e-12);
+  near(cantorExponent(1 / 3), 1, 1e-12);
+  near(cantorPoint(1 / 3, [1, 0, 1]), 2 / 3 + 2 / 27, 1e-12);
+  assert.equal(cantorSamples(1 / 3, 5).length, 32);
+  near(snowflakeApex(1).height, 0, 1e-12);
+  near(snowflakeApex(KOCH_EXPONENT).leg, Math.sqrt(3) / 3, 1e-12);
+  // Heisenberg ball profile: equator r = ρ, z = 0; poles r = 0, z = ±ρ²/(4π) matching verticalDistance
+  const prof = heisenbergBallProfile(1.2, 80);
+  const mid = prof[40], top = prof[80], bot = prof[0];
+  near(mid.r, 1.2, 1e-12); near(mid.z, 0, 1e-12);
+  near(top.r, 0, 1e-9); near(top.z, 1.2 * 1.2 / (4 * Math.PI), 1e-12);
+  near(verticalDistance(top.z), 1.2, 1e-12);
+  near(bot.z, -top.z, 1e-12);
 });

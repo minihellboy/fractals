@@ -1,0 +1,44 @@
+<section class="chapter" id="overlaps" data-short="Overlaps">
+      <h2><span class="cell-no">6</span>Overlaps</h2>
+      <p class="hook">On the line, exact overlaps are harmless; almost-exact overlaps fill the microscope—and a straight shadow of a thin planar set can jump to Assouad dimension 1.</p>
+
+      <div class="prose typeset">
+        <p><a href="/ifs/#moran">Moran's equation</a> counts the pieces of a self-similar set honestly only when they do not overlap. With overlaps the Hausdorff dimension can be subtle; the topic <a href="/overlaps/">Overlaps</a> studies that problem. On the line, the Assouad dimension obeys a striking dichotomy.</p>
+        <p>Fraser (2014) introduced this three-map system on [0, 1]:</p>
+        <p class="display-math not-typeset"><i>S</i><sub>1</sub>(<i>x</i>) = <i class="k1" data-hl="alpha">α</i><i>x</i>,&emsp;<i>S</i><sub>2</sub>(<i>x</i>) = <i class="k2" data-hl="beta">β</i><i>x</i>,&emsp;<i>S</i><sub>3</sub>(<i>x</i>) = γ<i>x</i> + 1 − γ</p>
+        <p>The first two maps both fix 0, so their images overlap. Applying <i>S</i><sub>1</sub> <i>a</i> times and <i>S</i><sub>2</sub> <i>b</i> times in any order produces <i>x</i> ↦ <i class="k1">α</i><sup><i>a</i></sup><i class="k2">β</i><sup><i>b</i></sup><i>x</i>, placing a scaled copy of the right-hand head <i>S</i><sub>3</sub>(<i>F</i>) inside [0, <i>t</i>]. Compare <button class="set" data-for="overlaps-zoom" data-set='{"kind":"free","j":0}'>α = ⅓, β = ¼ at × 1</button>, <button class="set" data-for="overlaps-zoom" data-set='{"kind":"free","j":25}'>× 10<sup>25</sup></button>, and <button class="set" data-for="overlaps-zoom" data-set='{"kind":"free","j":50}'>× 10<sup>50</sup></button> against <button class="set" data-for="overlaps-zoom" data-set='{"kind":"tied","j":50}'>α = ¼, β = ⅛ at × 10<sup>50</sup></button>.</p>
+      </div>
+      <figure class="live wide not-typeset" id="overlaps-zoom" data-fig="overlap-zoom" data-opts='{"kind":"free","j":0}'>
+        <figcaption>Top: the set in [0, 1]. Middle: the window [0, 10<sup>−<i>j</i></sup>] enlarged to full width. Right: share of the outer half covered against magnification. With independent ratios (blue) copies crowd until the window turns solid; with dependent ratios (grey) the view repeats every factor of 2.</figcaption>
+      </figure>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Near coincidences on a lattice</h3>
+          <p>Why do (⅓, ¼) and (¼, ⅛) behave so differently? Compare the sizes of <i>S</i><sub>1</sub><sup><i>a</i></sup> and <i>S</i><sub>2</sub><sup><i>b</i></sup> on a log scale: their ratio is 1 precisely when <i>a</i> log(1/<i class="k1">α</i>) = <i>b</i> log(1/<i class="k2">β</i>), a straight line through the integer lattice (<i>a</i>, <i>b</i>).</p>
+          <div class="theorem not-typeset"><b>Weak separation dichotomy.</b> Let <i>F</i> ⊂ ℝ be a self-similar set with more than one point. If its maps satisfy the <em>weak separation property</em>—comparison maps <i>S<sub>u</sub></i><sup>−1</sup><i>S<sub>v</sub></i> cannot approach the identity without equalling it—then dim<sub>A</sub> <i>F</i> = dim<sub>H</sub> <i>F</i>. Otherwise dim<sub>A</sub> <i>F</i> = 1. <span class="who">Fraser, Henderson, Olson and Robinson (2015)</span></div>
+          <ol class="try">
+            <li>Switch to <button class="set" data-for="overlaps-lattice" data-set='{"kind":"tied"}'>α = ¼, β = ⅛</button>. The line hits (3, 2), (6, 4), … dead on (exact overlaps), and a clear empty corridor separates every other lattice point from the line. Weak separation holds.</li>
+            <li>Switch to <button class="set" data-for="overlaps-lattice" data-set='{"kind":"free"}'>α = ⅓, β = ¼</button>. No lattice point hits the line, yet convergents like (5, 4), (19, 15), (65, 52) creep arbitrarily close into the corridor. Weak separation fails, and copies of the head fill [0, <i>t</i>] densely.</li>
+          </ol>
+          <p class="aside not-typeset"><b>Logarithmically slow.</b> The number of copies in [0, <i>t</i>] grows only like log(1/<i>t</i>), so box counting at any finite depth misses it. In the plane the dichotomy fails: self-similar sets can have dim<sub>A</sub> strictly between dim<sub>H</sub> and 2.</p>
+        </div>
+        <figure class="live not-typeset" id="overlaps-lattice" data-fig="overlap-lattice" data-opts='{"kind":"free"}'>
+          <figcaption>Top: integer pairs (<i>a</i>, <i>b</i>) near the diagonal <i>a</i> log(1/<b class="k1">α</b>) = <i>b</i> log(1/<b class="k2">β</b>). Bottom: the residuals <i>b</i> log(1/β) − <i>a</i> log(1/α) creeping toward 0 (ochre record holders) or trapped outside a fixed gap.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>A shadow that grows in dimension</h3>
+          <p>Now lift the exact same three contractions into the plane so that their images do not touch at all:</p>
+          <p class="display-math not-typeset">(<i>x</i>, <i>y</i>) ↦ (<i class="k1">α</i><i>x</i>, <i class="k1">α</i><i>y</i>),&ensp;(<i class="k2">β</i><i>x</i>, <i class="k2">β</i><i>y</i> + 1 − <i class="k2">β</i>),&ensp;(γ<i>x</i> + 1 − γ, γ<i>y</i>)</p>
+          <p>The three squares in [0, 1]<sup>2</sup> are strictly disjoint, so by chapter 1 the planar set <i>E</i> has dim<sub>A</sub> <i>E</i> = dim<sub>H</sub> <i>E</i> = <i>s</i> (only 0.857 for ⅓, ¼, ¼, and just 0.580 for ⅙, ⅐, ⅐). Yet projecting <i>E</i> straight down onto the <i>x</i>-axis gives <em>literally the overlapping set F above</em>—whose Assouad dimension jumps to 1!</p>
+          <p>Drag the <span class="k2">window [0, <i>R</i>]</span> on the shadow below, or try <button class="set" data-for="overlaps-shadow" data-set='{"preset":"wide"}'>(⅓, ¼, ¼): 0.857 → 1</button> and <button class="set" data-for="overlaps-shadow" data-set='{"preset":"thin"}'>(⅙, ⅐, ⅐): 0.580 → 1</button>. The preimage π<sup>−1</sup>([0, <i>R</i>]) is a tall vertical beam cutting through <em>both</em> the bottom-left and top-left squares, piling distant parts of <i>E</i> into one small window on the line.</p>
+          <p>This breaks a basic intuition from <a href="/projections/">Projections</a>: orthogonal projection never raises Hausdorff or box dimension, because it is 1-Lipschitz—yet it <em>can</em> raise the Assouad dimension. That raises the question of the next chapter: which maps actually respect dim<sub>A</sub>?</p>
+        </div>
+        <figure class="live not-typeset" id="overlaps-shadow" data-fig="overlap-shadow" data-opts='{"preset":"wide","R":0.16}'>
+          <figcaption>Top: the strictly separated planar set <i>E</i> (strong separation holds, so dim<sub>A</sub> <i>E</i> &lt; 1). Bottom: its vertical shadow <i>F</i> = π(<i>E</i>) (dim<sub>A</sub> <i>F</i> = 1). Drag across the shadow to sweep the <b class="k2">preimage beam</b> π<sup>−1</sup>([0, <i>R</i>]) across both left squares.</figcaption>
+        </figure>
+      </div>
+    </section>

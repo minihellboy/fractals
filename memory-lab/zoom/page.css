@@ -1,51 +1,54 @@
-/* Zooming in: what this topic adds to the shared stylesheet. */
+/* Zooming in: what this topic adds to the shared stylesheet.
+   Made by scripts/build_exhibit_page.py from the files in sections/. */
+/* Two scales */
+/* Two scales */
 @layer layout {
-  .exhibit-side canvas, .koch-stack canvas { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); background: var(--paper); }
-  #scale-canvas, #scale-map, #tangent-canvas, #carpet-whole { image-rendering: pixelated; }
-  /* Pictures made of thin lines are smoothed when reduced, so that no line drops out. */
-  #tangent-limit, #carpet-thick, #carpet-thin { image-rendering: auto; }
-  /* The map and the controls of the window share one row. */
-  .side-pair { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 14px; align-items: start; }
-  #scale-map { cursor: crosshair; touch-action: none; }
-  .exhibit-side svg + .readings { margin-top: 2px; }
-  #tangent-limit { width: min(100%, 210px); margin-top: 6px; }
-  .topic-zoom .exhibit-side .figure-label + canvas { margin-top: 6px; }
+  #two-scales .scales-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  @media (max-width: 680px) { #two-scales .scales-grid { grid-template-columns: minmax(0, 1fr); } }
+}
 
-  .carpet-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 26px; align-items: start; margin-top: 12px; }
-  .carpet-editor { display: grid; gap: 3px; width: max-content; margin-top: 8px; }
-  .carpet-editor button { width: 48px; height: 32px; padding: 0; border: 1px solid var(--line-strong); border-radius: 0; background: var(--paper); }
-  .carpet-editor button:hover { border-color: var(--blue); }
-  .carpet-editor button[aria-pressed=true] { background: var(--blue); border-color: var(--blue); }
-  .carpet-editor button[aria-pressed=true]:hover { background: var(--blue-deep); }
-  #carpet-table { margin-top: 0; }
-  #carpet-table .bar-cell { width: 46%; padding-right: 4px; }
-  .bar { display: block; height: 9px; background: var(--blue); }
-  .formula-table { margin-top: 1em; }
-  .formula-table tbody td { text-align: left; white-space: normal; font: 15.5px/1.5 var(--serif); }
-  .formula-table tbody td:last-child { font: 12.5px/1.5 var(--sans); color: var(--muted); text-align: right; white-space: nowrap; }
-  .formula-table th { white-space: nowrap; }
-  .formula-table sub, .formula-table sup { font-size: .72em; line-height: 0; }
-
-  #spectrum-plot { display: block; width: 100%; height: auto; margin-top: 8px; }
-  #overlap-canvas, #seq-canvas { image-rendering: auto; }
-  #overlap-table th sub, #overlap-table th sup { font-size: .72em; line-height: 0; }
-  #overlap-table th i { font-family: var(--serif); }
-  .koch-stack { min-width: 0; }
-  .koch-stack .figure-label { margin-top: 10px; }
-  .koch-stack input[type=range] { margin: 9px 0 4px; }
-  #koch-canvas { cursor: ew-resize; touch-action: pan-y; }
-  #heis-canvas { cursor: grab; touch-action: pan-y; }
-  #heis-canvas:active { cursor: grabbing; }
-  #heis-pad { cursor: crosshair; touch-action: none; width: min(100%, 260px); }
-
-  @media (max-width: 900px) {
-    /* A formula and its source share one cell on a narrow screen. */
-    .formula-table tr { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); border-bottom: 1px solid var(--line); }
-    .formula-table tbody th, .formula-table tbody td { border-bottom: 0; }
-    .formula-table tbody td:last-child { grid-column: 2; text-align: left; padding-top: 0; white-space: normal; }
+/* Carpets */
+/* Carpets */
+@layer layout {
+  #carpets .carpet-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: start; margin-bottom: 16px; }
+  #carpets .carpet-editor { display: grid; gap: 3px; width: max-content; margin-top: 6px; }
+  #carpets .carpet-editor button { width: 46px; height: 32px; padding: 0; border: 1px solid var(--line-strong); border-radius: 0; background: var(--paper); cursor: pointer; }
+  #carpets .carpet-editor button:hover { border-color: var(--blue); }
+  #carpets .carpet-editor button[aria-pressed=true] { background: var(--blue); border-color: var(--blue); }
+  #carpets .carpet-triptych { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  #carpets .carpet-triptych figure { margin: 0; min-width: 0; }
+  #carpets .carpet-triptych figcaption { margin-top: 6px; font: 12.5px/1.4 var(--sans); color: var(--muted); }
+  #carpets .bar-table { width: 100%; border-collapse: collapse; font: 13.5px/1.5 var(--sans); }
+  #carpets .bar-table th { text-align: left; font-weight: 500; padding: 4px 10px 4px 0; white-space: nowrap; }
+  #carpets .bar-table td { padding: 4px 0; font: 13px var(--mono); text-align: right; white-space: nowrap; }
+  #carpets .bar-table .bar-cell { width: 55%; padding-right: 12px; text-align: left; }
+  #carpets .bar { display: block; height: 9px; background: var(--blue); }
+  #carpets .formula-table { margin: 1.2em 0; }
+  #carpets .formula-table tbody td { text-align: left; white-space: normal; font: 15.5px/1.5 var(--serif); }
+  #carpets .formula-table tbody td:last-child { font: 12.5px/1.5 var(--sans); color: var(--muted); text-align: right; white-space: nowrap; }
+  #carpets .formula-table th { white-space: nowrap; }
+  @media (max-width: 680px) {
+    #carpets .carpet-top, #carpets .carpet-triptych { grid-template-columns: minmax(0, 1fr); }
   }
-  @container exhibit (max-width: 540px) {
-    .carpet-top { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-    #tangent-limit { width: min(100%, 160px); }
+}
+
+/* Bending distances */
+/* Bending distances */
+@layer layout {
+  #bending .table-scroll { max-width: 100%; overflow-x: auto; margin: 1.2em 0; -webkit-overflow-scrolling: touch; }
+  #bending .map-table { width: 100%; min-width: 520px; margin: 0; font-size: 13.5px; }
+  #bending .map-table th { white-space: nowrap; }
+  #bending .map-table td { text-align: left; white-space: normal; }
+}
+
+/* A space that does not fit */
+/* A space that does not fit */
+@layer layout {
+  #heisenberg .heis-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  #heisenberg .heis-pad-box { max-width: 280px; width: 100%; }
+  #heisenberg .heis-pad-label { margin: 0 0 6px; font: 500 12.5px/1.4 var(--sans); color: var(--muted); }
+  @media (max-width: 720px) {
+    #heisenberg .heis-grid { grid-template-columns: minmax(0, 1fr); }
+    #heisenberg .heis-pad-box { max-width: 260px; }
   }
 }

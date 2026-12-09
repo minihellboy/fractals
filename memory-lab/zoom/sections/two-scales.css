@@ -1,0 +1,5 @@
+/* Two scales */
+@layer layout {
+  #two-scales .scales-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  @media (max-width: 680px) { #two-scales .scales-grid { grid-template-columns: minmax(0, 1fr); } }
+}

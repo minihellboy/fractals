@@ -1,0 +1,70 @@
+<section class="chapter" id="tangents" data-short="Tangents">
+      <h2><span class="cell-no">3</span>Tangents</h2>
+      <p class="hook">Enlarge a small window to unit size and let it shrink. The limit picture is a weak tangent—and the largest tangent decides the Assouad dimension.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>When two pictures are close</h3>
+          <p>To say that enlarged windows of a set converge to a limit picture, we need a distance between two compact sets <span class="k1" data-hl="A"><i>A</i></span> and <span class="k2" data-hl="B"><i>B</i></span>. The <em>Hausdorff distance</em> asks two worst-case questions:</p>
+          <p class="display-math not-typeset"><i>d</i><sub>H</sub>(<span class="k1" data-hl="A"><i>A</i></span>, <span class="k2" data-hl="B"><i>B</i></span>) = max { sup<sub><i>a</i>∈<i>A</i></sub> <i>d</i>(<i>a</i>, <i>B</i>),&ensp;sup<sub><i>b</i>∈<i>B</i></sub> <i>d</i>(<i>b</i>, <i>A</i>) }</p>
+          <p>In words: inflate <span class="k2"><i>B</i></span> into an ε-halo until it swallows <span class="k1"><i>A</i></span>, and inflate <span class="k1"><i>A</i></span> until it swallows <span class="k2"><i>B</i></span>. The larger of the two radii is <i>d</i><sub>H</sub>. Notice the asymmetry: one stray point dragged far away ruins closeness immediately.</p>
+          <ol class="try">
+            <li><button class="set" data-for="tangents-hausdorff" data-set='{"mode":"free"}'>Drag points</button> Pull a single blue dot away from the ochre set: the blue arrow grows while the ochre one barely moves.</li>
+            <li><button class="set" data-for="tangents-hausdorff" data-set='{"mode":"sequence","step":4}'>1/<i>n</i> → [0, 1]</button> Watch the halo around the zoomed sequence shrink to 0 as it approaches a solid segment.</li>
+            <li><button class="set" data-for="tangents-hausdorff" data-set='{"mode":"carpet","step":3}'>Carpet → tangent</button> The horizontal bands thin into lines at Cantor heights.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="tangents-hausdorff" data-fig="tangent-hausdorff" data-opts='{"mode":"free"}'>
+          <figcaption>Drag any dot in free mode. The <b class="k1">blue arrow</b> is the furthest point of <i>A</i> from <i>B</i>; the <b class="k2">ochre arrow</b> is the furthest point of <i>B</i> from <i>A</i>. The faint band is the Hausdorff ε-halo.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>The limit can be a new set</h3>
+          <p>Enlarge a small window of <i>F</i> to unit size and let the window shrink, moving it if you like. Any compact limit in the Hausdorff distance is a <em>weak tangent</em> of <i>F</i>. A smooth curve has straight segments; 1/<i>n</i> has a solid segment; a self-similar set has pieces of itself. A carpet whose cells are not square produces something new.</p>
+          <p>Take McMullen's 2 × 3 carpet (two columns, three rows, three cells kept). A cell of level <i>k</i> is 2<sup>−<i>k</i></sup> wide but only 3<sup>−<i>k</i></sup> high, so a square window as high as the cell is much narrower than the cell. Inside it, finer levels cross from side to side as thin bands that become horizontal lines in the limit.</p>
+          <ol class="try">
+            <li>At the <button class="set" data-for="tangents-carpet" data-set='{"place":"thick","z":0}'>thickest corner (0, 0)</button>, zoom to <button class="set" data-for="tangents-carpet" data-set='{"place":"thick","z":4}'>× 81</button> and <button class="set" data-for="tangents-carpet" data-set='{"place":"thick","z":8}'>× 6,561</button>. The heights form a middle-third Cantor set: dimension 1 + log 2 / log 3 ≈ 1.631.</li>
+            <li>Switch to the <button class="set" data-for="tangents-carpet" data-set='{"place":"thin","z":6}'>thinnest place (1, ½)</button>. Every level keeps one cell, so the weak tangent is a single segment: dimension 1.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="tangents-carpet" data-fig="tangent-carpet" data-opts='{"place":"thick","z":2}'>
+          <figcaption>Left: square window of width 3<sup>−<i>z</i></sup> enlarged to fill the frame. Right: the limit weak tangent. The carpet's box dimension, 1.369, averages over places that the microscope separates.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>Tangents decide the dimension</h3>
+        <div class="theorem not-typeset"><b>Weak tangents reach dim<sub>A</sub>.</b> Let <i>F</i> be a closed set in ℝ<sup><i>d</i></sup>. Then dim<sub>A</sub> <i>F</i> is the largest Hausdorff dimension of a weak tangent of <i>F</i>. <span class="who">Furstenberg (2008); Käenmäki, Ojala and Rossi (2018)</span></div>
+        <p>One direction is elementary: zooming multiplies every distance by the same factor, so a weak tangent cannot be more crowded than <i>F</i> (Mackay and Tyson, 2010). The deeper half says that the worst crowding always materializes inside a single limit picture whose <em>Hausdorff</em> dimension reaches dim<sub>A</sub> <i>F</i>.</p>
+        <p>The proof has two visual moves. First, let <i class="k1" data-hl="Dn">D<sub>n</sub></i> be the largest number of dyadic squares <i>n</i> levels finer hit inside any single dyadic square. Going down <i>n</i> + <i>k</i> levels means going down <i>n</i> and then <i>k</i> more, so <i class="k1">D</i><sub><i>n</i>+<i>k</i></sub> ≤ <i class="k1">D<sub>n</sub></i> · <i class="k1">D<sub>k</sub></i>; by Fekete's lemma, (log<sub>2</sub> <i class="k1">D<sub>n</sub></i>)/<i>n</i> settles to dim<sub>A</sub> <i>F</i>. Second, fix <i class="k4" data-hl="s">s</i> just below that limit and spread uniform mass over the crowded squares. If some interior subsquare hogs more mass than its side to the power <i class="k4">s</i>, <em>zoom into that over-heavy subsquare</em> and renormalize. Step through the search below.</p>
+      </div>
+      <figure class="live wide not-typeset" id="tangents-proof" data-fig="tangent-proof" data-opts='{"s":1.35}'>
+        <figcaption>Left: the most crowded dyadic square of level <i>n</i> on a non-uniform carpet, with (log<sub>2</sub> <b class="k1">D<sub>n</sub></b>)/<i>n</i> settling toward dim<sub>A</sub>. Right: uniform mass on the occupied pixels inside the current square; any subsquare exceeding <b class="k4">side<sup><i>s</i></sup></b> glows red. Click <b>Zoom into heavy subsquare</b> until the mass is Frostman-balanced.</figcaption>
+      </figure>
+
+      <details class="derive typeset">
+        <summary>Work through the full proof</summary>
+        <p><b>A tangent is never more crowded.</b> Take a weak tangent <i>E</i>, a window of size <i>R</i> in it, and <i>N</i> points of <i>E</i> in the window that are at least <i>r</i> apart. Far enough along the zoom, the enlarged picture of <i>F</i> lies within <i>r</i>/4 of <i>E</i>. So it has <i>N</i> points at least <i>r</i>/2 apart, in a window of size 2<i>R</i>. Shrink back to <i>F</i>: every distance scales by the same small factor, so the ratio of window to mesh does not change. The Assouad bound for <i>F</i> gives <i>N</i> ≤ <i>C</i>(8<i>R</i>/<i>r</i>)<sup><i>s</i></sup> for every <i>s</i> &gt; dim<sub>A</sub> <i>F</i>. Thus dim<sub>H</sub> <i>E</i> ≤ dim<sub>A</sub> <i>E</i> ≤ dim<sub>A</sub> <i>F</i>.</p>
+        <p><b>Submultiplicativity.</b> Let <i>D<sub>n</sub></i> be the largest number of occupied dyadic subsquares <i>n</i> levels finer inside one dyadic square of any size. Any square split <i>n</i> + <i>k</i> levels splits first into at most <i>D<sub>n</sub></i> squares of relative depth <i>n</i>, each containing at most <i>D<sub>k</sub></i> squares <i>k</i> levels deeper, so <i>D</i><sub><i>n</i>+<i>k</i></sub> ≤ <i>D<sub>n</sub></i> · <i>D<sub>k</sub></i>. By Fekete's lemma, <i>L</i> = lim<sub><i>n</i>→∞</sub> (log<sub>2</sub> <i>D<sub>n</sub></i>)/<i>n</i> exists and equals inf<sub><i>n</i></sub> (log<sub>2</sub> <i>D<sub>n</sub></i>)/<i>n</i> = dim<sub>A</sub> <i>F</i>.</p>
+        <p><b>Mass spread evenly.</b> Fix <i>s</i> &lt; <i>t</i> &lt; dim<sub>A</sub> <i>F</i>. Take a maximally crowded square for a large <i>n</i> (holding <i>D<sub>n</sub></i> ≥ 2<sup><i>nt</i></sup> occupied subsquares at depth <i>n</i>) and place equal mass 1/<i>D<sub>n</sub></i> on each. Suppose some strict subsquare <i>Q</i> of relative depth <i>k</i> holds mass μ(<i>Q</i>) &gt; 2<sup>−<i>ks</i></sup>. Then <i>Q</i> contains more than 2<sup>−<i>ks</i></sup> <i>D<sub>n</sub></i> occupied subsquares of depth <i>n</i> − <i>k</i> inside it—so its remaining density exponent rose! Move into <i>Q</i> and renormalize its mass to 1. Because <i>D<sub>m</sub></i> ≤ 2<sup><i>m</i>(<i>t</i>+ε)</sup> for large <i>m</i>, each jump boosts the excess factor by at least 2<sup><i>k</i>(<i>t</i>−<i>s</i>)</sup>, so the jumps can only eat up a tiny fraction of <i>n</i> levels before halting at a square where every subsquare through <i>m</i> → ∞ levels satisfies μ(<i>Q</i>) ≤ side(<i>Q</i>)<sup><i>s</i></sup>.</p>
+        <p><b>The limit.</b> Enlarge that balanced square to unit size and pass to a subsequence as <i>n</i> → ∞. Compactness gives a weak tangent <i>E</i> and a weak-* limit probability measure μ on <i>E</i> obeying μ(<i>B</i>(<i>x</i>, <i>r</i>)) ≤ <i>C</i> <i>r<sup>s</sup></i>. By the mass distribution principle, dim<sub>H</sub> <i>E</i> ≥ <i>s</i>. Since <i>s</i> &lt; dim<sub>A</sub> <i>F</i> was arbitrary (and compactness of microsets realizes the supremum), a weak tangent reaches dim<sub>A</sub> <i>F</i>.</p>
+        <p class="who">Furstenberg (2008), Theorem 5.1; Käenmäki, Ojala and Rossi (2018), Proposition 5.7. Steps follow Käenmäki and Rutar, <a href="https://erdoscenter.renyi.hu/sites/default/files/events/documents/Antti%20Kaenmaki%27s%20lecture%20notes.pdf">Tangent sets and Assouad dimension</a>, section 5; Bishop and Peres (2017), Lemma 2.4.4.</p>
+      </details>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Why the microscope must move</h3>
+          <p>The definition lets the window roam as it shrinks. That freedom is essential. Le Donne and Rajala (2015) built a compact set in which every fixed point misses the crowding: 0 together with, for each level <i>k</i> ≥ 1, a run of <i>k</i> + 1 evenly spaced points starting at 2<sup>−<i>k</i></sup> with spacing 4<sup>−<i>k</i></sup>.</p>
+          <ol class="try">
+            <li>Keep the microscope <button class="set" data-for="tangents-runs" data-set='{"scope":"fixed","k":6}'>fixed at 0</button> and zoom to <button class="set" data-for="tangents-runs" data-set='{"scope":"fixed","k":20}'><i>k</i> = 20</button>. Each run collapses to a single dot, leaving 0 with ½, ¼, ⅛, … (dimension 0).</li>
+            <li>Switch to <button class="set" data-for="tangents-runs" data-set='{"scope":"roam","k":6}'>following the runs</button> and go to <button class="set" data-for="tangents-runs" data-set='{"scope":"roam","k":20}'><i>k</i> = 20</button>. The window holds <i>k</i> + 1 evenly spaced points; its limit is the whole segment [0, 1] (dimension 1).</li>
+          </ol>
+          <p class="aside not-typeset"><b>Names and the dual rule.</b> Furstenberg called weak tangents <em>microsets</em> and called the largest Hausdorff dimension among them the star dimension. For a compact set, the lower dimension obeys the dual rule: dim<sub>L</sub> <i>F</i> is the smallest Hausdorff dimension of a microset (Fraser, Howroyd, Käenmäki and Yu, 2019).</p>
+        </div>
+        <figure class="live not-typeset" id="tangents-runs" data-fig="tangent-runs" data-opts='{"scope":"fixed","k":6}'>
+          <figcaption>Top: the Le Donne–Rajala set in [0, 1], with the active <b class="k2">window</b>. Bottom: the window enlarged to full width. No fixed point sees dimension above 0, yet the roaming microscope sees [0, 1].</figcaption>
+        </figure>
+      </div>
+    </section>

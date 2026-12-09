@@ -1,0 +1,55 @@
+<section class="chapter" id="carpets" data-short="Carpets">
+      <h2><span class="cell-no">4</span>Carpets</h2>
+      <p class="hook">Squeeze horizontally by 1/<i>m</i> and vertically by 1/<i>n</i> with <i>m</i> &lt; <i>n</i>, and all four dimensions pull apart unless every active column holds the same number of cells.</p>
+
+      <div class="prose typeset">
+        <p>Bedford and McMullen studied this family independently in 1984. Cut the unit square into <i class="k1" data-hl="m">m</i> columns and <i class="k2" data-hl="n">n</i> rows, with <i class="k1">m</i> &lt; <i class="k2">n</i>. Keep some of the cells, replace each kept cell by a squeezed copy of the whole pattern, and repeat forever. Because the maps stretch differently in <i>x</i> and <i>y</i>, they are affine rather than similarities, and <a href="/ifs/#moran">Moran's equation</a> no longer applies.</p>
+        <p>Click cells below to design a carpet. Compare <button class="set" data-for="carpets-designer" data-set='{"preset":"mcmullen"}'>McMullen's 2 × 3 (uneven columns 2, 1)</button> where all four dimensions split strictly, <button class="set" data-for="carpets-designer" data-set='{"preset":"uniform"}'>uniform columns (2, 2)</button> where all four collapse to one value, and <button class="set" data-for="carpets-designer" data-set='{"preset":"rich"}'>a 3 × 4 carpet (columns 3, 1, 2)</button>. Whatever carpet you build here also carries into <a href="#spectrum">chapter 5</a> and <a href="#bending">chapter 7</a>.</p>
+      </div>
+      <figure class="live wide not-typeset" id="carpets-designer" data-fig="carpet-designer" data-opts='{"preset":"mcmullen"}'>
+        <figcaption>Top: click cells in the pattern grid to edit the carpet and read its four dimensions. Bottom: the carpet alongside its thickest weak tangent (dimension dim<sub>A</sub>) and its thinnest weak tangent (dimension dim<sub>L</sub>).</figcaption>
+      </figure>
+
+      <div class="prose typeset">
+        <h3>Approximate squares and the digit tape</h3>
+        <p>Write <i class="k1" data-hl="M">M</i> for the number of columns in use, <i class="k3" data-hl="N">N</i> for the total number of kept cells, and <i class="k2" data-hl="Ni">N<sub>i</sub></i> for the cells in column <i>i</i>. Three of the four dimensions come directly from counting <em>approximate squares</em>:</p>
+        <table class="data-table formula-table not-typeset">
+          <tbody>
+            <tr><th scope="row">Assouad</th><td>log <i class="k1">M</i> / log <i>m</i> + log(max <i class="k2">N<sub>i</sub></i>) / log <i>n</i></td><td>Mackay, 2011</td></tr>
+            <tr><th scope="row">Box</th><td>log <i class="k1">M</i> / log <i>m</i> + log(<i class="k3">N</i>/<i class="k1">M</i>) / log <i>n</i></td><td>Bedford; McMullen, 1984</td></tr>
+            <tr><th scope="row">Hausdorff</th><td>log (Σ <i class="k2">N<sub>i</sub></i><sup>log <i>m</i> / log <i>n</i></sup>) / log <i>m</i></td><td>Bedford; McMullen, 1984</td></tr>
+            <tr><th scope="row">Lower</th><td>log <i class="k1">M</i> / log <i>m</i> + log(min <i class="k2">N<sub>i</sub></i>) / log <i>n</i></td><td>Fraser, 2014</td></tr>
+          </tbody>
+        </table>
+        <p>Why? A level-<i>K</i> cell is <i>m</i><sup>−<i>K</i></sup> wide and <i>n</i><sup>−<i>K</i></sup> high—a wide pancake, not a square. To trim its width down to match its height <i>n</i><sup>−<i>K</i></sup>, you must fix the <em>columns</em> of levels <i>K</i> + 1 up to <i>L</i> = ⌈<i>K</i> log <i>n</i> / log <i>m</i>⌉ while leaving their rows free. Now cover that level-<i>K</i> approximate square (size <i>R</i> = <i>n</i><sup>−<i>K</i></sup>) by finer level-<i>k</i> approximate squares (size <i>r</i> = <i>n</i><sup>−<i>k</i></sup>, column depth <i>l</i> = <i>L</i>(<i>k</i>)). Every level on the digit tape contributes its own factor:</p>
+        <ol class="try">
+          <li><b>Levels <i>K</i> + 1 … <i>L</i></b> (column locked, row free): each level offers <i class="k2">N<sub>i</sub></i> choices—at most max <i class="k2">N<sub>i</sub></i> in a dense column, at least min <i class="k2">N<sub>i</sub></i> in a sparse one.</li>
+          <li><b>Levels <i>L</i> + 1 … <i>k</i></b> (both free, present only when <i>k</i> &gt; <i>L</i>): each level offers all <i class="k3">N</i> cells.</li>
+          <li><b>Levels <i>k</i> + 1 … <i>l</i></b> (column free, row unresolved): each level offers <i class="k1">M</i> active columns.</li>
+        </ol>
+        <p>Compare <button class="set" data-for="carpets-squares" data-set='{"K":1,"k":4,"col":"thick"}'><i>K</i> = 1, <i>k</i> = 4 (middle zone open)</button> with <button class="set" data-for="carpets-squares" data-set='{"K":2,"k":3,"col":"thick"}'><i>K</i> = 2, <i>k</i> = 3 (middle zone gone)</button>, or move the square to a <button class="set" data-for="carpets-squares" data-set='{"K":1,"k":4,"col":"thin"}'>sparse column</button>.</p>
+      </div>
+      <figure class="live wide not-typeset" id="carpets-squares" data-fig="carpet-squares" data-opts='{"K":1,"k":4,"col":"thick"}'>
+        <figcaption>Left: a level-<i>K</i> pancake sliced vertically into approximate squares of side <i>n</i><sup>−<i>K</i></sup> (click or drag across columns to choose one). Right: the level-by-level digit tape showing exactly why the count matches the product formula.</figcaption>
+      </figure>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Why Hausdorff lies strictly below box</h3>
+          <p>Approximate squares cover the whole carpet at one scale, averaging the column counts into <i class="k3">N</i>/<i class="k1">M</i>. The Hausdorff dimension may mix squares of many sizes at once, weighting each column by <i class="k2">N<sub>i</sub></i><sup>γ</sup> where γ = log <i>m</i> / log <i>n</i> &lt; 1.</p>
+          <p>Because γ &lt; 1, the curve <i>t</i> ↦ <i>t</i><sup>γ</sup> bends downward (it is strictly concave). By Jensen's inequality, the average of <i class="k2">N<sub>i</sub></i><sup>γ</sup> sits strictly below (<i class="k3">N</i>/<i class="k1">M</i>)<sup>γ</sup> whenever two active columns hold different numbers of cells. That vertical gap is literally dim<sub>B</sub> − dim<sub>H</sub>.</p>
+          <p>In <a href="#bending">chapter 7</a> we return to these carpets with a fifth question: how far can a carpet be bent by a quasisymmetric map? The answer turns on whether its thickest tangent holds a line segment.</p>
+        </div>
+        <figure class="live not-typeset" id="carpets-jensen" data-fig="carpet-jensen">
+          <figcaption>The concave curve <i>t</i> ↦ <i>t</i><sup>log <i>m</i> / log <i>n</i></sup> for your current carpet. Each <b class="k2">ochre dot</b> is one active column's count <i>N<sub>i</sub></i>. Their average height (purple) sits below the curve at the mean count <i>N</i>/<i>M</i> (blue) whenever the columns differ.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the approximate-square formula</summary>
+        <p><b>Exact count.</b> A level-<i>K</i> approximate square fixes cells (<i>i</i><sub>1</sub>, <i>j</i><sub>1</sub>), …, (<i>i<sub>K</sub></i>, <i>j<sub>K</sub></i>) and columns <i>i</i><sub><i>K</i>+1</sub>, …, <i>i<sub>L</sub></i>, where <i>L</i> = ⌈<i>K</i> log <i>n</i> / log <i>m</i>⌉. A finer level-<i>k</i> approximate square inside it (<i>k</i> &gt; <i>K</i>, <i>l</i> = ⌈<i>k</i> log <i>n</i> / log <i>m</i>⌉) must agree on those fixed choices and choose the rest freely:</p>
+        <p class="display-math not-typeset"><i>k</i> ≥ <i>L</i> :&ensp;(max <i>N<sub>i</sub></i>)<sup><i>L</i>−<i>K</i></sup> · <i>N</i><sup><i>k</i>−<i>L</i></sup> · <i>M</i><sup><i>l</i>−<i>k</i></sup>&emsp;&emsp;<i>k</i> ≤ <i>L</i> :&ensp;(max <i>N<sub>i</sub></i>)<sup><i>k</i>−<i>K</i></sup> · <i>M</i><sup><i>l</i>−<i>L</i></sup></p>
+        <p><b>Assouad and lower dimensions.</b> Take <i>k</i> ≤ <i>L</i> (so <i>R</i>/<i>r</i> = <i>n</i><sup><i>k</i>−<i>K</i></sup> while <i>l</i> − <i>L</i> ≈ (<i>k</i> − <i>K</i>) log <i>n</i> / log <i>m</i>). Taking log(count) / log(<i>n</i><sup><i>k</i>−<i>K</i></sup>) gives log(max <i>N<sub>i</sub></i>) / log <i>n</i> + log <i>M</i> / log <i>m</i> for the fullest columns, and log(min <i>N<sub>i</sub></i>) / log <i>n</i> + log <i>M</i> / log <i>m</i> for the sparsest.</p>
+        <p><b>Jensen's inequality for dim<sub>H</sub> ≤ dim<sub>B</sub>.</b> With γ = log <i>m</i> / log <i>n</i> ∈ (0, 1), rewriting McMullen's formula gives dim<sub>H</sub> = log <i>M</i> / log <i>m</i> + (1 / log <i>m</i>) log((1/<i>M</i>) Σ <i>N<sub>i</sub></i><sup>γ</sup>). Since <i>t</i> ↦ <i>t</i><sup>γ</sup> is strictly concave, (1/<i>M</i>) Σ <i>N<sub>i</sub></i><sup>γ</sup> ≤ (<i>N</i>/<i>M</i>)<sup>γ</sup>, and taking logs yields dim<sub>H</sub> ≤ log <i>M</i> / log <i>m</i> + (γ / log <i>m</i>) log(<i>N</i>/<i>M</i>) = dim<sub>B</sub>, with equality if and only if all nonzero <i>N<sub>i</sub></i> are equal.</p>
+      </details>
+    </section>

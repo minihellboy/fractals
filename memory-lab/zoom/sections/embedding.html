@@ -1,0 +1,41 @@
+<section class="chapter" id="embedding" data-short="Why Assouad asked">
+      <h2><span class="cell-no">8</span>Why Assouad asked</h2>
+      <p class="hook">Assouad introduced his dimension not for fractals, but to decide when an abstract metric space can be drawn faithfully inside ordinary space ℝ<sup><i>N</i></sup>.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Doubling: the entry ticket</h3>
+          <p>A <em>metric space</em> is a set of points with a distance between every pair. When does it admit a <em>bi-Lipschitz embedding</em> into some ℝ<sup><i>N</i></sup>—a placement that changes every distance by at most a fixed factor?</p>
+          <p>One condition is immediate from chapter 7: bi-Lipschitz maps preserve Assouad dimension, and dim<sub>A</sub> ℝ<sup><i>N</i></sup> = <i>N</i>, so the space must have finite Assouad dimension. Equivalently, it must be <em>doubling</em>: every ball of radius <i>R</i> can be covered by a fixed number λ of balls of radius <i>R</i>/2.</p>
+          <ol class="try">
+            <li>Compare <button class="set" data-for="embedding-doubling" data-set='{"space":"line"}'>Line (2 half-balls)</button>, <button class="set" data-for="embedding-doubling" data-set='{"space":"square"}'>Plane (7 half-balls)</button>, and <button class="set" data-for="embedding-doubling" data-set='{"space":"gasket"}'>Gasket (3 half-balls)</button>.</li>
+            <li>Now try the <button class="set" data-for="embedding-doubling" data-set='{"space":"simplex","n":12}'>equidistant <i>n</i>-simplex</button>, where every pair of points is distance 1 apart. Each point needs its own ball of radius ½, so as <i>n</i> grows the covering count blows up: dim<sub>A</sub> = ∞, and no finite ℝ<sup><i>N</i></sup> can ever hold it.</li>
+          </ol>
+          <p class="aside not-typeset"><b>In computer science.</b> Data sets with low doubling dimension can be searched in time governed by that dimension rather than the number of ambient coordinates: see the interactive cover-tree exhibit in <a href="/data/#search">Fractals with data</a>.</p>
+        </div>
+        <figure class="live not-typeset" id="embedding-doubling" data-fig="embed-doubling" data-opts='{"space":"simplex","n":8}'>
+          <figcaption>Covering a ball of radius <b class="k2">R</b> by balls of radius <b class="k1">R/2</b>. Doubling spaces need a bounded count at every scale; an equidistant <i>n</i>-simplex needs all <i>n</i> balls and cannot fit into any ℝ<sup><i>N</i></sup>.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Why snowflaking bends space open</h3>
+          <p>Assouad proved that finite Assouad dimension is almost enough—at the price of replacing every distance <i>d</i> by <i>d</i><sup><i class="k4" data-hl="eps">ε</i></sup> with 0 &lt; <i class="k4">ε</i> &lt; 1. The new metric space (<i>X</i>, <i>d</i><sup><i class="k4">ε</i></sup>) is the <em>ε-snowflake</em> of <i>X</i>.</p>
+          <div class="theorem not-typeset"><b>Assouad's embedding theorem.</b> A metric space has finite Assouad dimension if and only if, for every ε ∈ (0, 1), its ε-snowflake has a bi-Lipschitz embedding into some ℝ<sup><i>N</i></sup>. <span class="who">Assouad (1983); Naor and Neiman (2012)</span></div>
+          <p>Why does raising distances to a power <i class="k4">ε</i> &lt; 1 make embedding possible? Look at three collinear points 0, ½, 1 on a straight line. At <button class="set" data-for="embedding-buckle" data-set='{"eps":1,"depth":1}'>ε = 1</button>, the triangle inequality is tight: ½ + ½ = 1, locking the points straight. Lower <i class="k4">ε</i> to <button class="set" data-for="embedding-buckle" data-set='{"eps":0.7925,"depth":1}'>log 3 / log 4 ≈ 0.792</button>: now (½)<sup>ε</sup> + (½)<sup>ε</sup> = 1.155 &gt; 1, forcing the midpoint to <em>buckle out of the line</em> into a strict triangle! Repeat the buckle at <button class="set" data-for="embedding-buckle" data-set='{"eps":0.7925,"depth":4}'>depth 4</button> and a fractal curve emerges—with extra wiggle room at every scale and no straight tangents left anywhere.</p>
+        </div>
+        <figure class="live not-typeset" id="embedding-buckle" data-fig="embed-buckle" data-opts='{"eps":0.7925,"depth":1}'>
+          <figcaption>Replacing <i>d</i> by <i>d</i><sup><b class="k4">ε</b></sup> turns collinear triples into strict triangles of leg length (½)<sup>ε</sup> &gt; ½. Repeating the buckle across scales generates a snowflake curve with infinite length and no derivatives.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>The Koch curve as a snowflaked interval</h3>
+        <p>The Koch curve is the oldest example of Assouad's theorem in action: it is a bi-Lipschitz embedding of the interval [0, 1] with the snowflake distance |<i class="k1" data-hl="flat">s</i> − <i class="k1" data-hl="flat">t</i>|<sup>log 3 / log 4</sup> into the plane. Two points separated by 4<sup>−<i>k</i></sup> on [0, 1] sit about 3<sup>−<i>k</i></sup> apart in the plane, so the ratio of <span class="k2" data-hl="plane">plane distance</span> to <span class="k3" data-hl="snow">snowflake distance</span> stays trapped between 0.48 and 1.02 at every scale.</p>
+        <p>Drag <i>s</i> and <i>t</i> directly on the curve, or try <button class="set" data-for="embedding-koch" data-set='{"s":0,"t":1024}'>one quarter (ratio 1.000)</button> and <button class="set" data-for="embedding-koch" data-set='{"s":1024,"t":3072}'>across the peak (ratio 0.577)</button>. Every snowflake multiplies all dimensions by 1/ε (giving log 4 / log 3 ≈ 1.262 here) and leaves no curves of finite length—which is why the next chapter needs it.</p>
+      </div>
+      <figure class="live wide not-typeset" id="embedding-koch" data-fig="embed-koch" data-opts='{"s":900,"t":2500}'>
+        <figcaption>Left: the Koch curve with two draggable points <b class="k1"><i>s</i>, <i>t</i></b> and their <b class="k2">plane chord</b>. Right: 420 random pairs on log–log axes, all trapped between parallel lines of slope log 3 / log 4 ≈ 0.792 (dashed: slope 1 for a curve of finite length).</figcaption>
+      </figure>
+    </section>

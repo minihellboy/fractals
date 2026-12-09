@@ -1,0 +1,7 @@
+/* Bending distances */
+@layer layout {
+  #bending .table-scroll { max-width: 100%; overflow-x: auto; margin: 1.2em 0; -webkit-overflow-scrolling: touch; }
+  #bending .map-table { width: 100%; min-width: 520px; margin: 0; font-size: 13.5px; }
+  #bending .map-table th { white-space: nowrap; }
+  #bending .map-table td { text-align: left; white-space: normal; }
+}

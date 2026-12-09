@@ -1,0 +1,62 @@
+<section class="chapter" id="bending" data-short="Bending distances">
+      <h2><span class="cell-no">7</span>Bending distances</h2>
+      <p class="hook">A 1-Lipschitz projection can raise the Assouad dimension, a bi-Hölder map can break control over it altogether, and a quasisymmetric map can bend Cantor dust down to dimension 0.</p>
+
+      <div class="prose typeset">
+        <p>Chapter 6 ended with a surprise: orthogonal projection never stretches any distance, yet it turned a planar set of Assouad dimension 0.580 into a shadow of Assouad dimension 1. To understand why—and which maps do control dim<sub>A</sub>—put the five standard families of metric maps side by side.</p>
+        <div class="table-scroll not-typeset"><table class="data-table map-table">
+          <thead>
+            <tr><th scope="col">Map <i>f</i></th><th scope="col">Rule on distances</th><th scope="col">Effect on dim<sub>H</sub>, dim<sub>B</sub></th><th scope="col">Effect on dim<sub>A</sub></th><th scope="col">Effect on dim<sub>A</sub><sup>θ</sup></th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Lipschitz</th><td><i>d</i>′ ≤ <i>K</i> <i>d</i></td><td>cannot raise</td><td><b>can raise or lower</b></td><td>can raise or lower</td></tr>
+            <tr><th scope="row">Bi-Lipschitz</th><td><i>K</i><sup>−1</sup><i>d</i> ≤ <i>d</i>′ ≤ <i>K</i> <i>d</i></td><td>exact invariant</td><td><b>exact invariant</b></td><td>exact invariant</td></tr>
+            <tr><th scope="row">Snowflake (<i>d</i><sup>α</sup>)</th><td><i>K</i><sup>−1</sup><i>d</i><sup>α</sup> ≤ <i>d</i>′ ≤ <i>K</i> <i>d</i><sup>α</sup></td><td>multiplies by 1/α</td><td><b>multiplies by 1/α</b></td><td>multiplies by 1/α</td></tr>
+            <tr><th scope="row">Bi-Hölder</th><td><i>K</i><sup>−1</sup><i>d</i><sup>β</sup> ≤ <i>d</i>′ ≤ <i>K</i> <i>d</i><sup>α</sup></td><td>bounded by 1/α, 1/β</td><td><b>no finite bound</b></td><td>factor → ∞ as θ → 1</td></tr>
+            <tr><th scope="row">Quasisymmetric</th><td><i>d</i>′(<i>x</i>,<i>y</i>)/<i>d</i>′(<i>x</i>,<i>z</i>) ≤ η(<i>t</i>)</td><td>can bend</td><td><b>keeps finite; can bend</b></td><td>can bend</td></tr>
+          </tbody>
+        </table></div>
+        <p>Why do bi-Lipschitz maps keep dim<sub>A</sub> fixed while Lipschitz and bi-Hölder maps fail? Everything happens when you pull a target window <i>B</i>(<i>y</i>, <i class="k2" data-hl="R">R</i>) and mesh <i class="k1" data-hl="r">r</i> back through <i>f</i><sup>−1</sup>. Without a lower bound (Lipschitz), <i>f</i><sup>−1</sup>(<i>B</i>(<i>y</i>, <i>R</i>)) need not stay inside a small ball—exactly the tall vertical beam of chapter 6. With mismatched exponents <i>d</i><sup>β</sup> ≲ <i>d</i>′ ≲ <i>d</i><sup>α</sup> (bi-Hölder, α &lt; β), the window pulls back to <i class="k2">R</i><sup>1/β</sup> while the mesh shrinks to <i class="k1">r</i><sup>1/α</sup>.</p>
+      </div>
+
+      <div class="prose typeset">
+        <h3>Why bi-Hölder breaks dim<sub>A</sub> while a snowflake does not</h3>
+        <p>Lock the target scales at <i class="k2">R</i> = <i class="k1">r</i><sup><i class="k4" data-hl="theta">θ</i></sup>. Pulling back gives source window <i class="k2">R</i>′ = <i class="k1">r</i><sup><i class="k4">θ</i>/β</sup> and source mesh <i class="k1">r</i>′ = <i class="k1">r</i><sup>1/α</sup>. Fraser and Yu (2018) proved that the ratio of log-scales produces an explicit distortion factor:</p>
+        <p class="display-math not-typeset">dim<sub>A</sub><sup><i class="k4" data-hl="theta">θ</i></sup> <i>f</i>(<i>F</i>) ≤ <span class="k3" data-hl="factor">(1/α − <i class="k4">θ</i>/β) / (1 − <i class="k4">θ</i>)</span> · dim<sub>A</sub><sup>(α/β)<i class="k4">θ</i></sup> <i>F</i></p>
+        <p>Watch what happens to the two log-scale rulers below. Compare <button class="set" data-for="bending-holder" data-set='{"alpha":1,"beta":1,"theta":0.6}'>Bi-Lipschitz (α = β = 1)</button>, <button class="set" data-for="bending-holder" data-set='{"alpha":0.79,"beta":0.79,"theta":0.6}'>Snowflake (α = β = 0.79)</button> where (1 − θ) cancels cleanly leaving flat 1/α, and <button class="set" data-for="bending-holder" data-set='{"alpha":0.7,"beta":1.3,"theta":0.85}'>Bi-Hölder (α = 0.7, β = 1.3)</button> where the pulled-back gap balloons relative to the target gap and the factor shoots to ∞ as θ → 1.</p>
+      </div>
+      <figure class="live wide not-typeset" id="bending-holder" data-fig="bend-holder" data-opts='{"alpha":0.7,"beta":1.3,"theta":0.65}'>
+        <figcaption>Left: target scale gap (<b class="k2">R</b> = <b class="k1">r</b><sup><b class="k4">θ</b></sup>) compared against its pulled-back source gap (<b class="k2">R</b><sup>1/β</sup> vs <b class="k1">r</b><sup>1/α</sup>) on a log ruler. Right: the Fraser–Yu factor <b class="k3">(1/α − θ/β)/(1 − θ)</b>; only when α = β does the divergence at θ → 1 cancel.</figcaption>
+      </figure>
+
+      <div class="prose typeset">
+        <h3>Quasisymmetric maps and bending a Cantor set to zero</h3>
+        <p>A homeomorphism <i>f</i> is <em>quasisymmetric</em> if it controls <em>ratios</em> of distances: there is a continuous increasing curve <i class="k3" data-hl="eta">η</i> : [0, ∞) → [0, ∞) with η(0) = 0 such that for every triple of points <i>x</i>, <i>y</i>, <i>z</i>,</p>
+        <p class="display-math not-typeset">|<i>f</i>(<i>x</i>) − <i>f</i>(<i>y</i>)| / |<i>f</i>(<i>x</i>) − <i>f</i>(<i>z</i>)| ≤ <i class="k3" data-hl="eta">η</i>(|<i>x</i> − <i>y</i>| / |<i>x</i> − <i>z</i>|)</p>
+        <p>Because it keeps ratios bounded, a quasisymmetric map preserves finiteness of dim<sub>A</sub> (doubling) and maps weak tangents to weak tangents (Mackay and Tyson, 2010). Yet it can change the <em>value</em> of dim<sub>A</sub> dramatically. Matching binary addresses between the middle-third Cantor set <i>C</i><sub>1/3</sub> and the thinner Cantor set <i>C</i><sub>λ</sub> is quasisymmetric for every 0 &lt; λ &lt; ½, with exponent <i>p</i> = log λ / log(⅓), and sends dim<sub>A</sub> from 0.631 straight toward 0 (Fraser, Theorem 12.1.1).</p>
+        <ol class="try">
+          <li>Slide λ down to <button class="set" data-for="bending-cantor" data-set='{"mode":"cantor","lambda":0.1}'>λ = 0.10 (dim 0.301)</button> or <button class="set" data-for="bending-cantor" data-set='{"mode":"cantor","lambda":0.04}'>λ = 0.04 (dim 0.215)</button>. Every ratio pair stays cleanly beneath the curve <i class="k3">η</i>(<i>t</i>).</li>
+          <li>Drag the three marked points <i>x</i>, <i>y</i>, <i>z</i> to inspect their ratio on the distortion plot.</li>
+          <li>Switch to the <button class="set" data-for="bending-cantor" data-set='{"mode":"pinch"}'>non-quasisymmetric pinch <i>x</i> ↦ <i>x</i><sup>3</sup></button>: drag the triple near 0 and watch the ochre dot punch straight past any curve η(<i>t</i>).</li>
+        </ol>
+      </div>
+      <figure class="live wide not-typeset" id="bending-cantor" data-fig="bend-cantor" data-opts='{"mode":"cantor","lambda":0.16}'>
+        <figcaption>Top: source set and image set with three draggable points <i>x</i>, <i>y</i>, <i>z</i>. Bottom: ratio pairs (<i>t</i>, <i>t</i>′) for hundreds of triples (blue) and your dragged triple (ochre) beneath the distortion curve <b class="k3">η(<i>t</i>)</b>.</figcaption>
+      </figure>
+
+      <div class="prose typeset">
+        <h3>Conformal Assouad dimension: rigid carpets vs. bent dust</h3>
+        <p>The smallest Assouad dimension reachable by quasisymmetric images of <i>F</i> is its <em>conformal Assouad dimension</em>, dim<sub>CA</sub> <i>F</i> = inf { dim<sub>A</sub> <i>f</i>(<i>F</i>) : <i>f</i> quasisymmetric }. For Cantor dust we just saw dim<sub>CA</sub> = 0. Can every fractal be thinned to 0? No. Pansu (1989) proved that a product [0, 1] × <i>C</i> of a line segment and a Cantor set is rigid: no quasisymmetric map can lower its Assouad dimension.</p>
+        <div class="theorem not-typeset"><b>Mackay's dichotomy for carpets (2011).</b> Let <i>F</i> be a Bedford–McMullen carpet of chapter 4 (<i>m</i> &lt; <i>n</i>). If no column is full and at least one column is empty, then dim<sub>CA</sub> <i>F</i> = 0. Otherwise dim<sub>CA</sub> <i>F</i> = dim<sub>A</sub> <i>F</i>.</div>
+        <p>The reason now snaps into focus. If every column is used, the carpet's shadow is [0, 1], so its thickest weak tangent contains horizontal segments. If a column is full, its densest slice is [0, 1], so the thickest tangent contains vertical segments. Either way, Pansu's rigidity locks dim<sub>CA</sub> = dim<sub>A</sub>. In the remaining case every piece sits inside an isolated gap in proportion to its size—uniformly disconnected dust—so bending opens the gaps like the Cantor set above, pushing dim<sub>A</sub> → 0. Compare <button class="set" data-for="bending-carpet" data-set='{"preset":"shadow"}'>all columns used (rigid)</button>, <button class="set" data-for="bending-carpet" data-set='{"preset":"column"}'>full column (rigid)</button>, <button class="set" data-for="bending-carpet" data-set='{"preset":"dust","bend":0.65}'>uniformly disconnected dust (bent)</button>, or <button class="set" data-for="bending-carpet" data-set='{"preset":"own"}'>your carpet from chapter 4</button>.</p>
+      </div>
+      <figure class="live wide not-typeset" id="bending-carpet" data-fig="bend-carpet" data-opts='{"preset":"dust","bend":0.55}'>
+        <figcaption>Left: the carpet pattern. Middle: its thickest weak tangent (contains segments when rigid; pure dust when bendable). Right: the dust bent by shrinking pieces relative to gaps—impossible once a segment appears in the tangent.</figcaption>
+      </figure>
+
+      <details class="derive typeset">
+        <summary>Work through bi-Lipschitz invariance and the Fraser–Yu bound</summary>
+        <p><b>Bi-Lipschitz invariance (Lemma 2.4.2).</b> Suppose <i>K</i><sup>−1</sup>|<i>x</i> − <i>y</i>| ≤ |<i>f</i>(<i>x</i>) − <i>f</i>(<i>y</i>)| ≤ <i>K</i>|<i>x</i> − <i>y</i>| and fix <i>s</i> &gt; dim<sub>A</sub> <i>F</i>. Given <i>y</i> = <i>f</i>(<i>x</i>) ∈ <i>f</i>(<i>F</i>) and 0 &lt; <i>r</i> &lt; <i>R</i>, the lower bound puts <i>f</i><sup>−1</sup>(<i>B</i>(<i>y</i>, <i>R</i>) ∩ <i>f</i>(<i>F</i>)) inside <i>B</i>(<i>x</i>, <i>K</i><i>R</i>) ∩ <i>F</i>. Cover that source ball by at most <i>C</i>(<i>K</i><i>R</i> / (<i>r</i>/<i>K</i>))<sup><i>s</i></sup> = <i>C</i><i>K</i><sup>2<i>s</i></sup>(<i>R</i>/<i>r</i>)<sup><i>s</i></sup> balls of radius <i>r</i>/<i>K</i>. By the upper bound, <i>f</i> maps each ball into a ball of radius <i>r</i>. Hence dim<sub>A</sub> <i>f</i>(<i>F</i>) ≤ dim<sub>A</sub> <i>F</i>; applying the same proof to <i>f</i><sup>−1</sup> gives equality. Note that the lower bound was indispensable even for the upper inequality!</p>
+        <p><b>Bi-Hölder spectrum bound.</b> Suppose <i>c</i><sup>−1</sup>|<i>x</i> − <i>y</i>|<sup>β</sup> ≤ |<i>f</i>(<i>x</i>) − <i>f</i>(<i>y</i>)| ≤ <i>c</i>|<i>x</i> − <i>y</i>|<sup>α</sup> with 0 &lt; α ≤ β. With <i>R</i> = <i>r</i><sup>θ</sup>, the pullback fits in radius <i>R</i>′ = (<i>c</i><i>R</i>)<sup>1/β</sup> ≍ <i>r</i><sup>θ/β</sup>, and source balls of radius <i>r</i>′ = (<i>r</i>/<i>c</i>)<sup>1/α</sup> ≍ <i>r</i><sup>1/α</sup> map into target balls of radius <i>r</i>. Since <i>R</i>′ ≍ (<i>r</i>′)<sup>(α/β)θ</sup>, the number of source balls grows at most like (<i>R</i>′/<i>r</i>′)<sup>dim<sub>A</sub><sup>(α/β)θ</sup> <i>F</i></sup> = (<i>R</i>/<i>r</i>)<sup>((1/α − θ/β)/(1 − θ)) dim<sub>A</sub><sup>(α/β)θ</sup> <i>F</i></sup>. When α = β (a snowflake), (1 − θ) cancels to 1/α; when α &lt; β, the prefactor blows up like (1/α − 1/β)/(1 − θ) → ∞ as θ → 1<sup>−</sup>.</p>
+      </details>
+    </section>

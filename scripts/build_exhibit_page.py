@@ -30,7 +30,7 @@ SITE = ROOT / 'memory-lab'
 def keys(topic):
     found = re.search(r"export const KEYS = \[([^\]]*)\]", (SITE / topic / 'app.mjs').read_text())
     assert found, f'{topic}/app.mjs has no list KEYS'
-    return re.findall(r"'([a-z]+)'", found[1])
+    return re.findall(r"'([a-z-]+)'", found[1])
 
 
 def build(topic, name):
@@ -87,7 +87,7 @@ def build(topic, name):
     return len(sections), len(unique)
 
 
-NAMES = {'data': 'Fractals with data', 'chaos': 'Chaos from one rule', 'scaling': 'Scaling laws', 'noise': 'Noise and chance'}
+NAMES = {'data': 'Fractals with data', 'chaos': 'Chaos from one rule', 'scaling': 'Scaling laws', 'noise': 'Noise and chance', 'zoom': 'Zooming in'}
 
 if __name__ == '__main__':
     topic = sys.argv[1] if len(sys.argv) > 1 else 'data'

@@ -1,0 +1,23 @@
+/* Carpets */
+@layer layout {
+  #carpets .carpet-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: start; margin-bottom: 16px; }
+  #carpets .carpet-editor { display: grid; gap: 3px; width: max-content; margin-top: 6px; }
+  #carpets .carpet-editor button { width: 46px; height: 32px; padding: 0; border: 1px solid var(--line-strong); border-radius: 0; background: var(--paper); cursor: pointer; }
+  #carpets .carpet-editor button:hover { border-color: var(--blue); }
+  #carpets .carpet-editor button[aria-pressed=true] { background: var(--blue); border-color: var(--blue); }
+  #carpets .carpet-triptych { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  #carpets .carpet-triptych figure { margin: 0; min-width: 0; }
+  #carpets .carpet-triptych figcaption { margin-top: 6px; font: 12.5px/1.4 var(--sans); color: var(--muted); }
+  #carpets .bar-table { width: 100%; border-collapse: collapse; font: 13.5px/1.5 var(--sans); }
+  #carpets .bar-table th { text-align: left; font-weight: 500; padding: 4px 10px 4px 0; white-space: nowrap; }
+  #carpets .bar-table td { padding: 4px 0; font: 13px var(--mono); text-align: right; white-space: nowrap; }
+  #carpets .bar-table .bar-cell { width: 55%; padding-right: 12px; text-align: left; }
+  #carpets .bar { display: block; height: 9px; background: var(--blue); }
+  #carpets .formula-table { margin: 1.2em 0; }
+  #carpets .formula-table tbody td { text-align: left; white-space: normal; font: 15.5px/1.5 var(--serif); }
+  #carpets .formula-table tbody td:last-child { font: 12.5px/1.5 var(--sans); color: var(--muted); text-align: right; white-space: nowrap; }
+  #carpets .formula-table th { white-space: nowrap; }
+  @media (max-width: 680px) {
+    #carpets .carpet-top, #carpets .carpet-triptych { grid-template-columns: minmax(0, 1fr); }
+  }
+}

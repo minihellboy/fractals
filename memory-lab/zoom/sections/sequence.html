@@ -1,0 +1,48 @@
+<section class="chapter" id="sequence" data-short="A sequence that hides a line">
+      <h2><span class="cell-no">2</span>A sequence that hides a line</h2>
+      <p class="hook">A countable sequence of isolated points can look like a solid segment under a microscope—if its gaps shrink faster than the window.</p>
+
+      <div class="prose typeset">
+        <p>Take the points 1, 1/2<sup><i class="k2" data-hl="p">p</i></sup>, 1/3<sup><i class="k2" data-hl="p">p</i></sup>, … together with 0, for a fixed power <i class="k2" data-hl="p">p</i> &gt; 0. Three dimensions give three different answers: the set is countable, so dim<sub>H</sub> = 0; box counting finds dim<sub>B</sub> = 1/(1 + <i class="k2">p</i>); yet dim<sub>A</sub> = 1, the value for a solid line, no matter how large <i class="k2">p</i> is.</p>
+        <p>Compare it side by side with the geometric sequence 2<sup>−<i>n</i></sup>, which also has infinitely many points crowding toward 0. Zoom steadily into 0. On 2<sup>−<i>n</i></sup> every factor of 2 repeats the exact same picture: the largest gap stays 50% of the window, so dim<sub>A</sub> = 0. On 1/<i>n</i><sup><i class="k2">p</i></sup> the relative gap shrinks like <i class="k2">p</i>/<i>n</i> → 0, and the window fills solid.</p>
+        <p>Try <button class="set" data-for="sequence-zoom" data-set='{"p":0.5}'><i>p</i> = 0.5</button> <button class="set" data-for="sequence-zoom" data-set='{"p":1}'><i>p</i> = 1</button> <button class="set" data-for="sequence-zoom" data-set='{"p":2}'><i>p</i> = 2</button> <button class="set" data-for="sequence-zoom" data-set='{"p":4}'><i>p</i> = 4</button> and watch the relative gap on the left vanish while the right stays frozen at 50%.</p>
+      </div>
+      <figure class="live wide not-typeset" id="sequence-zoom" data-fig="seq-zoom" data-opts='{"p":1}'>
+        <figcaption>Continuous zoom into 0: <b class="k1">1/<i>n</i><sup><i>p</i></sup></b> (left) fills up because its gap-to-window ratio goes to 0; <b class="k3">2<sup>−<i>n</i></sup></b> (right) repeats every factor of 2, keeping its largest gap fixed at half the window.</figcaption>
+      </figure>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>The fusion boundary</h3>
+          <p>Lay down a mesh of length <i class="k1" data-hl="r">r</i> on 1/<i>n</i><sup><i class="k2">p</i></sup>. Near <i>x</i> = 1/<i>n</i><sup><i class="k2">p</i></sup>, the gap to the next point is about <i class="k2">p</i>/<i>n</i><sup><i class="k2">p</i>+1</sup> = <i class="k2">p</i> · <i>x</i><sup>1+1/<i class="k2">p</i></sup>. That splits the unit interval at one <span class="k4" data-hl="cut">fusion boundary</span>:</p>
+          <p class="display-math not-typeset"><i class="k4" data-hl="cut">x*</i>(<i class="k1" data-hl="r">r</i>) ≈ (<i class="k1" data-hl="r">r</i> / <i class="k2">p</i>)<sup><i class="k2">p</i> / (1 + <i class="k2">p</i>)</sup></p>
+          <p>To the right of <i class="k4">x*</i>, points are farther apart than <i class="k1">r</i>: each point takes its own <span class="k1">isolated</span> mesh box. To the left of <i class="k4">x*</i>, gaps are smaller than <i class="k1">r</i>: the points <span class="k2">fuse solid</span>, so mesh boxes tile [0, <i class="k4">x*</i>] end to end without skipping.</p>
+          <ol class="try">
+            <li>For the whole set (<button class="set" data-for="sequence-stack" data-set='{"p":1,"row":0}'>window [0, 1]</button>), both halves cost about <i>r</i><sup>−1/(1+<i>p</i>)</sup> boxes, giving box dimension 1/(1 + <i>p</i>).</li>
+            <li>Now shrink the window to <button class="set" data-for="sequence-stack" data-set='{"p":1,"row":3}'>[0, 1/64]</button> or <button class="set" data-for="sequence-stack" data-set='{"p":1,"row":5}'>[0, 1/1024]</button> and choose <i class="k1">r</i> equal to its largest gap: the entire window lies to the left of <i class="k4">x*</i> and looks completely solid.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="sequence-stack" data-fig="seq-stack" data-opts='{"p":1,"row":3}'>
+          <figcaption>Each row enlarges the left quarter of the row above. For the chosen mesh <b class="k1">r</b>, points right of <b class="k4">x*</b> sit in isolated blue boxes; everything left of <b class="k4">x*</b> is fused solid in ochre.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>The same count, done twice</h3>
+          <p>Compare the two covering curves on one log–log plot. In <span class="k1">blue</span>, the window stays fixed at [0, 1] while the mesh shrinks: the slope is the box dimension 1/(1 + <i class="k2">p</i>). In <span class="k2">ochre</span>, the window [0, <i>R</i>] shrinks together with a mesh matched to its largest gap: the whole window stays inside the fused zone, so it needs at least half of what a solid segment needs, and the slope is 1.</p>
+          <p>Check <button class="set" data-for="sequence-counts" data-set='{"p":0.5}'><i>p</i> = 0.5</button> (box 0.667), <button class="set" data-for="sequence-counts" data-set='{"p":1}'><i>p</i> = 1</button> (box 0.500), and <button class="set" data-for="sequence-counts" data-set='{"p":3}'><i>p</i> = 3</button> (box 0.250). The blue line flattens; the ochre line refuses to budge from slope 1.</p>
+          <p class="aside not-typeset"><b>All or nothing.</b> Take any sequence decreasing to 0 whose gaps also decrease. Its Assouad dimension is either 0 or 1, and it is 0 exactly when the sequence decays exponentially fast (García, Hare and Mendivil, 2021).</p>
+        </div>
+        <figure class="live not-typeset" id="sequence-counts" data-fig="seq-counts" data-opts='{"p":1}'>
+          <figcaption>Log covering count against log(<i>R</i>/<i>r</i>). <b class="k1">Blue</b>: whole set [0, 1], slope 1/(1 + <i>p</i>). <b class="k2">Ochre</b>: shrinking windows [0, <i>R</i>] covered at their largest gap, slope 1. <b class="k3">Green</b>: 2<sup>−<i>n</i></sup>, growing only logarithmically (slope 0).</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the proof for <i>F<sub>p</sub></i> = {0} ∪ {1/<i>n<sup>p</sup></i>}</summary>
+        <p><b>Hausdorff dimension 0.</b> For any ε &gt; 0 and any δ &gt; 0, cover the <i>n</i>-th point by an interval of length δ · 2<sup>−<i>n</i></sup> and 0 by an interval of length δ. Then Σ (diam <i>U<sub>i</sub></i>)<sup>ε</sup> = δ<sup>ε</sup>(1 + Σ<sub><i>n</i>≥1</sub> 2<sup>−<i>n</i>ε</sup>) → 0 as δ → 0. So ℋ<sup>ε</sup>(<i>F<sub>p</sub></i>) = 0 for every ε &gt; 0, hence dim<sub>H</sub> <i>F<sub>p</sub></i> = 0.</p>
+        <p><b>Box dimension 1/(1 + <i>p</i>).</b> Given <i>r</i> &gt; 0, let <i>k</i> be the largest integer with <i>k</i><sup>−<i>p</i></sup> − (<i>k</i> + 1)<sup>−<i>p</i></sup> &gt; <i>r</i>; then <i>k</i> ≈ (<i>p</i>/<i>r</i>)<sup>1/(1+<i>p</i>)</sup>. Each point 1, …, <i>k</i><sup>−<i>p</i></sup> needs its own interval (giving <i>k</i> intervals), and [0, <i>k</i><sup>−<i>p</i></sup>] needs about <i>k</i><sup>−<i>p</i></sup>/<i>r</i> ≈ <i>p</i><sup>−<i>p</i>/(1+<i>p</i>)</sup> <i>r</i><sup>−1/(1+<i>p</i>)</sup> intervals because every gap inside it is at most <i>r</i>. Both terms scale as <i>r</i><sup>−1/(1+<i>p</i>)</sup>, so dim<sub>B</sub> <i>F<sub>p</sub></i> = 1/(1 + <i>p</i>).</p>
+        <p><b>Assouad dimension 1.</b> Set <i>R<sub>n</sub></i> = <i>n</i><sup>−<i>p</i></sup> and <i>r<sub>n</sub></i> = <i>n</i><sup>−<i>p</i></sup> − (<i>n</i> + 1)<sup>−<i>p</i></sup> ≈ <i>p</i> · <i>n</i><sup>−(<i>p</i>+1)</sup>. Then <i>R<sub>n</sub></i> / <i>r<sub>n</sub></i> ≈ <i>n</i>/<i>p</i> → ∞. Inside [0, <i>R<sub>n</sub></i>], every gap between neighbours is at most <i>r<sub>n</sub></i>, so every interval of length <i>r<sub>n</sub></i> advances by at most 2<i>r<sub>n</sub></i>, giving <i>N</i><sub><i>r<sub>n</sub></i></sub>([0, <i>R<sub>n</sub></i>] ∩ <i>F<sub>p</sub></i>) ≥ <i>R<sub>n</sub></i> / (2<i>r<sub>n</sub></i>). Thus dim<sub>A</sub> <i>F<sub>p</sub></i> ≥ 1; since <i>F<sub>p</sub></i> ⊂ ℝ, dim<sub>A</sub> <i>F<sub>p</sub></i> = 1.</p>
+      </details>
+    </section>

@@ -1,0 +1,44 @@
+<section class="chapter" id="heisenberg" data-short="A space that does not fit">
+      <h2><span class="cell-no">9</span>A space that does not fit</h2>
+      <p class="hook">Is the snowflake step really necessary? Yes: the Heisenberg group is doubling and four-dimensional inside ordinary three-space, yet no bi-Lipschitz map can embed it into any ℝ<sup><i>N</i></sup>.</p>
+
+      <div class="prose typeset">
+        <p>The <em>Heisenberg group</em> ℍ<sup>1</sup> is ordinary three-dimensional space ℝ<sup>3</sup> with a rule restricting how a path may move. A path may travel freely in <i>x</i> and <i>y</i>, but it cannot steer its height <i>z</i> directly; its height must change at the rate</p>
+        <p class="display-math not-typeset"><i class="k2" data-hl="z">z</i>′ = ½ (<i>x</i> <i>y</i>′ − <i>y</i> <i>x</i>′)</p>
+        <p>In words: the <span class="k2" data-hl="z">height gained</span> equals the signed area that the path's shadow sweeps out in the plane around its start. The distance between two points is the length of the shortest allowed path joining them. Try <button class="set" data-for="heisenberg-lift" data-set='{"preset":"circle"}'>Circle</button> (most efficient climb), <button class="set" data-for="heisenberg-lift" data-set='{"preset":"turns"}'>Three turns</button>, <button class="set" data-for="heisenberg-lift" data-set='{"preset":"eight"}'>Figure eight</button> (areas cancel to height 0), and <button class="set" data-for="heisenberg-lift" data-set='{"preset":"square"}'>Square</button>, or draw your own path on the pad.</p>
+      </div>
+      <figure class="live wide not-typeset" id="heisenberg-lift" data-fig="heis-lift" data-opts='{"preset":"circle"}'>
+        <figcaption>Left: the lifted <b class="k1">horizontal path</b> in ℍ<sup>1</sup> above its grey shadow (drag or use arrow keys to rotate). Right: draw any shadow path in the plane. Counter-clockwise loops climb; clockwise loops descend.</figcaption>
+      </figure>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Four dimensions inside a space of three</h3>
+          <p>To climb straight up by height <i>h</i> and return above (0, 0), a path's shadow must enclose area <i>h</i>. By the isoperimetric inequality, the shortest loop around area <i>h</i> is a circle, of perimeter 2√(π<i>h</i>). Along the vertical axis the distance therefore scales like the <em>square root</em> of height—the <i>z</i>-axis is a ½-snowflake of the line!</p>
+          <p>Consequently, a Carnot–Carathéodory ball of radius <i class="k2" data-hl="rho">ρ</i> reaches <i class="k2">ρ</i> in <i>x</i> and <i>y</i>, but only <i class="k2">ρ</i><sup>2</sup>/(4π) in <i>z</i>. Halving <i class="k2">ρ</i> halves width and depth while <em>quartering</em> height: its volume divides by 2 · 2 · 4 = 16, not 8. So ℍ<sup>1</sup> is doubling, and its Hausdorff and Assouad dimensions are both 4.</p>
+          <p>Try <button class="set" data-for="heisenberg-ball" data-set='{"rho":1}'>ρ = 1.0</button>, <button class="set" data-for="heisenberg-ball" data-set='{"rho":0.5}'>ρ = 0.5</button>, and <button class="set" data-for="heisenberg-ball" data-set='{"rho":0.25}'>ρ = 0.25</button>: watch the apple-shaped Heisenberg ball flatten into a pancake while the integer step count follows slope 4.</p>
+        </div>
+        <figure class="live not-typeset" id="heisenberg-ball" data-fig="heis-ball" data-opts='{"rho":0.8}'>
+          <figcaption>Left: exact Carnot–Carathéodory ball of radius <b class="k2">ρ</b> (blue, height ρ<sup>2</sup>/4π) beside a Euclidean ball of the same radius (dashed grey). Right: points reached in <i>n</i> unit steps in the integer Heisenberg group, growing like <i>n</i><sup>4</sup> rather than <i>n</i><sup>3</sup>.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Why Pansu's theorem forbids an embedding</h3>
+          <div class="theorem not-typeset"><b>No bi-Lipschitz embedding.</b> The Heisenberg group ℍ<sup>1</sup> has no bi-Lipschitz embedding into any ℝ<sup><i>N</i></sup>. <span class="who">Semmes (1996), from Pansu (1989)</span></div>
+          <p>Walk around a tiny square of side <i class="k4" data-hl="eps">ε</i>: step +<i>x</i>, then +<i>y</i>, then −<i>x</i>, then −<i>y</i>. In ℍ<sup>1</sup> the loop does not close: it climbs by height <i class="k4">ε</i><sup>2</sup>, whose Carnot distance from the start is 2√(π<i class="k4">ε</i><sup>2</sup>) = 2√π · <i class="k4">ε</i>—a fixed fraction of the loop size at <em>every</em> zoom!</p>
+          <p>Pansu's theorem says that any Lipschitz map <i>f</i> : ℍ<sup>1</sup> → ℝ<sup><i>N</i></sup> has a linear-like derivative <i>Df</i> at almost every point that respects how steps combine. In ℝ<sup><i>N</i></sup> addition commutes: <i>Df</i>(+<i>x</i>) + <i>Df</i>(+<i>y</i>) + <i>Df</i>(−<i>x</i>) + <i>Df</i>(−<i>y</i>) = 0, so the blown-up loop <em>must</em> close. The vertical jump 2√π · <i class="k4">ε</i> is crushed to 0, contradicting any bi-Lipschitz lower bound.</p>
+          <p>Shrink the loop from <button class="set" data-for="heisenberg-pansu" data-set='{"eps":1}'>ε = 1</button> to <button class="set" data-for="heisenberg-pansu" data-set='{"eps":0.25}'>ε = 0.25</button> and <button class="set" data-for="heisenberg-pansu" data-set='{"eps":0.06}'>ε = 0.06</button>. A snowflake escapes the trap: raising the metric to a power ε &lt; 1 destroys every finite-length horizontal curve, so Pansu's derivative never exists—and Assouad's embedding theorem goes through.</p>
+        </div>
+        <figure class="live not-typeset" id="heisenberg-pansu" data-fig="heis-pansu" data-opts='{"eps":0.4}'>
+          <figcaption>Blow-up (rescaled by 1/ε) of a square loop of side <b class="k4">ε</b>. Left (ℍ<sup>1</sup>): the vertical jump stays distance 2√π in rescaled units at every scale. Right (linear derivative in ℝ<sup><i>N</i></sup>): opposite steps cancel, crushing the vertical separation to 0.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the exact ball profile and Pansu's obstruction</summary>
+        <p><b>Exact Carnot–Carathéodory ball.</b> Horizontal geodesics of length ρ from the origin lift circular arcs in the (<i>x</i>, <i>y</i>)-plane of constant curvature κ = φ/ρ, for turning angle φ ∈ [−2π, 2π]. An arc of radius <i>R<sub>c</sub></i> = ρ/φ and angle φ ends at horizontal distance <i>r</i>(φ) = ρ |sin(φ/2) / (φ/2)| and sweeps signed area <i>z</i>(φ) = ρ<sup>2</sup> (φ − sin φ) / (2φ<sup>2</sup>). At φ = 0 this gives the equator <i>r</i> = ρ, <i>z</i> = 0; at φ = ±2π it gives the poles <i>r</i> = 0, <i>z</i> = ±ρ<sup>2</sup>/(4π).</p>
+        <p><b>Pansu differentiability.</b> The Heisenberg dilations δ<sub><i>t</i></sub>(<i>x</i>, <i>y</i>, <i>z</i>) = (<i>t</i><i>x</i>, <i>t</i><i>y</i>, <i>t</i><sup>2</sup><i>z</i>) scale every Carnot distance by <i>t</i>. Pansu (1989) showed that for any Lipschitz map <i>f</i> : ℍ<sup>1</sup> → ℝ<sup><i>N</i></sup>, the rescaled maps <i>t</i><sup>−1</sup>(<i>f</i>(<i>p</i> · δ<sub><i>t</i></sub>(<i>q</i>)) − <i>f</i>(<i>p</i>)) converge locally uniformly at almost every <i>p</i> to a group homomorphism <i>L</i> : ℍ<sup>1</sup> → (ℝ<sup><i>N</i></sup>, +). Since (ℝ<sup><i>N</i></sup>, +) is abelian, every commutator [<i>g</i>, <i>h</i>] = <i>g</i><i>h</i><i>g</i><sup>−1</sup><i>h</i><sup>−1</sup> lies in ker <i>L</i>. In ℍ<sup>1</sup> every vertical element (0, 0, <i>z</i>) is a commutator of horizontal steps, so <i>L</i>(0, 0, <i>z</i>) = 0. Thus <i>f</i> cannot be bi-Lipschitz.</p>
+      </details>
+    </section>

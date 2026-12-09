@@ -1,0 +1,69 @@
+<section class="chapter" id="two-scales" data-short="Two scales">
+      <h2><span class="cell-no">1</span>Two scales</h2>
+      <p class="hook">Box counting looks at a whole set at one scale. Assouad dimension asks for the most crowded window at any pair of scales.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>Fix a set <i>F</i>. Pick a point <i>x</i> of <i>F</i> and two sizes: a <span class="k2" data-hl="R">window of side <i>R</i></span> around <i>x</i>, and a finer <span class="k1" data-hl="r">mesh of side <i>r</i></span> inside it. Count the <span class="k3" data-hl="N">mesh squares <i>N</i></span> in the window that meet the set. A segment gives about <i>R</i>/<i>r</i> squares; a filled square gives about (<i>R</i>/<i>r</i>)<sup>2</sup>.</p>
+          <p>The <em>Assouad dimension</em> dim<sub>A</sub> <i>F</i> is the smallest exponent <i class="k4" data-hl="s">s</i> (strictly, the infimum) for which one constant <i>C</i> holds everywhere at once:</p>
+          <p class="display-math not-typeset"><i class="k3" data-hl="N">N</i> ≤ <i>C</i> (<i class="k2" data-hl="R">R</i>/<i class="k1" data-hl="r">r</i>)<sup><i class="k4" data-hl="s">s</i></sup>&emsp;for every <i>x</i> ∈ <i>F</i> and all 0 &lt; <i class="k1" data-hl="r">r</i> &lt; <i class="k2" data-hl="R">R</i></p>
+          <p><a href="/work/#measure">Box counting</a> is the special case where the window is the whole set. Here the window may shrink with the mesh and roam anywhere on <i>F</i>.</p>
+          <ol class="try">
+            <li>Drag the ochre window across the map, or try <button class="set" data-for="two-scales-window" data-set='{"set":"gasket","k":2,"mesh":4}'>Gasket</button>, <button class="set" data-for="two-scales-window" data-set='{"set":"carpet","k":2,"mesh":4}'>Sierpiński carpet</button>, and <button class="set" data-for="two-scales-window" data-set='{"set":"dust","k":2,"mesh":4}'>Cantor dust</button>.</li>
+            <li>Shrink the window to <button class="set" data-for="two-scales-window" data-set='{"k":5,"mesh":5}'><i>R</i> = 1/32, <i>r</i> = <i>R</i>/32</button>. The count <i>N</i> changes with <i>R</i>/<i>r</i>, not with where the window sits.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="two-scales-window" data-fig="scales-window" data-opts='{"set":"gasket","k":2,"mesh":4}'>
+          <figcaption>Left: the <b class="k2">window</b> enlarged under the <b class="k1">mesh</b> (hit squares shaded). Right: map of the whole set (drag or use arrow keys to move the window) and log <b class="k3">N</b> against log(<b class="k2">R</b>/<b class="k1">r</b>). Squares replace balls at the cost of a constant <i>C</i>, leaving <b class="k4">s</b> unchanged.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Worst case, not average</h3>
+          <p>The quantifier “for every <i>x</i> and all <i>r</i> &lt; <i>R</i>” is the heart of the definition. Plot log <i class="k3" data-hl="N">N</i> against log(<i class="k2" data-hl="R">R</i>/<i class="k1" data-hl="r">r</i>) for hundreds of windows at once. On a <button class="set" data-for="two-scales-scatter" data-set='{"set":"gasket"}'>gasket</button>, every window falls along one tight stripe.</p>
+          <p>Switch to an uneven set—the <button class="set" data-for="two-scales-scatter" data-set='{"set":"mcmullen"}'>2 × 3 carpet</button> of chapter 3 or the <button class="set" data-for="two-scales-scatter" data-set='{"set":"sequence"}'>sequence 1/<i>n</i></button> of chapter 2—and the dots fan out into a wedge. Whole-set box counting sees only the middle slice. Try sliding the ceiling line log <i>N</i> = log <i>C</i> + <i class="k4" data-hl="s">s</i> log(<i>R</i>/<i>r</i>):</p>
+          <ol class="try">
+            <li>Try <button class="set" data-for="two-scales-scatter" data-set='{"set":"mcmullen","s":1.37,"C":1.4}'><i>s</i> = 1.37 (box dimension)</button>. Raising <i>C</i> shifts the line upward, but crowded windows keep punching above it as <i>R</i>/<i>r</i> grows.</li>
+            <li>Raise <i class="k4">s</i> to <button class="set" data-for="two-scales-scatter" data-set='{"set":"mcmullen","s":1.631,"C":1.4}'>1.631 (Assouad)</button>. One finite <i>C</i> now traps every dot at every scale.</li>
+            <li>Click any high or low dot to see where on the set that window sits.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="two-scales-scatter" data-fig="scales-scatter" data-opts='{"set":"mcmullen","s":1.631,"C":1.9}'>
+          <figcaption>Each dot is one window (<i>x</i>, <b class="k2">R</b>, <b class="k1">r</b>). Dots above the <b class="k4">ceiling line</b> turn red. Raising <i>C</i> only shifts the line vertically; <b class="k4">dim<sub>A</sub></b> is the least slope that holds asymptotically as <i>R</i>/<i>r</i> → ∞.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>Why self-similar sets collapse</h3>
+        <p>Zoom into the gasket by 8 or by 64 and the exact same picture comes back. Every window holds a copy of the whole set of comparable size, and a bounded number of such copies cover it. So every window behaves like the whole set, and all four dimensions collapse to one number.</p>
+        <div class="theorem not-typeset"><b>Self-similar sets.</b> If the pieces of a self-similar set satisfy the <a href="/ifs/#moran">open set condition</a>, then its lower, Hausdorff, box and Assouad dimensions are equal. All four are the solution of Moran's equation.</div>
+      </div>
+
+      <div class="trio">
+        <figure class="live not-typeset" data-fig="scales-zoom" data-opts='{"zoom":1}'><figcaption><b>× 1</b> · the whole gasket, side 1</figcaption></figure>
+        <figure class="live not-typeset" data-fig="scales-zoom" data-opts='{"zoom":8}'><figcaption><b>× 8</b> · corner window of side 1/8</figcaption></figure>
+        <figure class="live not-typeset" data-fig="scales-zoom" data-opts='{"zoom":64}'><figcaption><b>× 64</b> · corner window of side 1/64: identical</figcaption></figure>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>The ladder of four dimensions</h3>
+          <p>The Assouad dimension reads the top edge of the wedge: the most crowded windows. Its twin, the <em>lower dimension</em> dim<sub>L</sub> <i>F</i>, reads the bottom edge—the largest exponent <i>t</i> with <i>N</i> ≥ <i>c</i>(<i>R</i>/<i>r</i>)<sup><i>t</i></sup> for every window. For any closed set the four numbers stand in order:</p>
+          <p class="display-math not-typeset">dim<sub>L</sub> <i>F</i> ≤ dim<sub>H</sub> <i>F</i> ≤ dim<sub>B</sub> <i>F</i> ≤ dim<sub>A</sub> <i>F</i></p>
+          <p>Compare <button class="set" data-for="two-scales-ladder" data-set='{"preset":"gasket"}'>Gasket</button> (all four coincide), <button class="set" data-for="two-scales-ladder" data-set='{"preset":"sequence"}'>1/<i>n</i></button> (0, 0, ½, 1), <button class="set" data-for="two-scales-ladder" data-set='{"preset":"mcmullen"}'>2 × 3 carpet</button> (all four strictly distinct), and <button class="set" data-for="two-scales-ladder" data-set='{"preset":"isolated"}'>[0, 1] ∪ {2}</button> (one isolated point drops dim<sub>L</sub> to 0).</p>
+          <p class="aside not-typeset"><b>Doubling.</b> A metric space has finite Assouad dimension if and only if every ball of radius <i>R</i> can be covered by a fixed number of balls of radius <i>R</i>/2. Computer science uses the same idea under the name <em>doubling dimension</em>; see <a href="#embedding">chapter 8</a> and <a href="/data/#search">nearest-neighbour search</a>.</p>
+        </div>
+        <figure class="live not-typeset" id="two-scales-ladder" data-fig="scales-ladder" data-opts='{"preset":"mcmullen"}'>
+          <figcaption>Click a marker or preset to see what each dimension sees: emptiest window (dim<sub>L</sub>), best mixed-size cover (dim<sub>H</sub>), whole set at one mesh (dim<sub>B</sub>), and most crowded window (dim<sub>A</sub>).</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through why dim<sub>L</sub> ≤ dim<sub>H</sub> ≤ dim<sub>B</sub> ≤ dim<sub>A</sub></summary>
+        <p><b>Box ≤ Assouad.</b> Take a bounded set <i>F</i> of diameter <i>D</i>. Fix <i>R</i> = <i>D</i> so one ball <i>B</i>(<i>x</i>, <i>D</i>) holds all of <i>F</i>. The Assouad bound gives <i>N</i><sub><i>r</i></sub>(<i>F</i>) ≤ <i>C</i>(<i>D</i>/<i>r</i>)<sup><i>s</i></sup> for every <i>r</i> &lt; <i>D</i>, so dim<sub>B</sub> <i>F</i> ≤ <i>s</i>. Taking the infimum over <i>s</i> gives dim<sub>B</sub> <i>F</i> ≤ dim<sub>A</sub> <i>F</i>.</p>
+        <p><b>Hausdorff ≤ Box.</b> Every <i>r</i>-cover of <i>F</i> with <i>N</i><sub><i>r</i></sub>(<i>F</i>) balls of diameter <i>r</i> is also an admissible cover for Hausdorff measure, so ℋ<sup><i>s</i></sup><sub><i>r</i></sub>(<i>F</i>) ≤ <i>N</i><sub><i>r</i></sub>(<i>F</i>) · <i>r</i><sup><i>s</i></sup>. Whenever <i>s</i> &gt; dim<sub>B</sub> <i>F</i>, this vanishes as <i>r</i> → 0, forcing dim<sub>H</sub> <i>F</i> ≤ dim<sub>B</sub> <i>F</i>.</p>
+        <p><b>Lower ≤ Hausdorff (for compact sets).</b> Any cover of a compact set <i>F</i> by small balls of varying radii <i>r</i><sub><i>i</i></sub> has a finite subcover. If <i>t</i> &lt; dim<sub>L</sub> <i>F</i>, every ball <i>B</i>(<i>x</i>, <i>R</i>) needs at least <i>c</i>(<i>R</i>/<i>r</i>)<sup><i>t</i></sup> balls of radius <i>r</i>, which forces Σ <i>r</i><sub><i>i</i></sub><sup><i>t</i></sup> to stay bounded below; hence dim<sub>H</sub> <i>F</i> ≥ <i>t</i>.</p>
+        <p><b>Finite sets and isolated points.</b> For any finite set, <i>C</i> = |<i>F</i>| works with <i>s</i> = 0, so dim<sub>A</sub> = 0. Adding one isolated point to [0, 1] does not change dim<sub>H</sub>, dim<sub>B</sub> or dim<sub>A</sub>, because all three are finitely stable; it drops dim<sub>L</sub> to 0, because a small window around the isolated point needs only 1 mesh square regardless of <i>r</i>.</p>
+      </details>
+    </section>
