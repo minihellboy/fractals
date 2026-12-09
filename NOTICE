@@ -1,0 +1,11 @@
+Self-similarity: a book about fractals, with its code, research notes and Lean proofs
+Copyright 2026 minihellboy
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Exceptions:
+- The fonts in memory-lab/assets/ (Geist, Geist Mono, STIX Two Text) are licensed under the
+  SIL Open Font License 1.1 by their authors; see memory-lab/assets/OFL.txt and
+  memory-lab/assets/STIX-OFL.txt.
+- Quotations and results of other authors are cited in the book and its sources; they remain
+  the work of those authors.

@@ -3,6 +3,7 @@ name = "fractals"
 version = "0.1.0"
 description = "A local observatory and Manim film for iterated function systems with memory"
 readme = "README.md"
+license = "Apache-2.0"
 authors = [
     { name = "minihellboy", email = "minihellboy@proton.me" }
 ]

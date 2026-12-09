@@ -1,6 +1,7 @@
 {
   "name": "ifs-memory-lab",
   "private": true,
+  "license": "Apache-2.0",
   "type": "module",
   "scripts": {
     "start": "uv run fractals serve --port 8765",

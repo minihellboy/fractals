@@ -836,3 +836,9 @@ it: an exact value, a proved identity or a scaling law.
   Constructions](https://www.ams.org/tran/1988-309-02/S0002-9947-1988-0961615-4/S0002-9947-1988-0961615-4.pdf).
 - M. Barnsley & A. Vince, [The Chaos Game on a General Iterated Function
   System](https://arxiv.org/abs/1005.0322).
+
+## Licence
+
+The code, the book, the research notes and the Lean proofs are licensed under the
+Apache License 2.0 (`LICENSE`); see `NOTICE`. The fonts in `memory-lab/assets/` keep their
+SIL Open Font License 1.1. The published book is at https://minihellboy.github.io/fractals/.
