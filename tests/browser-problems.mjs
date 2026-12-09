@@ -9,10 +9,10 @@ page.on('response', r => { if (r.status() >= 400 && r.url().startsWith(base)) er
 try {
   await page.goto(base + '/open/research/problems/');
   assert.match(await page.locator('h1').textContent(), /The open problems,\s*stated exactly\./);
-  // eight parts after the notation, twenty-five numbered problems, each with a statement in a box
-  assert.deepEqual(await page.locator('main > section').evaluateAll(list => list.map(s => s.id)), ['notation', 'part-a', 'part-b', 'part-c', 'part-d', 'part-e', 'part-f', 'part-g', 'part-h']);
+  // nine parts after the notation, thirty numbered problems, each with a statement in a box
+  assert.deepEqual(await page.locator('main > section').evaluateAll(list => list.map(s => s.id)), ['notation', 'part-a', 'part-b', 'part-c', 'part-d', 'part-e', 'part-f', 'part-g', 'part-h', 'part-i']);
   const ids = await page.locator('h4.problem').evaluateAll(list => list.map(h => h.id));
-  assert.deepEqual(ids, ['a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'c1', 'c2', 'c3', 'd1', 'd2', 'd3', 'd4', 'd5', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
+  assert.deepEqual(ids, ['a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'c1', 'c2', 'c3', 'd1', 'd2', 'd3', 'd4', 'd5', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'i1', 'i2', 'i3', 'i4', 'i5']);
   for (const id of ids) assert.ok(await page.locator(`#${id} + .theorem, #${id} + p + .theorem, #${id} + p + p + .theorem`).count() >= 1, `problem ${id} has no statement in a box`);
   // no Markdown is left in the text
   const text = await page.locator('main').innerText();
@@ -39,5 +39,5 @@ try {
     assert.ok(over <= 1, `the page is ${over} px wider than a window of ${width} px`);
   }
   assert.deepEqual(errors, []);
-  console.log('PASS (Problem list): nine sections, twenty-five problems with statements, eight known results on shadows, every link and anchor, the way in from the research guide, no overflow at three widths');
+  console.log('PASS (Problem list): ten sections, thirty problems with statements, eight known results on shadows, every link and anchor, the way in from the research guide, no overflow at three widths');
 } finally { await browser.close(); }

@@ -87,7 +87,7 @@ try {
 
  // The list of results: every entry carries a status and a statement.
  await visit('#frontier');assert.equal(await page.locator('.frontier li').count(),21);
- assert.equal(await page.locator('.frontier .status-proved').count(),12);assert.equal(await page.locator('.frontier .status-preprint').count(),6);assert.equal(await page.locator('.frontier .status-open').count(),4);
+ assert.equal(await page.locator('.frontier .status-proved').count(),12);assert.equal(await page.locator('.frontier .status-preprint').count(),8);assert.equal(await page.locator('.frontier .status-open').count(),3);
  assert.match(await text('#frontier .theorem'),/Kittle and Kogler, October 2026/);assert.equal(await page.locator('.sources li').count(),14);
  // Each exhibit keeps its own figure beside its own text.
  await visit('#gasket');assert.ok(await page.locator('#fig-gasket').evaluate(f=>{const r=f.getBoundingClientRect();return r.top>=40&&r.left>innerWidth*.35;}),'The figure should sit beside its text');

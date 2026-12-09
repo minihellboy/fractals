@@ -48,6 +48,12 @@ The smallest case is `k = 7`, `a_0 ≈ 0.54314`, where `D ≈ 1.1194` and `A ≥
 (ii) At `a = 7/10`: `D ≈ 1.4854` and `A ≤ 1.573568424` (Lean, with one compiled check).
 (iii) Floating-point bounds, not certified: `A ≤ 1.503` at `a = 0.7`, and `A − D < 0.005` for
 `a` from 0.86 to 0.98.
+(iv) Published and preprint bounds for all `a`: `A < 2` (Anttila, Bárány and Käenmäki for
+`b = 2`; Chrontsios Garitsis, arXiv:2608.11145, for every whole `b` with `ab > 1`, with an
+explicit number only when `ab ≥ 3`). `A ≥ 1 + sup_y dim_B L(y)`, where `L(y)` is the level set
+at height `y` (Yu, Selmi, Liu and Liang, arXiv:2610.37477). Our formula with `S_n` implies this
+lower bound, because `S_n` counts level sets inside one column. The explicit bound of
+arXiv:2608.11145 needs `ab ≥ 3`, so it does not apply to `b = 2`.
 
 Open, in order of size:
 
@@ -274,15 +280,26 @@ parameters suggests `n_1 + n_2 − 1`.
 > group. Under which further condition is `dim_H K = min{d, s}`?
 
 In `ℝ^d` the statement needs a condition that excludes systems on products and on
-invariant subspaces; we do not fix its form here. On the line the conjecture is claimed in
-two preprints of 2026. The authors of one of them write that they have not made significant
-progress in dimension `d`, and that their method covers rotation groups that are virtually
-solvable. This book marks the line case as a claim until it is refereed.
+invariant subspaces; we do not fix its form here. On the line the conjecture is proved in a
+preprint of Kittle and Kogler (arXiv:2610.10511, with a Lean proof) and, independently, in
+manuscript 148 of `openai/math`. Kittle and Kogler state that their method extends to every
+dimension when the rotations generate a virtually solvable group, which includes every system
+in the plane, and that they have not made significant progress on the general case. Their key
+step uses that addition is commutative. This book marks the line case as a preprint until it
+is refereed. Related: Troscheit (arXiv:2612.09661) shows that for self-conformal sets on the
+line that are not analytic, the absence of exact overlaps does not prevent any dimension drop,
+so the conjecture needs another notion of overlap there.
 
 #### Problem D2. Markov measures
 
 > Prove the dimension formula of the line case for measures in which the choice of a map
 > depends on the map before it (Käenmäki, Prokaj, Simon and Troscheit, 2026).
+
+Source: arXiv:2611.09066, §1. The authors note that such a version would extend Kittle and
+Kogler as Jordan and Rapaport extended Hochman's theorem to ergodic measures, and that it would
+remove the projective exponential separation condition from their Theorem A. A natural first
+step: the entropy inequality of Kittle and Kogler for sums whose summands form a Markov chain
+rather than independent variables.
 
 #### Problem D3. The quasi-Assouad dimension
 
@@ -296,21 +313,35 @@ algebraic parameters and no exact overlaps.
 > Is there a `λ` in `(1/2, 1)` such that the Bernoulli convolution `ν_λ` has dimension below 1
 > and `1/λ` is not a Pisot number?
 
-Known: such a `λ` is algebraic. The entropy rate is at least
-`0.44 · min{1, log_2 M_λ}`, with `M_λ` the Mahler measure (Breuillard and Varjú). A separate
-question, which `λ` give a singular measure, has a claimed answer in a manuscript of
-October 2026 that is not refereed.
+**Answered in a preprint for degree 4.** Cheng, Fang, Ma and Zhang (arXiv:2610.12072, October
+2026) prove that `dim_H ν_{1/β} < 1` for every Salem number `β` of degree 4. The proof turns
+large Fourier coefficients into a deficit of entropy and does not use a computer. Separate exact
+computations give `dim_H ν_{1/β_1} < 1 − 1.4 · 10^{−23}` and `dim_H ν_{1/β_2} < 1 − 7.8 · 10^{−22}`
+for the two such numbers in `(1, 2)`. A companion preprint (arXiv:2610.09902) proves that the
+correlation dimension is below 1. Dimension below 1 implies singularity, so this also gives a
+proof by people of the claim of manuscript 153 of `openai/math` for degree 4.
+
+Still open: Salem numbers of degree 6 and more, and algebraic `λ` for which `1/λ` is neither
+Pisot nor Salem. Known: such a `λ` is algebraic. The entropy rate is at least
+`0.44 · min{1, log_2 M_λ}`, with `M_λ` the Mahler measure (Breuillard and Varjú).
 
 #### Problem D5. Self-affine sets
 
 > Does every self-affine set have a box dimension, that is, are its upper and lower box
 > dimensions equal?
 
+**Answered no in a preprint.** Banaji (arXiv:2612.11237, 7 December 2026) gives finitely many
+affine maps of `ℝ^3` with one common invertible diagonal linear part whose attractor has
+different lower and upper box dimensions. Known in the other direction: the box dimension
+exists when the upper box dimension is at most 1, under strong irreducibility and strong
+pinching (Bárány, Käenmäki and Kolossváry, arXiv:2607.14740, Corollary 1.6). Still open: does
+every self-affine set in the plane have a box dimension?
+
 ## Part E. Other problems that the book states
 
 | Problem | Exact question | Known |
 |---|---|---|
-| Favard length | Let `K_n` be step `n` of the four-corner Cantor set. Find the rate at which the mean length of its shadows tends to 0. | The gap between the lower bound `c log n / n` and the upper bounds is open (Nazarov, Peres and Volberg). |
+| Favard length | Let `K_n` be step `n` of the four-corner Cantor set. Find the rate at which the mean length of its shadows tends to 0. | The gap between the lower bound `c log n / n` and the upper bounds is open (Nazarov, Peres and Volberg). Best upper bound: `n^{−1/5+ε}` (Marshall, arXiv:2509.02882, preprint). |
 | Mandelbrot set | Is the Mandelbrot set locally connected? | Open; known in important cases of renormalization. |
 | Self-avoiding walk | Does the planar walk have a scaling limit, and is it `SLE_{8/3}`? | Neither existence nor conformal invariance is proved. |
 | Percolation | Do all planar lattices have the limit and the exponents of site percolation on the triangular lattice? | No refereed proof gives the limit or an exponent for another lattice. |
@@ -324,16 +355,19 @@ rebuild of the formal proof.
 
 | Statement | Claim |
 |---|---|
-| Exact overlaps on the line: `dim_H K = min{1, s}` without exact overlaps | Two preprints (a machine-written manuscript; Kittle and Kogler) |
+| Exact overlaps on the line: `dim_H K = min{1, s}` without exact overlaps | Two preprints (a machine-written manuscript; Kittle and Kogler, with Lean). Extended to diagonal self-affine sets by Rapaport (arXiv:2612.02048) |
 | Kakeya sets in `ℝ^n` have Hausdorff dimension `n` | Machine-written manuscript with a Lean proof that we did not rebuild |
-| Falconer's distance conjecture: `dim_H F > d/2` gives a distance set of positive length | Machine-written manuscript; not rebuilt here |
-| A doubling subset of Hilbert space embeds bi-Lipschitz in some `ℝ^N` | Machine-written manuscript; not rebuilt here |
-| `ν_λ` is singular for the inverse of every Salem number of degree 4 in `(1, 2)` | Machine-written manuscript of 3 October 2026 |
+| Falconer's distance conjecture: `dim_H F > d/2` gives a distance set of positive length | Machine-written manuscript; two proofs by people that follow its plan (arXiv:2611.13789, arXiv:2611.14867); all preprints |
+| Some doubling subset of Hilbert space has no bi-Lipschitz embedding into any `ℝ^N` (a negative answer to Lang and Plaut) | Machine-written manuscript; not rebuilt here |
+| `ν_λ` is singular for the inverse of every Salem number of degree 4 in `(1, 2)` | Machine-written manuscript of 3 October 2026; a stronger statement (dimension below 1) in a preprint by people, arXiv:2610.12072 (Problem D4) |
 
 ## Part G. Formal proofs that are missing
 
 1. The Assouad dimension is not in Mathlib. Our definitions (`lean/Fractals/Assouad.lean`) are
-   a possible start.
+   a possible start. The box dimension is in an open pull request (#42041). The library
+   PaperLib of `google-deepmind/formal-papers` (created 4 December 2026; its README says the
+   content is written by AI and may contain axioms) has a file `AssouadDimension.lean` and files
+   on the Assouad and lower spectra. Compare the definitions before offering ours anywhere.
 2. The formula `A = 1 + lim log S_n / (n log b)` is formal only for `T_a`. Missing: other
    whole `b`, the cosine wave.
 3. The spectrum formula of Gatzouras–Lalley carpets and Corollary D of arXiv:2401.07168, on
@@ -422,3 +456,65 @@ point for each Bernoulli measure. A first case: 2 columns, 3 rows, column counts
 Known: the segments at the heights `1/n` with `s_0 = 3/2`, for each `θ < 1/2` at one value of
 `g` (ours, Lean). Each Bedford–McMullen carpet, for each `θ ≤ log m / log n` at one value of
 `g` (ours, by hand).
+
+## Part I. Questions from the literature of 2026
+
+Added on 9 December 2026 after a survey of the literature (record:
+`research/2026-12-09-frontier/frontier.md`). Each question is stated in the source named. The
+remarks marked *ours* are ideas, not proofs.
+
+#### Problem I1. Spectra of shadows
+
+> (Käenmäki, blog post of 30 June 2026.) Which functions of the direction `e` are
+> `e ↦ dim_A^θ π_e F` for a compact `F ⊂ ℝ²` and a fixed `θ`? Which families of such functions,
+> one for each `θ`, occur together? Is the spectrum dimension profile `θ ↦ dim_A^{θ,1} F`
+> continuous, and does it have a limit as `θ → 1`?
+
+Known: for the Assouad dimension the answer is our classification (Part B): a profile exists if
+and only if each set where it is at least `s` is a `G_δ` set. For unbounded sets the spectrum
+of the shadows can be prescribed on open sets of directions (arXiv:2606.28830).
+*Ours, sketch.* The proof that level sets are `G_δ` uses only strict inequalities between
+counts at two scales, and for the spectrum the two scales are tied by `r = R^{1/θ}`. So the
+same proof should show that `{e : dim_A^θ π_e F ≥ s}` is a `G_δ` set for each `θ`. Our
+construction does not carry over: its set has box dimension 0, so every spectrum of every
+shadow is 0. A first case: `θ = 1/2` and a function with two values.
+
+#### Problem I2. Crowded points of a carpet
+
+> (Käenmäki, blog post of 24 August 2026.) For a self-affine measure on a Gatzouras–Lalley
+> carpet, is the pointwise Assouad dimension of the measure equal to the Assouad dimension of
+> the measure at almost every point? Does the abundance of maximal tangents (Käenmäki and
+> Rutar, arXiv:2410.19404) hold for every dominated self-affine set?
+
+This is next to Part H: our formula for `φ_x(θ)` on Bedford–McMullen carpets uses the column
+digits of `x`, and the conjectured formula uses the column coding too.
+
+#### Problem I3. Distance sets and the Assouad dimension
+
+> (Fraser, Questions 17.9.1, 17.9.3 and 17.9.4.) If `F ⊂ ℝ^d` with `d ≥ 3`, is
+> `dim_A D(F) ≥ min{(2/d) dim_A F, 1}`? If `F ⊂ ℝ²` and `dim_A F > 1`, is there `x ∈ F` with
+> `dim_A D_x(F) = 1`? For each dimension `dim`, what is `inf{dim D(F) : dim F = s}`?
+
+Known: `dim_A F ≥ d/2` gives `dim_A D(F) = 1` (Shmerkin and Wang). The new proofs of
+Falconer's conjecture (Part F) concern the Hausdorff dimension and need `dim_H F > d/2`.
+*Ours, remark.* Weak tangents turn the Assouad dimension of `F` into the Hausdorff dimension
+of a tangent set, but in the pinned question the pin `x` must stay fixed while the scale
+changes, and a tangent at a sequence of points does not give that.
+
+#### Problem I4. Lower dimension
+
+> (Fraser, Question 17.2.1.) Is there a compact `F ⊂ ℝ^d` with `dim_L μ < dim_L F` for every
+> doubling measure `μ` with support `F`? (Bonus question 2.) If `d ≥ 2` and `F` is the attractor
+> of finitely many `C^{1+α}` bi-Lipschitz contractions and not a point, is `dim_L F > 0`?
+
+On the line the answer to the second question is yes (Ruan, Sun and Yin, as Fraser records).
+
+#### Problem I5. Which orders of dimensions occur for self-affine sets
+
+> (Fraser, Question 17.5.2.) Which orders of the lower, Hausdorff, box and Assouad dimension
+> occur for self-affine sets? Fraser's book marks the open cases in its Table 1.
+
+Known: Bárány, Käenmäki and Yu give a planar self-affine set with
+`dim_L F < dim_H F = dim_B F < dim_A F`. For carpets the four dimensions have explicit formulas, so a
+computer search over carpets can test the other orders.
+

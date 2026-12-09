@@ -34,7 +34,7 @@ template = '''<!doctype html>
 <meta name="theme-color" content="#faf9f6"><title>Self-similarity — The research frontier</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="../page.css"><link rel="stylesheet" href="page.css"></head>
 <body class="topic-open"><a class="skip-link" href="#catalogue">Skip to the questions</a>__HEADER__
-<main class="atlas research-guide"><header class="opening"><p class="eyebrow">Research notebook · checked 15 November 2026</p>
+<main class="atlas research-guide"><header class="opening"><p class="eyebrow">Research notebook · checked 9 December 2026</p>
 <h1>Where the questions<br>live now.</h1>
 <p class="lede">Some problems have moved. Others have changed shape. Start with the difference between a global dimension and the most crowded view, then follow each question to the paper that advances it.</p>
 <p class="note">Sources were checked against their hypotheses and available versions. “Claimed solution” identifies an available proof claim; it does not report independent verification here. The local Lean developments were freshly rebuilt on 15 November; the completed projection proof and new carpet arguments are explained in the contribution note.</p></header>

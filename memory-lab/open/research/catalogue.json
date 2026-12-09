@@ -236,6 +236,49 @@
     ]
   },
   {
+    "id": "visibility",
+    "topic": "Shadows",
+    "status": "Claimed solution",
+    "title": "How much of a fractal can you see from far away?",
+    "question": "Look at a compact planar set from far away in a direction σ. The visible part is the set of points that no other point of the set hides. The visibility conjecture predicted that for a set of dimension above 1 the visible part has dimension 1 in almost every direction.",
+    "progress": "June 2026: Orponen–Rutar disprove the conjecture and prove the sharp bound: the visible part has Hausdorff dimension at most 3/2 in almost every direction. Orponen gives a compact set whose visible parts are 3/2-dimensional in every direction.",
+    "remaining": "Both texts are preprints. Sharp bounds for special classes, such as self-similar or Ahlfors-regular sets, are not decided by the general example. The Assouad dimension of visible parts was not considered in the checked abstracts.",
+    "sources": [],
+    "external": [
+      [
+        "https://arxiv.org/abs/2606.06965",
+        "Orponen–Rutar · the bound 3/2 · June 2026"
+      ],
+      [
+        "https://arxiv.org/abs/2606.29839",
+        "Orponen · large visible parts · June 2026"
+      ]
+    ],
+    "chapter": "/projections/#frontier"
+  },
+  {
+    "id": "spectrum-profiles",
+    "topic": "Shadows",
+    "status": "Open",
+    "title": "Which spectra can the shadows of one set have?",
+    "question": "For the Assouad dimension, the functions θ ↦ dim_A π_θF of a compact planar set are classified. What is the same classification for the Assouad spectrum, one value of the interpolation parameter at a time and all of them together?",
+    "progress": "Käenmäki’s blog post of 30 June 2026 lists this as one of four open questions, with the Marstrand question for bounded sets and the continuity of the spectrum dimension profile. Falconer–Fraser–Käenmäki show that for unbounded sets the projected spectrum can be prescribed on open sets of directions. This book classifies the profiles of the Assouad dimension: a function is a profile if and only if each set where it is at least s is a Gδ set.",
+    "remaining": "Our idea, not a theorem: the argument that gives Gδ level sets for the Assouad dimension uses only strict inequalities between counts at two scales, so it should give Gδ level sets for each θ as well. The construction does not carry over: its sets have box dimension 0, and then every spectrum of every shadow is 0. A bounded example needs positive box dimension.",
+    "sources": [
+      [
+        "2606.28830",
+        "Falconer–Fraser–Käenmäki · June 2026"
+      ]
+    ],
+    "external": [
+      [
+        "https://kaenmaki.net/blog/",
+        "Käenmäki · How wild can projections of Assouad-type dimensions be? · 30 June 2026"
+      ]
+    ],
+    "chapter": "/open/research/profiles/"
+  },
+  {
     "id": "overlaps",
     "topic": "Overlaps",
     "status": "Claimed solution",
@@ -280,11 +323,11 @@
   {
     "id": "affine",
     "topic": "Overlaps",
-    "status": "Partial solution",
+    "status": "Claimed solution",
     "title": "Does every self-affine set have a box dimension?",
     "question": "Must the exponents measured at finer and finer grids converge, or can their liminf and limsup differ?",
-    "progress": "Bárány–Käenmäki–Kolossváry prove existence for sets with upper box dimension at most 1 under strong pinching and irreducibility assumptions, without separation or translation restrictions. Li–Pan–Zhang obtain dimension and projection formulas under different matrix hypotheses.",
-    "remaining": "Neither paper covers every self-affine set. Zariski density is a substantial condition. In Li–Pan–Zhang, the equality with affinity/Lyapunov dimension uses the strong open set condition; their projection theorem has no separation assumption.",
+    "progress": "December 2026: Banaji constructs finitely many affine maps of ℝ³ with one common invertible diagonal linear part whose attractor has different lower and upper box dimensions. This is a counterexample to the folklore conjecture. Earlier, Bárány–Käenmäki–Kolossváry proved existence for sets with upper box dimension at most 1 under strong pinching and irreducibility assumptions, without separation or translation restrictions. Li–Pan–Zhang obtain dimension and projection formulas under different matrix hypotheses.",
+    "remaining": "The counterexample is a preprint and lives in ℝ³; the checked abstract says nothing about the plane, where the question stays open in general. Zariski density is a substantial condition. In Li–Pan–Zhang, the equality with affinity/Lyapunov dimension uses the strong open set condition; their projection theorem has no separation assumption.",
     "sources": [
       [
         "2607.14740",
@@ -295,7 +338,13 @@
         "Li–Pan–Zhang · October 2026"
       ]
     ],
-    "chapter": "/open/#beyond"
+    "chapter": "/open/#beyond",
+    "external": [
+      [
+        "https://arxiv.org/abs/2612.11237",
+        "Banaji · counterexample in ℝ³ · December 2026"
+      ]
+    ]
   },
   {
     "id": "quasi",
@@ -352,13 +401,34 @@
     ]
   },
   {
+    "id": "carpet-tangents",
+    "topic": "Overlaps",
+    "status": "Open",
+    "title": "Is a typical point of a carpet as crowded as the worst one?",
+    "question": "For a self-affine measure on a Gatzouras–Lalley carpet, does the pointwise Assouad dimension of the measure equal the global Assouad dimension at almost every point?",
+    "progress": "Käenmäki–Rutar give an exact formula for the largest Hausdorff dimension of a tangent of a Gatzouras–Lalley carpet, and show that points with such tangents are abundant; for Barański carpets they can be rare. Käenmäki’s blog post of 24 August 2026 states the question above as a natural conjecture, with a slice formula in which the column coding plays the main role, and asks whether abundance holds for every dominated self-affine set.",
+    "remaining": "This book’s pages on the spectrum at one point compute the pointwise spectrum of Bedford–McMullen carpets at points without long runs. The measure version and the general Gatzouras–Lalley case are open.",
+    "sources": [],
+    "external": [
+      [
+        "https://arxiv.org/abs/2410.19404",
+        "Käenmäki–Rutar · tangents and slices of carpets · to appear in ETDS"
+      ],
+      [
+        "https://kaenmaki.net/blog/",
+        "Käenmäki · Tangents and slices, from abstract to carpet · 24 August 2026"
+      ]
+    ],
+    "chapter": "/open/research/pointwise-spectrum/"
+  },
+  {
     "id": "bernoulli",
     "topic": "Overlaps",
     "status": "Claimed solution",
     "title": "Dimension one does not mean a density",
     "question": "For a Bernoulli convolution with 1/2 < λ < 1, can the measure be singular when 1/λ is not a Pisot number?",
-    "progress": "The OpenAI collection contains a manuscript claiming singularity at reciprocals of quartic Salem numbers in (1,2), and another explicit algebraic example. No formalization is listed for this family in the checked catalogue. November 2026: Kittle–Kogler prove that a self-similar measure with a density has a density in Lᵖ for some p > 1, and that the Bernoulli convolution with λ = 1 − 1/n has a continuous density for every n ≥ 588. They credit the main idea to a model and publish a Lean formalization.",
-    "remaining": "Treat this as a reported answer awaiting independent assessment. Singularity and dimension drop are different: a singular measure can have dimension 1. The separate question of non-Pisot dimension drop is not settled by this claim. The new density results give examples of regular measures; they do not decide which λ give a singular measure.",
+    "progress": "The OpenAI collection contains a manuscript claiming singularity at reciprocals of quartic Salem numbers in (1,2), and another explicit algebraic example. October 2026: Cheng–Fang–Ma–Zhang prove, by hand, that for every quartic Salem number β the Bernoulli convolution at 1/β has correlation dimension and then Hausdorff dimension strictly below 1, so it is singular; exact interval computations give drops of at least 1.4·10⁻²³ and 7.8·10⁻²² for the two parameters in (1,2). November 2026: Kittle–Kogler prove that a self-similar measure with a density has a density in Lᵖ for some p > 1, and that the Bernoulli convolution with λ = 1 − 1/n has a continuous density for every n ≥ 588. They credit the main idea to a model and publish a Lean formalization.",
+    "remaining": "These are preprints. Dimension below 1 implies singularity, so the quartic Salem case of both questions now has a proof written by people. Salem numbers of higher degree, and algebraic numbers that are neither Pisot nor Salem, remain open. The density results give examples of regular measures; they do not decide which λ give a singular measure.",
     "sources": [
       [
         "2509.22042",
@@ -366,6 +436,14 @@
       ]
     ],
     "external": [
+      [
+        "https://arxiv.org/abs/2610.12072",
+        "Cheng–Fang–Ma–Zhang · dimension drop · October 2026"
+      ],
+      [
+        "https://arxiv.org/abs/2610.09902",
+        "Cheng–Fang–Ma–Zhang · correlation dimension · October 2026"
+      ],
       [
         "https://github.com/openai/math",
         "OpenAI collection · family 153"
@@ -557,8 +635,8 @@
     "status": "Claimed solution",
     "title": "Do sufficiently large fractals determine many distances?",
     "question": "Falconer’s conjecture asks whether a compact set of Hausdorff dimension above d/2 has a distance set of positive length.",
-    "progress": "OpenAI family 073 claims the conjecture in every dimension and publishes a formalization scope. Separately, Assouad-dimension distance questions have different hypotheses and conclusions.",
-    "remaining": "Positive Lebesgue measure is stronger than dimension 1. The all-dimensional formal proof was not rebuilt in this update. It does not automatically settle all Assouad-distance questions in Fraser’s list.",
+    "progress": "OpenAI family 073 claims the conjecture in every dimension and publishes a formalization scope. November 2026: two groups give proofs in their own words that follow the plan of the manuscript. Inami–Li–Liang–Liu–Romero Acosta write it for graduate readers; Burstein–Iosevich–Yavicoli change the key steps and also show that the distance set has positive Fourier dimension. Assouad-dimension distance questions have different hypotheses and conclusions.",
+    "remaining": "All three texts are preprints. Positive Lebesgue measure is stronger than dimension 1. The all-dimensional formal proof was not rebuilt here. It does not automatically settle the Assouad-distance questions 17.9.1, 17.9.3 and 17.9.4 in Fraser’s list.",
     "sources": [
       [
         "fraser-open-problems",
@@ -569,6 +647,14 @@
       [
         "https://github.com/openai/math/blob/main/lean/docs/073.md",
         "Falconer claim · formalization scope"
+      ],
+      [
+        "https://arxiv.org/abs/2611.13789",
+        "Inami–Li–Liang–Liu–Romero Acosta · November 2026"
+      ],
+      [
+        "https://arxiv.org/abs/2611.14867",
+        "Burstein–Iosevich–Yavicoli · November 2026"
       ]
     ],
     "chapter": "/open/#machines"

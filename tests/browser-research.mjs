@@ -24,11 +24,11 @@ try{
  await page.locator('#uniform-a').fill('0.85');assert.equal(await text('#uniform-a-value'),'0.85');assert.match(await text('#uniform-description'),/Finite sampling/);
  await page.screenshot({path:'artifacts/research-densities.png'});
  await visit('#fig-audit');assert.equal(await text('#audit-false'),'1.1667');await page.locator('#audit-theta').fill('0.4');assert.equal(await text('#audit-false'),'1.3333');
- await visit('#catalogue');assert.equal(await page.locator('.question:not([hidden])').count(),25);
+ await visit('#catalogue');assert.equal(await page.locator('.question:not([hidden])').count(),28);
  await page.locator('#research-topic').selectOption('Graphs');assert.equal(await page.locator('.question:not([hidden])').count(),6);
  await page.locator('#research-search').fill('Jiang');assert.equal(await page.locator('.question:not([hidden])').count(),1);
  await page.locator('#research-status').selectOption('Open');assert.equal(await page.locator('.question:not([hidden])').count(),0);assert.equal(await page.locator('#research-empty').isVisible(),true);
- await page.locator('#research-reset').click();assert.equal(await page.locator('.question:not([hidden])').count(),25);
+ await page.locator('#research-reset').click();assert.equal(await page.locator('.question:not([hidden])').count(),28);
  await page.locator('#research-search').fill('Markov');assert.ok(await page.locator('.question:not([hidden])').count()>=1);await page.locator('#research-reset').click();
  const links=await page.locator('main a').evaluateAll(as=>[...new Set(as.map(a=>a.getAttribute('href')).filter(h=>!h.startsWith('http')))]);
  for(const href of links){const url=new URL(href,base+'/open/research/');const response=await page.request.get(url.href);assert.equal(response.status(),200,href);if(url.pathname.endsWith('.pdf'))assert.equal((await response.body()).subarray(0,4).toString(),'%PDF');else if(url.hash)assert.ok((await response.text()).includes(`id="${url.hash.slice(1)}"`),href);}
@@ -42,6 +42,6 @@ try{
  await page.emulateMedia({reducedMotion:'no-preference'});await page.reload();await page.waitForSelector('html[data-ready=true]');await visit('#fig-evidence');
  const play=page.getByRole('button',{name:'Play Amplitude a',exact:true});await play.click();await page.waitForFunction(()=>Number(document.querySelector('#evidence-a').value)>.7);assert.equal(await play.getAttribute('aria-pressed'),'true');
  await page.locator('[data-parameter="gap"]').click();assert.equal(await play.getAttribute('aria-pressed'),'false','choosing a special parameter stops the animation');assert.match(await text('#evidence-a-value'),/algebraic/);
- const plain=await browser.newContext({javaScriptEnabled:false});const nojs=await plain.newPage();await nojs.goto(base+'/open/research/');assert.equal(await nojs.locator('.question').count(),25);await plain.close();
+ const plain=await browser.newContext({javaScriptEnabled:false});const nojs=await plain.newPage();await nojs.goto(base+'/open/research/');assert.equal(await nojs.locator('.question').count(),28);await plain.close();
  assert.deepEqual(errors,[]);console.log('PASS: research guide parameters, density invariants, filters, offline PDFs, chapter links, no-JS reading, print, mobile layout and runtime errors');
 }finally{await browser.close();}

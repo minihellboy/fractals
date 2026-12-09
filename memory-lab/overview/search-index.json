@@ -880,6 +880,18 @@
     "terms": "Which functions of direction can occur?"
   },
   {
+    "title": "How much of a fractal can you see from far away?",
+    "url": "/open/research/#visibility",
+    "topic": "Research guide",
+    "terms": "How much of a fractal can you see from far away?"
+  },
+  {
+    "title": "Which spectra can the shadows of one set have?",
+    "url": "/open/research/#spectrum-profiles",
+    "topic": "Research guide",
+    "terms": "Which spectra can the shadows of one set have?"
+  },
+  {
     "title": "Exact overlaps on the line",
     "url": "/open/research/#overlaps",
     "topic": "Research guide",
@@ -908,6 +920,12 @@
     "url": "/open/research/#carpets",
     "topic": "Research guide",
     "terms": "How many changes of scaling can a carpet have?"
+  },
+  {
+    "title": "Is a typical point of a carpet as crowded as the worst one?",
+    "url": "/open/research/#carpet-tangents",
+    "topic": "Research guide",
+    "terms": "Is a typical point of a carpet as crowded as the worst one?"
   },
   {
     "title": "Dimension one does not mean a density",
@@ -1026,6 +1044,12 @@
     "url": "/open/research/problems/#part-h",
     "topic": "Problem list",
     "terms": "Part H. The spectrum at one point"
+  },
+  {
+    "title": "Part I. Questions from the literature of 2026",
+    "url": "/open/research/problems/#part-i",
+    "topic": "Problem list",
+    "terms": "Part I. Questions from the literature of 2026"
   },
   {
     "title": "Which shadow profiles exist",
