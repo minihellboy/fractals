@@ -18,6 +18,8 @@ The order of the exhibits is the list KEYS in memory-lab/<topic>/app.mjs.
 
 Run:  python scripts/build_exhibit_page.py data
       python scripts/build_exhibit_page.py chaos
+      python scripts/build_exhibit_page.py open/research/pointwise-spectrum    (a result page in the same form)
+      python scripts/build_exhibit_page.py open/research/pointwise-further     (the second result page on this subject)
 """
 from pathlib import Path
 import re
@@ -87,7 +89,9 @@ def build(topic, name):
     return len(sections), len(unique)
 
 
-NAMES = {'data': 'Fractals with data', 'chaos': 'Chaos from one rule', 'scaling': 'Scaling laws', 'noise': 'Noise and chance', 'zoom': 'Zooming in'}
+NAMES = {'data': 'Fractals with data', 'chaos': 'Chaos from one rule', 'scaling': 'Scaling laws', 'noise': 'Noise and chance', 'zoom': 'Zooming in',
+         'open/research/pointwise-spectrum': 'The Assouad spectrum at one point',
+         'open/research/pointwise-further': 'The spectrum at one point: five further results'}
 
 if __name__ == '__main__':
     topic = sys.argv[1] if len(sys.argv) > 1 else 'data'

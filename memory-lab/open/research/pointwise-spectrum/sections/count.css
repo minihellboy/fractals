@@ -1,0 +1,20 @@
+@layer layout {
+  /* A fraction in a formula. */
+  .frac { display: inline-grid; grid-template-rows: auto auto; justify-items: center; vertical-align: middle; margin: 0 .12em; font-size: .9em; line-height: 1.3; }
+  .frac > :first-child { padding: 0 .4em 2px; border-bottom: 1px solid currentColor; }
+  .frac > :last-child { padding: 2px .4em 0; }
+  .topic-pointwise .display-math sup { font-size: .68em; }
+  .topic-pointwise .typeset .status { margin: 0 1px; }
+  .topic-pointwise h3 .status { vertical-align: .3em; margin-left: 4px; }
+  .topic-pointwise .result-card { margin: 1.3em 0; }
+  .topic-pointwise .result-card p > b + .status { margin-left: 7px; }
+  .topic-pointwise .result-card .display-math { margin: .5em 0 0; padding-left: .6em; font: 19px/1.5 var(--serif); overflow-x: auto; }
+  .topic-pointwise .row > .text > .result-card:last-child { margin-bottom: 0; }
+  /* Drawings that do not move. */
+  .article figure.still svg { display: block; width: 100%; height: auto; }
+  /* On a narrow screen a drawing keeps a width at which its labels can be read, and moves sideways in its own box. */
+  .article figure.still .still-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { .article figure.still svg { min-width: 580px; } }
+  .row > figure.still { max-width: 760px; }
+  .topic-pointwise .status-key { margin-bottom: 4px; }
+}

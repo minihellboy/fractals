@@ -340,3 +340,85 @@ rebuild of the formal proof.
    which every count of Part C rests.
 4. Results 4 and 5 of Part B, and Theorems 6 to 8 of our note. Result 4 needs the
    inverse theorem of Hochman, which is not formal anywhere that we know.
+
+## Part H. The spectrum at one point
+
+Added on 9 December 2026. For a point `x` of a set `K ⊂ ℝ^d` and `0 < θ < 1`, the *pointwise
+Assouad spectrum* is `φ_x(θ) = limsup_{r → 0} log N_r(K ∩ B(x, r^θ)) / ((1 − θ) log(1/r))`.
+The lower limit gives the *pointwise lower spectrum*. The *pointwise Assouad dimension*
+`dim_A(K, x)` is the infimum of the `s ≥ 0` for which there are `C` and `ρ > 0` with
+`N_r(K ∩ B(x,R)) ≤ C (R/r)^s` for all `0 < r ≤ R < ρ`. *Rule 1*: `(1 − θ) φ(θ)` does not
+increase. *Rule 2*: `(d − (1 − θ) φ(θ)) / θ` does not increase. For a measure `ν`, the
+*pointwise Assouad spectrum* `dim_A^θ(ν, x)` is the least `s` for which there is `C` with
+`ν(B(x, R)) / ν(B(x, R^{1/θ})) ≤ C (R / R^{1/θ})^s` for all small `R`.
+
+> **Known (ours, Lean).** A function `φ` on `(0,1)` with values in `[0,d]` is `φ_x` for a point
+> `x` of a set in `ℝ^d` if and only if it obeys rule 1 and rule 2. Let `X ⊂ ℝ^D` be compact
+> with first coordinate `0` at each of its points, and let `ψ` be a function on `X`. A compact
+> `K ⊇ X` in `ℝ^D` with `dim_A(K, x) = ψ(x)` for all `x ∈ X` exists if and only if
+> `dim_A(X, x) ≤ ψ(x) ≤ D` on `X` and each set `{x ∈ X : ψ(x) ≥ s}` is a `G_δ` set in `X`.
+> If `N_r(K) ≤ C r^{−s_0}` for all `r ≤ 1`, then `dim_H {x ∈ K : φ_x(θ) ≥ g} ≤ (s_0 − (1 − θ) g) / θ`.
+>
+> **Known (ours, by hand).** Let `ν` be a Bernoulli measure on sequences of `m` digits. Let
+> `F_0(α)` be the Hausdorff dimension of the set of points where `ν` has the local dimension `α`
+> (the classical spectrum), and let `F_1(α) = max_{β ≤ α} F_0(β)`. Then
+> `dim_H {x : dim_A^θ(ν, x) = α} = θ F_1(α) + (1 − θ) F_0(α)`. For a Bedford–McMullen carpet
+> with `m` columns and `n` rows let `γ = log m / log n`, let `M` be the number of columns with
+> a chosen cell and `C_i` the number of chosen cells in the column `i`. At a point `x` whose
+> column digits have no long runs, `φ_x(θ) = log_m M + A_θ(x)` for `θ ≥ γ`. Here `A_θ(x)` is the
+> upper limit of the mean of `log_n C_i` over the column digits of `x` at the places
+> `k + 1, …, k/θ`.
+
+#### Problem H1. The spectrum at a point of a set with a given spectrum
+
+> Let `Φ` be the Assouad spectrum of a set in `ℝ^d`. Which functions are `φ_x` for a point `x`
+> of a set with the Assouad spectrum `Φ`?
+
+Necessary (ours, Lean): rule 1, rule 2, `φ_x ≤ Φ`, and
+`(1 − η) φ_x(η) ≤ (θ − η) φ_x(η/θ) + (1 − θ) Φ(θ)` for `η < θ`. It is open whether these
+conditions are enough. A first case: `Φ` constant.
+
+#### Problem H2. Level sets for a measure, all parameters at once
+
+> Let `ν` be a Bernoulli measure with unequal weights. Which functions `ψ` on `(0,1)` are
+> `θ ↦ dim_A^θ(ν, x)` for a point `x`? For such `ψ`, is
+> `dim_H {x : dim_A^θ(ν, x) = ψ(θ) for all θ} = inf_θ [θ F_1(ψ(θ)) + (1 − θ) F_0(ψ(θ))]`?
+
+Known (ours, by hand): the upper bound `≤`, and equality for one family of functions (digits
+of a second law in windows of one ratio). Also open: the same question for self-similar
+measures whose pieces have two different sizes.
+
+#### Problem H3. A chosen dimension without the extra coordinate
+
+> Let `X ⊂ ℝ^d` be compact and let `ψ : X → [0, d]` satisfy `dim_A(X, x) ≤ ψ(x)` and the `G_δ`
+> condition. Is there a compact `K` with `X ⊆ K ⊂ ℝ^d` and `dim_A(K, x) = ψ(x)` for all `x ∈ X`?
+
+The theorem above gives `K` in `ℝ^{d+1}`. A first case: `X` the middle-third Cantor set in
+the line and `ψ` with values in `[log 2 / log 3, 1]`.
+
+#### Problem H4. A chosen spectrum at every point
+
+> Let `X` be as in the theorem. For each `x ∈ X` let `φ_x` be a function that obeys rule 1 and
+> rule 2 and is at least the pointwise Assouad spectrum of `X` at `x`. Suppose that each set
+> `{x ∈ X : φ_x(θ) ≥ s}` is a `G_δ` set. Is there a compact `K ⊇ X` whose pointwise Assouad
+> spectrum at each `x ∈ X` is `φ_x`?
+
+Known (ours, sketch): the `G_δ` condition is necessary. A first case: conditions at two values
+of `θ` only.
+
+#### Problem H5. Level sets on a carpet
+
+> For a Bedford–McMullen carpet `K` and `0 < θ < 1`, find `dim_H {x ∈ K : φ_x(θ) = s}`.
+
+Known (ours, by hand): the value of `φ_x(θ)` at points with no long runs, and at almost every
+point for each Bernoulli measure. A first case: 2 columns, 3 rows, column counts 2 and 1,
+`θ = log 2 / log 3`.
+
+#### Problem H6. The bound for crowded points
+
+> For which `θ`, `g` and `s_0` is there a set with `N_r(K) ≤ C r^{−s_0}` and
+> `dim_H {x ∈ K : φ_x(θ) ≥ g} = (s_0 − (1 − θ) g) / θ`?
+
+Known: the segments at the heights `1/n` with `s_0 = 3/2`, for each `θ < 1/2` at one value of
+`g` (ours, Lean). Each Bedford–McMullen carpet, for each `θ ≤ log m / log n` at one value of
+`g` (ours, by hand).

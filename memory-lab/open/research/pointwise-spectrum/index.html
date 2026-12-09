@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="An interactive book on self-similarity. The Assouad spectrum at one point of a set: the count at two sizes, the two rules that describe every such function, the construction of a set for each function, the comparison with the Assouad spectrum of the whole set, a set that hides its crowding, and typical points. With proofs checked in Lean.">
+  <title>Self-similarity — The Assouad spectrum at one point</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/typeset.css">
+  <link rel="stylesheet" href="/article.css">
+  <link rel="stylesheet" href="../results.css">
+  <link rel="stylesheet" href="page.css">
+<script src="/theme.js?v=606e532c4a"></script>
+<link rel="stylesheet" href="/navigation.css?v=63f02570f3">
+</head>
+<body class="topic-pointwise" data-figs="open/research/pointwise-spectrum/figs">
+  <!-- This page is made by scripts/build_exhibit_page.py open/research/pointwise-spectrum from template.html and the
+       files in sections/. Change those files and run the script. Do not edit index.html. -->
+    <a class="skip-link" href="#count">Skip to the first step</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity overview"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <nav class="menus" aria-label="Book pages"><details class="menu"><summary>Theory</summary><div class="topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/chaos/">Chaos</a><a href="/space/">In space</a><a href="/scaling/">Scaling laws</a><a href="/noise/">Noise and chance</a><a href="/work/">At work</a><a href="/data/">With data</a></div></details><details class="menu"><summary>Topics</summary><div class="topics"><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></div></details><details class="menu here"><summary>Research</summary><div class="topics"><a href="/open/research/">Research guide</a><a href="/open/research/problems/">Problem list</a><strong>Results</strong><a href="/open/research/profiles/">Which shadow profiles exist</a><a href="/open/research/fixed-dimension/">Shadows of a set of given dimension</a><a href="/open/research/local-shadows/">Local shadows and sums of finite sets</a><a href="/open/research/carpet-bounds/">How many transitions a carpet can have</a><a href="/open/research/four-crossings/">Four crossings and the six-map maximum</a><a href="/open/research/pointwise-spectrum/" aria-current="page">The Assouad spectrum at one point</a><a href="/open/research/pointwise-further/">The spectrum at one point: five further results</a><strong>Short notes</strong><a href="/notes/six-maps/">Why six maps give ten transitions</a><a href="/notes/distance-bounds/">Why distance estimates work</a></div></details><details class="menu"><summary>Experiments</summary><div class="topics"><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a><a href="/experiments/distance/">Distance to a fractal</a><a href="/experiments/quaternion/">Julia sets in four dimensions</a></div></details></nav>
+    <span class="page-name">The Assouad spectrum at one point</span>
+    <nav class="progress" aria-label="Steps of this page"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+    <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </header>
+
+  <main class="article" id="top">
+    <header class="opening typeset">
+      <h1>The Assouad spectrum at one point</h1>
+      <p class="lede">How crowded is a set near one of its points? Fix the point. Take a window around it and a much smaller cell size, and count the cells that the set needs inside the window. The count gives an exponent, and the exponent depends on a parameter θ that ties the two sizes together. So each point of a set has a function of θ: its <em>pointwise Assouad spectrum</em>. Käenmäki and Rutar defined it in 2023, in one remark. This page answers the first questions about it in six steps. The answers are results of this project. Nobody has refereed them. The Lean proof assistant has checked the main statements. A second page, <a href="/open/research/pointwise-further/">five further results</a>, uses the spectrum for the error of an estimate, for measures and for carpets. For the Assouad dimension itself, see <a href="/zoom/">Zooming in</a>.</p>
+      <p class="status-key not-typeset"><span><span class="status status-proved">Proved</span>published, with a proof</span><span><span class="status status-ours">Ours</span>a proof of this project, not refereed</span><span><span class="status status-formal">Formal</span>also checked by the Lean proof assistant</span><span><span class="status status-open">Open</span>not known</span></p>
+      <nav class="contents not-typeset" aria-label="Contents"><ol>
+        <li><a href="#count"><span class="cell-no">1</span>Count at two sizes</a></li>
+        <li><a href="#rules"><span class="cell-no">2</span>Two rules that every point obeys</a></li>
+        <li><a href="#build"><span class="cell-no">3</span>Build a set for any such function</a></li>
+        <li><a href="#chain"><span class="cell-no">4</span>One point against the whole set</a></li>
+        <li><a href="#hidden"><span class="cell-no">5</span>A set that hides its crowding</a></li>
+        <li><a href="#typical"><span class="cell-no">6</span>Most points are ordinary</a></li>
+      </ol></nav>
+    </header>
+
+    <section class="chapter" id="count" data-short="Count at two sizes">
+      <h2><span class="cell-no">1</span>Count at two sizes</h2>
+      <p class="hook">Pick a window and a cell size. Count the cells that the set needs.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>Take a set <i>K</i> in the plane and a point <i class="k4" data-hl="x">x</i> of <i>K</i>. Draw a square <em>window</em> around <i class="k4">x</i>. Its half-side is <i class="k1" data-hl="R">R</i>. Lay a grid of small <em>cells</em> of side <i class="k2" data-hl="r">r</i> over it. Count the cells in the window that hold a point of <i>K</i>. Call the count <i class="k3" data-hl="N">N</i>.</p>
+          <p>One number <i>θ</i> between 0 and 1 ties the two sizes together:</p>
+          <p class="display-math not-typeset"><i class="k1">R</i> = <i class="k2">r</i><sup><i>θ</i></sup></p>
+          <p>For <i>θ</i> close to 1 the window is only a little larger than a cell. For <i>θ</i> close to 0 it is far larger.</p>
+          <p>The figure does this for one set, the <em>comb</em>. The comb is made of horizontal segments of length 1, at the heights 1, 1/2, 1/3, 1/4, … and at the height 0. The segments pile up at the bottom. The point <i class="k4">x</i> is the middle of the bottom segment.</p>
+          <ol class="try">
+            <li><button class="set" data-for="count-window" data-set='{"theta":0.25,"u":6}'><i>θ</i> = 0.25</button> A large window. Five lines are apart: each has a row of cells of its own. Lower down the lines are closer than one cell, and every cell is occupied.</li>
+            <li><button class="set" data-for="count-window" data-set='{"theta":0.5,"u":6}'><i>θ</i> = 0.5</button> All the lines in the window are closer than one cell. The comb fills the half window.</li>
+            <li><button class="set" data-for="count-window" data-set='{"theta":0.75,"u":12}'><i>θ</i> = 0.75</button> A small window, deep in the pile. Again every cell is occupied.</li>
+          </ol>
+          <p>Then make the cells smaller with the second slider. The question "how crowded is the comb at <i class="k4">x</i>?" has an answer that depends on <i>θ</i>.</p>
+        </div>
+        <figure class="live not-typeset" id="count-window" data-fig="window" data-opts='{"theta":0.25,"u":6}'></figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Let the cells shrink</h3>
+          <p>One line through the window meets about <i class="k1">R</i>/<i class="k2">r</i> cells. A full window has about (<i class="k1">R</i>/<i class="k2">r</i>)² cells. So compare the count with a power of this ratio:</p>
+          <p class="display-math not-typeset"><i class="k3">N</i> ≈ (<i class="k1">R</i> / <i class="k2">r</i>)<sup><i class="k3" data-hl="s">s</i></sup></p>
+          <p>One count cannot give the exponent <i class="k3">s</i>. So keep <i>θ</i> fixed and let the cells shrink. The window <i class="k1">R</i> = <i class="k2">r</i><sup><i>θ</i></sup> shrinks with them. Plot the count against the ratio, both on logarithmic axes. The points fall on a line. The slope of the line is <i class="k3">s</i>.</p>
+          <p>Try <button class="set" data-for="count-slope" data-set='{"theta":0.1}'><i>θ</i> = 0.1</button> <button class="set" data-for="count-slope" data-set='{"theta":0.25}'><i>θ</i> = 0.25</button> <button class="set" data-for="count-slope" data-set='{"theta":0.4}'><i>θ</i> = 0.4</button> <button class="set" data-for="count-slope" data-set='{"theta":0.6}'><i>θ</i> = 0.6</button>. The slope goes up from 1.56 to 2 and stays there.</p>
+          <p>The right panel shows the slope for every <i>θ</i>. For the comb at the point <i class="k4">x</i> it is</p>
+          <p class="display-math not-typeset">φ<sub><i>x</i></sub>(<i>θ</i>) = min( 2, 1 + <span class="frac"><span>1</span><span>2 (1 − <i>θ</i>)</span></span> )</p>
+          <p>This function is the <em>pointwise Assouad spectrum</em> of the comb at <i class="k4">x</i>.</p>
+        </div>
+        <figure class="live not-typeset" id="count-slope" data-fig="slope" data-opts='{"theta":0.25}'></figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>The definition</h3>
+        <p>Let <i>K</i> be a set in space of dimension <i>d</i>, let <i>x</i> be a point of <i>K</i>, and let 0 &lt; <i>θ</i> &lt; 1. Then</p>
+        <p class="display-math not-typeset">φ<sub><i>x</i></sub>(<i>θ</i>) = lim sup<sub><i>r</i> → 0</sub> <span class="frac"><span>log <i>N</i>( <i>K</i> ∩ <i>B</i>(<i>x</i>, <i>r</i><sup><i>θ</i></sup>), <i>r</i> )</span><span>(1 − <i>θ</i>) log (1/<i>r</i>)</span></span></p>
+        <p>Here <i>B</i>(<i>x</i>, <i>R</i>) is the ball around <i>x</i> with radius <i>R</i>, and <i>N</i>(<i>E</i>, <i>r</i>) is the least number of balls of radius <i>r</i> that cover the set <i>E</i>. The cells of a grid give the same exponent, because the two counts differ by a bounded factor. The "lim sup" is the upper limit: the largest value that the exponent keeps coming back to as <i>r</i> → 0. The lower limit gives a second function, the <em>pointwise lower spectrum</em>. The exponent comes close to every value between the two limits, again and again <span class="status status-ours">Ours</span> <span class="status status-formal">Formal</span>.</p>
+        <p>Käenmäki and Rutar give this definition in one remark of their paper on tangents (Section 1.3). They prove nothing about it there. They write that they expect its properties to differ much from those of the pointwise Assouad dimension. That number uses every pair of sizes <i>r</i> ≤ <i>R</i> near <i>x</i>, not only <i>R</i> = <i>r</i><sup><i>θ</i></sup>: it is the least exponent that bounds all these counts. The spectrum at <i>x</i> is never more than it. A search of the literature on 9 December 2026 found no paper with results about the spectrum at a point. The steps that follow are our own work.</p>
+        <p>The first version of their paper also says what its authors expected for carpets. One part of this holds and one part does not: see <a href="/open/research/pointwise-further/#carpet">step 5 of the second page</a>.</p>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the count for the comb</summary>
+        <p><b>Which lines merge.</b> The lines at the heights 1/<i>n</i> and 1/(<i>n</i> + 1) are 1/(<i>n</i>(<i>n</i> + 1)) apart. A cell of side <i>r</i> separates them only if this distance is more than <i>r</i>, so only while <i>n</i> is below about 1/√<i>r</i>. These lines lie above the height √<i>r</i>. There are about 1/√<i>r</i> of them, and each has a row of cells of its own. Below the height √<i>r</i> every row of cells is occupied. That makes about √<i>r</i> / <i>r</i> = 1/√<i>r</i> more rows.</p>
+        <p><b>A small window, <i>θ</i> ≥ 1/2.</b> Then <i>R</i> = <i>r</i><sup><i>θ</i></sup> is at most √<i>r</i>, and the window lies in the part where every row is occupied. The comb has about 2 (<i>R</i>/<i>r</i>)² cells there. The exponent is 2.</p>
+        <p><b>A large window, <i>θ</i> &lt; 1/2.</b> The window holds about 2/√<i>r</i> occupied rows, and each row has about 2<i>R</i>/<i>r</i> cells. So <i>N</i> is about 4 (<i>R</i>/<i>r</i>) / √<i>r</i>. Because <i>R</i>/<i>r</i> = <i>r</i><sup>−(1 − <i>θ</i>)</sup>, the factor 1/√<i>r</i> is (<i>R</i>/<i>r</i>) to the power 1/(2(1 − <i>θ</i>)). The exponent is 1 + 1/(2(1 − <i>θ</i>)).</p>
+        <p><b>What Lean has checked.</b> The limit 1 + 1/(2(1 − <i>θ</i>)) for <i>θ</i> &lt; 1/2, at every point of the bottom segment (<code>comb_tendsto_scaleExponent</code> in <code>Comb.lean</code>). The value 2 for <i>θ</i> ≥ 1/2 follows from two facts of step 2: a spectrum is continuous, and the largest value stays for every larger <i>θ</i>.</p>
+        <p><b>The figure.</b> It counts the cells of the grid exactly, for the cell sizes 2<sup>−6</sup> to 2<sup>−50</sup>. The slope is fitted to the counts from 2<sup>−30</sup> on.</p>
+      </details>
+    </section>
+
+    <section class="chapter" id="rules" data-short="Two rules for every point">
+      <h2><span class="cell-no">2</span>Two rules that every point obeys</h2>
+      <p class="hook">A smaller window holds less. Smaller cells cannot fill a window more.</p>
+
+      <div class="prose typeset">
+        <p>Which functions can be the spectrum of a set at a point? Two facts about counting limit them. Both hold for every set and every point. The two figures show them on a set without any pattern.</p>
+      </div>
+
+      <div class="pair rules-pair">
+        <figure class="live not-typeset" id="rules-window" data-fig="cells" data-opts='{"mode":"window","value":6}'><figcaption><b class="k1">Rule 1.</b> Keep the cells and shrink the window. The count <i class="k3">N</i> cannot go up.</figcaption></figure>
+        <figure class="live not-typeset" id="rules-grain" data-fig="cells" data-opts='{"mode":"grain","value":3}'><figcaption><b class="k2">Rule 2.</b> Keep the window and halve the cells. Each occupied cell splits into at most 4 cells. So the occupied share of the cells cannot go up.</figcaption></figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>The two rules as formulas</h3>
+        <p>At the cell size <i>r</i> and the parameter <i>θ</i>, the count is about (<i>R</i>/<i>r</i>)<sup>φ(<i>θ</i>)</sup> with <i>R</i> = <i>r</i><sup><i>θ</i></sup>. Written with <i>r</i> alone, the count is <i>r</i> to the power −(1 − <i>θ</i>) φ(<i>θ</i>).</p>
+        <p><b class="k1" data-hl="r1">Rule 1.</b> A larger <i>θ</i> means a smaller window around the same cells. The count cannot go up. So:</p>
+        <p class="display-math not-typeset"><span class="k1">(1 − <i>θ</i>) φ(<i>θ</i>)</span>&emsp;does not increase with <i>θ</i></p>
+        <p><b class="k2" data-hl="r2">Rule 2.</b> Now keep the window <i>R</i>. Then <i>r</i> = <i>R</i><sup>1/<i>θ</i></sup>, and a smaller <i>θ</i> means smaller cells. In space of dimension <i>d</i> the window has about (<i>R</i>/<i>r</i>)<sup><i>d</i></sup> cells. The occupied share of them is <i>R</i> to the power (<i>d</i> − (1 − <i>θ</i>) φ(<i>θ</i>)) / <i>θ</i> − <i>d</i>. The share cannot go up when the cells get smaller. Because <i>R</i> is less than 1, this power cannot go down when <i>θ</i> goes down. So:</p>
+        <p class="display-math not-typeset"><span class="frac k2"><span><i>d</i> − (1 − <i>θ</i>) φ(<i>θ</i>)</span><span><i>θ</i></span></span>&emsp;does not increase with <i>θ</i></p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (the functions that occur).</b><span class="status status-ours">Ours</span><span class="status status-formal">Formal</span></p>
+          <p>Let φ be a function on the interval (0, 1), and let <i>d</i> be a dimension. There is a set <i>K</i> in space of dimension <i>d</i> and a point <i>x</i> of <i>K</i> with φ<sub><i>x</i></sub>(<i>θ</i>) = φ(<i>θ</i>) for every <i>θ</i>, if and only if 0 ≤ φ ≤ <i>d</i> and φ obeys rule 1 and rule 2. The set can then be chosen compact and countable, and such that the exponent has a limit as <i>r</i> → 0.</p>
+        </div>
+        <p>So these two rules are the only rules. Step 3 builds the set. Read as slopes, rule 1 says that the count cannot fall when the window grows, and rule 2 says that the count grows at most as fast as for the full space when the cells shrink. The slope in the window size can be more than <i>d</i>: see <a href="/open/research/pointwise-further/#slopes">step 2 of the second page</a>. The same theorem holds for the pointwise lower spectrum. The pictures on this page use the plane, where <i>d</i> = 2.</p>
+      </div>
+
+      <div class="row flip top">
+        <div class="text typeset">
+          <h3>One value limits the others</h3>
+          <p>Suppose the spectrum is known at one parameter: φ(<i>θ</i><sub>0</sub>) = <i data-hl="v">v</i>. The rules then limit the value at every other <i>θ</i>. Drag the point in the figure. The grey region holds the values that are still possible. A click beside the point moves the reading line.</p>
+          <ol class="try">
+            <li><button class="set" data-for="rules-region" data-set='{"t0":0.5,"v":1,"probe":0.6}'><i>v</i> = 1 at <i>θ</i><sub>0</sub> = 0.5</button> To the right of the point, <b class="k1" data-hl="r1">rule 1</b> is the upper edge and <b class="k2" data-hl="r2">rule 2</b> is the lower edge. To the left they change places.</li>
+            <li><button class="set" data-for="rules-region" data-set='{"t0":0.5,"v":2,"probe":0.8}'><i>v</i> = 2</button> The largest value. To the right only the value 2 is left. A point that is as crowded as possible for one <i>θ</i> stays so for every larger <i>θ</i>.</li>
+            <li><button class="set" data-for="rules-region" data-set='{"t0":0.5,"v":0,"probe":0.8}'><i>v</i> = 0</button> The same holds for the value 0.</li>
+            <li><button class="set" data-for="rules-region" data-set='{"t0":0.1,"v":1,"probe":0.6}'><i>v</i> = 1 at <i>θ</i><sub>0</sub> = 0.1</button> A value at a small <i>θ</i> says little about a large <i>θ</i>. From <i>θ</i> = 0.55 on, every value from 0 to 2 is possible.</li>
+          </ol>
+          <div class="result-card not-typeset">
+            <p><b>Theorem (two parameters).</b><span class="status status-ours">Ours</span><span class="status status-formal">Formal</span></p>
+            <p>Take two parameters <i>θ</i><sub>1</sub> &lt; <i>θ</i><sub>2</sub> and two numbers <i>v</i><sub>1</sub>, <i>v</i><sub>2</sub> between 0 and <i>d</i>. A set and a point with the spectrum <i>v</i><sub>1</sub> at <i>θ</i><sub>1</sub> and <i>v</i><sub>2</sub> at <i>θ</i><sub>2</sub> exist if and only if the two rules hold for this pair. So every point of the grey region occurs, and no point outside it.</p>
+          </div>
+        </div>
+        <figure class="live not-typeset" id="rules-region" data-fig="region" data-opts='{"t0":0.5,"v":1,"probe":0.6}'></figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>What the rules force <span class="status status-ours">Ours</span> <span class="status status-formal">Formal</span></h3>
+        <ul>
+          <li><b>No jumps.</b> A spectrum is a continuous function. Between two parameters <i>s</i> and <i>t</i> of an interval from <i>a</i> to <i>b</i>, it changes by at most <i>d</i> · |<i>t</i> − <i>s</i>| / (<i>a</i> (1 − <i>b</i>)).</li>
+          <li><b>A limit at 0.</b> The spectrum has a limit as <i>θ</i> → 0.</li>
+          <li><b>No limit at 1, in general.</b> The function <i>d</i> · (1/2 + ¼ sin log (1/(1 − <i>θ</i>))) obeys both rules. It swings up and down for ever as <i>θ</i> → 1. It is the "Wave" in the figures of steps 3 and 4.</li>
+          <li><b>The extreme values stay.</b> If a spectrum has the value <i>d</i> at one parameter, it has the value <i>d</i> at every larger parameter. The same holds for the value 0.</li>
+          <li><b>New functions from old.</b> If two functions obey the rules, then so do the larger of the two, the smaller of the two, and every weighted mean of them.</li>
+        </ul>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the two rules</summary>
+        <p><b>Rule 1.</b> Take <i>η</i> ≤ <i>θ</i>. Then <i>r</i><sup><i>θ</i></sup> ≤ <i>r</i><sup><i>η</i></sup>. The window for <i>θ</i> lies in the window for <i>η</i>, so it needs no more balls of radius <i>r</i>. The count for a parameter <i>t</i> is <i>r</i> to the power −(1 − <i>t</i>) times the exponent. So (1 − <i>θ</i>) φ(<i>θ</i>) ≤ (1 − <i>η</i>) φ(<i>η</i>).</p>
+        <p><b>Rule 2.</b> Fix the window <i>R</i> and take <i>η</i> ≤ <i>θ</i>. The cells are <i>r</i> = <i>R</i><sup>1/<i>θ</i></sup> for <i>θ</i> and the smaller <i>r′</i> = <i>R</i><sup>1/<i>η</i></sup> for <i>η</i>. One ball of radius <i>r</i> is covered by at most <i>C</i> · (<i>r</i>/<i>r′</i>)<sup><i>d</i></sup> balls of radius <i>r′</i>, with a number <i>C</i> that depends on <i>d</i> only. So the count for <i>r′</i> is at most <i>C</i> · (<i>r</i>/<i>r′</i>)<sup><i>d</i></sup> times the count for <i>r</i>. In exponents:</p>
+        <p class="display-math not-typeset"><i>θ</i> (1 − <i>η</i>) φ(<i>η</i>) ≤ <i>η</i> (1 − <i>θ</i>) φ(<i>θ</i>) + <i>d</i> (<i>θ</i> − <i>η</i>)</p>
+        <p>This says that (<i>d</i> − (1 − <i>θ</i>) φ(<i>θ</i>)) / <i>θ</i> does not increase.</p>
+        <p><b>Two parameters.</b> For <i>θ</i><sub>1</sub> &lt; <i>θ</i><sub>2</sub> the two rules read (1 − <i>θ</i><sub>2</sub>) <i>v</i><sub>2</sub> ≤ (1 − <i>θ</i><sub>1</sub>) <i>v</i><sub>1</sub> and <i>θ</i><sub>2</sub> (1 − <i>θ</i><sub>1</sub>) <i>v</i><sub>1</sub> ≤ <i>θ</i><sub>1</sub> (1 − <i>θ</i><sub>2</sub>) <i>v</i><sub>2</sub> + <i>d</i> (<i>θ</i><sub>2</sub> − <i>θ</i><sub>1</sub>). With equality, the first is the blue edge of the figure and the second is the brown edge.</p>
+        <p><b>In Lean.</b> The theorem is <code>exists_assouadSpectrumAt_eq_iff</code>, and <code>exists_lowerSpectrumAt_eq_iff</code> for the lower spectrum (<code>Classification.lean</code>). The theorem for two parameters is <code>exists_assouadSpectrumAt_pair_iff</code>. The list "What the rules force" is in <code>Shape.lean</code> and <code>Oscillation.lean</code>.</p>
+      </details>
+    </section>
+
+    <section class="chapter" id="build" data-short="Build a set for any such function">
+      <h2><span class="cell-no">3</span>Build a set for any such function</h2>
+      <p class="hook">One small grid for each window and each θ. The two rules keep the grids out of each other's way.</p>
+
+      <div class="row top">
+        <div class="text typeset">
+          <p>Take a function φ that obeys the two rules. We build a set around the point 0 whose spectrum at 0 is φ. The set is made of small square grids of points.</p>
+          <ol class="steps">
+            <li><b>One grid.</b> Fix a parameter <i class="k2" data-hl="a">a</i> between 0 and 1 and a whole number <i>m</i>. For <i>θ</i> = <i class="k2">a</i>, the window <i>R</i> = 2<sup>−<i>m</i></sup> belongs with the cells <i>r</i> = 2<sup>−<i>m</i>/<i>a</i></sup>. Put a square grid of points at the distance of about 2<sup>−<i>m</i></sup> from 0. Its points are <i>r</i> apart. Choose its side such that it has (<i>R</i>/<i>r</i>)<sup>φ(<i>a</i>)</sup> points. This is the count that φ asks for at <i>θ</i> = <i class="k2">a</i>.</li>
+            <li><b>One family.</b> Do this for every <i>m</i>, with the same <i class="k2">a</i>. Seen from 0, the family gives the right count at <i>θ</i> = <i class="k2">a</i>. At every other <i>θ</i> it gives the smallest count that the two rules allow. Its curve is the lower edge of the grey region of step 2.</li>
+            <li><b>All families.</b> Take parameters <i class="k2">a</i><sub>1</sub>, <i class="k2">a</i><sub>2</sub>, … that come close to every number between 0 and 1, and put all their families into one set. At each <i>θ</i>, the family that gives the largest count decides. So the spectrum of the set is the upper envelope of the family curves. Each curve lies below φ and touches φ at its own parameter. Because φ is continuous, the envelope is φ.</li>
+            <li><b>Order.</b> The grids for the number <i>m</i> lie in the shell between the distances 2<sup>−<i>m</i></sup>/2 and 2<sup>−<i>m</i></sup>, and each family starts at a shell of its own. So only finitely many families have a grid in one shell, and each shell holds finitely many points. The set, with the point 0, is compact and countable.</li>
+          </ol>
+        </div>
+        <figure class="still not-typeset" id="build-shells">
+          <div class="still-scroll"><svg viewBox="0 0 700 262" role="img" aria-label="The point 0 on the left. To its right, shells at the distances 1/16, 1/8, 1/4, 1/2 and 1. Each shell holds one small square grid of points of a blue family and one of a brown family. The grids nearer to 0 have more points.">
+          <g font-family="system-ui, sans-serif" font-size="13">
+          <line x1="660" y1="44" x2="660" y2="212" stroke="var(--line-strong)" stroke-dasharray="4 4"/><text x="660" y="232" text-anchor="middle" fill="var(--muted)">1</text>
+          <line x1="520" y1="44" x2="520" y2="212" stroke="var(--line-strong)" stroke-dasharray="4 4"/><text x="520" y="232" text-anchor="middle" fill="var(--muted)">1/2</text>
+          <line x1="380" y1="44" x2="380" y2="212" stroke="var(--line-strong)" stroke-dasharray="4 4"/><text x="380" y="232" text-anchor="middle" fill="var(--muted)">1/4</text>
+          <line x1="240" y1="44" x2="240" y2="212" stroke="var(--line-strong)" stroke-dasharray="4 4"/><text x="240" y="232" text-anchor="middle" fill="var(--muted)">1/8</text>
+          <line x1="100" y1="44" x2="100" y2="212" stroke="var(--line-strong)" stroke-dasharray="4 4"/><text x="100" y="232" text-anchor="middle" fill="var(--muted)">1/16</text>
+          <line x1="40" y1="212" x2="672" y2="212" stroke="var(--ink)"/>
+          <circle cx="40" cy="212" r="5.5" fill="var(--k4)"/><text x="40" y="232" text-anchor="middle" fill="var(--k4)" font-family="STIX, Georgia, serif" font-size="16">0</text>
+          <text x="70" y="140" fill="var(--muted)" font-size="18">· · ·</text>
+          <text x="672" y="254" text-anchor="end" fill="var(--muted)">distance from 0, on a logarithmic axis</text>
+          <circle cx="567.0" cy="65.0" r="2.6" fill="var(--k1)"/><circle cx="567.0" cy="88.0" r="2.6" fill="var(--k1)"/><circle cx="567.0" cy="111.0" r="2.6" fill="var(--k1)"/><circle cx="590.0" cy="65.0" r="2.6" fill="var(--k1)"/><circle cx="590.0" cy="88.0" r="2.6" fill="var(--k1)"/><circle cx="590.0" cy="111.0" r="2.6" fill="var(--k1)"/><circle cx="613.0" cy="65.0" r="2.6" fill="var(--k1)"/><circle cx="613.0" cy="88.0" r="2.6" fill="var(--k1)"/><circle cx="613.0" cy="111.0" r="2.6" fill="var(--k1)"/>
+          <circle cx="575.0" cy="153.0" r="2.6" fill="var(--k2)"/><circle cx="575.0" cy="183.0" r="2.6" fill="var(--k2)"/><circle cx="605.0" cy="153.0" r="2.6" fill="var(--k2)"/><circle cx="605.0" cy="183.0" r="2.6" fill="var(--k2)"/>
+          <circle cx="428.0" cy="66.0" r="2.3" fill="var(--k1)"/><circle cx="428.0" cy="80.7" r="2.3" fill="var(--k1)"/><circle cx="428.0" cy="95.3" r="2.3" fill="var(--k1)"/><circle cx="428.0" cy="110.0" r="2.3" fill="var(--k1)"/><circle cx="442.7" cy="66.0" r="2.3" fill="var(--k1)"/><circle cx="442.7" cy="80.7" r="2.3" fill="var(--k1)"/><circle cx="442.7" cy="95.3" r="2.3" fill="var(--k1)"/><circle cx="442.7" cy="110.0" r="2.3" fill="var(--k1)"/><circle cx="457.3" cy="66.0" r="2.3" fill="var(--k1)"/><circle cx="457.3" cy="80.7" r="2.3" fill="var(--k1)"/><circle cx="457.3" cy="95.3" r="2.3" fill="var(--k1)"/><circle cx="457.3" cy="110.0" r="2.3" fill="var(--k1)"/><circle cx="472.0" cy="66.0" r="2.3" fill="var(--k1)"/><circle cx="472.0" cy="80.7" r="2.3" fill="var(--k1)"/><circle cx="472.0" cy="95.3" r="2.3" fill="var(--k1)"/><circle cx="472.0" cy="110.0" r="2.3" fill="var(--k1)"/>
+          <circle cx="436.0" cy="154.0" r="2.4" fill="var(--k2)"/><circle cx="436.0" cy="168.0" r="2.4" fill="var(--k2)"/><circle cx="436.0" cy="182.0" r="2.4" fill="var(--k2)"/><circle cx="450.0" cy="154.0" r="2.4" fill="var(--k2)"/><circle cx="450.0" cy="168.0" r="2.4" fill="var(--k2)"/><circle cx="450.0" cy="182.0" r="2.4" fill="var(--k2)"/><circle cx="464.0" cy="154.0" r="2.4" fill="var(--k2)"/><circle cx="464.0" cy="168.0" r="2.4" fill="var(--k2)"/><circle cx="464.0" cy="182.0" r="2.4" fill="var(--k2)"/>
+          <circle cx="289.0" cy="67.0" r="1.8" fill="var(--k1)"/><circle cx="289.0" cy="75.4" r="1.8" fill="var(--k1)"/><circle cx="289.0" cy="83.8" r="1.8" fill="var(--k1)"/><circle cx="289.0" cy="92.2" r="1.8" fill="var(--k1)"/><circle cx="289.0" cy="100.6" r="1.8" fill="var(--k1)"/><circle cx="289.0" cy="109.0" r="1.8" fill="var(--k1)"/><circle cx="297.4" cy="67.0" r="1.8" fill="var(--k1)"/><circle cx="297.4" cy="75.4" r="1.8" fill="var(--k1)"/><circle cx="297.4" cy="83.8" r="1.8" fill="var(--k1)"/><circle cx="297.4" cy="92.2" r="1.8" fill="var(--k1)"/><circle cx="297.4" cy="100.6" r="1.8" fill="var(--k1)"/><circle cx="297.4" cy="109.0" r="1.8" fill="var(--k1)"/><circle cx="305.8" cy="67.0" r="1.8" fill="var(--k1)"/><circle cx="305.8" cy="75.4" r="1.8" fill="var(--k1)"/><circle cx="305.8" cy="83.8" r="1.8" fill="var(--k1)"/><circle cx="305.8" cy="92.2" r="1.8" fill="var(--k1)"/><circle cx="305.8" cy="100.6" r="1.8" fill="var(--k1)"/><circle cx="305.8" cy="109.0" r="1.8" fill="var(--k1)"/><circle cx="314.2" cy="67.0" r="1.8" fill="var(--k1)"/><circle cx="314.2" cy="75.4" r="1.8" fill="var(--k1)"/><circle cx="314.2" cy="83.8" r="1.8" fill="var(--k1)"/><circle cx="314.2" cy="92.2" r="1.8" fill="var(--k1)"/><circle cx="314.2" cy="100.6" r="1.8" fill="var(--k1)"/><circle cx="314.2" cy="109.0" r="1.8" fill="var(--k1)"/><circle cx="322.6" cy="67.0" r="1.8" fill="var(--k1)"/><circle cx="322.6" cy="75.4" r="1.8" fill="var(--k1)"/><circle cx="322.6" cy="83.8" r="1.8" fill="var(--k1)"/><circle cx="322.6" cy="92.2" r="1.8" fill="var(--k1)"/><circle cx="322.6" cy="100.6" r="1.8" fill="var(--k1)"/><circle cx="322.6" cy="109.0" r="1.8" fill="var(--k1)"/><circle cx="331.0" cy="67.0" r="1.8" fill="var(--k1)"/><circle cx="331.0" cy="75.4" r="1.8" fill="var(--k1)"/><circle cx="331.0" cy="83.8" r="1.8" fill="var(--k1)"/><circle cx="331.0" cy="92.2" r="1.8" fill="var(--k1)"/><circle cx="331.0" cy="100.6" r="1.8" fill="var(--k1)"/><circle cx="331.0" cy="109.0" r="1.8" fill="var(--k1)"/>
+          <circle cx="297.0" cy="155.0" r="2.1" fill="var(--k2)"/><circle cx="297.0" cy="163.7" r="2.1" fill="var(--k2)"/><circle cx="297.0" cy="172.3" r="2.1" fill="var(--k2)"/><circle cx="297.0" cy="181.0" r="2.1" fill="var(--k2)"/><circle cx="305.7" cy="155.0" r="2.1" fill="var(--k2)"/><circle cx="305.7" cy="163.7" r="2.1" fill="var(--k2)"/><circle cx="305.7" cy="172.3" r="2.1" fill="var(--k2)"/><circle cx="305.7" cy="181.0" r="2.1" fill="var(--k2)"/><circle cx="314.3" cy="155.0" r="2.1" fill="var(--k2)"/><circle cx="314.3" cy="163.7" r="2.1" fill="var(--k2)"/><circle cx="314.3" cy="172.3" r="2.1" fill="var(--k2)"/><circle cx="314.3" cy="181.0" r="2.1" fill="var(--k2)"/><circle cx="323.0" cy="155.0" r="2.1" fill="var(--k2)"/><circle cx="323.0" cy="163.7" r="2.1" fill="var(--k2)"/><circle cx="323.0" cy="172.3" r="2.1" fill="var(--k2)"/><circle cx="323.0" cy="181.0" r="2.1" fill="var(--k2)"/>
+          <circle cx="150.0" cy="68.0" r="1.3" fill="var(--k1)"/><circle cx="150.0" cy="73.0" r="1.3" fill="var(--k1)"/><circle cx="150.0" cy="78.0" r="1.3" fill="var(--k1)"/><circle cx="150.0" cy="83.0" r="1.3" fill="var(--k1)"/><circle cx="150.0" cy="88.0" r="1.3" fill="var(--k1)"/><circle cx="150.0" cy="93.0" r="1.3" fill="var(--k1)"/><circle cx="150.0" cy="98.0" r="1.3" fill="var(--k1)"/><circle cx="150.0" cy="103.0" r="1.3" fill="var(--k1)"/><circle cx="150.0" cy="108.0" r="1.3" fill="var(--k1)"/><circle cx="155.0" cy="68.0" r="1.3" fill="var(--k1)"/><circle cx="155.0" cy="73.0" r="1.3" fill="var(--k1)"/><circle cx="155.0" cy="78.0" r="1.3" fill="var(--k1)"/><circle cx="155.0" cy="83.0" r="1.3" fill="var(--k1)"/><circle cx="155.0" cy="88.0" r="1.3" fill="var(--k1)"/><circle cx="155.0" cy="93.0" r="1.3" fill="var(--k1)"/><circle cx="155.0" cy="98.0" r="1.3" fill="var(--k1)"/><circle cx="155.0" cy="103.0" r="1.3" fill="var(--k1)"/><circle cx="155.0" cy="108.0" r="1.3" fill="var(--k1)"/><circle cx="160.0" cy="68.0" r="1.3" fill="var(--k1)"/><circle cx="160.0" cy="73.0" r="1.3" fill="var(--k1)"/><circle cx="160.0" cy="78.0" r="1.3" fill="var(--k1)"/><circle cx="160.0" cy="83.0" r="1.3" fill="var(--k1)"/><circle cx="160.0" cy="88.0" r="1.3" fill="var(--k1)"/><circle cx="160.0" cy="93.0" r="1.3" fill="var(--k1)"/><circle cx="160.0" cy="98.0" r="1.3" fill="var(--k1)"/><circle cx="160.0" cy="103.0" r="1.3" fill="var(--k1)"/><circle cx="160.0" cy="108.0" r="1.3" fill="var(--k1)"/><circle cx="165.0" cy="68.0" r="1.3" fill="var(--k1)"/><circle cx="165.0" cy="73.0" r="1.3" fill="var(--k1)"/><circle cx="165.0" cy="78.0" r="1.3" fill="var(--k1)"/><circle cx="165.0" cy="83.0" r="1.3" fill="var(--k1)"/><circle cx="165.0" cy="88.0" r="1.3" fill="var(--k1)"/><circle cx="165.0" cy="93.0" r="1.3" fill="var(--k1)"/><circle cx="165.0" cy="98.0" r="1.3" fill="var(--k1)"/><circle cx="165.0" cy="103.0" r="1.3" fill="var(--k1)"/><circle cx="165.0" cy="108.0" r="1.3" fill="var(--k1)"/><circle cx="170.0" cy="68.0" r="1.3" fill="var(--k1)"/><circle cx="170.0" cy="73.0" r="1.3" fill="var(--k1)"/><circle cx="170.0" cy="78.0" r="1.3" fill="var(--k1)"/><circle cx="170.0" cy="83.0" r="1.3" fill="var(--k1)"/><circle cx="170.0" cy="88.0" r="1.3" fill="var(--k1)"/><circle cx="170.0" cy="93.0" r="1.3" fill="var(--k1)"/><circle cx="170.0" cy="98.0" r="1.3" fill="var(--k1)"/><circle cx="170.0" cy="103.0" r="1.3" fill="var(--k1)"/><circle cx="170.0" cy="108.0" r="1.3" fill="var(--k1)"/><circle cx="175.0" cy="68.0" r="1.3" fill="var(--k1)"/><circle cx="175.0" cy="73.0" r="1.3" fill="var(--k1)"/><circle cx="175.0" cy="78.0" r="1.3" fill="var(--k1)"/><circle cx="175.0" cy="83.0" r="1.3" fill="var(--k1)"/><circle cx="175.0" cy="88.0" r="1.3" fill="var(--k1)"/><circle cx="175.0" cy="93.0" r="1.3" fill="var(--k1)"/><circle cx="175.0" cy="98.0" r="1.3" fill="var(--k1)"/><circle cx="175.0" cy="103.0" r="1.3" fill="var(--k1)"/><circle cx="175.0" cy="108.0" r="1.3" fill="var(--k1)"/><circle cx="180.0" cy="68.0" r="1.3" fill="var(--k1)"/><circle cx="180.0" cy="73.0" r="1.3" fill="var(--k1)"/><circle cx="180.0" cy="78.0" r="1.3" fill="var(--k1)"/><circle cx="180.0" cy="83.0" r="1.3" fill="var(--k1)"/><circle cx="180.0" cy="88.0" r="1.3" fill="var(--k1)"/><circle cx="180.0" cy="93.0" r="1.3" fill="var(--k1)"/><circle cx="180.0" cy="98.0" r="1.3" fill="var(--k1)"/><circle cx="180.0" cy="103.0" r="1.3" fill="var(--k1)"/><circle cx="180.0" cy="108.0" r="1.3" fill="var(--k1)"/><circle cx="185.0" cy="68.0" r="1.3" fill="var(--k1)"/><circle cx="185.0" cy="73.0" r="1.3" fill="var(--k1)"/><circle cx="185.0" cy="78.0" r="1.3" fill="var(--k1)"/><circle cx="185.0" cy="83.0" r="1.3" fill="var(--k1)"/><circle cx="185.0" cy="88.0" r="1.3" fill="var(--k1)"/><circle cx="185.0" cy="93.0" r="1.3" fill="var(--k1)"/><circle cx="185.0" cy="98.0" r="1.3" fill="var(--k1)"/><circle cx="185.0" cy="103.0" r="1.3" fill="var(--k1)"/><circle cx="185.0" cy="108.0" r="1.3" fill="var(--k1)"/><circle cx="190.0" cy="68.0" r="1.3" fill="var(--k1)"/><circle cx="190.0" cy="73.0" r="1.3" fill="var(--k1)"/><circle cx="190.0" cy="78.0" r="1.3" fill="var(--k1)"/><circle cx="190.0" cy="83.0" r="1.3" fill="var(--k1)"/><circle cx="190.0" cy="88.0" r="1.3" fill="var(--k1)"/><circle cx="190.0" cy="93.0" r="1.3" fill="var(--k1)"/><circle cx="190.0" cy="98.0" r="1.3" fill="var(--k1)"/><circle cx="190.0" cy="103.0" r="1.3" fill="var(--k1)"/><circle cx="190.0" cy="108.0" r="1.3" fill="var(--k1)"/>
+          <circle cx="158.0" cy="156.0" r="1.8" fill="var(--k2)"/><circle cx="158.0" cy="162.0" r="1.8" fill="var(--k2)"/><circle cx="158.0" cy="168.0" r="1.8" fill="var(--k2)"/><circle cx="158.0" cy="174.0" r="1.8" fill="var(--k2)"/><circle cx="158.0" cy="180.0" r="1.8" fill="var(--k2)"/><circle cx="164.0" cy="156.0" r="1.8" fill="var(--k2)"/><circle cx="164.0" cy="162.0" r="1.8" fill="var(--k2)"/><circle cx="164.0" cy="168.0" r="1.8" fill="var(--k2)"/><circle cx="164.0" cy="174.0" r="1.8" fill="var(--k2)"/><circle cx="164.0" cy="180.0" r="1.8" fill="var(--k2)"/><circle cx="170.0" cy="156.0" r="1.8" fill="var(--k2)"/><circle cx="170.0" cy="162.0" r="1.8" fill="var(--k2)"/><circle cx="170.0" cy="168.0" r="1.8" fill="var(--k2)"/><circle cx="170.0" cy="174.0" r="1.8" fill="var(--k2)"/><circle cx="170.0" cy="180.0" r="1.8" fill="var(--k2)"/><circle cx="176.0" cy="156.0" r="1.8" fill="var(--k2)"/><circle cx="176.0" cy="162.0" r="1.8" fill="var(--k2)"/><circle cx="176.0" cy="168.0" r="1.8" fill="var(--k2)"/><circle cx="176.0" cy="174.0" r="1.8" fill="var(--k2)"/><circle cx="176.0" cy="180.0" r="1.8" fill="var(--k2)"/><circle cx="182.0" cy="156.0" r="1.8" fill="var(--k2)"/><circle cx="182.0" cy="162.0" r="1.8" fill="var(--k2)"/><circle cx="182.0" cy="168.0" r="1.8" fill="var(--k2)"/><circle cx="182.0" cy="174.0" r="1.8" fill="var(--k2)"/><circle cx="182.0" cy="180.0" r="1.8" fill="var(--k2)"/>
+          <text x="40" y="24" fill="var(--k1)" font-weight="600">one family: one grid in each shell</text>
+          <text x="300" y="24" fill="var(--k2)" font-weight="600">a family with another parameter</text>
+          </g></svg></div>
+          <figcaption><b>The set near the point 0, not to scale.</b> Each shell holds one grid of each family that has started. The true grids are far smaller and far finer than a picture can show. The grids of a family that are nearer to 0 have more points.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip top">
+        <div class="text typeset">
+          <h3>Watch the envelope close in</h3>
+          <p>The figure draws the curve of each family (thin), their upper envelope (thick blue) and the target φ (black). The brown dots are the parameters <i class="k2" data-hl="a">a</i><sub>1</sub>, <i class="k2">a</i><sub>2</sub>, … in the order 1/2, 1/4, 3/4, 1/8, …</p>
+          <ol class="try">
+            <li><button class="set" data-for="build-families" data-set='{"n":1,"target":"wave"}'>1 family</button> One curve. It touches the target at <i class="k2">a</i> = 1/2 and lies below it everywhere else.</li>
+            <li><button class="set" data-for="build-families" data-set='{"n":3,"target":"wave"}'>3 families</button> <button class="set" data-for="build-families" data-set='{"n":7,"target":"wave"}'>7</button> <button class="set" data-for="build-families" data-set='{"n":31,"target":"wave"}'>31</button> The envelope closes in on the target. Near <i>θ</i> = 1 it needs more families than elsewhere.</li>
+            <li>Change the target with the buttons under the figure. The envelope never goes above the target. This is exactly what the two rules say.</li>
+          </ol>
+          <p>The set of the theorem uses all the parameters at once. Then the exponent at 0 has the limit φ(<i>θ</i>) for every <i>θ</i>, and not only the upper limit <span class="status status-ours">Ours</span> <span class="status status-formal">Formal</span>.</p>
+          <p>Now take two functions ψ ≤ φ that obey the rules. Start with the set for ψ. Add the grids for φ, but only in very few shells. At the sizes that fit these shells the exponent goes up to φ. Between them it comes back to ψ. So one set has ψ as its lower spectrum and φ as its spectrum at 0 <span class="status status-ours">Ours</span> <span class="status status-formal">Formal</span>. For the two spectra of a whole set, the matching question is open. Banaji, Chen, Rutar and Wang ask it as Question 1.3 of their paper <span class="status status-open">Open</span>.</p>
+        </div>
+        <figure class="live not-typeset" id="build-families" data-fig="families" data-opts='{"n":3,"target":"wave"}'></figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the size of one grid</summary>
+        <p><b>The side.</b> Write <i>h</i> = (1 − <i>a</i>) φ(<i>a</i>). The grid for the parameter <i>a</i> and the number <i>m</i> has the spacing 2<sup>−<i>m</i>/<i>a</i></sup> and the side 2<sup>−<i>m</i>/<i>b</i></sup>/4, with <i>b</i> = <i>d</i> <i>a</i> / (<i>d</i> − <i>h</i>). It has about 2<sup><i>m</i> (1/<i>a</i> − 1/<i>b</i>)</sup> points on each axis, so about 2<sup><i>m</i> <i>h</i>/<i>a</i></sup> points in all. With <i>r</i> = 2<sup>−<i>m</i>/<i>a</i></sup> this is <i>r</i><sup>−<i>h</i></sup> = (<i>R</i>/<i>r</i>)<sup>φ(<i>a</i>)</sup>.</p>
+        <p><b>The curve of a family.</b> Seen with cells larger than its spacing, a grid looks like a full square. Seen with smaller cells, it is a fixed number of points. This gives the exponent <i>d</i> · max(0, 1 − max(<i>a</i>, <i>θ</i>)/<i>b</i>) / (1 − <i>θ</i>) at the parameter <i>θ</i>. For <i>θ</i> ≤ <i>a</i> this is <i>h</i> / (1 − <i>θ</i>): rule 1 with equality. For <i>θ</i> ≥ <i>a</i> it is rule 2 with equality, until it reaches 0.</p>
+        <p><b>Why the curve stays below φ.</b> Rule 1 says (1 − <i>θ</i>) φ(<i>θ</i>) ≥ <i>h</i> for <i>θ</i> ≤ <i>a</i>. Rule 2 gives the bound for <i>θ</i> ≥ <i>a</i>. In Lean this is <code>Admissible.lowerEnvelope_le</code>.</p>
+        <p><b>In Lean.</b> The construction is in <code>Exact.lean</code>; the result is <code>exists_compact_countable_exact_spectrum</code>. The set with two given spectra is built in <code>Joint.lean</code>; the result is <code>exists_spectra_eq_iff</code> (<code>Classification.lean</code>).</p>
+      </details>
+    </section>
+
+    <section class="chapter" id="chain" data-short="One point against the whole set">
+      <h2><span class="cell-no">4</span>One point against the whole set</h2>
+      <p class="hook">The whole set obeys a third rule. A single point does not have to.</p>
+
+      <div class="row top">
+        <div class="text typeset">
+          <p>The <em>Assouad spectrum</em> of the set <i>K</i>, written Φ(<i>θ</i>) here, uses the same count. But for each cell size it takes the most crowded window anywhere in <i>K</i>. The centre of the window may move as the cells shrink. So φ<sub><i>x</i></sub>(<i>θ</i>) ≤ Φ(<i>θ</i>) at every point <i>x</i>. Fraser and Yu introduced Φ in 2018.</p>
+          <p>A theorem of Rutar, published in 2024, says exactly which functions are Assouad spectra of sets. They obey rule 1 and a third rule. The third rule comes from three sizes: a <b class="k1">large window</b> of size <i>r</i><sup><i>η</i></sup>, a <b class="k2">middle size</b> <i>r</i><sup><i>θ</i></sup>, and the cells <i>r</i>, with <i>η</i> &lt; <i>θ</i>.</p>
+          <ol class="steps">
+            <li>Cover the part of <i>K</i> in the large window by squares of the middle size.</li>
+            <li>Cover the part of <i>K</i> in each middle square by cells.</li>
+            <li>Multiply. The count from the large window down to the cells is at most the count of stage 1, times the largest count of stage 2.</li>
+          </ol>
+          <p>For the whole set, both stages are counts of the same kind, each with its most crowded centre. In exponents this gives the third rule <span class="status status-proved">Proved</span>:</p>
+          <p class="display-math not-typeset">(1 − <i>η</i>) Φ(<i>η</i>) ≤ <span class="k1">(<i>θ</i> − <i>η</i>) Φ(<i>η</i>/<i>θ</i>)</span> + <span class="k2">(1 − <i>θ</i>) Φ(<i>θ</i>)</span></p>
+        </div>
+        <figure class="still not-typeset" id="chain-three">
+          <div class="still-scroll"><svg viewBox="0 0 700 372" role="img" aria-label="A large square window with the point x at its centre. Small middle squares cover the parts of the set in it. One middle square, away from x, is drawn again enlarged, with a grid of cells; nine of its cells are occupied.">
+          <g font-family="system-ui, sans-serif" font-size="13">
+          <rect x="20" y="34" width="290" height="290" fill="none" stroke="var(--k1)" stroke-width="2"/>
+          <rect x="136" y="150" width="58" height="58" fill="none" stroke="var(--line-strong)" stroke-width="1.2"/>
+          <rect x="36" y="64" width="58" height="58" fill="none" stroke="var(--line-strong)" stroke-width="1.2"/>
+          <rect x="210" y="84" width="58" height="58" fill="none" stroke="var(--line-strong)" stroke-width="1.2"/>
+          <rect x="230" y="204" width="58" height="58" fill="none" stroke="var(--k2)" stroke-width="2.5"/>
+          <rect x="60" y="224" width="58" height="58" fill="none" stroke="var(--line-strong)" stroke-width="1.2"/>
+          <rect x="140" y="250" width="58" height="58" fill="none" stroke="var(--line-strong)" stroke-width="1.2"/>
+          <rect x="94" y="122" width="58" height="58" fill="none" stroke="var(--line-strong)" stroke-width="1.2"/>
+          <circle cx="162.8" cy="181.7" r="1.7" fill="var(--ink)"/><circle cx="184.5" cy="177.4" r="1.7" fill="var(--ink)"/><circle cx="165.4" cy="183.0" r="1.7" fill="var(--ink)"/><circle cx="150.5" cy="179.5" r="1.7" fill="var(--ink)"/><circle cx="171.0" cy="192.5" r="1.7" fill="var(--ink)"/><circle cx="146.3" cy="170.0" r="1.7" fill="var(--ink)"/><circle cx="146.2" cy="193.2" r="1.7" fill="var(--ink)"/><circle cx="73.9" cy="71.9" r="1.7" fill="var(--ink)"/><circle cx="87.2" cy="114.4" r="1.7" fill="var(--ink)"/><circle cx="72.1" cy="98.3" r="1.7" fill="var(--ink)"/><circle cx="49.2" cy="70.7" r="1.7" fill="var(--ink)"/><circle cx="66.3" cy="72.7" r="1.7" fill="var(--ink)"/><circle cx="50.7" cy="81.1" r="1.7" fill="var(--ink)"/><circle cx="43.4" cy="91.3" r="1.7" fill="var(--ink)"/><circle cx="236.3" cy="128.8" r="1.7" fill="var(--ink)"/><circle cx="239.9" cy="119.5" r="1.7" fill="var(--ink)"/><circle cx="239.0" cy="120.5" r="1.7" fill="var(--ink)"/><circle cx="237.0" cy="102.8" r="1.7" fill="var(--ink)"/><circle cx="261.9" cy="135.8" r="1.7" fill="var(--ink)"/><circle cx="254.6" cy="122.6" r="1.7" fill="var(--ink)"/><circle cx="230.5" cy="100.6" r="1.7" fill="var(--ink)"/><circle cx="249.3" cy="213.2" r="1.7" fill="var(--ink)"/><circle cx="271.2" cy="228.4" r="1.7" fill="var(--ink)"/><circle cx="274.9" cy="227.8" r="1.7" fill="var(--ink)"/><circle cx="280.1" cy="249.0" r="1.7" fill="var(--ink)"/><circle cx="236.0" cy="219.6" r="1.7" fill="var(--ink)"/><circle cx="277.9" cy="231.6" r="1.7" fill="var(--ink)"/><circle cx="281.1" cy="228.3" r="1.7" fill="var(--ink)"/><circle cx="69.4" cy="259.0" r="1.7" fill="var(--ink)"/><circle cx="101.8" cy="242.4" r="1.7" fill="var(--ink)"/><circle cx="70.0" cy="245.3" r="1.7" fill="var(--ink)"/><circle cx="110.3" cy="264.9" r="1.7" fill="var(--ink)"/><circle cx="71.4" cy="241.3" r="1.7" fill="var(--ink)"/><circle cx="70.6" cy="232.8" r="1.7" fill="var(--ink)"/><circle cx="102.7" cy="238.2" r="1.7" fill="var(--ink)"/><circle cx="171.7" cy="276.6" r="1.7" fill="var(--ink)"/><circle cx="154.8" cy="289.7" r="1.7" fill="var(--ink)"/><circle cx="152.0" cy="285.6" r="1.7" fill="var(--ink)"/><circle cx="151.4" cy="275.4" r="1.7" fill="var(--ink)"/><circle cx="155.8" cy="268.4" r="1.7" fill="var(--ink)"/><circle cx="190.7" cy="293.0" r="1.7" fill="var(--ink)"/><circle cx="160.0" cy="296.7" r="1.7" fill="var(--ink)"/><circle cx="109.7" cy="146.1" r="1.7" fill="var(--ink)"/><circle cx="139.3" cy="157.5" r="1.7" fill="var(--ink)"/><circle cx="104.6" cy="173.5" r="1.7" fill="var(--ink)"/><circle cx="109.8" cy="139.9" r="1.7" fill="var(--ink)"/><circle cx="135.5" cy="143.1" r="1.7" fill="var(--ink)"/><circle cx="113.6" cy="131.4" r="1.7" fill="var(--ink)"/><circle cx="104.1" cy="154.8" r="1.7" fill="var(--ink)"/>
+          <circle cx="165" cy="179" r="5.5" fill="var(--k4)"/><text x="176" y="174" fill="var(--k4)" font-family="STIX, Georgia, serif" font-size="16" font-style="italic">x</text>
+          <circle cx="259.0" cy="233.0" r="4" fill="var(--k2)"/>
+          <path d="M288 204 L440 84 M288 262 L440 304" stroke="var(--k2)" stroke-opacity=".5" fill="none"/>
+          <rect x="440" y="84" width="220" height="220" fill="none" stroke="var(--k2)" stroke-width="2.5"/>
+          <rect x="440" y="128" width="44" height="44" fill="var(--k3)" fill-opacity=".28"/>
+          <circle cx="454.8" cy="152.8" r="2.4" fill="var(--ink)"/>
+          <circle cx="458.4" cy="148.7" r="2.4" fill="var(--ink)"/>
+          <rect x="484" y="128" width="44" height="44" fill="var(--k3)" fill-opacity=".28"/>
+          <circle cx="518.9" cy="149.5" r="2.4" fill="var(--ink)"/>
+          <circle cx="508.1" cy="160.3" r="2.4" fill="var(--ink)"/>
+          <rect x="484" y="172" width="44" height="44" fill="var(--k3)" fill-opacity=".28"/>
+          <circle cx="497.1" cy="184.3" r="2.4" fill="var(--ink)"/>
+          <circle cx="517.4" cy="202.9" r="2.4" fill="var(--ink)"/>
+          <rect x="528" y="172" width="44" height="44" fill="var(--k3)" fill-opacity=".28"/>
+          <circle cx="543.0" cy="185.3" r="2.4" fill="var(--ink)"/>
+          <circle cx="556.7" cy="206.3" r="2.4" fill="var(--ink)"/>
+          <rect x="528" y="216" width="44" height="44" fill="var(--k3)" fill-opacity=".28"/>
+          <circle cx="541.5" cy="250.6" r="2.4" fill="var(--ink)"/>
+          <circle cx="560.7" cy="240.9" r="2.4" fill="var(--ink)"/>
+          <rect x="572" y="216" width="44" height="44" fill="var(--k3)" fill-opacity=".28"/>
+          <circle cx="591.8" cy="226.9" r="2.4" fill="var(--ink)"/>
+          <circle cx="581.1" cy="251.0" r="2.4" fill="var(--ink)"/>
+          <rect x="572" y="84" width="44" height="44" fill="var(--k3)" fill-opacity=".28"/>
+          <circle cx="586.7" cy="111.7" r="2.4" fill="var(--ink)"/>
+          <circle cx="587.2" cy="115.1" r="2.4" fill="var(--ink)"/>
+          <rect x="616" y="260" width="44" height="44" fill="var(--k3)" fill-opacity=".28"/>
+          <circle cx="640.7" cy="276.2" r="2.4" fill="var(--ink)"/>
+          <circle cx="628.9" cy="288.2" r="2.4" fill="var(--ink)"/>
+          <rect x="440" y="260" width="44" height="44" fill="var(--k3)" fill-opacity=".28"/>
+          <circle cx="449.9" cy="274.4" r="2.4" fill="var(--ink)"/>
+          <circle cx="463.7" cy="291.9" r="2.4" fill="var(--ink)"/>
+          <path d="M484 84 V304 M440 128 H660 M528 84 V304 M440 172 H660 M572 84 V304 M440 216 H660 M616 84 V304 M440 260 H660" stroke="var(--line-strong)" fill="none"/>
+          <circle cx="550" cy="194" r="5" fill="var(--k2)"/>
+          <text x="20" y="22" fill="var(--k1)" font-weight="600">Stage 1: middle squares in the large window</text>
+          <text x="20" y="346" fill="var(--k1)">The centre of the large window is x.</text>
+          <text x="440" y="72" fill="var(--k2)" font-weight="600">Stage 2: cells in one middle square</text>
+          <text x="440" y="326" fill="var(--k2)">Its centre is another point of the set.</text>
+          </g></svg></div>
+          <figcaption><b>Three sizes, two stages.</b> Stage 1 counts around the point <i>x</i>. Stage 2 counts around the centres of the middle squares, and these are other points.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>At a single point, stage 2 leaves the point</h3>
+        <p>Now fix the point <i>x</i>. The large window has the centre <i>x</i>, so stage 1 is a count at <i>x</i>. But the middle squares have other centres. Stage 2 is not a count at <i>x</i>. Only the whole set controls it:</p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (three sizes at a point).</b><span class="status status-ours">Ours</span><span class="status status-formal">Formal</span></p>
+          <p>For every set <i>K</i>, every point <i>x</i> of <i>K</i> and all 0 &lt; <i>η</i> &lt; <i>θ</i> &lt; 1:</p>
+          <p class="display-math">(1 − <i>η</i>) φ<sub><i>x</i></sub>(<i>η</i>) ≤ <span class="k1">(<i>θ</i> − <i>η</i>) φ<sub><i>x</i></sub>(<i>η</i>/<i>θ</i>)</span> + <span class="k2">(1 − <i>θ</i>) Φ(<i>θ</i>)</span></p>
+        </div>
+        <p>If nothing is known about the set, then Φ(<i>θ</i>) ≤ <i>d</i> is all that one can use. With <i>d</i> in the place of Φ(<i>θ</i>), the inequality is rule 2 again, for the two parameters <i>η</i> and <i>η</i>/<i>θ</i>. So rule 2 is the third rule with a blind second stage.</p>
+      </div>
+
+      <div class="row flip top">
+        <div class="text typeset">
+          <h3>The two classes are different</h3>
+          <p>Every function with values between 0 and <i>d</i> that obeys rule 1 and the third rule also obeys rule 2. So every Assouad spectrum of a set is also the spectrum of some set at one point <span class="status status-ours">Ours</span> <span class="status status-formal">Formal</span>. The converse is false. The figure tests five functions.</p>
+          <ol class="try">
+            <li><button class="set" data-for="chain-gallery" data-set='{"pick":"line"}'>Line</button> The function <i>d</i> (1 − <i>θ</i>) obeys rules 1 and 2. But put <i>η</i> = <i>θ</i>² into the third rule. It then says Φ(<i>θ</i>²) ≤ Φ(<i>θ</i>), and <i>d</i> (1 − <i>θ</i>²) is larger than <i>d</i> (1 − <i>θ</i>). So this function is the spectrum of a set at a point, and it is not the Assouad spectrum of any set <span class="status status-ours">Ours</span> <span class="status status-formal">Formal</span>.</li>
+            <li><button class="set" data-for="chain-gallery" data-set='{"pick":"drop"}'>Fast drop</button> It falls from 2 to 0 as <i>θ</i> goes from 0 to 0.4. The third rule fails. <button class="set" data-for="chain-gallery" data-set='{"pick":"wave"}'>Wave</button> It fails near <i>θ</i> = 1.</li>
+            <li><button class="set" data-for="chain-gallery" data-set='{"pick":"comb"}'>Comb</button> <button class="set" data-for="chain-gallery" data-set='{"pick":"flat"}'>Constant</button> These two obey all three rules.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="chain-gallery" data-fig="gallery" data-opts='{"pick":"line"}'></figure>
+      </div>
+
+      <div class="row top">
+        <div class="text typeset">
+          <h3>When a point does feel the third rule</h3>
+          <p><b>The same spectrum everywhere.</b> Let <i>K</i> be a closed set with at least one point. If the spectrum φ<sub><i>x</i></sub> is the same function φ at every point <i>x</i> of <i>K</i>, then φ obeys the third rule <span class="status status-ours">Ours</span> <span class="status status-formal">Formal</span>. The proof uses Baire's theorem: some piece of <i>K</i> has the same bounds for the counts at all of its points, and there stage 2 is under control.</p>
+          <p><b>Measures.</b> For a measure μ, put the quotient μ(<i>B</i>(<i>x</i>, <i>R</i>)) / μ(<i>B</i>(<i>x</i>, <i>r</i>)) in the place of the count. Both balls have the centre <i>x</i>. So the two stages never leave the point, and the three sizes give an equation. The spectrum of a measure at a point obeys rule 1 and the third rule <span class="status status-ours">Ours</span> <span class="status status-formal">Formal</span>. The statement needs a doubling bound at <i>x</i>: the ball of twice the radius has at most a fixed multiple of the mass. For the simplest measures with unequal weights, <a href="/open/research/pointwise-further/#levels">step 3 of the second page</a> gives the dimension of the set of points with one value of this spectrum.</p>
+          <p><b>The converse, by hand only.</b> Rutar builds a set for each function with the third rule. In his sets the count has the same bounds at every point. So each such function is the spectrum at every point of a compact set, and the spectrum of a measure at a point. We read this off his proof. Lean has not checked it.</p>
+        </div>
+        <figure class="still not-typeset" id="chain-classes">
+          <div class="still-scroll"><svg viewBox="0 0 700 290" role="img" aria-label="Two nested classes of functions. The large class holds the functions that obey rule 1 and rule 2: the spectra of sets at one point. The small class inside it holds the functions that also obey the third rule: the Assouad spectra of whole sets. The constant function and the comb function are in the small class. The line, the fast drop and the wave are only in the large class.">
+          <g font-family="system-ui, sans-serif" font-size="13.5">
+          <rect x="8" y="8" width="684" height="274" rx="4" fill="rgba(49,94,180,.06)" stroke="var(--blue)" stroke-width="2"/>
+          <text x="26" y="36" fill="var(--blue)" font-weight="600">Rule 1 and rule 2: the spectrum of a set at one point</text>
+          <rect x="26" y="58" width="420" height="206" rx="4" fill="var(--paper)" stroke="var(--ochre)" stroke-width="1.6"/>
+          <text x="42" y="84" fill="var(--ochre)" font-weight="600">Also the third rule: the Assouad spectrum of a whole set</text>
+          <text x="42" y="116" fill="var(--muted)">the same spectrum at every point of a closed set</text>
+          <text x="42" y="140" fill="var(--muted)">the spectrum of a measure at one point</text>
+          <circle cx="52" cy="186" r="5" fill="var(--ink)"/><text x="66" y="191" fill="var(--ink)">Constant</text>
+          <circle cx="52" cy="222" r="5" fill="var(--ink)"/><text x="66" y="227" fill="var(--ink)">Comb</text>
+          <circle cx="482" cy="112" r="5" fill="var(--red)"/><text x="496" y="117" fill="var(--red)">Line  d (1 − θ)</text>
+          <circle cx="482" cy="160" r="5" fill="var(--red)"/><text x="496" y="165" fill="var(--red)">Fast drop</text>
+          <circle cx="482" cy="208" r="5" fill="var(--red)"/><text x="496" y="213" fill="var(--red)">Wave</text>
+          </g></svg></div>
+          <figcaption><b>Two classes.</b> The dots are the five functions of the figure above. The three red ones occur at a point of a set, and never as the Assouad spectrum of a whole set.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the three sizes</summary>
+        <p><b>The exponents.</b> Stage 1 has the window <i>r</i><sup><i>η</i></sup> and the cells ρ = <i>r</i><sup><i>θ</i></sup>. The window is ρ to the power <i>η</i>/<i>θ</i>, so this is a count with the parameter <i>η</i>/<i>θ</i> at the cell size ρ. It is about ρ to the power −(1 − <i>η</i>/<i>θ</i>) Φ(<i>η</i>/<i>θ</i>), which is <i>r</i> to the power −(<i>θ</i> − <i>η</i>) Φ(<i>η</i>/<i>θ</i>). Stage 2 is about <i>r</i> to the power −(1 − <i>θ</i>) Φ(<i>θ</i>). The product bounds <i>r</i> to the power −(1 − <i>η</i>) Φ(<i>η</i>).</p>
+        <p><b>Rutar's theorem.</b> A function φ with values between 0 and <i>d</i> is the Assouad spectrum of a set in space of dimension <i>d</i> if and only if 0 ≤ (1 − <i>λ</i>) φ(<i>λ</i>) − (1 − <i>θ</i>) φ(<i>θ</i>) ≤ (<i>θ</i> − <i>λ</i>) φ(<i>λ</i>/<i>θ</i>) for all 0 &lt; <i>λ</i> &lt; <i>θ</i> &lt; 1. The first inequality is rule 1 and the second is the third rule. Rutar calls the "only if" part well known. The "if" part is his construction.</p>
+        <p><b>The comb function obeys the third rule.</b> Write <i>g</i>(<i>θ</i>) = (1 − <i>θ</i>) φ(<i>θ</i>) = min(2 − 2<i>θ</i>, 3/2 − <i>θ</i>). The third rule reads <i>g</i>(<i>η</i>) − <i>g</i>(<i>θ</i>) ≤ <i>θ</i> <i>g</i>(<i>η</i>/<i>θ</i>). Because <i>g</i>(<i>λ</i>) ≥ 1 − <i>λ</i>, the right side is at least <i>θ</i> − <i>η</i>. This settles the case <i>θ</i> ≤ 1/2, where the left side is <i>θ</i> − <i>η</i>. The two other cases (<i>η</i> ≥ 1/2, and <i>η</i> &lt; 1/2 &lt; <i>θ</i>) are checked in the same way. By Rutar's theorem the comb function is the Assouad spectrum of some set in the plane.</p>
+        <p><b>The test in the figure.</b> It tries the 4,851 pairs <i>η</i> &lt; <i>θ</i> of the grid 0.01, 0.02, …, 0.99. A pair where the rule fails is a proof that it fails. A pass on all pairs is not a proof; for the two functions that pass, the proof is by hand.</p>
+        <p><b>In Lean.</b> <code>assouadSpectrumAt_chain</code> (three sizes at a point), <code>assouadSpectrum_chain</code> (the third rule for a set, the known direction), <code>exists_pointwise_of_global</code>, <code>not_exists_assouadSpectrum_eq_linear</code> (all in <code>Chain.lean</code>), <code>rutar_of_forall_assouadSpectrumAt_eq</code> (<code>Constant.lean</code>), <code>measureSpectrumAt_chain</code> (<code>MeasureSpectrum.lean</code>).</p>
+      </details>
+    </section>
+
+    <section class="chapter" id="hidden" data-short="A set that hides its crowding">
+      <h2><span class="cell-no">5</span>A set that hides its crowding</h2>
+      <p class="hook">At every point the spectrum is 0. For the whole set it is as large as it can be.</p>
+
+      <div class="prose typeset">
+          <p>At every point, φ<sub><i>x</i></sub>(<i>θ</i>) ≤ Φ(<i>θ</i>). Is Φ the largest of the functions φ<sub><i>x</i></sub>? No. The crowded windows can move on, so that no point stays in them.</p>
+          <div class="result-card not-typeset">
+            <p><b>Theorem (a set that hides its crowding).</b><span class="status status-ours">Ours</span><span class="status status-formal">Formal</span></p>
+            <p>In space of each dimension <i>d</i> there is a compact countable set <i>K</i> with φ<sub><i>x</i></sub>(<i>θ</i>) = 0 for every point <i>x</i> of <i>K</i> and every <i>θ</i>, and with Φ(<i>θ</i>) = <i>d</i> for every <i>θ</i>.</p>
+          </div>
+          <p>The set is the point 0 and a sequence of square grids. Grid <i>k</i> has its corner at the distance 2<sup>−<i>k</i></sup> from 0. It is very small, and it is very fine:</p>
+          <table class="grid-table not-typeset">
+            <tr><th scope="col">Grid</th><th scope="col">Distance from 0</th><th scope="col">Side</th><th scope="col">Spacing</th></tr>
+            <tr><td>1</td><td>1/2</td><td>2<sup>−3</sup></td><td>2<sup>−9</sup></td></tr>
+            <tr><td>2</td><td>1/4</td><td>2<sup>−6</sup></td><td>2<sup>−24</sup></td></tr>
+            <tr><td>3</td><td>1/8</td><td>2<sup>−11</sup></td><td>2<sup>−55</sup></td></tr>
+            <tr><td><i>k</i></td><td>2<sup>−<i>k</i></sup></td><td>2<sup>−(<i>k</i>² + 2)</sup></td><td>2<sup>−(<i>k</i> + 2)(<i>k</i>² + 2)</sup></td></tr>
+          </table>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>The figure follows the exponent as the cells shrink, for three kinds of centre.</p>
+          <ol class="try">
+            <li><b class="k2" data-hl="grid">A point of grid 3.</b> While the cells are larger than the spacing 2<sup>−55</sup>, the grid looks like a full square, and a window inside it is full: the exponent is 2. Then the cells are smaller than the spacing. The count stops growing, and the exponent falls to 0. In the end the point is alone in its window.</li>
+            <li><b class="k1" data-hl="zero">The point 0.</b> A window around 0 holds many grids. But each of them is smaller than one cell, so each counts once. The exponent goes to 0.</li>
+            <li><b class="k3" data-hl="best">The best centre for each cell size.</b> Before one grid is used up, the next one is full. So the largest exponent stays at 2 for ever. This is Φ(<i>θ</i>) = 2.</li>
+            <li>Try other values: <button class="set" data-for="hidden-scales" data-set='{"theta":0.3,"grid":3}'><i>θ</i> = 0.3</button> <button class="set" data-for="hidden-scales" data-set='{"theta":0.7,"grid":4}'><i>θ</i> = 0.7, grid 4</button> <button class="set" data-for="hidden-scales" data-set='{"theta":0.5,"grid":3}'>back</button>. For <i>θ</i> = 0.3 the curve of the best centre dips between two grids and comes back to 2 at each grid. The upper limit is 2 in every case.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="hidden-scales" data-fig="hidden" data-opts='{"theta":0.5,"grid":3}'></figure>
+      </div>
+
+      <div class="prose typeset">
+        <p>The order of two operations decides. Take first the most crowded point for each cell size and then the limit: the result is <i>d</i>. Take first the limit at each point and then the most crowded point: the result is 0.</p>
+        <p>For the Assouad dimension, which has no parameter <i>θ</i>, a set of this kind was known. Käenmäki and Rutar quote an example of Le Donne and Rajala: a set on the line with Assouad dimension 1 and with pointwise Assouad dimension 0 at every point <span class="status status-proved">Proved</span>.</p>
+        <h3>A closed set cannot hide everything</h3>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (a piece with a small spectrum).</b><span class="status status-ours">Ours</span><span class="status status-formal">Formal</span></p>
+          <p>Let <i>K</i> be a closed set with at least one point, and fix <i>θ</i>. If φ<sub><i>x</i></sub>(<i>θ</i>) ≤ <i>A</i> at every point <i>x</i> of <i>K</i>, then for every ε &gt; 0 there are a point <i>x</i><sub>0</sub> of <i>K</i> and a radius ρ &gt; 0 such that the piece <i>K</i> ∩ <i>B</i>(<i>x</i><sub>0</sub>, ρ) has an Assouad spectrum of at most <i>A</i> + ε at <i>θ</i>.</p>
+        </div>
+        <p>So the spectra at the points do bound the spectrum of some piece of the set. In the example the piece is a single point of a grid.</p>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the three curves</summary>
+        <p><b>A point of grid <i>k</i>.</b> Write the side as 2<sup>−<i>E</i></sup> and the spacing as 2<sup>−<i>T</i></sup>, and the cells as <i>r</i> = 2<sup>−<i>u</i></sup>. The window 2<sup>−<i>θu</i></sup> lies inside the grid when <i>θu</i> ≥ <i>E</i>. The cells are larger than the spacing when <i>u</i> ≤ <i>T</i>. Between these two cell sizes the exponent is <i>d</i>. For <i>u</i> &gt; <i>T</i> the count is the number of grid points in the window. This is 2<sup><i>d</i>(<i>T</i> − <i>θu</i>)</sup>, and it is 1 from <i>u</i> = <i>T</i>/<i>θ</i> on.</p>
+        <p><b>Each <i>θ</i> gets its turn.</b> The window fits inside grid <i>k</i> at the cell size of its spacing when <i>θT</i> ≥ <i>E</i>, that is, when <i>θ</i> (<i>k</i> + 2) ≥ 1. For a fixed <i>θ</i> this holds for all large <i>k</i>. So the largest exponent comes back to <i>d</i> without end.</p>
+        <p><b>The point 0.</b> The window 2<sup>−<i>θu</i></sup> around 0 meets the grids <i>k</i> ≥ <i>θu</i>. For large <i>u</i> the side of each of them is below 2<sup>−<i>u</i></sup>. The grids beyond <i>k</i> = <i>u</i> lie in the cell of 0. So the count is at most <i>u</i> + 3, and log (<i>u</i> + 3) / <i>u</i> goes to 0.</p>
+        <p><b>The figure.</b> It computes the counts from the sizes of the grids, up to a bounded factor. Such a factor does not change the limits.</p>
+        <p><b>In Lean.</b> <code>exists_compact_countable_invisible</code> (<code>Invisible.lean</code>) and <code>exists_ball_assouadSpectrum_le</code> (<code>Constant.lean</code>).</p>
+      </details>
+    </section>
+
+    <section class="chapter" id="typical" data-short="Most points are ordinary">
+      <h2><span class="cell-no">6</span>Most points are ordinary</h2>
+      <p class="hook">Points that are more crowded than the box-counting dimension of the set are few. The more crowded, the fewer.</p>
+
+      <div class="row top">
+        <div class="text typeset">
+          <p>Count the cells of side <i>r</i> that the whole set <i>K</i> needs. Suppose that this count is at most <i>C</i> · <i>r</i><sup>−<i>s</i><sub>0</sub></sup> for every <i>r</i> ≤ 1, with fixed numbers <i>C</i> and <i>s</i><sub>0</sub>. Then <i>s</i><sub>0</sub> bounds the <em>box-counting dimension</em> of <i>K</i>. The comb needs at most 8 · <i>r</i><sup>−3/2</sup> cells, so <i>s</i><sub>0</sub> = 3/2 for the comb <span class="status status-formal">Formal</span>.</p>
+          <p>On its <b class="k1" data-hl="bottom">bottom segment</b> the comb is more crowded than that: for <i>θ</i> &lt; 1/2 the spectrum there is 1 + 1/(2(1 − <i>θ</i>)), which is more than 3/2. But the bottom segment is a small part of the comb. A point on <b class="k2" data-hl="line">another line</b> is different:</p>
+          <ol class="try">
+            <li>At first its count follows the count of the bottom segment.</li>
+            <li>Then the window no longer reaches the bottom, and the count falls behind.</li>
+            <li>From the dot on, the window holds one line only. The slope is 1 from there on, so the spectrum at this point is 1.</li>
+            <li>Move <i>θ</i>: <button class="set" data-for="typical-peel" data-set='{"theta":0.15}'><i>θ</i> = 0.15</button> <button class="set" data-for="typical-peel" data-set='{"theta":0.25}'><i>θ</i> = 0.25</button> <button class="set" data-for="typical-peel" data-set='{"theta":0.4}'><i>θ</i> = 0.4</button>. A smaller <i>θ</i> makes a point wait longer. The end is the same.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="typical-peel" data-fig="peel" data-opts='{"theta":0.25}'></figure>
+      </div>
+
+      <div class="prose typeset">
+        <p>This is a general fact.</p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (crowded points are rare).</b><span class="status status-ours">Ours</span><span class="status status-formal">Formal</span></p>
+          <p>Let <i>K</i> be a bounded set that needs at most <i>C</i> · <i>r</i><sup>−<i>s</i><sub>0</sub></sup> cells of each side <i>r</i> ≤ 1, with <i>s</i><sub>0</sub> &gt; 0.</p>
+          <p>(a) The points <i>x</i> of <i>K</i> with φ<sub><i>x</i></sub>(<i>θ</i>) &gt; <i>s</i><sub>0</sub> for some <i>θ</i> form a set of Hausdorff measure zero in the dimension <i>s</i><sub>0</sub>.</p>
+          <p>(b) For each <i>θ</i> and each number γ, the points <i>x</i> of <i>K</i> with φ<sub><i>x</i></sub>(<i>θ</i>) ≥ γ form a set of Hausdorff dimension at most (<i>s</i><sub>0</sub> − (1 − <i>θ</i>) γ) / <i>θ</i>, and at most 0 if this number is negative.</p>
+        </div>
+        <p>The Hausdorff measure in the dimension <i>s</i> is the notion of size that fits a set of dimension <i>s</i>: it is length for <i>s</i> = 1 and area for <i>s</i> = 2. Part (b) says: the more crowded the points, the fewer of them. The comb shows that the bound in (b) cannot be made smaller in general. Take <i>θ</i> &lt; 1/2 and γ = 1 + 1/(2(1 − <i>θ</i>)). The bound is then exactly 1, and the points in question are the bottom segment, which has dimension 1 <span class="status status-formal">Formal</span>.</p>
+        <h3>Sets that look the same everywhere</h3>
+        <p>Some sets hide nothing. Take any ball around a point of the set. Suppose that it holds a copy of the whole set, shrunk about as much as the ball. Suppose also that one bound holds for the distortion of all these copies. Käenmäki and Rutar call such a set <em>uniformly self-embeddable</em>. Self-similar sets such as the Sierpiński triangle are of this kind. For such a set the spectrum is at least the box-counting dimension at every point <span class="status status-ours">Ours</span> <span class="status status-formal">Formal</span>. Now suppose that such a set has more than one point, needs at most <i>C</i> · <i>r</i><sup>−<i>s</i><sub>0</sub></sup> cells for every <i>r</i> ≤ 1, as in the theorem, and needs at least <i>r</i><sup>−<i>s</i><sub>0</sub></sup> cells for arbitrarily small <i>r</i>. Then with part (a) the spectrum is equal to <i>s</i><sub>0</sub> at almost every point, for the Hausdorff measure of the dimension <i>s</i><sub>0</sub> <span class="status status-ours">Ours</span> <span class="status status-formal">Formal</span>.</p>
+        <p>One bound for all the copies is needed. A carpet of Bedford and McMullen with two columns and three rows has copies of itself everywhere, but they are more and more distorted. At one corner its spectrum is 1 for <i>θ</i> ≥ log 2 / log 3 <span class="status status-ours">Ours</span> <span class="status status-formal">Formal</span>. But the carpet needs at least <i>c</i> · <i>r</i><sup>−<i>s</i></sup> cells with <i>s</i> = 1 + log (3/2) / log 3, about 1.37. So its box-counting dimension is at least 1.37 <span class="status status-formal">Formal</span>.</p>
+        <p>The same carpet shows what "few" means. Choose the digits of a point by chance, each of the three pieces with the same chance. Such a point has the spectrum 1.42 for <i>θ</i> ≥ log 2 / log 3 <span class="status status-ours">Ours</span>. That is more than the box-counting dimension. These points are typical for one measure on the carpet. But they are few. Take <i>θ</i> = log 2 / log 3. The points with a spectrum of at least 1.42 there form a set of Hausdorff dimension 1.34. The carpet itself has the Hausdorff dimension 1.35. Part (b) gives the number 1.34 as a bound, and the measure shows that the bound is reached. The proof is by hand: see <a href="/open/research/pointwise-further/#carpet">step 5 of the second page</a>.</p>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the idea of part (b)</summary>
+        <p>Take a point with φ<sub><i>x</i></sub>(<i>θ</i>) ≥ γ. For some arbitrarily small cell sizes <i>r</i>, its window of size <i>r</i><sup><i>θ</i></sup> holds about <i>r</i><sup>−(1 − <i>θ</i>) γ</sup> occupied cells. The whole set has at most <i>C</i> · <i>r</i><sup>−<i>s</i><sub>0</sub></sup> occupied cells. So at most about <i>r</i><sup>−(<i>s</i><sub>0</sub> − (1 − <i>θ</i>) γ)</sup> windows that do not overlap can be this crowded. Windows of three times the size then cover all the crowded points. In terms of the window size ρ = <i>r</i><sup><i>θ</i></sup> their number is ρ to the power −(<i>s</i><sub>0</sub> − (1 − <i>θ</i>) γ) / <i>θ</i>. This is the count that bounds the Hausdorff dimension.</p>
+        <p><b>The comb.</b> With <i>s</i><sub>0</sub> = 3/2 and γ = 1 + 1/(2(1 − <i>θ</i>)): (1 − <i>θ</i>) γ = 3/2 − <i>θ</i>, so the bound is <i>θ</i>/<i>θ</i> = 1.</p>
+        <p><b>The figure.</b> It counts the cells of the grid exactly, as in step 1. The dot on each curve marks the first cell size from which the window holds one line.</p>
+        <p><b>In Lean.</b> Part (a): <code>hausdorffMeasure_setOf_box_lt_assouadSpectrumAt</code> (<code>Typical.lean</code>). Part (b): <code>dimH_setOf_le_assouadSpectrumAt</code> (<code>LevelSets.lean</code>). The comb: <code>comb_covNum_le</code>, <code>comb_dimH_levelSet</code> (<code>Comb.lean</code>). Uniformly self-embeddable sets: <code>le_assouadSpectrumAt_of_uniformlySelfEmbeddable</code> (<code>Floor.lean</code>) and <code>hausdorffMeasure_setOf_assouadSpectrumAt_ne</code> (<code>Typical.lean</code>). The carpet: <code>exists_selfEmbeddable_spectrum_lt_box</code> (<code>Carpet.lean</code>).</p>
+      </details>
+    </section>
+
+    <section class="chapter coda coda-grid" id="checked" data-short="What is checked, and what is open">
+      <div class="coda-text typeset">
+        <h2>What is checked, and what is open</h2>
+        <table class="evidence not-typeset">
+          <tr><th scope="row">Lean</th><td>Every statement with the mark Formal is a theorem in the folder <code>lean/Fractals/Pointwise/</code> of the project. The folder has 27 files with about 11,100 lines. Of these, 21 files with about 8,700 lines belong to this page, and 6 files hold the results of the <a href="../pointwise-further/">second page</a>. The proofs use only the three standard axioms. The whole project was built on 9 December 2026. The three build records are among the downloads.</td></tr>
+          <tr><th scope="row">By hand only</th><td>The converse at the end of step 4, which is read off Rutar's proof. A wider form of step 5: for each compact set there is a set with the same Assouad spectrum and with the spectrum 0 at every point. A wider form of step 3 for the four numbers that Käenmäki and Rutar define at a point (the pointwise lower and Assouad dimensions and the two spectra). These numbers are always in this order: lower dimension ≤ lower spectrum ≤ spectrum ≤ Assouad dimension. Every choice that obeys this order and the two rules occurs. Lean has checked the order only. Two small facts about the comb: the value 2 of its spectrum for <i>θ</i> ≥ 1/2, and that its spectrum obeys the third rule. The numbers 1.42 and 1.34 for the carpet in step 6: they come from step 5 of the second page.</td></tr>
+          <tr><th scope="row">Origin</th><td>The statements began as a working note that was written with an AI system. This page keeps what passed the check. One claim of the note was false, and it is not on this page. One proof was broken, and it was replaced.</td></tr>
+          <tr><th scope="row">Referees</th><td>Nobody outside the project has read the proofs.</td></tr>
+          <tr><th scope="row">Literature</th><td>A search on 9 December 2026 (arXiv listings up to 12 November 2026) found the definition in the paper of Käenmäki and Rutar, and no paper with results on the pointwise Assouad spectrum. The proofs are elementary, and a specialist may regard some statements as exercises. The search does not settle priority.</td></tr>
+          <tr><th scope="row">Known before</th><td>The third rule for whole sets and Rutar's theorem (step 4). The example of Le Donne and Rajala for the Assouad dimension (step 5).</td></tr>
+          <tr><th scope="row">Figures</th><td>The counts for the comb are exact counts of grid cells. The tests <code>tests/pointwise.test.mjs</code> compare them with a direct search and with the formulas.</td></tr>
+        </table>
+        <h3>Still open</h3>
+        <ul>
+          <li>Let a set have the Assouad spectrum Φ. Which functions occur as the spectrum at one of its points? Rule 1, rule 2, φ<sub><i>x</i></sub> ≤ Φ and the inequality of step 4 are necessary. We do not know if they are enough.</li>
+          <li>Is the bound of step 6, part (b), reached for all <i>θ</i>, γ and <i>s</i><sub>0</sub>? The comb reaches it in one case. Each Bedford–McMullen carpet with <i>m</i> columns and <i>n</i> rows reaches it for <i>θ</i> ≤ log <i>m</i> / log <i>n</i>, at one value of γ (by hand, second page).</li>
+          <li>Measures without a doubling bound at the point.</li>
+          <li>Spaces of infinite dimension. There rule 2 has no meaning, and we expect that rule 1 alone remains. This is not proved.</li>
+          <li>The Hausdorff dimension of the set of points of a Bedford–McMullen carpet where the spectrum has a given value. The spectrum at a typical point was open when this page was written. It is now known, by hand: see <a href="../pointwise-further/#carpet">step 5 of the second page</a>.</li>
+          <li>Lean proofs for the statements that are checked by hand only.</li>
+        </ul>
+        <h3>What came after</h3>
+        <p>The page <a href="../pointwise-further/">The spectrum at one point: five further results</a> continues this work. It gives the best error of an estimate at a point, the meaning of the two rules as bounds for slopes, the size of the level sets for a measure, a set with a chosen pointwise Assouad dimension at every point, and the spectrum at the points of a carpet.</p>
+        <p>The open questions of both pages are stated exactly in <a href="../problems/#part-h">part H of the problem list</a>. The same list has the open problems on shadows and carpets.</p>
+      </div>
+      <div class="coda-side typeset">
+        <h3>Downloads</h3>
+        <ul class="downloads not-typeset">
+          <li><a href="lean/Classification.lean">Classification.lean</a> <small>the theorem of step 2</small></li>
+          <li><a href="lean/Exact.lean">Exact.lean</a> <small>the construction of step 3</small></li>
+          <li><a href="lean/Shape.lean">Shape.lean</a> <small>two parameters, and what the rules force</small></li>
+          <li><a href="lean/Chain.lean">Chain.lean</a> <small>three sizes, step 4</small></li>
+          <li><a href="lean/Constant.lean">Constant.lean</a> <small>the same spectrum at every point</small></li>
+          <li><a href="lean/MeasureSpectrum.lean">MeasureSpectrum.lean</a> <small>measures</small></li>
+          <li><a href="lean/Invisible.lean">Invisible.lean</a> <small>the set of step 5</small></li>
+          <li><a href="lean/Comb.lean">Comb.lean</a> <small>the comb</small></li>
+          <li><a href="lean/LevelSets.lean">LevelSets.lean</a> and <a href="lean/Typical.lean">Typical.lean</a> <small>step 6</small></li>
+          <li><a href="lean/README.md">All 27 Lean files, with their statements</a> <small>list; 6 of them belong to the second page</small></li>
+          <li><a href="lean/lake-build.log">Build record 1</a>, <a href="lean/lake-build-2.log">build record 2</a> and <a href="lean/lake-build-3.log">build record 3</a> <small>9 December 2026</small></li>
+        </ul>
+        <h3>Sources</h3>
+        <ul class="sources">
+          <li>A. Käenmäki and A. Rutar, <i>Tangents of invariant sets</i>, <a href="https://arxiv.org/abs/2309.11971">arXiv:2309.11971</a> (version 2). Section 1.3: the pointwise Assouad spectrum, as a case of the pointwise ϕ-Assouad dimension, and the sentence that its properties are expected to differ from those of the pointwise Assouad dimension. Definition 1.1: self-embeddable and uniformly self-embeddable sets, and the sentence that attractors of finite self-conformal systems are uniformly self-embeddable. Example 2.8: the set of Le Donne and Rajala.</li>
+          <li>J. M. Fraser and H. Yu, <i>New dimension spectra: finer information on scaling and homogeneity</i>, Advances in Mathematics 329 (2018), 273–328. The Assouad spectrum of a set. This paper is known here through the papers of Rutar and of Käenmäki and Rutar. It was not read for this page.</li>
+          <li>A. Banaji, H. Chen, A. Rutar and W. Wang, <i>Attainable forms of lower spectra</i>, <a href="https://arxiv.org/abs/2603.03174">arXiv:2603.03174</a> (version 2 of 3 November 2026). Section 1.3, Question 1.3: which pairs of functions are the lower spectrum and the Assouad spectrum of one set.</li>
+          <li>A. Rutar, <i>Attainable forms of Assouad spectra</i>, Indiana University Mathematics Journal 73 (2024), 1331–1356, <a href="https://arxiv.org/abs/2206.06921">arXiv:2206.06921</a> (version 3 was read). Theorem A: the functions that are Assouad spectra of sets; the sentence that the forward implication is well known; Proposition 3.4 and Theorem 3.6: the construction.</li>
+          <li>E. Le Donne and T. Rajala, <i>Assouad dimension, Nagata dimension, and uniformly close metric tangents</i>, Example 2.20. This paper is known here through Example 2.8 of Käenmäki and Rutar. It was not read for this page.</li>
+        </ul>
+        <h3>All results</h3>
+        <ul class="result-list not-typeset">
+          <li><a href="../profiles/">Which shadow profiles exist</a></li>
+          <li><a href="../fixed-dimension/">Shadows of a set of given dimension</a></li>
+          <li><a href="../local-shadows/">Local shadows and sums of finite sets</a></li>
+          <li><a href="../carpet-bounds/">How many transitions a carpet can have</a></li>
+          <li><a href="../four-crossings/">Four crossings and the six-map maximum</a></li>
+          <li><a href="../pointwise-spectrum/" aria-current="page">The Assouad spectrum at one point</a></li>
+          <li><a href="../pointwise-further/">The spectrum at one point: five further results</a></li>
+          <li><a href="../problems/">Problem list</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer"><a href="/">Self-similarity · overview of the book</a><a href="#top">Back to top ↑</a></footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="noscript">The figures need JavaScript. You can read the text without it.</p></noscript>
+  <script type="module">import {startArticle} from '/article.mjs'; startArticle();</script>
+</body>
+</html>

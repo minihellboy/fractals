@@ -1,0 +1,53 @@
+<section class="chapter" id="count" data-short="Count at two sizes">
+      <h2><span class="cell-no">1</span>Count at two sizes</h2>
+      <p class="hook">Pick a window and a cell size. Count the cells that the set needs.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>Take a set <i>K</i> in the plane and a point <i class="k4" data-hl="x">x</i> of <i>K</i>. Draw a square <em>window</em> around <i class="k4">x</i>. Its half-side is <i class="k1" data-hl="R">R</i>. Lay a grid of small <em>cells</em> of side <i class="k2" data-hl="r">r</i> over it. Count the cells in the window that hold a point of <i>K</i>. Call the count <i class="k3" data-hl="N">N</i>.</p>
+          <p>One number <i>θ</i> between 0 and 1 ties the two sizes together:</p>
+          <p class="display-math not-typeset"><i class="k1">R</i> = <i class="k2">r</i><sup><i>θ</i></sup></p>
+          <p>For <i>θ</i> close to 1 the window is only a little larger than a cell. For <i>θ</i> close to 0 it is far larger.</p>
+          <p>The figure does this for one set, the <em>comb</em>. The comb is made of horizontal segments of length 1, at the heights 1, 1/2, 1/3, 1/4, … and at the height 0. The segments pile up at the bottom. The point <i class="k4">x</i> is the middle of the bottom segment.</p>
+          <ol class="try">
+            <li><button class="set" data-for="count-window" data-set='{"theta":0.25,"u":6}'><i>θ</i> = 0.25</button> A large window. Five lines are apart: each has a row of cells of its own. Lower down the lines are closer than one cell, and every cell is occupied.</li>
+            <li><button class="set" data-for="count-window" data-set='{"theta":0.5,"u":6}'><i>θ</i> = 0.5</button> All the lines in the window are closer than one cell. The comb fills the half window.</li>
+            <li><button class="set" data-for="count-window" data-set='{"theta":0.75,"u":12}'><i>θ</i> = 0.75</button> A small window, deep in the pile. Again every cell is occupied.</li>
+          </ol>
+          <p>Then make the cells smaller with the second slider. The question "how crowded is the comb at <i class="k4">x</i>?" has an answer that depends on <i>θ</i>.</p>
+        </div>
+        <figure class="live not-typeset" id="count-window" data-fig="window" data-opts='{"theta":0.25,"u":6}'></figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Let the cells shrink</h3>
+          <p>One line through the window meets about <i class="k1">R</i>/<i class="k2">r</i> cells. A full window has about (<i class="k1">R</i>/<i class="k2">r</i>)² cells. So compare the count with a power of this ratio:</p>
+          <p class="display-math not-typeset"><i class="k3">N</i> ≈ (<i class="k1">R</i> / <i class="k2">r</i>)<sup><i class="k3" data-hl="s">s</i></sup></p>
+          <p>One count cannot give the exponent <i class="k3">s</i>. So keep <i>θ</i> fixed and let the cells shrink. The window <i class="k1">R</i> = <i class="k2">r</i><sup><i>θ</i></sup> shrinks with them. Plot the count against the ratio, both on logarithmic axes. The points fall on a line. The slope of the line is <i class="k3">s</i>.</p>
+          <p>Try <button class="set" data-for="count-slope" data-set='{"theta":0.1}'><i>θ</i> = 0.1</button> <button class="set" data-for="count-slope" data-set='{"theta":0.25}'><i>θ</i> = 0.25</button> <button class="set" data-for="count-slope" data-set='{"theta":0.4}'><i>θ</i> = 0.4</button> <button class="set" data-for="count-slope" data-set='{"theta":0.6}'><i>θ</i> = 0.6</button>. The slope goes up from 1.56 to 2 and stays there.</p>
+          <p>The right panel shows the slope for every <i>θ</i>. For the comb at the point <i class="k4">x</i> it is</p>
+          <p class="display-math not-typeset">φ<sub><i>x</i></sub>(<i>θ</i>) = min( 2, 1 + <span class="frac"><span>1</span><span>2 (1 − <i>θ</i>)</span></span> )</p>
+          <p>This function is the <em>pointwise Assouad spectrum</em> of the comb at <i class="k4">x</i>.</p>
+        </div>
+        <figure class="live not-typeset" id="count-slope" data-fig="slope" data-opts='{"theta":0.25}'></figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>The definition</h3>
+        <p>Let <i>K</i> be a set in space of dimension <i>d</i>, let <i>x</i> be a point of <i>K</i>, and let 0 &lt; <i>θ</i> &lt; 1. Then</p>
+        <p class="display-math not-typeset">φ<sub><i>x</i></sub>(<i>θ</i>) = lim sup<sub><i>r</i> → 0</sub> <span class="frac"><span>log <i>N</i>( <i>K</i> ∩ <i>B</i>(<i>x</i>, <i>r</i><sup><i>θ</i></sup>), <i>r</i> )</span><span>(1 − <i>θ</i>) log (1/<i>r</i>)</span></span></p>
+        <p>Here <i>B</i>(<i>x</i>, <i>R</i>) is the ball around <i>x</i> with radius <i>R</i>, and <i>N</i>(<i>E</i>, <i>r</i>) is the least number of balls of radius <i>r</i> that cover the set <i>E</i>. The cells of a grid give the same exponent, because the two counts differ by a bounded factor. The "lim sup" is the upper limit: the largest value that the exponent keeps coming back to as <i>r</i> → 0. The lower limit gives a second function, the <em>pointwise lower spectrum</em>. The exponent comes close to every value between the two limits, again and again <span class="status status-ours">Ours</span> <span class="status status-formal">Formal</span>.</p>
+        <p>Käenmäki and Rutar give this definition in one remark of their paper on tangents (Section 1.3). They prove nothing about it there. They write that they expect its properties to differ much from those of the pointwise Assouad dimension. That number uses every pair of sizes <i>r</i> ≤ <i>R</i> near <i>x</i>, not only <i>R</i> = <i>r</i><sup><i>θ</i></sup>: it is the least exponent that bounds all these counts. The spectrum at <i>x</i> is never more than it. A search of the literature on 9 December 2026 found no paper with results about the spectrum at a point. The steps that follow are our own work.</p>
+        <p>The first version of their paper also says what its authors expected for carpets. One part of this holds and one part does not: see <a href="/open/research/pointwise-further/#carpet">step 5 of the second page</a>.</p>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the count for the comb</summary>
+        <p><b>Which lines merge.</b> The lines at the heights 1/<i>n</i> and 1/(<i>n</i> + 1) are 1/(<i>n</i>(<i>n</i> + 1)) apart. A cell of side <i>r</i> separates them only if this distance is more than <i>r</i>, so only while <i>n</i> is below about 1/√<i>r</i>. These lines lie above the height √<i>r</i>. There are about 1/√<i>r</i> of them, and each has a row of cells of its own. Below the height √<i>r</i> every row of cells is occupied. That makes about √<i>r</i> / <i>r</i> = 1/√<i>r</i> more rows.</p>
+        <p><b>A small window, <i>θ</i> ≥ 1/2.</b> Then <i>R</i> = <i>r</i><sup><i>θ</i></sup> is at most √<i>r</i>, and the window lies in the part where every row is occupied. The comb has about 2 (<i>R</i>/<i>r</i>)² cells there. The exponent is 2.</p>
+        <p><b>A large window, <i>θ</i> &lt; 1/2.</b> The window holds about 2/√<i>r</i> occupied rows, and each row has about 2<i>R</i>/<i>r</i> cells. So <i>N</i> is about 4 (<i>R</i>/<i>r</i>) / √<i>r</i>. Because <i>R</i>/<i>r</i> = <i>r</i><sup>−(1 − <i>θ</i>)</sup>, the factor 1/√<i>r</i> is (<i>R</i>/<i>r</i>) to the power 1/(2(1 − <i>θ</i>)). The exponent is 1 + 1/(2(1 − <i>θ</i>)).</p>
+        <p><b>What Lean has checked.</b> The limit 1 + 1/(2(1 − <i>θ</i>)) for <i>θ</i> &lt; 1/2, at every point of the bottom segment (<code>comb_tendsto_scaleExponent</code> in <code>Comb.lean</code>). The value 2 for <i>θ</i> ≥ 1/2 follows from two facts of step 2: a spectrum is continuous, and the largest value stays for every larger <i>θ</i>.</p>
+        <p><b>The figure.</b> It counts the cells of the grid exactly, for the cell sizes 2<sup>−6</sup> to 2<sup>−50</sup>. The slope is fitted to the counts from 2<sup>−30</sup> on.</p>
+      </details>
+    </section>

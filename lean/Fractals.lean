@@ -33,3 +33,34 @@ import Fractals.Profile.Positive
 import Fractals.TenTransitions
 import Fractals.ExpSums
 import Fractals.TwoMap
+
+-- Pointwise Assouad spectrum: necessary conditions, constructions, classification.
+import Fractals.Pointwise.Basic
+import Fractals.Pointwise.Necessity
+import Fractals.Pointwise.Dimensions
+import Fractals.Pointwise.Floor
+import Fractals.Pointwise.LevelSets
+import Fractals.Pointwise.Generic
+import Fractals.Pointwise.Euclid
+import Fractals.Pointwise.Grid
+import Fractals.Pointwise.Exact
+import Fractals.Pointwise.Joint
+import Fractals.Pointwise.Oscillation
+import Fractals.Pointwise.Classification
+import Fractals.Pointwise.Carpet
+-- Pointwise Assouad spectrum, second part: shape of the spectra, three scales, examples.
+import Fractals.Pointwise.Shape
+import Fractals.Pointwise.Chain
+import Fractals.Pointwise.Constant
+import Fractals.Pointwise.Invisible
+import Fractals.Pointwise.Comb
+import Fractals.Pointwise.Typical
+import Fractals.Pointwise.Cluster
+import Fractals.Pointwise.MeasureSpectrum
+-- Pointwise Assouad spectrum, third part: learning rate at a point, slopes, prescribed dimension.
+import Fractals.Pointwise.Learning
+import Fractals.Pointwise.Slopes
+import Fractals.Pointwise.LocalMean
+import Fractals.Pointwise.PrescribedTools
+import Fractals.Pointwise.PrescribedSet
+import Fractals.Pointwise.Prescribed

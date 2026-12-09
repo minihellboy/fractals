@@ -1022,6 +1022,12 @@
     "terms": "Part G. Formal proofs that are missing"
   },
   {
+    "title": "Part H. The spectrum at one point",
+    "url": "/open/research/problems/#part-h",
+    "topic": "Problem list",
+    "terms": "Part H. The spectrum at one point"
+  },
+  {
     "title": "Which shadow profiles exist",
     "url": "/open/research/profiles/"
   },
@@ -1183,6 +1189,92 @@
     "title": "What is checked, and what is open",
     "url": "/open/research/four-crossings/#checked",
     "topic": "Four crossings and the six-map maximum",
+    "terms": "What is checked, and what is open"
+  },
+  {
+    "title": "The Assouad spectrum at one point",
+    "url": "/open/research/pointwise-spectrum/"
+  },
+  {
+    "title": "Count at two sizes",
+    "url": "/open/research/pointwise-spectrum/#count",
+    "topic": "The Assouad spectrum at one point",
+    "terms": "Count at two sizes"
+  },
+  {
+    "title": "Two rules for every point",
+    "url": "/open/research/pointwise-spectrum/#rules",
+    "topic": "The Assouad spectrum at one point",
+    "terms": "Two rules that every point obeys"
+  },
+  {
+    "title": "Build a set for any such function",
+    "url": "/open/research/pointwise-spectrum/#build",
+    "topic": "The Assouad spectrum at one point",
+    "terms": "Build a set for any such function"
+  },
+  {
+    "title": "One point against the whole set",
+    "url": "/open/research/pointwise-spectrum/#chain",
+    "topic": "The Assouad spectrum at one point",
+    "terms": "One point against the whole set"
+  },
+  {
+    "title": "A set that hides its crowding",
+    "url": "/open/research/pointwise-spectrum/#hidden",
+    "topic": "The Assouad spectrum at one point",
+    "terms": "A set that hides its crowding"
+  },
+  {
+    "title": "Most points are ordinary",
+    "url": "/open/research/pointwise-spectrum/#typical",
+    "topic": "The Assouad spectrum at one point",
+    "terms": "Most points are ordinary"
+  },
+  {
+    "title": "What is checked, and what is open",
+    "url": "/open/research/pointwise-spectrum/#checked",
+    "topic": "The Assouad spectrum at one point",
+    "terms": "What is checked, and what is open"
+  },
+  {
+    "title": "The spectrum at one point: five further results",
+    "url": "/open/research/pointwise-further/"
+  },
+  {
+    "title": "The best error at a point",
+    "url": "/open/research/pointwise-further/#learn",
+    "topic": "The spectrum at one point: five further results",
+    "terms": "The best error at one point"
+  },
+  {
+    "title": "Three slopes",
+    "url": "/open/research/pointwise-further/#slopes",
+    "topic": "The spectrum at one point: five further results",
+    "terms": "Three ways to count, three slopes"
+  },
+  {
+    "title": "Level sets for a measure",
+    "url": "/open/research/pointwise-further/#levels",
+    "topic": "The spectrum at one point: five further results",
+    "terms": "How many points have one value"
+  },
+  {
+    "title": "Choose the dimension at every point",
+    "url": "/open/research/pointwise-further/#prescribe",
+    "topic": "The spectrum at one point: five further results",
+    "terms": "Choose the dimension at every point"
+  },
+  {
+    "title": "The spectrum on a carpet",
+    "url": "/open/research/pointwise-further/#carpet",
+    "topic": "The spectrum at one point: five further results",
+    "terms": "On a carpet, the spectrum reads a window of digits"
+  },
+  {
+    "title": "What is checked, and what is open",
+    "url": "/open/research/pointwise-further/#checked",
+    "topic": "The spectrum at one point: five further results",
     "terms": "What is checked, and what is open"
   },
   {

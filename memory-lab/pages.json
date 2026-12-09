@@ -25,7 +25,9 @@
       "/open/research/fixed-dimension/": "Shadows of a set of given dimension",
       "/open/research/local-shadows/": "Local shadows and sums of finite sets",
       "/open/research/carpet-bounds/": "How many transitions a carpet can have",
-      "/open/research/four-crossings/": "Four crossings and the six-map maximum"
+      "/open/research/four-crossings/": "Four crossings and the six-map maximum",
+      "/open/research/pointwise-spectrum/": "The Assouad spectrum at one point",
+      "/open/research/pointwise-further/": "The spectrum at one point: five further results"
     },
     "Short notes": {
       "/notes/six-maps/": "Why six maps give ten transitions",

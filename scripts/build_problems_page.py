@@ -26,6 +26,7 @@ WHERE = {
     'part-e': [('/projections/#favard', 'Favard length'), ('/julia/', 'Julia and Mandelbrot'), ('/chance/#frontier', 'By chance: what is open'), ('/work/#growth', 'Growth by diffusion')],
     'part-f': [('/open/#machines', 'Open problems, chapter 9')],
     'part-g': [('/open/research/', 'Research guide')],
+    'part-h': [('/open/research/pointwise-spectrum/', 'The Assouad spectrum at one point'), ('/open/research/pointwise-further/', 'The spectrum at one point: five further results')],
 }
 
 HEAD = '''<!doctype html>
@@ -62,7 +63,7 @@ def build():
 
     body = re.sub(r'<h2 id="([^"]*)">(.*?)</h2>', section, body)
     body = body.replace('</section>\n', '', 1) + '\n</section>'
-    body = re.sub(r'<h4 id="problem-([a-g]\d)[^"]*">', lambda m: f'<h4 class="problem" id="{m.group(1)}">', body)
+    body = re.sub(r'<h4 id="problem-([a-h]\d)[^"]*">', lambda m: f'<h4 class="problem" id="{m.group(1)}">', body)
     contents = ''.join(f'<a href="#{ident}">{html.escape(title.split(". ", 1)[-1])}</a>' for ident, title in parts)
     page = HEAD.replace('__LEDE__', render['inline'](lede)).replace('__CONTENTS__', contents) + body + '\n</main></body></html>\n'
     DEST.mkdir(parents=True, exist_ok=True)

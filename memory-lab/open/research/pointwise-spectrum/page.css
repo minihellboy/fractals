@@ -1,0 +1,53 @@
+/* The Assouad spectrum at one point: what this topic adds to the shared stylesheet.
+   Made by scripts/build_exhibit_page.py from the files in sections/. */
+/* Count at two sizes */
+@layer layout {
+  /* A fraction in a formula. */
+  .frac { display: inline-grid; grid-template-rows: auto auto; justify-items: center; vertical-align: middle; margin: 0 .12em; font-size: .9em; line-height: 1.3; }
+  .frac > :first-child { padding: 0 .4em 2px; border-bottom: 1px solid currentColor; }
+  .frac > :last-child { padding: 2px .4em 0; }
+  .topic-pointwise .display-math sup { font-size: .68em; }
+  .topic-pointwise .typeset .status { margin: 0 1px; }
+  .topic-pointwise h3 .status { vertical-align: .3em; margin-left: 4px; }
+  .topic-pointwise .result-card { margin: 1.3em 0; }
+  .topic-pointwise .result-card p > b + .status { margin-left: 7px; }
+  .topic-pointwise .result-card .display-math { margin: .5em 0 0; padding-left: .6em; font: 19px/1.5 var(--serif); overflow-x: auto; }
+  .topic-pointwise .row > .text > .result-card:last-child { margin-bottom: 0; }
+  /* Drawings that do not move. */
+  .article figure.still svg { display: block; width: 100%; height: auto; }
+  /* On a narrow screen a drawing keeps a width at which its labels can be read, and moves sideways in its own box. */
+  .article figure.still .still-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { .article figure.still svg { min-width: 580px; } }
+  .row > figure.still { max-width: 760px; }
+  .topic-pointwise .status-key { margin-bottom: 4px; }
+}
+
+/* Two rules that every point obeys */
+@layer layout {
+  .rules-pair { max-width: 980px; }
+  .cells-figure .fig-canvas { max-width: 430px; }
+  .cells-figure figcaption { max-width: 430px; font-size: 14px; color: var(--ink); }
+  .article .cells-figure figcaption b.k1 { color: var(--k1); font-weight: 600; }
+  .article .cells-figure figcaption b.k2 { color: var(--k2); font-weight: 600; }
+}
+
+/* One point against the whole set */
+@layer layout {
+  .gallery-figure .fig-controls { margin: 0 0 10px; }
+  .verdicts { margin-top: 12px; font: 14px/1.5 var(--sans); }
+  .verdicts p { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 2px 10px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .verdicts p > span { color: var(--muted); }
+  .verdicts b { font-weight: 500; }
+  .verdicts .yes { color: var(--k3); }
+  .verdicts .no { color: var(--red); }
+  .verdicts small { display: block; grid-column: 2; font-size: 13px; color: var(--muted); }
+  .verdicts p > b { grid-column: 2; }
+  .verdicts .sum { display: block; border-bottom: 0; padding-top: 9px; color: var(--ink); }
+}
+
+/* A set that hides its crowding */
+@layer layout {
+  .grid-table { border-collapse: collapse; margin: 1em 0 0; font: 14px/1.5 var(--sans); font-variant-numeric: tabular-nums; }
+  .grid-table th, .grid-table td { text-align: left; padding: 5px 22px 5px 0; border-bottom: 1px solid var(--line); }
+  .grid-table th { font-weight: 500; color: var(--muted); }
+}

@@ -1,0 +1,41 @@
+<section class="chapter" id="typical" data-short="Most points are ordinary">
+      <h2><span class="cell-no">6</span>Most points are ordinary</h2>
+      <p class="hook">Points that are more crowded than the box-counting dimension of the set are few. The more crowded, the fewer.</p>
+
+      <div class="row top">
+        <div class="text typeset">
+          <p>Count the cells of side <i>r</i> that the whole set <i>K</i> needs. Suppose that this count is at most <i>C</i> · <i>r</i><sup>−<i>s</i><sub>0</sub></sup> for every <i>r</i> ≤ 1, with fixed numbers <i>C</i> and <i>s</i><sub>0</sub>. Then <i>s</i><sub>0</sub> bounds the <em>box-counting dimension</em> of <i>K</i>. The comb needs at most 8 · <i>r</i><sup>−3/2</sup> cells, so <i>s</i><sub>0</sub> = 3/2 for the comb <span class="status status-formal">Formal</span>.</p>
+          <p>On its <b class="k1" data-hl="bottom">bottom segment</b> the comb is more crowded than that: for <i>θ</i> &lt; 1/2 the spectrum there is 1 + 1/(2(1 − <i>θ</i>)), which is more than 3/2. But the bottom segment is a small part of the comb. A point on <b class="k2" data-hl="line">another line</b> is different:</p>
+          <ol class="try">
+            <li>At first its count follows the count of the bottom segment.</li>
+            <li>Then the window no longer reaches the bottom, and the count falls behind.</li>
+            <li>From the dot on, the window holds one line only. The slope is 1 from there on, so the spectrum at this point is 1.</li>
+            <li>Move <i>θ</i>: <button class="set" data-for="typical-peel" data-set='{"theta":0.15}'><i>θ</i> = 0.15</button> <button class="set" data-for="typical-peel" data-set='{"theta":0.25}'><i>θ</i> = 0.25</button> <button class="set" data-for="typical-peel" data-set='{"theta":0.4}'><i>θ</i> = 0.4</button>. A smaller <i>θ</i> makes a point wait longer. The end is the same.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="typical-peel" data-fig="peel" data-opts='{"theta":0.25}'></figure>
+      </div>
+
+      <div class="prose typeset">
+        <p>This is a general fact.</p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (crowded points are rare).</b><span class="status status-ours">Ours</span><span class="status status-formal">Formal</span></p>
+          <p>Let <i>K</i> be a bounded set that needs at most <i>C</i> · <i>r</i><sup>−<i>s</i><sub>0</sub></sup> cells of each side <i>r</i> ≤ 1, with <i>s</i><sub>0</sub> &gt; 0.</p>
+          <p>(a) The points <i>x</i> of <i>K</i> with φ<sub><i>x</i></sub>(<i>θ</i>) &gt; <i>s</i><sub>0</sub> for some <i>θ</i> form a set of Hausdorff measure zero in the dimension <i>s</i><sub>0</sub>.</p>
+          <p>(b) For each <i>θ</i> and each number γ, the points <i>x</i> of <i>K</i> with φ<sub><i>x</i></sub>(<i>θ</i>) ≥ γ form a set of Hausdorff dimension at most (<i>s</i><sub>0</sub> − (1 − <i>θ</i>) γ) / <i>θ</i>, and at most 0 if this number is negative.</p>
+        </div>
+        <p>The Hausdorff measure in the dimension <i>s</i> is the notion of size that fits a set of dimension <i>s</i>: it is length for <i>s</i> = 1 and area for <i>s</i> = 2. Part (b) says: the more crowded the points, the fewer of them. The comb shows that the bound in (b) cannot be made smaller in general. Take <i>θ</i> &lt; 1/2 and γ = 1 + 1/(2(1 − <i>θ</i>)). The bound is then exactly 1, and the points in question are the bottom segment, which has dimension 1 <span class="status status-formal">Formal</span>.</p>
+        <h3>Sets that look the same everywhere</h3>
+        <p>Some sets hide nothing. Take any ball around a point of the set. Suppose that it holds a copy of the whole set, shrunk about as much as the ball. Suppose also that one bound holds for the distortion of all these copies. Käenmäki and Rutar call such a set <em>uniformly self-embeddable</em>. Self-similar sets such as the Sierpiński triangle are of this kind. For such a set the spectrum is at least the box-counting dimension at every point <span class="status status-ours">Ours</span> <span class="status status-formal">Formal</span>. Now suppose that such a set has more than one point, needs at most <i>C</i> · <i>r</i><sup>−<i>s</i><sub>0</sub></sup> cells for every <i>r</i> ≤ 1, as in the theorem, and needs at least <i>r</i><sup>−<i>s</i><sub>0</sub></sup> cells for arbitrarily small <i>r</i>. Then with part (a) the spectrum is equal to <i>s</i><sub>0</sub> at almost every point, for the Hausdorff measure of the dimension <i>s</i><sub>0</sub> <span class="status status-ours">Ours</span> <span class="status status-formal">Formal</span>.</p>
+        <p>One bound for all the copies is needed. A carpet of Bedford and McMullen with two columns and three rows has copies of itself everywhere, but they are more and more distorted. At one corner its spectrum is 1 for <i>θ</i> ≥ log 2 / log 3 <span class="status status-ours">Ours</span> <span class="status status-formal">Formal</span>. But the carpet needs at least <i>c</i> · <i>r</i><sup>−<i>s</i></sup> cells with <i>s</i> = 1 + log (3/2) / log 3, about 1.37. So its box-counting dimension is at least 1.37 <span class="status status-formal">Formal</span>.</p>
+        <p>The same carpet shows what "few" means. Choose the digits of a point by chance, each of the three pieces with the same chance. Such a point has the spectrum 1.42 for <i>θ</i> ≥ log 2 / log 3 <span class="status status-ours">Ours</span>. That is more than the box-counting dimension. These points are typical for one measure on the carpet. But they are few. Take <i>θ</i> = log 2 / log 3. The points with a spectrum of at least 1.42 there form a set of Hausdorff dimension 1.34. The carpet itself has the Hausdorff dimension 1.35. Part (b) gives the number 1.34 as a bound, and the measure shows that the bound is reached. The proof is by hand: see <a href="/open/research/pointwise-further/#carpet">step 5 of the second page</a>.</p>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the idea of part (b)</summary>
+        <p>Take a point with φ<sub><i>x</i></sub>(<i>θ</i>) ≥ γ. For some arbitrarily small cell sizes <i>r</i>, its window of size <i>r</i><sup><i>θ</i></sup> holds about <i>r</i><sup>−(1 − <i>θ</i>) γ</sup> occupied cells. The whole set has at most <i>C</i> · <i>r</i><sup>−<i>s</i><sub>0</sub></sup> occupied cells. So at most about <i>r</i><sup>−(<i>s</i><sub>0</sub> − (1 − <i>θ</i>) γ)</sup> windows that do not overlap can be this crowded. Windows of three times the size then cover all the crowded points. In terms of the window size ρ = <i>r</i><sup><i>θ</i></sup> their number is ρ to the power −(<i>s</i><sub>0</sub> − (1 − <i>θ</i>) γ) / <i>θ</i>. This is the count that bounds the Hausdorff dimension.</p>
+        <p><b>The comb.</b> With <i>s</i><sub>0</sub> = 3/2 and γ = 1 + 1/(2(1 − <i>θ</i>)): (1 − <i>θ</i>) γ = 3/2 − <i>θ</i>, so the bound is <i>θ</i>/<i>θ</i> = 1.</p>
+        <p><b>The figure.</b> It counts the cells of the grid exactly, as in step 1. The dot on each curve marks the first cell size from which the window holds one line.</p>
+        <p><b>In Lean.</b> Part (a): <code>hausdorffMeasure_setOf_box_lt_assouadSpectrumAt</code> (<code>Typical.lean</code>). Part (b): <code>dimH_setOf_le_assouadSpectrumAt</code> (<code>LevelSets.lean</code>). The comb: <code>comb_covNum_le</code>, <code>comb_dimH_levelSet</code> (<code>Comb.lean</code>). Uniformly self-embeddable sets: <code>le_assouadSpectrumAt_of_uniformlySelfEmbeddable</code> (<code>Floor.lean</code>) and <code>hausdorffMeasure_setOf_assouadSpectrumAt_ne</code> (<code>Typical.lean</code>). The carpet: <code>exists_selfEmbeddable_spectrum_lt_box</code> (<code>Carpet.lean</code>).</p>
+      </details>
+    </section>

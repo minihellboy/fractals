@@ -1,0 +1,7 @@
+@layer layout {
+  .rules-pair { max-width: 980px; }
+  .cells-figure .fig-canvas { max-width: 430px; }
+  .cells-figure figcaption { max-width: 430px; font-size: 14px; color: var(--ink); }
+  .article .cells-figure figcaption b.k1 { color: var(--k1); font-weight: 600; }
+  .article .cells-figure figcaption b.k2 { color: var(--k2); font-weight: 600; }
+}

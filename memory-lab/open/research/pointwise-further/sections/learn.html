@@ -1,0 +1,85 @@
+<section class="chapter" id="learn" data-short="The best error at a point">
+      <h2><span class="cell-no">1</span>The best error at one point</h2>
+      <p class="hook">Noisy samples lie on a set. How well can you find the value of a function at one point?</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>Samples lie on a set <i>K</i>. Each sample gives the value of an unknown function <i>f</i> at its place, plus noise. You want the value <i>f</i>(<i>x</i>) at one point <i>x</i> of <i>K</i>. A simple method: take the mean of the samples in a window around <i>x</i>. Two errors work against each other.</p>
+          <ul>
+            <li><b class="k2" data-hl="G">Noise.</b> The mean of <i>N</i> samples has a squared error of about 1/<i>N</i> from the noise. A large window has many samples.</li>
+            <li><b class="k1" data-hl="line">Change of <i>f</i>.</b> Suppose that <i>f</i> changes by at most (distance)<sup><i>α</i></sup> near <i>x</i>. The number <i>α</i> is the <em>smoothness</em> of <i>f</i> at <i>x</i>. Then a window of radius <i>R</i> adds a squared error of at most <i>R</i><sup>2<i>α</i></sup>. A small window is better here.</li>
+          </ul>
+          <p>Now let the samples be spread evenly, about one in each cell of side <i>r</i> that the set meets. Then <i>N</i> is the count of the first page. For the window <i>R</i> = <i>r</i><sup><i>θ</i></sup> it is about <i>r</i> to the power −<i>G</i>(<i>θ</i>), where</p>
+          <p class="display-math not-typeset"><i class="k2">G</i>(<i>θ</i>) = (1 − <i>θ</i>) φ<sub><i>x</i></sub>(<i>θ</i>)</p>
+          <p>is the <em>exponent of the count</em>. So the two errors are <i>r</i> to the power <span class="k1">2<i>αθ</i></span> and <i>r</i> to the power <span class="k2"><i>G</i>(<i>θ</i>)</span>. The first exponent goes up with <i>θ</i>. The second cannot go up: that is rule 1 of the first page. The best window is where the two meet. The height of the crossing is <i class="k3" data-hl="rate">Λ</i>, and the best error is about <i>r</i><sup><i class="k3">Λ</i></sup>.</p>
+          <ol class="try">
+            <li><button class="set" data-for="learn-cross" data-set='{"set":"plane","alpha":1}'>The full plane, <i>α</i> = 1</button> The lines cross at <i>θ</i> = 1/2 and Λ = 1. This is the classical value 2<i>αd</i> / (2<i>α</i> + <i>d</i>) for dimension <i>d</i> = 2.</li>
+            <li><button class="set" data-for="learn-cross" data-set='{"set":"segment","alpha":1}'>One segment, <i>α</i> = 1</button> Λ = 2/3, the classical value for dimension 1.</li>
+            <li><button class="set" data-for="learn-cross" data-set='{"set":"lines2","alpha":0.3}'>Lines at the heights 1/<i>n</i>², <i>α</i> = 0.3</button> A rough function. The crossing is on the steep part. The point behaves like a point of the plane.</li>
+            <li><button class="set" data-for="learn-cross" data-set='{"set":"lines2","alpha":1.5}'>The same set, <i>α</i> = 1.5</button> A smooth function. The crossing is on the flat part, and Λ = 1. The plane would give 1.2 and one segment 0.75.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="learn-cross" data-fig="cross" data-opts='{"set":"lines2","alpha":1.5}'></figure>
+      </div>
+
+      <div class="prose typeset">
+        <p>So one number for "the dimension at <i>x</i>" is not enough. The smoothness <i>α</i> chooses the pair of sizes that matters, and the spectrum gives the dimension for that pair.</p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (the best error at a point).</b><span class="status status-ours">Ours</span></p>
+          <p>Let <i>x</i> be a point of a set <i>K</i> in space of dimension <i>d</i>, and let <i>α</i> &gt; 0. For each cell size <i>r</i> take samples on <i>K</i> that are spread evenly: two samples are at least <i>r</i> apart, and each point of <i>K</i> is within <i>r</i> of a sample. Each sample gives <i>f</i> plus independent Gaussian noise of a fixed variance. The function <i>f</i> is any function with |<i>f</i>(<i>y</i>) − <i>f</i>(<i>x</i>)| ≤ <i>L</i> · |<i>y</i> − <i>x</i>|<sup><i>α</i></sup> for all <i>y</i> in <i>K</i>. Let <i>E</i>(<i>r</i>) be the least mean squared error at <i>x</i> that a method can keep for all these functions. Then, as <i>r</i> → 0, the exponent log <i>E</i>(<i>r</i>) / log <i>r</i> has the upper limit</p>
+          <p class="display-math">Λ(<i>α</i>) = the largest value over <i>θ</i> of min( 2<i>αθ</i>, (1 − <i>θ</i>) φ<sub><i>x</i></sub>(<i>θ</i>) )</p>
+          <p>Its lower limit is the same expression with the pointwise lower spectrum in the place of φ<sub><i>x</i></sub>.</p>
+        </div>
+        <p>Lean has checked the part of this theorem that is about counting <span class="status status-formal">Formal</span>. At each cell size, take the crossing of 2<i>αθ</i> with the exponent of the count at that cell size. As the cells shrink, the upper limit of these crossings is the crossing with the spectrum, and the lower limit is the crossing with the lower spectrum. Lean has also checked the error of a window mean: at most (largest change of <i>f</i> in the window)² + (noise variance) / <i>N</i> <span class="status status-formal">Formal</span>. The step from the counts to the best error of all methods is the two-point argument of statistics. That step is by hand.</p>
+
+        <h3>Which dimension counts</h3>
+        <p>Let the crossing be at the parameter <i>θ</i>*, and let <i>s</i> = φ<sub><i>x</i></sub>(<i>θ</i>*) be the spectrum there. Then</p>
+        <p class="display-math not-typeset"><span class="frac"><span>1</span><span>Λ</span></span> = <span class="frac"><span>1</span><span>2<i>α</i></span></span> + <span class="frac"><span>1</span><span><i>s</i></span></span></p>
+        <p>This is the classical formula Λ = 2<i>αs</i> / (2<i>α</i> + <i>s</i>) for a set of dimension <i>s</i>. What is new is the choice of <i>s</i>. A rough function has its crossing at a large <i>θ</i>: the best window is not much larger than a cell. A smooth function has its crossing at a small <i>θ</i>: the best window is far larger than a cell.</p>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Check it with exact numbers</h3>
+          <p>The figure puts one sample on each grid point of the set, for the cell sizes 2<sup>−6</sup> to 2<sup>−16</sup>. It takes the worst function of the theorem, <i>f</i>(<i>y</i>) = |<i>y</i> − <i>x</i>|<sup><i>α</i></sup>, and noise of variance 1. For each window it computes the mean squared error of the window mean. This is a sum, not a simulation. It keeps the least error over all windows.</p>
+          <p>The least error against the cell size, on logarithmic axes, falls on a line. The slope of the line is <i class="k3">Λ</i>.</p>
+          <p>Try <button class="set" data-for="learn-errors" data-set='{"set":"lines2","alpha":0.5}'>lines at 1/<i>n</i>², <i>α</i> = 0.5</button> <button class="set" data-for="learn-errors" data-set='{"set":"lines2","alpha":1.5}'><i>α</i> = 1.5</button> <button class="set" data-for="learn-errors" data-set='{"set":"lines1","alpha":2}'>the comb, <i>α</i> = 2</button> <button class="set" data-for="learn-errors" data-set='{"set":"segment","alpha":1}'>one segment, <i>α</i> = 1</button>.</p>
+          <div class="result-card not-typeset">
+            <p><b>Example (the error changes its form).</b><span class="status status-ours">Ours</span></p>
+            <p>Take the segment [0, 1] at the height 0 and the segments at the heights 1/<i>n</i><sup><i>p</i></sup>, <i>n</i> = 1, 2, 3, … At a point of the bottom segment</p>
+            <p class="display-math">Λ(<i>α</i>) = <span class="frac"><span>2<i>α</i></span><span>1 + <i>α</i></span></span>&emsp;for <i>α</i> ≤ 1/<i>p</i></p>
+            <p class="display-math">Λ(<i>α</i>) = <span class="frac"><span>2<i>α</i> (<i>p</i> + 2)</span><span>(<i>p</i> + 1)(2<i>α</i> + 1)</span></span>&emsp;for <i>α</i> ≥ 1/<i>p</i></p>
+            <p>The first value is that of the plane. The second is the value of one segment times (<i>p</i> + 2)/(<i>p</i> + 1). The change is at <i>α</i> = 1/<i>p</i>.</p>
+          </div>
+        </div>
+        <figure class="live not-typeset" id="learn-errors" data-fig="errors" data-opts='{"set":"lines2","alpha":1.5}'></figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>The spectrum and the errors hold the same information</h3>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (read the spectrum from the errors).</b><span class="status status-ours">Ours</span><span class="status status-formal">Formal</span></p>
+          <p>Let φ obey the two rules, with values between 0 and <i>d</i>, and let Λ(<i>α</i>) be the height of the crossing of 2<i>αθ</i> and (1 − <i>θ</i>) φ(<i>θ</i>). Then for 0 &lt; <i>θ</i> &lt; 1 and <i>c</i> &gt; 0:</p>
+          <p class="display-math"><i>c</i> ≤ (1 − <i>θ</i>) φ(<i>θ</i>)&emsp;if and only if&emsp;<i>c</i> ≤ Λ( <i>c</i> / (2<i>θ</i>) )</p>
+          <p>So two such functions with the same Λ are equal. And a function Λ is the upper limit of the crossings at a point of a set in dimension <i>d</i> if and only if it comes from a function φ that obeys the two rules.</p>
+        </div>
+        <p>Three facts follow for every point of every set <span class="status status-formal">Formal</span>. Λ does not go down when <i>α</i> goes up. Λ(<i>α</i>)/<i>α</i> does not go up. And Λ(<i>α</i>) is at most 2<i>αd</i> / (2<i>α</i> + <i>d</i>), the value of the full space.</p>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Why the crossing gives the best error of all methods</summary>
+        <p><b>No method is worse than the window mean.</b> Let <i>N</i>(<i>h</i>) be the number of samples within <i>h</i> of <i>x</i>, let σ² be the variance of the noise, and let <i>h</i>* be the largest <i>h</i> with <i>L</i>² <i>h</i><sup>2<i>α</i></sup> <i>N</i>(<i>h</i>) ≤ σ². The mean over a window of a radius <i>h</i> above <i>h</i>* has an error below 2 <i>L</i>² <i>h</i><sup>2<i>α</i></sup>. Now let <i>h</i> go down to <i>h</i>*.</p>
+        <p><b>No method is much better.</b> Compare the function 0 with the function <i>L</i> (<i>h</i><sup><i>α</i></sup> − |<i>y</i> − <i>x</i>|<sup><i>α</i></sup>), cut off at 0, for an <i>h</i> below <i>h</i>*. They differ at <i>x</i> by <i>L</i> <i>h</i><sup><i>α</i></sup>. They differ only at the samples within <i>h</i> of <i>x</i>, and there are too few of these to tell the two functions apart through the noise. So each method has an error of at least <i>L</i>² <i>h</i><sup>2<i>α</i></sup> / 8 for one of them. Together: the best error is between <i>L</i>² <i>h</i>*<sup>2<i>α</i></sup> / 8 and 2 <i>L</i>² <i>h</i>*<sup>2<i>α</i></sup>.</p>
+        <p><b>From <i>h</i>* to the crossing.</b> In powers of <i>r</i>, the condition for <i>h</i>* is the crossing of 2<i>αθ</i> and the exponent of the count at the cell size <i>r</i>.</p>
+        <p><b>Why the lower limit works too.</b> In general the lower limit of a largest value is not the largest value of the lower limits. Here it is, because at each cell size the exponent of the count does not go up with <i>θ</i>. So "the crossing is higher than <i>c</i>" can be tested at one parameter, <i>θ</i> = <i>c</i>/(2<i>α</i>), and this parameter is the same for all cell sizes.</p>
+      </details>
+
+      <details class="derive typeset">
+        <summary>The limits of this result</summary>
+        <p><b>The samples are spread evenly.</b> For a random sample from a measure, the number of samples in a window is about the sample size times the mass of the window. Then the mass of one ball fixes the error, and one size is enough. That theory is known (Kpotufe, 2011).</p>
+        <p><b>The exponent is in the cell size.</b> At one cell size the full space has the most samples near <i>x</i>. So it has the largest Λ. If you count the error against the number of samples, the comparison goes the other way.</p>
+        <p><b>Large <i>α</i>.</b> For <i>α</i> &gt; 1 the condition on <i>f</i> says that <i>f</i> is flat at <i>x</i>. The usual classes of smooth functions need more than a mean. This is not done here.</p>
+        <p><b>The noise.</b> The lower bound is proved for Gaussian noise.</p>
+        <p><b>A wider check.</b> The script <code>learning_rate.py</code> repeats the exact computation for cells down to 2<sup>−22</sup>. For the comb it finds the slopes 0.398, 0.666, 1.000 and 1.208 for <i>α</i> = 0.25, 0.5, 1 and 2. The formula gives 0.400, 0.667, 1.000 and 1.200. A run with real random noise gave the error 0.01074, and the sum gives 0.01069.</p>
+      </details>
+    </section>

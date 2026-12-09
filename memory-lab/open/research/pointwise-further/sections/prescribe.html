@@ -1,0 +1,66 @@
+<section class="chapter" id="prescribe" data-short="Choose the dimension at every point">
+      <h2><span class="cell-no">4</span>Choose the dimension at every point</h2>
+      <p class="hook">Take a compact set and a function on it. Two conditions decide if a larger set has this function as its dimension at each point.</p>
+
+      <div class="prose typeset">
+        <p>The <em>pointwise Assouad dimension</em> of a set <i>K</i> at a point <i>x</i> uses every pair of sizes, not only <i>R</i> = <i>r</i><sup><i>θ</i></sup>. It is the least exponent <i>s</i> for which the count is at most <i>C</i> · (<i>R</i>/<i>r</i>)<sup><i>s</i></sup>, for all small windows <i>R</i> around <i>x</i> and all cells <i>r</i> ≤ <i>R</i>. (If no least exponent exists, take the lower bound of the exponents that work.) We write dim<sub>A</sub>(<i>K</i>, <i>x</i>). The spectrum at <i>x</i> is never more than this number.</p>
+        <p>Käenmäki and Rutar proved a first fact about this number as a function of the point. For each <i>s</i>, the points with dim<sub>A</sub>(<i>K</i>, <i>x</i>) ≥ <i>s</i> form a G<sub>δ</sub> set: a set that is the common part of countably many open sets <span class="status status-preprint">Preprint</span>. They ask what the set of the points with one value looks like. For sets that are built over a compact set in a coordinate plane, the next theorem says exactly which functions occur.</p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (the functions that occur).</b><span class="status status-ours">Ours</span><span class="status status-formal">Formal</span></p>
+          <p>Let <i>X</i> be a compact set in space of dimension <i>D</i> whose points all have the first coordinate 0. Let ψ be a function on <i>X</i>. There is a compact set <i>K</i> that contains <i>X</i>, with dim<sub>A</sub>(<i>K</i>, <i>x</i>) = ψ(<i>x</i>) at every point <i>x</i> of <i>X</i>, if and only if</p>
+          <p>(1) dim<sub>A</sub>(<i>X</i>, <i>x</i>) ≤ ψ(<i>x</i>) ≤ <i>D</i> at every point <i>x</i> of <i>X</i>, and</p>
+          <p>(2) for each number <i>s</i>, the points of <i>X</i> with ψ(<i>x</i>) ≥ <i>s</i> form a G<sub>δ</sub> set in <i>X</i>.</p>
+          <p>The set <i>K</i> can then be chosen such that it adds only countably many points to <i>X</i>.</p>
+        </div>
+        <p>Each compact set of the space of dimension <i>d</i> lies in a coordinate plane of the space of dimension <i>d</i> + 1, and this does not change its pointwise Assouad dimensions. So the theorem applies to every compact set, at the price of one more dimension.</p>
+        <div class="result-card not-typeset">
+          <p><b>Example (rational and irrational points).</b><span class="status status-ours">Ours</span><span class="status status-formal">Formal</span></p>
+          <p>There is a compact set <i>K</i> in the plane that contains a segment, such that dim<sub>A</sub>(<i>K</i>, <i>x</i>) = 2 at each point <i>x</i> of the segment with an irrational coordinate and dim<sub>A</sub>(<i>K</i>, <i>x</i>) = 1 at each point with a rational coordinate.</p>
+        </div>
+        <p>On this segment the dimension jumps at every point. A function that is a limit of continuous functions has points where it does not jump. So the pointwise Assouad dimension is in general not such a limit. Käenmäki and Rutar prove that it is of <em>Baire class 2</em>: a limit of limits of continuous functions. The example shows that "2" cannot become "1" here <span class="status status-ours">Ours</span>.</p>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>How the set is built</h3>
+          <p>In the figure, <i class="k1" data-hl="X">X</i> is a segment, drawn at the bottom. The extra coordinate is the height. Above <i>X</i> stand <em>blocks</em>. A block is a small square grid of points.</p>
+          <ul>
+            <li>A block at the height ρ has a size of at most ρ. It has about 2<sup><i>k</i></sup> points with the spacing ρ/2<sup><i>n</i></sup>. Between the sizes ρ/2<sup><i>n</i></sup> and ρ it looks like a set of dimension <i>k</i>/<i>n</i>.</li>
+            <li>A block with the value <i>k</i>/<i>n</i> stands only above a part of <i>X</i> where ψ is at least <i>k</i>/<i>n</i>.</li>
+            <li>The heights go to 0. Each value <i>k</i>/<i>n</i> comes again at lower and lower heights.</li>
+          </ul>
+          <p>The set <i>K</i> is <i>X</i> and all the blocks.</p>
+          <ol class="try">
+            <li><button class="set" data-for="prescribe-blocks" data-set='{"target":"step","n":4}'>1 on the left, 2 on the right</button> On the left each block has 16 points. On the right each block has 256 points and almost fills its square.</li>
+            <li><button class="set" data-for="prescribe-blocks" data-set='{"target":"ramp","n":4}'>From 1 to 2</button> The blocks grow from left to right.</li>
+            <li><button class="set" data-for="prescribe-blocks" data-set='{"target":"ramp","n":2}'><i>n</i> = 2</button> Only the values 2/2 and 3/2 fit under this ψ. A larger <i>n</i> gives values closer to ψ. The true set uses every <i>n</i>.</li>
+          </ol>
+          <p>The picture shows four heights and one <i>n</i>. In the true set the heights fall much faster, so that the blocks of different heights do not add up.</p>
+        </div>
+        <figure class="live not-typeset" id="prescribe-blocks" data-fig="blocks" data-opts='{"target":"step","n":4}'></figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>Why the two conditions are the right ones</h3>
+        <p><b>The dimension is at least ψ(<i>x</i>).</b> For each <i>n</i>, a value <i>k</i>/<i>n</i> just below ψ(<i>x</i>) has blocks near <i>x</i>, at heights that go to 0. Such a block needs about 2<sup><i>k</i></sup> cells of the size of its spacing, in a window that is about 2<sup><i>n</i></sup> times larger. No exponent below ψ(<i>x</i>) allows this for all <i>n</i>.</p>
+        <p><b>The dimension is at most ψ(<i>x</i>).</b> Blocks with a value above ψ(<i>x</i>) must keep away from <i>x</i>. Condition (2) makes this possible: it gives open sets <i>U</i>(<i>k</i>, <i>n</i>) such that the blocks with the value <i>k</i>/<i>n</i> can stand above the points well inside <i>U</i>(<i>k</i>, <i>n</i>), and such that a point with ψ(<i>x</i>) below a number <i>t</i> lies outside these sets for all <i>k</i>/<i>n</i> ≥ <i>t</i> with <i>n</i> large. A block that stands at a fixed distance from <i>x</i> and is far smaller than this distance adds almost nothing to the count at <i>x</i>.</p>
+        <p><b>Why the extra coordinate.</b> A block at the height ρ has the size ρ. So no block is much nearer to <i>X</i> than its own size. Inside the same space, without room above <i>X</i>, a point of <i>X</i> could lie much nearer to a block than the size of the block. Then it would see a full grid, and its dimension could become too large. A theorem without the extra coordinate is not proved <span class="status status-open">Open</span>.</p>
+
+        <h3>The sets of points with one value</h3>
+        <div class="result-card not-typeset">
+          <p><b>Corollary (level sets).</b><span class="status status-ours">Ours</span></p>
+          <p>Let <i>X</i> be as in the theorem, with dim<sub>A</sub>(<i>X</i>, <i>x</i>) ≤ <i>s</i> &lt; <i>D</i> at every point. A subset <i>A</i> of <i>X</i> is the set of the points of <i>X</i> where some compact set <i>K</i> that contains <i>X</i> has the dimension <i>s</i>, if and only if <i>A</i> is an F<sub>σδ</sub> set in <i>X</i>: the common part of countably many sets, each of which is a union of countably many closed sets.</p>
+        </div>
+        <p>So the sets of points with one value are as complicated as the G<sub>δ</sub> property allows, and not more. This answers the question of Käenmäki and Rutar on the side of the kind of set, for sets that contain a compact set in a coordinate plane. The corollary follows from the theorem by a short argument that Lean has not checked.</p>
+        <p><b>The spectrum at every point.</b> For the spectrum, the points with φ<sub><i>x</i></sub>(<i>θ</i>) ≥ <i>s</i> also form a G<sub>δ</sub> set. We have only a sketch of the proof. Can one choose the whole spectrum at every point of <i>X</i>, under this condition and the two rules? <span class="status status-open">Open</span></p>
+      </div>
+
+      <details class="derive typeset">
+        <summary>The construction in more detail, and a note on the kind of set</summary>
+        <p><b>Levels.</b> A level is a triple: a denominator <i>n</i> ≥ 1, a numerator <i>k</i> ≤ <i>nD</i> and a number <i>j</i> ≥ 1. Each level has a height ρ, a power of 1/2. The heights fall very fast from one level to the next.</p>
+        <p><b>Where the blocks stand.</b> Take the points of <i>X</i> that have at least the distance 1/<i>j</i> from all points outside <i>U</i>(<i>k</i>, <i>n</i>). Choose finitely many of them that are at least ρ apart and that come within ρ of each of these points. Above each chosen point, at the height ρ, put a grid with the spacing ρ/2<sup><i>n</i></sup> and 2<sup>⌈<i>k</i>/<i>D</i>⌉</sup> points on each axis.</p>
+        <p><b>The count from above.</b> Let <i>t</i> &gt; ψ(<i>x</i>). The part of <i>K</i> in a window around <i>x</i> has three parts. First, <i>X</i> and the blocks that are much smaller than a cell: these blocks lie within a cell of <i>X</i>, and <i>X</i> has a dimension of at most ψ(<i>x</i>) at <i>x</i>. Second, the blocks with a value below <i>t</i>: their base points are at least ρ apart, so few of them meet the window, and the sum over the heights is a geometric series. Third, the blocks with a value of at least <i>t</i>: these keep the distance 1/<i>j</i> from <i>x</i>, and their heights are far smaller than 1/<i>j</i>.</p>
+        <p><b>In Lean.</b> <code>exists_compact_assouadDimAt_eq</code>, <code>exists_compact_assouadDimAt_eq_iff</code> and <code>exists_compact_irrational_two</code> in <code>Prescribed.lean</code>. The G<sub>δ</sub> property of Käenmäki and Rutar is checked again as <code>isGδ_setOf_le_assouadDimAt</code> in <code>PrescribedTools.lean</code>.</p>
+        <p><b>A note on the kind of set.</b> The proof of the proposition of Käenmäki and Rutar says in passing that the set of the points with one value is a G<sub>δσ</sub> set: a union of countably many G<sub>δ</sub> sets. What their argument gives is an F<sub>σδ</sub> set. By the corollary, each F<sub>σδ</sub> subset of a segment occurs, and some of these are not G<sub>δσ</sub> sets. Their statement, that these sets are Borel sets, is not affected.</p>
+      </details>
+    </section>

@@ -1,0 +1,5 @@
+@layer layout {
+  .grid-table { border-collapse: collapse; margin: 1em 0 0; font: 14px/1.5 var(--sans); font-variant-numeric: tabular-nums; }
+  .grid-table th, .grid-table td { text-align: left; padding: 5px 22px 5px 0; border-bottom: 1px solid var(--line); }
+  .grid-table th { font-weight: 500; color: var(--muted); }
+}

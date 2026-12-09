@@ -1,0 +1,53 @@
+<section class="chapter" id="hidden" data-short="A set that hides its crowding">
+      <h2><span class="cell-no">5</span>A set that hides its crowding</h2>
+      <p class="hook">At every point the spectrum is 0. For the whole set it is as large as it can be.</p>
+
+      <div class="prose typeset">
+          <p>At every point, φ<sub><i>x</i></sub>(<i>θ</i>) ≤ Φ(<i>θ</i>). Is Φ the largest of the functions φ<sub><i>x</i></sub>? No. The crowded windows can move on, so that no point stays in them.</p>
+          <div class="result-card not-typeset">
+            <p><b>Theorem (a set that hides its crowding).</b><span class="status status-ours">Ours</span><span class="status status-formal">Formal</span></p>
+            <p>In space of each dimension <i>d</i> there is a compact countable set <i>K</i> with φ<sub><i>x</i></sub>(<i>θ</i>) = 0 for every point <i>x</i> of <i>K</i> and every <i>θ</i>, and with Φ(<i>θ</i>) = <i>d</i> for every <i>θ</i>.</p>
+          </div>
+          <p>The set is the point 0 and a sequence of square grids. Grid <i>k</i> has its corner at the distance 2<sup>−<i>k</i></sup> from 0. It is very small, and it is very fine:</p>
+          <table class="grid-table not-typeset">
+            <tr><th scope="col">Grid</th><th scope="col">Distance from 0</th><th scope="col">Side</th><th scope="col">Spacing</th></tr>
+            <tr><td>1</td><td>1/2</td><td>2<sup>−3</sup></td><td>2<sup>−9</sup></td></tr>
+            <tr><td>2</td><td>1/4</td><td>2<sup>−6</sup></td><td>2<sup>−24</sup></td></tr>
+            <tr><td>3</td><td>1/8</td><td>2<sup>−11</sup></td><td>2<sup>−55</sup></td></tr>
+            <tr><td><i>k</i></td><td>2<sup>−<i>k</i></sup></td><td>2<sup>−(<i>k</i>² + 2)</sup></td><td>2<sup>−(<i>k</i> + 2)(<i>k</i>² + 2)</sup></td></tr>
+          </table>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>The figure follows the exponent as the cells shrink, for three kinds of centre.</p>
+          <ol class="try">
+            <li><b class="k2" data-hl="grid">A point of grid 3.</b> While the cells are larger than the spacing 2<sup>−55</sup>, the grid looks like a full square, and a window inside it is full: the exponent is 2. Then the cells are smaller than the spacing. The count stops growing, and the exponent falls to 0. In the end the point is alone in its window.</li>
+            <li><b class="k1" data-hl="zero">The point 0.</b> A window around 0 holds many grids. But each of them is smaller than one cell, so each counts once. The exponent goes to 0.</li>
+            <li><b class="k3" data-hl="best">The best centre for each cell size.</b> Before one grid is used up, the next one is full. So the largest exponent stays at 2 for ever. This is Φ(<i>θ</i>) = 2.</li>
+            <li>Try other values: <button class="set" data-for="hidden-scales" data-set='{"theta":0.3,"grid":3}'><i>θ</i> = 0.3</button> <button class="set" data-for="hidden-scales" data-set='{"theta":0.7,"grid":4}'><i>θ</i> = 0.7, grid 4</button> <button class="set" data-for="hidden-scales" data-set='{"theta":0.5,"grid":3}'>back</button>. For <i>θ</i> = 0.3 the curve of the best centre dips between two grids and comes back to 2 at each grid. The upper limit is 2 in every case.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="hidden-scales" data-fig="hidden" data-opts='{"theta":0.5,"grid":3}'></figure>
+      </div>
+
+      <div class="prose typeset">
+        <p>The order of two operations decides. Take first the most crowded point for each cell size and then the limit: the result is <i>d</i>. Take first the limit at each point and then the most crowded point: the result is 0.</p>
+        <p>For the Assouad dimension, which has no parameter <i>θ</i>, a set of this kind was known. Käenmäki and Rutar quote an example of Le Donne and Rajala: a set on the line with Assouad dimension 1 and with pointwise Assouad dimension 0 at every point <span class="status status-proved">Proved</span>.</p>
+        <h3>A closed set cannot hide everything</h3>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (a piece with a small spectrum).</b><span class="status status-ours">Ours</span><span class="status status-formal">Formal</span></p>
+          <p>Let <i>K</i> be a closed set with at least one point, and fix <i>θ</i>. If φ<sub><i>x</i></sub>(<i>θ</i>) ≤ <i>A</i> at every point <i>x</i> of <i>K</i>, then for every ε &gt; 0 there are a point <i>x</i><sub>0</sub> of <i>K</i> and a radius ρ &gt; 0 such that the piece <i>K</i> ∩ <i>B</i>(<i>x</i><sub>0</sub>, ρ) has an Assouad spectrum of at most <i>A</i> + ε at <i>θ</i>.</p>
+        </div>
+        <p>So the spectra at the points do bound the spectrum of some piece of the set. In the example the piece is a single point of a grid.</p>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the three curves</summary>
+        <p><b>A point of grid <i>k</i>.</b> Write the side as 2<sup>−<i>E</i></sup> and the spacing as 2<sup>−<i>T</i></sup>, and the cells as <i>r</i> = 2<sup>−<i>u</i></sup>. The window 2<sup>−<i>θu</i></sup> lies inside the grid when <i>θu</i> ≥ <i>E</i>. The cells are larger than the spacing when <i>u</i> ≤ <i>T</i>. Between these two cell sizes the exponent is <i>d</i>. For <i>u</i> &gt; <i>T</i> the count is the number of grid points in the window. This is 2<sup><i>d</i>(<i>T</i> − <i>θu</i>)</sup>, and it is 1 from <i>u</i> = <i>T</i>/<i>θ</i> on.</p>
+        <p><b>Each <i>θ</i> gets its turn.</b> The window fits inside grid <i>k</i> at the cell size of its spacing when <i>θT</i> ≥ <i>E</i>, that is, when <i>θ</i> (<i>k</i> + 2) ≥ 1. For a fixed <i>θ</i> this holds for all large <i>k</i>. So the largest exponent comes back to <i>d</i> without end.</p>
+        <p><b>The point 0.</b> The window 2<sup>−<i>θu</i></sup> around 0 meets the grids <i>k</i> ≥ <i>θu</i>. For large <i>u</i> the side of each of them is below 2<sup>−<i>u</i></sup>. The grids beyond <i>k</i> = <i>u</i> lie in the cell of 0. So the count is at most <i>u</i> + 3, and log (<i>u</i> + 3) / <i>u</i> goes to 0.</p>
+        <p><b>The figure.</b> It computes the counts from the sizes of the grids, up to a bounded factor. Such a factor does not change the limits.</p>
+        <p><b>In Lean.</b> <code>exists_compact_countable_invisible</code> (<code>Invisible.lean</code>) and <code>exists_ball_assouadSpectrum_le</code> (<code>Constant.lean</code>).</p>
+      </details>
+    </section>

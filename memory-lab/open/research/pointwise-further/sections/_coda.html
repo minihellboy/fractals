@@ -1,0 +1,22 @@
+        <h2>What is checked, and what is open</h2>
+        <table class="evidence not-typeset">
+          <tr><th scope="row">Lean</th><td>Every statement with the mark Formal is a theorem in six files of the folder <code>lean/Fractals/Pointwise/</code>: about 2,400 lines. The proofs use only the three standard axioms. The whole project, 52 modules, was built on 9 December 2026. Build record 3 is among the downloads.</td></tr>
+          <tr><th scope="row">By hand only</th><td>Step 1: the step from the counts to the best error of all methods, and the example. Step 2: the bound for the window slope, and the statement on the estimate from distances. Step 3: all of it. Step 4: the corollary on level sets, and the remark on Baire classes. Step 5: all of it. The proofs are in the research note.</td></tr>
+          <tr><th scope="row">Origin</th><td>The statements and the proofs of this page were worked out with an AI system on 9 December 2026, as five directions that follow from the first page.</td></tr>
+          <tr><th scope="row">Second read</th><td>A second run of the AI system read the note on 9 December 2026 without the reasoning of the first. It found one false statement, in step 2: the estimate from distances is the window slope only for regular counts. It found one sentence that said too much, one wrong remark, and gaps in two proofs. All are corrected. This is not a review by a person.</td></tr>
+          <tr><th scope="row">Referees</th><td>Nobody outside the project has read the proofs.</td></tr>
+          <tr><th scope="row">Literature</th><td>A search on 9 December 2026 found no earlier result for step 3 between its two ends, for step 4, or for the spectrum at the points of a carpet. It found no paper that uses two tied sizes for the error of an estimate. The search does not settle priority.</td></tr>
+          <tr><th scope="row">Known before</th><td>The two-point argument of step 1 and the classical exponent 2<i>αs</i> / (2<i>α</i> + <i>s</i>). The estimate of Levina and Bickel. The two ends of step 3: the theorem of Besicovitch and Eggleston, and the theorem of Anttila and Suomala; the largest value (Zou). The G<sub>δ</sub> property of step 4 (Käenmäki and Rutar). The Assouad spectrum of a carpet (Fraser and Yu), and the pointwise Assouad dimension on carpets (Käenmäki and Rutar).</td></tr>
+          <tr><th scope="row">Figures</th><td>The figures compute their numbers: sums for the errors of step 1, counts of cells for the cusp, formulas for steps 3 to 5. The tests <code>tests/pointwise-further.test.mjs</code> compare them with a direct search and with the numbers of the note.</td></tr>
+          <tr><th scope="row">Experiments</th><td>Five scripts are among the downloads. The test on token vectors used two model files from a local store. The files are not part of this project.</td></tr>
+        </table>
+        <h3>Still open</h3>
+        <ul>
+          <li>Step 1 for samples drawn by chance, and for the usual classes of smooth functions with <i>α</i> &gt; 1.</li>
+          <li>Step 3: which functions of <i>θ</i> occur as the spectrum of the measure at a point, and the dimension of the set of points with a given function. The same for pieces of unequal size.</li>
+          <li>Step 4 without the extra coordinate.</li>
+          <li>Step 4 for the whole spectrum: a set with a chosen spectrum at every point.</li>
+          <li>Step 5: the Hausdorff dimension of the set of points of a carpet where the spectrum has a given value.</li>
+          <li>Lean proofs for steps 3 and 5.</li>
+        </ul>
+        <p>For the first results on the spectrum at a point see <a href="../pointwise-spectrum/">The Assouad spectrum at one point</a>. The open questions of both pages are stated exactly in <a href="../problems/#part-h">part H of the problem list</a>.</p>

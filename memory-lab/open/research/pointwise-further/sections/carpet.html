@@ -1,0 +1,65 @@
+<section class="chapter" id="carpet" data-short="The spectrum on a carpet">
+      <h2><span class="cell-no">5</span>On a carpet, the spectrum reads a window of digits</h2>
+      <p class="hook">At a typical point of a carpet, the spectrum stays below the dimension that all pairs of sizes give.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>A <em>Bedford–McMullen carpet</em> is made like this. Cut the unit square into <i>m</i> columns and <i>n</i> rows, with <i>m</i> &lt; <i>n</i>. Keep some of the cells. Do the same in each kept cell, again and again. The figure uses 2 columns and 3 rows and keeps 3 cells: two in the left column and one in the right column. It is the carpet of the first page.</p>
+          <p>The cells are wider than high. So the small copies of the carpet inside the carpet get flatter and flatter. This makes a carpet different from a self-similar set.</p>
+          <p>Each point of the carpet has <em>digits</em>: at each step, the column and the row of the kept cell that holds the point. Below, only the column digits matter. Some numbers of the carpet:</p>
+          <ul>
+            <li><i>N</i> kept cells, in <i>M</i> columns. Here <i>N</i> = 3 and <i>M</i> = 2.</li>
+            <li><i>C</i><sub><i>i</i></sub> kept cells in the column <i>i</i>, and <i>c</i>(<i>i</i>) = log <i>C</i><sub><i>i</i></sub> / log <i>n</i>. Here <i>c</i> = 0.63 for the left column and 0 for the right column.</li>
+            <li>γ = log <i>m</i> / log <i>n</i>. Here γ = 0.63.</li>
+          </ul>
+          <ol class="try">
+            <li><button class="set" data-for="carpet-spectrum" data-set='{"q":0.667}'>A point chosen by chance</button> Each kept cell has the same chance, so the left column has the share 2/3 of the column digits. For <i>θ</i> ≥ γ the spectrum is 1.42, and it stays there.</li>
+            <li><button class="set" data-for="carpet-spectrum" data-set='{"q":1}'>Windows full of the left column</button> The curve is the Assouad spectrum of the whole carpet. It reaches 1.63, the Assouad dimension of the carpet.</li>
+            <li><button class="set" data-for="carpet-spectrum" data-set='{"q":0}'>Windows full of the right column</button> The spectrum goes down to 1.</li>
+          </ol>
+          <p>All the curves start at 1.37, the box-counting dimension of the carpet.</p>
+        </div>
+        <figure class="live not-typeset" id="carpet-spectrum" data-fig="carpet" data-opts='{"q":0.667}'></figure>
+      </div>
+
+      <div class="prose typeset">
+        <div class="result-card not-typeset">
+          <p><b>Theorem (the spectrum at a point of a carpet).</b><span class="status status-ours">Ours</span></p>
+          <p>Let <i>x</i> be a point of the carpet whose column digits have no long runs (see below). For 0 &lt; <i>θ</i> &lt; 1 let <i>A</i><sub><i>θ</i></sub>(<i>x</i>) be the upper limit, for <i>k</i> → ∞, of the mean of <i>c</i> over the column digits at the places <i>k</i> + 1, …, <i>k</i>/<i>θ</i>. Then</p>
+          <p class="display-math">φ<sub><i>x</i></sub>(<i>θ</i>) = <span class="frac"><span>log <i>M</i></span><span>log <i>m</i></span></span> + <i>A</i><sub><i>θ</i></sub>(<i>x</i>)&emsp;for <i>θ</i> ≥ γ</p>
+          <p class="display-math">φ<sub><i>x</i></sub>(<i>θ</i>) = <span class="frac"><span><i>θ</i> (1/γ − 1) <i>A</i><sub>γ</sub>(<i>x</i>) + (1 − <i>θ</i>/γ) log<sub><i>n</i></sub> <i>N</i> + (1/γ − 1) log<sub><i>n</i></sub> <i>M</i></span><span>1 − <i>θ</i></span></span>&emsp;for <i>θ</i> ≤ γ</p>
+          <p>The same holds for the pointwise lower spectrum, with lower limits.</p>
+        </div>
+        <p>So the spectrum reads a window of digits again, as in step 3. The window starts after the place <i>k</i> and ends at the place <i>k</i>/<i>θ</i>. For <i>θ</i> ≤ γ the point enters with one number only, <i>A</i><sub>γ</sub>(<i>x</i>). With the largest possible value of this number the formula is the Assouad spectrum of the whole carpet, a theorem of Fraser and Yu <span class="status status-proved">Proved</span>. For <i>θ</i> → 0 the formula gives the box-counting dimension at every such point.</p>
+        <p><b>No long runs.</b> The condition is: for each ε &gt; 0 and all large <i>L</i>, the column digits at the places from (1 − ε)<i>L</i> to <i>L</i> are not all the first column and not all the last column. A point with long runs lies very near the edge of a column strip, and then the count follows the digits of the next strip.</p>
+
+        <h3>Typical points</h3>
+        <div class="result-card not-typeset">
+          <p><b>Corollary (a typical point).</b><span class="status status-ours">Ours</span></p>
+          <p>Choose the digits of a point by chance: at each step, each kept cell with a fixed positive chance. Let <i>c̄</i> be the mean of <i>c</i> for these chances. Then at almost every point, the spectrum and the lower spectrum are equal, and</p>
+          <p class="display-math">φ<sub><i>x</i></sub>(<i>θ</i>) = <span class="frac"><span>log <i>M</i></span><span>log <i>m</i></span></span> + <i>c̄</i>&emsp;for all <i>θ</i> ≥ γ</p>
+          <p>At the same points the pointwise Assouad dimension is log <i>M</i> / log <i>m</i> + log <i>C</i><sub>max</sub> / log <i>n</i>, the Assouad dimension of the carpet. Here <i>C</i><sub>max</sub> is the largest number of kept cells in a column.</p>
+        </div>
+        <p>For the points that are typical for the Hausdorff measure of the carpet, the last sentence is a theorem of Käenmäki and Rutar <span class="status status-preprint">Preprint</span>. For the chances of the corollary it follows from the product formula below.</p>
+        <p>If the columns do not all hold the same number of kept cells, <i>c̄</i> is less than log <i>C</i><sub>max</sub> / log <i>n</i>. Then the spectrum at a typical point stays below the pointwise Assouad dimension by a fixed amount, also for <i>θ</i> → 1. In the figure: 1.42 against 1.63.</p>
+        <p>The reason is the kind of window. The pointwise Assouad dimension looks at windows of digits of every fixed length. A sequence of random digits has a window of each fixed length that is full of the best column, again and again. The spectrum looks at windows whose length is a fixed part of their place. Random digits have no such window that is full of one column: in long windows, each column has its share.</p>
+
+        <h3>What was expected</h3>
+        <p>The first version of the paper of Käenmäki and Rutar says what its authors expected for carpets:</p>
+        <blockquote>… as θ → 0 one would expect to only witness the box dimension at every point in K, and as θ → 1 one would expect to witness the Hausdorff dimension of a maximal tangent, even when this quantity may be smaller than the pointwise Assouad dimension.</blockquote>
+        <p>A tangent is what the set looks like under stronger and stronger magnification at the point. The theorem above agrees with the first part, at the points with no long runs. It does not agree with the second part at typical points. Käenmäki and Rutar proved later that each point of the carpet has a tangent of a Hausdorff dimension of at least log <i>M</i> / log <i>m</i> plus the Assouad dimension of the vertical slice through the point <span class="status status-preprint">Preprint</span>. At a typical point this slice has the Assouad dimension log <i>C</i><sub>max</sub> / log <i>n</i>, because the best column has runs of every length. So a largest tangent there has the dimension 1.63 in our example, and the spectrum for <i>θ</i> → 1 is 1.42. The second version of their paper does not have the sentence.</p>
+
+        <h3>A link to the first page</h3>
+        <p>Step 6 of the first page gives a bound: the points with a spectrum of at least <i>g</i> at the parameter <i>θ</i> form a set of Hausdorff dimension at most (<i>s</i><sub>0</sub> − (1 − <i>θ</i>) <i>g</i>) / <i>θ</i>, where <i>s</i><sub>0</sub> is the box-counting dimension. Carpets reach this bound <span class="status status-ours">Ours</span>. Take the points that are typical when each kept cell has the same chance, a parameter <i>θ</i> ≤ γ, and their value <i>g</i> of the spectrum. The measure that chooses these points has the dimension log <i>N</i> / log <i>m</i> − (1/γ − 1) <i>c̄</i>, and the bound is the same number.</p>
+        <p><b>Level sets.</b> What is the Hausdorff dimension of the set of points of a carpet where the spectrum at <i>θ</i> has a given value? By the theorem this is a question about the means of <i>c</i> over windows of column digits. In step 3 the answer is a straight line. On a carpet the dimension of a measure already uses windows of digits, between the two sides of a piece, and the two kinds of windows interact. <span class="status status-open">Open</span></p>
+      </div>
+
+      <details class="derive typeset">
+        <summary>The count behind the theorem, and an exact check</summary>
+        <p><b>Pieces.</b> A piece of level <i>l</i> at <i>x</i> is fixed by the first <i>l</i> digits of <i>x</i> and by its column digits up to the place <i>L</i>(<i>l</i>) = ⌈<i>l</i>/γ⌉. It is about <i>n</i><sup>−<i>l</i></sup> wide and exactly <i>n</i><sup>−<i>l</i></sup> high.</p>
+        <p><b>The product formula.</b> The number of pieces of level <i>l</i>′ in the piece of level <i>l</i> at <i>x</i> is the product of three factors, if <i>l</i>′ ≥ <i>L</i>(<i>l</i>): the numbers <i>C</i> of the column digits at the places <i>l</i> + 1, …, <i>L</i>(<i>l</i>); then <i>N</i> for each place up to <i>l</i>′; then <i>M</i> for each place from <i>l</i>′ + 1 to <i>L</i>(<i>l</i>′). If <i>l</i>′ &lt; <i>L</i>(<i>l</i>), it is the product of the numbers <i>C</i> of the column digits at the places <i>l</i> + 1, …, <i>l</i>′, times <i>M</i> for each place from <i>L</i>(<i>l</i>) + 1 to <i>L</i>(<i>l</i>′).</p>
+        <p><b>From pieces to balls.</b> The ball of radius <i>n</i><sup>−<i>l</i></sup> around <i>x</i> holds the piece of level <i>l</i> at <i>x</i>. It meets at most three column strips and three row strips of this level. A next strip has the digits of <i>x</i> up to the last run of the first or last column. With no long runs this run is short, and the exponent changes by little. Put <i>l</i> = <i>θu</i> and <i>l</i>′ = <i>u</i> to get the theorem.</p>
+        <p><b>An exact check.</b> The script <code>carpet_counts.py</code> counts with whole numbers the pieces of level <i>l</i>′ that meet a ball of radius 3<sup>−<i>l</i></sup>, for <i>l</i> = 2, …, 7 and <i>l</i>′ ≤ 16. At 10 points chosen by chance the count is between 1.2 and 11.8 times the product formula, for all 39 pairs of levels. At a point on the edge of a column strip the count follows the next strip: 16,810,857 pieces, where the formula for the point gives 746,496 and the formula for the next strip gives 11,943,936. So the condition "no long runs" is needed.</p>
+        <p><b>The full proofs</b> are in the research note, Section 5.</p>
+      </details>
+    </section>

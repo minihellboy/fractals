@@ -1,0 +1,129 @@
+<section class="chapter" id="chain" data-short="One point against the whole set">
+      <h2><span class="cell-no">4</span>One point against the whole set</h2>
+      <p class="hook">The whole set obeys a third rule. A single point does not have to.</p>
+
+      <div class="row top">
+        <div class="text typeset">
+          <p>The <em>Assouad spectrum</em> of the set <i>K</i>, written Φ(<i>θ</i>) here, uses the same count. But for each cell size it takes the most crowded window anywhere in <i>K</i>. The centre of the window may move as the cells shrink. So φ<sub><i>x</i></sub>(<i>θ</i>) ≤ Φ(<i>θ</i>) at every point <i>x</i>. Fraser and Yu introduced Φ in 2018.</p>
+          <p>A theorem of Rutar, published in 2024, says exactly which functions are Assouad spectra of sets. They obey rule 1 and a third rule. The third rule comes from three sizes: a <b class="k1">large window</b> of size <i>r</i><sup><i>η</i></sup>, a <b class="k2">middle size</b> <i>r</i><sup><i>θ</i></sup>, and the cells <i>r</i>, with <i>η</i> &lt; <i>θ</i>.</p>
+          <ol class="steps">
+            <li>Cover the part of <i>K</i> in the large window by squares of the middle size.</li>
+            <li>Cover the part of <i>K</i> in each middle square by cells.</li>
+            <li>Multiply. The count from the large window down to the cells is at most the count of stage 1, times the largest count of stage 2.</li>
+          </ol>
+          <p>For the whole set, both stages are counts of the same kind, each with its most crowded centre. In exponents this gives the third rule <span class="status status-proved">Proved</span>:</p>
+          <p class="display-math not-typeset">(1 − <i>η</i>) Φ(<i>η</i>) ≤ <span class="k1">(<i>θ</i> − <i>η</i>) Φ(<i>η</i>/<i>θ</i>)</span> + <span class="k2">(1 − <i>θ</i>) Φ(<i>θ</i>)</span></p>
+        </div>
+        <figure class="still not-typeset" id="chain-three">
+          <div class="still-scroll"><svg viewBox="0 0 700 372" role="img" aria-label="A large square window with the point x at its centre. Small middle squares cover the parts of the set in it. One middle square, away from x, is drawn again enlarged, with a grid of cells; nine of its cells are occupied.">
+          <g font-family="system-ui, sans-serif" font-size="13">
+          <rect x="20" y="34" width="290" height="290" fill="none" stroke="var(--k1)" stroke-width="2"/>
+          <rect x="136" y="150" width="58" height="58" fill="none" stroke="var(--line-strong)" stroke-width="1.2"/>
+          <rect x="36" y="64" width="58" height="58" fill="none" stroke="var(--line-strong)" stroke-width="1.2"/>
+          <rect x="210" y="84" width="58" height="58" fill="none" stroke="var(--line-strong)" stroke-width="1.2"/>
+          <rect x="230" y="204" width="58" height="58" fill="none" stroke="var(--k2)" stroke-width="2.5"/>
+          <rect x="60" y="224" width="58" height="58" fill="none" stroke="var(--line-strong)" stroke-width="1.2"/>
+          <rect x="140" y="250" width="58" height="58" fill="none" stroke="var(--line-strong)" stroke-width="1.2"/>
+          <rect x="94" y="122" width="58" height="58" fill="none" stroke="var(--line-strong)" stroke-width="1.2"/>
+          <circle cx="162.8" cy="181.7" r="1.7" fill="var(--ink)"/><circle cx="184.5" cy="177.4" r="1.7" fill="var(--ink)"/><circle cx="165.4" cy="183.0" r="1.7" fill="var(--ink)"/><circle cx="150.5" cy="179.5" r="1.7" fill="var(--ink)"/><circle cx="171.0" cy="192.5" r="1.7" fill="var(--ink)"/><circle cx="146.3" cy="170.0" r="1.7" fill="var(--ink)"/><circle cx="146.2" cy="193.2" r="1.7" fill="var(--ink)"/><circle cx="73.9" cy="71.9" r="1.7" fill="var(--ink)"/><circle cx="87.2" cy="114.4" r="1.7" fill="var(--ink)"/><circle cx="72.1" cy="98.3" r="1.7" fill="var(--ink)"/><circle cx="49.2" cy="70.7" r="1.7" fill="var(--ink)"/><circle cx="66.3" cy="72.7" r="1.7" fill="var(--ink)"/><circle cx="50.7" cy="81.1" r="1.7" fill="var(--ink)"/><circle cx="43.4" cy="91.3" r="1.7" fill="var(--ink)"/><circle cx="236.3" cy="128.8" r="1.7" fill="var(--ink)"/><circle cx="239.9" cy="119.5" r="1.7" fill="var(--ink)"/><circle cx="239.0" cy="120.5" r="1.7" fill="var(--ink)"/><circle cx="237.0" cy="102.8" r="1.7" fill="var(--ink)"/><circle cx="261.9" cy="135.8" r="1.7" fill="var(--ink)"/><circle cx="254.6" cy="122.6" r="1.7" fill="var(--ink)"/><circle cx="230.5" cy="100.6" r="1.7" fill="var(--ink)"/><circle cx="249.3" cy="213.2" r="1.7" fill="var(--ink)"/><circle cx="271.2" cy="228.4" r="1.7" fill="var(--ink)"/><circle cx="274.9" cy="227.8" r="1.7" fill="var(--ink)"/><circle cx="280.1" cy="249.0" r="1.7" fill="var(--ink)"/><circle cx="236.0" cy="219.6" r="1.7" fill="var(--ink)"/><circle cx="277.9" cy="231.6" r="1.7" fill="var(--ink)"/><circle cx="281.1" cy="228.3" r="1.7" fill="var(--ink)"/><circle cx="69.4" cy="259.0" r="1.7" fill="var(--ink)"/><circle cx="101.8" cy="242.4" r="1.7" fill="var(--ink)"/><circle cx="70.0" cy="245.3" r="1.7" fill="var(--ink)"/><circle cx="110.3" cy="264.9" r="1.7" fill="var(--ink)"/><circle cx="71.4" cy="241.3" r="1.7" fill="var(--ink)"/><circle cx="70.6" cy="232.8" r="1.7" fill="var(--ink)"/><circle cx="102.7" cy="238.2" r="1.7" fill="var(--ink)"/><circle cx="171.7" cy="276.6" r="1.7" fill="var(--ink)"/><circle cx="154.8" cy="289.7" r="1.7" fill="var(--ink)"/><circle cx="152.0" cy="285.6" r="1.7" fill="var(--ink)"/><circle cx="151.4" cy="275.4" r="1.7" fill="var(--ink)"/><circle cx="155.8" cy="268.4" r="1.7" fill="var(--ink)"/><circle cx="190.7" cy="293.0" r="1.7" fill="var(--ink)"/><circle cx="160.0" cy="296.7" r="1.7" fill="var(--ink)"/><circle cx="109.7" cy="146.1" r="1.7" fill="var(--ink)"/><circle cx="139.3" cy="157.5" r="1.7" fill="var(--ink)"/><circle cx="104.6" cy="173.5" r="1.7" fill="var(--ink)"/><circle cx="109.8" cy="139.9" r="1.7" fill="var(--ink)"/><circle cx="135.5" cy="143.1" r="1.7" fill="var(--ink)"/><circle cx="113.6" cy="131.4" r="1.7" fill="var(--ink)"/><circle cx="104.1" cy="154.8" r="1.7" fill="var(--ink)"/>
+          <circle cx="165" cy="179" r="5.5" fill="var(--k4)"/><text x="176" y="174" fill="var(--k4)" font-family="STIX, Georgia, serif" font-size="16" font-style="italic">x</text>
+          <circle cx="259.0" cy="233.0" r="4" fill="var(--k2)"/>
+          <path d="M288 204 L440 84 M288 262 L440 304" stroke="var(--k2)" stroke-opacity=".5" fill="none"/>
+          <rect x="440" y="84" width="220" height="220" fill="none" stroke="var(--k2)" stroke-width="2.5"/>
+          <rect x="440" y="128" width="44" height="44" fill="var(--k3)" fill-opacity=".28"/>
+          <circle cx="454.8" cy="152.8" r="2.4" fill="var(--ink)"/>
+          <circle cx="458.4" cy="148.7" r="2.4" fill="var(--ink)"/>
+          <rect x="484" y="128" width="44" height="44" fill="var(--k3)" fill-opacity=".28"/>
+          <circle cx="518.9" cy="149.5" r="2.4" fill="var(--ink)"/>
+          <circle cx="508.1" cy="160.3" r="2.4" fill="var(--ink)"/>
+          <rect x="484" y="172" width="44" height="44" fill="var(--k3)" fill-opacity=".28"/>
+          <circle cx="497.1" cy="184.3" r="2.4" fill="var(--ink)"/>
+          <circle cx="517.4" cy="202.9" r="2.4" fill="var(--ink)"/>
+          <rect x="528" y="172" width="44" height="44" fill="var(--k3)" fill-opacity=".28"/>
+          <circle cx="543.0" cy="185.3" r="2.4" fill="var(--ink)"/>
+          <circle cx="556.7" cy="206.3" r="2.4" fill="var(--ink)"/>
+          <rect x="528" y="216" width="44" height="44" fill="var(--k3)" fill-opacity=".28"/>
+          <circle cx="541.5" cy="250.6" r="2.4" fill="var(--ink)"/>
+          <circle cx="560.7" cy="240.9" r="2.4" fill="var(--ink)"/>
+          <rect x="572" y="216" width="44" height="44" fill="var(--k3)" fill-opacity=".28"/>
+          <circle cx="591.8" cy="226.9" r="2.4" fill="var(--ink)"/>
+          <circle cx="581.1" cy="251.0" r="2.4" fill="var(--ink)"/>
+          <rect x="572" y="84" width="44" height="44" fill="var(--k3)" fill-opacity=".28"/>
+          <circle cx="586.7" cy="111.7" r="2.4" fill="var(--ink)"/>
+          <circle cx="587.2" cy="115.1" r="2.4" fill="var(--ink)"/>
+          <rect x="616" y="260" width="44" height="44" fill="var(--k3)" fill-opacity=".28"/>
+          <circle cx="640.7" cy="276.2" r="2.4" fill="var(--ink)"/>
+          <circle cx="628.9" cy="288.2" r="2.4" fill="var(--ink)"/>
+          <rect x="440" y="260" width="44" height="44" fill="var(--k3)" fill-opacity=".28"/>
+          <circle cx="449.9" cy="274.4" r="2.4" fill="var(--ink)"/>
+          <circle cx="463.7" cy="291.9" r="2.4" fill="var(--ink)"/>
+          <path d="M484 84 V304 M440 128 H660 M528 84 V304 M440 172 H660 M572 84 V304 M440 216 H660 M616 84 V304 M440 260 H660" stroke="var(--line-strong)" fill="none"/>
+          <circle cx="550" cy="194" r="5" fill="var(--k2)"/>
+          <text x="20" y="22" fill="var(--k1)" font-weight="600">Stage 1: middle squares in the large window</text>
+          <text x="20" y="346" fill="var(--k1)">The centre of the large window is x.</text>
+          <text x="440" y="72" fill="var(--k2)" font-weight="600">Stage 2: cells in one middle square</text>
+          <text x="440" y="326" fill="var(--k2)">Its centre is another point of the set.</text>
+          </g></svg></div>
+          <figcaption><b>Three sizes, two stages.</b> Stage 1 counts around the point <i>x</i>. Stage 2 counts around the centres of the middle squares, and these are other points.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>At a single point, stage 2 leaves the point</h3>
+        <p>Now fix the point <i>x</i>. The large window has the centre <i>x</i>, so stage 1 is a count at <i>x</i>. But the middle squares have other centres. Stage 2 is not a count at <i>x</i>. Only the whole set controls it:</p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (three sizes at a point).</b><span class="status status-ours">Ours</span><span class="status status-formal">Formal</span></p>
+          <p>For every set <i>K</i>, every point <i>x</i> of <i>K</i> and all 0 &lt; <i>η</i> &lt; <i>θ</i> &lt; 1:</p>
+          <p class="display-math">(1 − <i>η</i>) φ<sub><i>x</i></sub>(<i>η</i>) ≤ <span class="k1">(<i>θ</i> − <i>η</i>) φ<sub><i>x</i></sub>(<i>η</i>/<i>θ</i>)</span> + <span class="k2">(1 − <i>θ</i>) Φ(<i>θ</i>)</span></p>
+        </div>
+        <p>If nothing is known about the set, then Φ(<i>θ</i>) ≤ <i>d</i> is all that one can use. With <i>d</i> in the place of Φ(<i>θ</i>), the inequality is rule 2 again, for the two parameters <i>η</i> and <i>η</i>/<i>θ</i>. So rule 2 is the third rule with a blind second stage.</p>
+      </div>
+
+      <div class="row flip top">
+        <div class="text typeset">
+          <h3>The two classes are different</h3>
+          <p>Every function with values between 0 and <i>d</i> that obeys rule 1 and the third rule also obeys rule 2. So every Assouad spectrum of a set is also the spectrum of some set at one point <span class="status status-ours">Ours</span> <span class="status status-formal">Formal</span>. The converse is false. The figure tests five functions.</p>
+          <ol class="try">
+            <li><button class="set" data-for="chain-gallery" data-set='{"pick":"line"}'>Line</button> The function <i>d</i> (1 − <i>θ</i>) obeys rules 1 and 2. But put <i>η</i> = <i>θ</i>² into the third rule. It then says Φ(<i>θ</i>²) ≤ Φ(<i>θ</i>), and <i>d</i> (1 − <i>θ</i>²) is larger than <i>d</i> (1 − <i>θ</i>). So this function is the spectrum of a set at a point, and it is not the Assouad spectrum of any set <span class="status status-ours">Ours</span> <span class="status status-formal">Formal</span>.</li>
+            <li><button class="set" data-for="chain-gallery" data-set='{"pick":"drop"}'>Fast drop</button> It falls from 2 to 0 as <i>θ</i> goes from 0 to 0.4. The third rule fails. <button class="set" data-for="chain-gallery" data-set='{"pick":"wave"}'>Wave</button> It fails near <i>θ</i> = 1.</li>
+            <li><button class="set" data-for="chain-gallery" data-set='{"pick":"comb"}'>Comb</button> <button class="set" data-for="chain-gallery" data-set='{"pick":"flat"}'>Constant</button> These two obey all three rules.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="chain-gallery" data-fig="gallery" data-opts='{"pick":"line"}'></figure>
+      </div>
+
+      <div class="row top">
+        <div class="text typeset">
+          <h3>When a point does feel the third rule</h3>
+          <p><b>The same spectrum everywhere.</b> Let <i>K</i> be a closed set with at least one point. If the spectrum φ<sub><i>x</i></sub> is the same function φ at every point <i>x</i> of <i>K</i>, then φ obeys the third rule <span class="status status-ours">Ours</span> <span class="status status-formal">Formal</span>. The proof uses Baire's theorem: some piece of <i>K</i> has the same bounds for the counts at all of its points, and there stage 2 is under control.</p>
+          <p><b>Measures.</b> For a measure μ, put the quotient μ(<i>B</i>(<i>x</i>, <i>R</i>)) / μ(<i>B</i>(<i>x</i>, <i>r</i>)) in the place of the count. Both balls have the centre <i>x</i>. So the two stages never leave the point, and the three sizes give an equation. The spectrum of a measure at a point obeys rule 1 and the third rule <span class="status status-ours">Ours</span> <span class="status status-formal">Formal</span>. The statement needs a doubling bound at <i>x</i>: the ball of twice the radius has at most a fixed multiple of the mass. For the simplest measures with unequal weights, <a href="/open/research/pointwise-further/#levels">step 3 of the second page</a> gives the dimension of the set of points with one value of this spectrum.</p>
+          <p><b>The converse, by hand only.</b> Rutar builds a set for each function with the third rule. In his sets the count has the same bounds at every point. So each such function is the spectrum at every point of a compact set, and the spectrum of a measure at a point. We read this off his proof. Lean has not checked it.</p>
+        </div>
+        <figure class="still not-typeset" id="chain-classes">
+          <div class="still-scroll"><svg viewBox="0 0 700 290" role="img" aria-label="Two nested classes of functions. The large class holds the functions that obey rule 1 and rule 2: the spectra of sets at one point. The small class inside it holds the functions that also obey the third rule: the Assouad spectra of whole sets. The constant function and the comb function are in the small class. The line, the fast drop and the wave are only in the large class.">
+          <g font-family="system-ui, sans-serif" font-size="13.5">
+          <rect x="8" y="8" width="684" height="274" rx="4" fill="rgba(49,94,180,.06)" stroke="var(--blue)" stroke-width="2"/>
+          <text x="26" y="36" fill="var(--blue)" font-weight="600">Rule 1 and rule 2: the spectrum of a set at one point</text>
+          <rect x="26" y="58" width="420" height="206" rx="4" fill="var(--paper)" stroke="var(--ochre)" stroke-width="1.6"/>
+          <text x="42" y="84" fill="var(--ochre)" font-weight="600">Also the third rule: the Assouad spectrum of a whole set</text>
+          <text x="42" y="116" fill="var(--muted)">the same spectrum at every point of a closed set</text>
+          <text x="42" y="140" fill="var(--muted)">the spectrum of a measure at one point</text>
+          <circle cx="52" cy="186" r="5" fill="var(--ink)"/><text x="66" y="191" fill="var(--ink)">Constant</text>
+          <circle cx="52" cy="222" r="5" fill="var(--ink)"/><text x="66" y="227" fill="var(--ink)">Comb</text>
+          <circle cx="482" cy="112" r="5" fill="var(--red)"/><text x="496" y="117" fill="var(--red)">Line  d (1 − θ)</text>
+          <circle cx="482" cy="160" r="5" fill="var(--red)"/><text x="496" y="165" fill="var(--red)">Fast drop</text>
+          <circle cx="482" cy="208" r="5" fill="var(--red)"/><text x="496" y="213" fill="var(--red)">Wave</text>
+          </g></svg></div>
+          <figcaption><b>Two classes.</b> The dots are the five functions of the figure above. The three red ones occur at a point of a set, and never as the Assouad spectrum of a whole set.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the three sizes</summary>
+        <p><b>The exponents.</b> Stage 1 has the window <i>r</i><sup><i>η</i></sup> and the cells ρ = <i>r</i><sup><i>θ</i></sup>. The window is ρ to the power <i>η</i>/<i>θ</i>, so this is a count with the parameter <i>η</i>/<i>θ</i> at the cell size ρ. It is about ρ to the power −(1 − <i>η</i>/<i>θ</i>) Φ(<i>η</i>/<i>θ</i>), which is <i>r</i> to the power −(<i>θ</i> − <i>η</i>) Φ(<i>η</i>/<i>θ</i>). Stage 2 is about <i>r</i> to the power −(1 − <i>θ</i>) Φ(<i>θ</i>). The product bounds <i>r</i> to the power −(1 − <i>η</i>) Φ(<i>η</i>).</p>
+        <p><b>Rutar's theorem.</b> A function φ with values between 0 and <i>d</i> is the Assouad spectrum of a set in space of dimension <i>d</i> if and only if 0 ≤ (1 − <i>λ</i>) φ(<i>λ</i>) − (1 − <i>θ</i>) φ(<i>θ</i>) ≤ (<i>θ</i> − <i>λ</i>) φ(<i>λ</i>/<i>θ</i>) for all 0 &lt; <i>λ</i> &lt; <i>θ</i> &lt; 1. The first inequality is rule 1 and the second is the third rule. Rutar calls the "only if" part well known. The "if" part is his construction.</p>
+        <p><b>The comb function obeys the third rule.</b> Write <i>g</i>(<i>θ</i>) = (1 − <i>θ</i>) φ(<i>θ</i>) = min(2 − 2<i>θ</i>, 3/2 − <i>θ</i>). The third rule reads <i>g</i>(<i>η</i>) − <i>g</i>(<i>θ</i>) ≤ <i>θ</i> <i>g</i>(<i>η</i>/<i>θ</i>). Because <i>g</i>(<i>λ</i>) ≥ 1 − <i>λ</i>, the right side is at least <i>θ</i> − <i>η</i>. This settles the case <i>θ</i> ≤ 1/2, where the left side is <i>θ</i> − <i>η</i>. The two other cases (<i>η</i> ≥ 1/2, and <i>η</i> &lt; 1/2 &lt; <i>θ</i>) are checked in the same way. By Rutar's theorem the comb function is the Assouad spectrum of some set in the plane.</p>
+        <p><b>The test in the figure.</b> It tries the 4,851 pairs <i>η</i> &lt; <i>θ</i> of the grid 0.01, 0.02, …, 0.99. A pair where the rule fails is a proof that it fails. A pass on all pairs is not a proof; for the two functions that pass, the proof is by hand.</p>
+        <p><b>In Lean.</b> <code>assouadSpectrumAt_chain</code> (three sizes at a point), <code>assouadSpectrum_chain</code> (the third rule for a set, the known direction), <code>exists_pointwise_of_global</code>, <code>not_exists_assouadSpectrum_eq_linear</code> (all in <code>Chain.lean</code>), <code>rutar_of_forall_assouadSpectrumAt_eq</code> (<code>Constant.lean</code>), <code>measureSpectrumAt_chain</code> (<code>MeasureSpectrum.lean</code>).</p>
+      </details>
+    </section>

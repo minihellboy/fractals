@@ -1,0 +1,3 @@
+@layer layout {
+  .topic-pointwise #slopes .data-table td:not(:first-child) { white-space: nowrap; }
+}

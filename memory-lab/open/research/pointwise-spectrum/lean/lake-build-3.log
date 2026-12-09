@@ -1,0 +1,281 @@
+Third lake build of 9 December 2026 on ubuntu@linuxbox: Lean 4.35.0, Mathlib v4.35.0 (revisions in lean/lake-manifest.json).
+Commands: lake build; lake build Audit   (both ended with exit code 0: 9100 and 9101 jobs; all 52 modules of Fractals/ were compiled or replayed)
+This record covers the 6 modules that were added after the second record of this day (lake-build-2.log in this folder).
+
+SHA-256 of the new or changed sources that were built (the other sources are as in lake-build.log, lake-build-2.log and research/2026-12-02-lake/lake-build.log):
+07a01f21b890b8e1d63602a4f9ce5968d06497f5325b7388955a3c2dcc4e7e3d  Fractals.lean
+640b5a71d0bd29a12c8a3196b0eb9bcdc16deb1ab777a1fe9ed0c7b66189a6c6  Audit.lean
+ec76c2129ad239024e5022e500398f78b4e7d858b83156b133e209b5f6a01163  Fractals/Pointwise/Learning.lean
+25f32dc2168f83e0dce4e4df8d9aa9e838186dd1939a57b9325a730b1ec29be9  Fractals/Pointwise/LocalMean.lean
+8d0faaa76ff6ecb25e8c215721fbae791318a9342bf01e03b6b6eac1a9c182c9  Fractals/Pointwise/Slopes.lean
+e7a9212b02d635f0fa181bf7c205afd18754af8556250b67e399b4fa5925a321  Fractals/Pointwise/PrescribedTools.lean
+6d0926651d630a7db3eb625db2b5be6e0777ee8c369e2a287192617cb27c1a11  Fractals/Pointwise/PrescribedSet.lean
+bce612eb1bd473ab550ab9ca921cf5b720fad8b91f9f2c497ef7eb79c91a33f9  Fractals/Pointwise/Prescribed.lean
+
+Output of the two commands (BUILD_EXIT and AUDIT_EXIT are their exit codes):
+⚠ [9047/9100] Replayed Fractals.Takagi
+warning: Fractals/Takagi.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9100] Replayed Fractals.Slices
+warning: Fractals/Slices.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9049/9100] Replayed Fractals.Assouad
+warning: Fractals/Assouad.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9050/9100] Replayed Fractals.Certificate
+warning: Fractals/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9052/9100] Replayed Fractals.Main
+info: Fractals/Main.lean:115:0: 'Fractals.exists_rate_fattestSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Main.lean:117:0: 'Fractals.rate_le_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Main.lean:119:0: 'Fractals.assouadDimLE_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Main.lean:121:0: 'Fractals.assouadDimLE_takagi_seven_tenths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ takagiCert_check._native.native_decide.ax_1_1]
+⚠ [9053/9100] Replayed Fractals.Copies
+warning: Fractals/Copies.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9054/9100] Replayed Fractals.LevelSet
+warning: Fractals/LevelSet.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9055/9100] Replayed Fractals.AssouadLower
+warning: Fractals/AssouadLower.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9056/9100] Replayed Fractals.Gap
+warning: Fractals/Gap.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9057/9100] Replayed Fractals.LevelDim
+warning: Fractals/LevelDim.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9058/9100] Replayed Fractals.FormulaCover
+warning: Fractals/FormulaCover.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9059/9100] Replayed Fractals.Formula
+warning: Fractals/Formula.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9060/9100] Replayed Fractals.Porous
+warning: Fractals/Porous.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9061/9100] Replayed Fractals.Shadows
+warning: Fractals/Shadows.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Fractals/Shadows.lean:235:0: 'Fractals.isGδ_setOf_shadow_assouadDim_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9062/9100] Replayed Fractals.Profile.Gauge
+warning: Fractals/Profile/Gauge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9063/9100] Replayed Fractals.Profile.Cantor
+warning: Fractals/Profile/Cantor.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9064/9100] Replayed Fractals.Profile.Blocks
+warning: Fractals/Profile/Blocks.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9065/9100] Replayed Fractals.Profile.OpenSys
+warning: Fractals/Profile/OpenSys.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9066/9100] Replayed Fractals.Profile.Main
+warning: Fractals/Profile/Main.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Fractals/Profile/Main.lean:431:0: 'Fractals.exists_compact_countable_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9067/9100] Replayed Fractals.Profile.Classification
+warning: Fractals/Profile/Classification.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Fractals/Profile/Classification.lean:61:0: 'Fractals.isProfile_iff_isGδ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Profile/Classification.lean:62:0: 'Fractals.exists_compact_countable_isProfile_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9068/9100] Replayed Fractals.Profile.Positive
+info: Fractals/Profile/Positive.lean:68:0: 'Fractals.assouadDimLE_of_coordinate_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Profile/Positive.lean:69:0: 'Fractals.assouadDimLE_of_zero_coordinate_shadows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Profile/Positive.lean:70:0: 'Fractals.no_positive_dimension_with_two_zero_shadows' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9069/9100] Replayed Fractals.TenTransitions
+warning: Fractals/TenTransitions.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Fractals/TenTransitions.lean:119:0: 'Fractals.exists_four_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9070/9100] Replayed Fractals.ExpSums
+warning: Fractals/ExpSums.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Fractals/ExpSums.lean:571:0: 'Fractals.encard_zeros_le_of_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:572:0: 'Fractals.expSum_zeros_encard_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:573:0: 'Fractals.expSum_zeros_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:574:0: 'Fractals.expSum_zeros_ncard_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:575:0: 'Fractals.psiTwo_psiThree_crossings_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:576:0: 'Fractals.psiTwo_psiThree_crossings_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:577:0: 'Fractals.psiTwo_psiThree_crossings_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9071/9100] Replayed Fractals.TwoMap
+warning: Fractals/TwoMap.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Fractals/TwoMap.lean:358:0: 'Fractals.twoMap_crossings_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9072/9100] Replayed Fractals.Pointwise.Basic
+warning: Fractals/Pointwise/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9082/9100] Replayed Fractals.Pointwise.Oscillation
+warning: Fractals/Pointwise/Oscillation.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9095/9100] Replayed Fractals.Pointwise.LocalMean
+warning: Fractals/Pointwise/LocalMean.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9096/9100] Built Fractals.Pointwise.PrescribedTools (4.1s)
+✔ [9097/9100] Built Fractals.Pointwise.PrescribedSet (3.3s)
+✔ [9098/9100] Built Fractals.Pointwise.Prescribed (4.3s)
+✔ [9099/9100] Built Fractals (2.4s)
+Build completed successfully (9100 jobs).
+BUILD_EXIT=0
+⚠ [9047/9101] Replayed Fractals.Takagi
+warning: Fractals/Takagi.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9101] Replayed Fractals.Slices
+warning: Fractals/Slices.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9049/9101] Replayed Fractals.Assouad
+warning: Fractals/Assouad.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9050/9101] Replayed Fractals.Certificate
+warning: Fractals/Certificate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9052/9101] Replayed Fractals.Main
+info: Fractals/Main.lean:115:0: 'Fractals.exists_rate_fattestSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Main.lean:117:0: 'Fractals.rate_le_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Main.lean:119:0: 'Fractals.assouadDimLE_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Main.lean:121:0: 'Fractals.assouadDimLE_takagi_seven_tenths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ takagiCert_check._native.native_decide.ax_1_1]
+⚠ [9053/9101] Replayed Fractals.Copies
+warning: Fractals/Copies.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9054/9101] Replayed Fractals.LevelSet
+warning: Fractals/LevelSet.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9055/9101] Replayed Fractals.AssouadLower
+warning: Fractals/AssouadLower.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9056/9101] Replayed Fractals.Gap
+warning: Fractals/Gap.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9057/9101] Replayed Fractals.LevelDim
+warning: Fractals/LevelDim.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9058/9101] Replayed Fractals.FormulaCover
+warning: Fractals/FormulaCover.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9059/9101] Replayed Fractals.Formula
+warning: Fractals/Formula.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9060/9101] Replayed Fractals.Porous
+warning: Fractals/Porous.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9061/9101] Replayed Fractals.Shadows
+warning: Fractals/Shadows.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Fractals/Shadows.lean:235:0: 'Fractals.isGδ_setOf_shadow_assouadDim_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9062/9101] Replayed Fractals.Profile.Gauge
+warning: Fractals/Profile/Gauge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9063/9101] Replayed Fractals.Profile.Cantor
+warning: Fractals/Profile/Cantor.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9064/9101] Replayed Fractals.Profile.Blocks
+warning: Fractals/Profile/Blocks.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9065/9101] Replayed Fractals.Profile.OpenSys
+warning: Fractals/Profile/OpenSys.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9066/9101] Replayed Fractals.Profile.Main
+warning: Fractals/Profile/Main.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Fractals/Profile/Main.lean:431:0: 'Fractals.exists_compact_countable_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9067/9101] Replayed Fractals.Profile.Classification
+warning: Fractals/Profile/Classification.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Fractals/Profile/Classification.lean:61:0: 'Fractals.isProfile_iff_isGδ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Profile/Classification.lean:62:0: 'Fractals.exists_compact_countable_isProfile_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9068/9101] Replayed Fractals.Profile.Positive
+info: Fractals/Profile/Positive.lean:68:0: 'Fractals.assouadDimLE_of_coordinate_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Profile/Positive.lean:69:0: 'Fractals.assouadDimLE_of_zero_coordinate_shadows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/Profile/Positive.lean:70:0: 'Fractals.no_positive_dimension_with_two_zero_shadows' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9069/9101] Replayed Fractals.TenTransitions
+warning: Fractals/TenTransitions.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Fractals/TenTransitions.lean:119:0: 'Fractals.exists_four_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9070/9101] Replayed Fractals.ExpSums
+warning: Fractals/ExpSums.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Fractals/ExpSums.lean:571:0: 'Fractals.encard_zeros_le_of_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:572:0: 'Fractals.expSum_zeros_encard_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:573:0: 'Fractals.expSum_zeros_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:574:0: 'Fractals.expSum_zeros_ncard_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:575:0: 'Fractals.psiTwo_psiThree_crossings_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:576:0: 'Fractals.psiTwo_psiThree_crossings_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fractals/ExpSums.lean:577:0: 'Fractals.psiTwo_psiThree_crossings_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9071/9101] Replayed Fractals.TwoMap
+warning: Fractals/TwoMap.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Fractals/TwoMap.lean:358:0: 'Fractals.twoMap_crossings_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9072/9101] Replayed Fractals.Pointwise.Basic
+warning: Fractals/Pointwise/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9082/9101] Replayed Fractals.Pointwise.Oscillation
+warning: Fractals/Pointwise/Oscillation.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9095/9101] Replayed Fractals.Pointwise.LocalMean
+warning: Fractals/Pointwise/LocalMean.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9100/9101] Built Audit (2.5s)
+info: Audit.lean:12:0: 'Fractals.assouadDimLE_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:13:0: 'Fractals.exists_rate_fattestSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:14:0: 'Fractals.rate_le_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:15:0: 'Fractals.assouadDimLE_takagi_seven_tenths_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Fractals.takagiCert_check._native.native_decide.ax_1_1]
+info: Audit.lean:16:0: 'Fractals.assouadDimLE_takagi_seven_tenths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Fractals.takagiCert_check._native.native_decide.ax_1_1]
+info: Audit.lean:17:0: 'Fractals.assouadDim_takagi_eq_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:18:0: 'Fractals.exists_takagi_assouad_gt_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:19:0: 'Fractals.exists_takagi_fat_levelSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:20:0: 'Fractals.assouadDimLE_levelSet_of_holder_countHolder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:23:0: 'Fractals.isGδ_setOf_shadow_assouadDim_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:24:0: 'Fractals.exists_compact_countable_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:25:0: 'Fractals.isProfile_iff_isGδ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:26:0: 'Fractals.assouadDimLE_of_coordinate_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:27:0: 'Fractals.no_positive_dimension_with_two_zero_shadows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:30:0: 'Fractals.exists_four_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:31:0: 'Fractals.expSum_zeros_ncard_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:32:0: 'Fractals.psiTwo_psiThree_crossings_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:33:0: 'Fractals.twoMap_crossings_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:36:0: 'Fractals.Pointwise.antitoneOn_assouadSpectrumAt_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:37:0: 'Fractals.Pointwise.antitoneOn_assouadSpectrumAt_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:38:0: 'Fractals.Pointwise.antitoneOn_lowerSpectrumAt_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:39:0: 'Fractals.Pointwise.antitoneOn_lowerSpectrumAt_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:40:0: 'Fractals.Pointwise.exists_compact_countable_exact_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:41:0: 'Fractals.Pointwise.exists_compact_countable_joint_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:42:0: 'Fractals.Pointwise.exists_assouadSpectrumAt_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:43:0: 'Fractals.Pointwise.exists_lowerSpectrumAt_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:44:0: 'Fractals.Pointwise.exists_spectra_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:45:0: 'Fractals.Pointwise.exists_assouadSpectrumAt_eq_iff_euclidean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Audit.lean:46:0: 'Fractals.Pointwise.exists_lowerSpectrumAt_eq_iff_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:47:0: 'Fractals.Pointwise.exists_spectra_eq_iff_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:48:0: 'Fractals.Pointwise.exists_assouadSpectrumAt_not_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:49:0: 'Fractals.Pointwise.dimH_setOf_le_assouadSpectrumAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:50:0: 'Fractals.Pointwise.le_assouadSpectrumAt_of_uniformlySelfEmbeddable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Audit.lean:51:0: 'Fractals.Pointwise.exists_dense_Gδ_assouadSpectrumAt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:52:0: 'Fractals.Pointwise.lowerDimAt_le_assouadDimAt_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:53:0: 'Fractals.Pointwise.assouadSpectrumAt_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:54:0: 'Fractals.Pointwise.lowerSpectrumAt_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:55:0: 'Fractals.Pointwise.covNum_eq_toNat_externalCoveringNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:56:0: 'Fractals.Pointwise.carpetStep_carpet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:57:0: 'Fractals.Pointwise.carpet_selfEmbeddable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:58:0: 'Fractals.Pointwise.carpet_not_uniformlySelfEmbeddable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:59:0: 'Fractals.Pointwise.exists_selfEmbeddable_spectrum_lt_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:61:0: 'Fractals.Pointwise.Admissible.abs_sub_le_of_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:62:0: 'Fractals.Pointwise.Admissible.continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:63:0: 'Fractals.Pointwise.Admissible.exists_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:64:0: 'Fractals.Pointwise.Admissible.eq_dim_of_eq_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:65:0: 'Fractals.Pointwise.admissible_sSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:66:0: 'Fractals.Pointwise.exists_admissible_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:67:0: 'Fractals.Pointwise.exists_compact_countable_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:68:0: 'Fractals.Pointwise.exists_assouadSpectrumAt_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:69:0: 'Fractals.Pointwise.admissible_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:70:0: 'Fractals.Pointwise.assouadSpectrumAt_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:71:0: 'Fractals.Pointwise.assouadSpectrum_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:72:0: 'Fractals.Pointwise.admissible_assouadSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:73:0: 'Fractals.Pointwise.exists_pointwise_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:74:0: 'Fractals.Pointwise.not_exists_assouadSpectrum_eq_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:75:0: 'Fractals.Pointwise.assouadSpectrumAt_eq_of_eq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:76:0: 'Fractals.Pointwise.rutar_of_forall_assouadSpectrumAt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:77:0: 'Fractals.Pointwise.exists_ball_assouadSpectrum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:78:0: 'Fractals.Pointwise.exists_compact_countable_invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:79:0: 'Fractals.Pointwise.comb_covNum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:80:0: 'Fractals.Pointwise.comb_tendsto_scaleExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:81:0: 'Fractals.Pointwise.comb_dimH_levelSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:82:0: 'Fractals.Pointwise.hausdorffMeasure_setOf_box_lt_assouadSpectrumAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Audit.lean:83:0: 'Fractals.Pointwise.hausdorffMeasure_setOf_assouadSpectrumAt_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Audit.lean:84:0: 'Fractals.Pointwise.mapClusterPt_scaleExponent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:85:0: 'Fractals.Pointwise.windowExponent_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:86:0: 'Fractals.Pointwise.measureSpectrumAt_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:87:0: 'Fractals.Pointwise.measureSpectrumAt_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:89:0: 'Fractals.Pointwise.countRate_antitoneOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:90:0: 'Fractals.Pointwise.limsup_learnExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:91:0: 'Fractals.Pointwise.liminf_learnExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:92:0: 'Fractals.Pointwise.crossing_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:93:0: 'Fractals.Pointwise.crossing_le_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:94:0: 'Fractals.Pointwise.crossing_div_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:95:0: 'Fractals.Pointwise.le_profile_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:96:0: 'Fractals.Pointwise.eq_of_crossing_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:97:0: 'Fractals.Pointwise.exists_learnExponent_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:98:0: 'Fractals.Pointwise.exists_learnExponents_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:99:0: 'Fractals.Pointwise.admissible_iff_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:100:0: 'Fractals.Pointwise.tendsto_twoRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:101:0: 'Fractals.Pointwise.exists_twoRadius_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:102:0: 'Fractals.Pointwise.mse_localMean_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:103:0: 'Fractals.Pointwise.isGδ_setOf_le_assouadDimAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:104:0: 'Fractals.Pointwise.exists_open_system_of_isGδ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:105:0: 'Fractals.Pointwise.NetSystem.isCompact_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:106:0: 'Fractals.Pointwise.NetSystem.le_assouadDimAt_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:107:0: 'Fractals.Pointwise.NetSystem.assouadDimAtLE_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:108:0: 'Fractals.Pointwise.exists_compact_assouadDimAt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:109:0: 'Fractals.Pointwise.assouadDimAt_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:110:0: 'Fractals.Pointwise.exists_compact_assouadDimAt_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:111:0: 'Fractals.Pointwise.exists_compact_irrational_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9101 jobs).
+AUDIT_EXIT=0
+ALLDONE

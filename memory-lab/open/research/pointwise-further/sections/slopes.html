@@ -1,0 +1,86 @@
+<section class="chapter" id="slopes" data-short="Three slopes">
+      <h2><span class="cell-no">2</span>Three ways to count, three slopes</h2>
+      <p class="hook">An estimate of dimension from data measures one of them. It is not the spectrum.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>The count <i>N</i> at a point depends on two sizes: the window <i>R</i> and the cell <i>r</i>. You can change them in three ways.</p>
+          <ol>
+            <li><b class="k1" data-hl="window">Grow the window and keep the cells.</b> If <i>N</i> grows like a power of <i>R</i>, the exponent is the <em>window slope</em>.</li>
+            <li><b class="k2">Shrink the cells and keep the window.</b> If <i>N</i> grows like a power of 1/<i>r</i>, the exponent is the <em>cell slope</em>.</li>
+            <li><b>Change both, tied by <i>R</i> = <i>r</i><sup><i>θ</i></sup>.</b> This gives the spectrum.</li>
+          </ol>
+          <p>These are three different numbers. The figure shows a set where they differ much: a <em>cusp</em>. It is the region between the axis and the curve <i>y</i> = <i>t</i><sup><i>a</i></sup>. The point <i>x</i> is its tip.</p>
+          <ol class="try">
+            <li><button class="set" data-for="slopes-cusp" data-set='{"a":1,"v":2}'><i>a</i> = 1</button> A wedge. A window of twice the size holds 4 times as many cells. The window slope is 2.</li>
+            <li><button class="set" data-for="slopes-cusp" data-set='{"a":2,"v":2}'><i>a</i> = 2</button> A window of twice the size holds 8 times as many cells. The window slope is 3. That is more than the dimension of the plane.</li>
+            <li><button class="set" data-for="slopes-cusp" data-set='{"a":3,"v":2}'><i>a</i> = 3</button> The window slope is 4.</li>
+          </ol>
+          <p>The reason is simple. The part of the cusp in a window of radius <i>R</i> has an area of about <i>R</i><sup>1 + <i>a</i></sup>. The cells are small, so the count is this area divided by the area of a cell. The window slope is 1 + <i>a</i>. The cell slope is 2, as for every region of the plane.</p>
+        </div>
+        <figure class="live not-typeset" id="slopes-cusp" data-fig="cusp" data-opts='{"a":2,"v":2}'></figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>The two rules are bounds for two slopes</h3>
+        <p>Write <i>G</i>(<i>θ</i>) = (1 − <i>θ</i>) φ(<i>θ</i>) as in step 1. Then the window slope is −<i>G</i>′(<i>θ</i>), and the cell slope is <i>G</i>(<i>θ</i>) − <i>θ</i> <i>G</i>′(<i>θ</i>). A function need not have a derivative, so the theorem uses two parameters <i>η</i> &lt; <i>θ</i>.</p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (two slopes, two rules).</b><span class="status status-ours">Ours</span><span class="status status-formal">Formal</span></p>
+          <p>For <i>η</i> &lt; <i>θ</i> let</p>
+          <p class="display-math">window slope = <span class="frac"><span><i>G</i>(<i>η</i>) − <i>G</i>(<i>θ</i>)</span><span><i>θ</i> − <i>η</i></span></span>,&emsp;cell slope = <span class="frac"><span><i>θ</i> <i>G</i>(<i>η</i>) − <i>η</i> <i>G</i>(<i>θ</i>)</span><span><i>θ</i> − <i>η</i></span></span></p>
+          <p>A function φ with values between 0 and <i>d</i> obeys rule 1 and rule 2 if and only if, for all <i>η</i> &lt; <i>θ</i>, the window slope is at least 0 and the cell slope is at most <i>d</i>.</p>
+        </div>
+        <p>So rule 1 bounds the window slope from below, and rule 2 bounds the cell slope from above. No rule keeps the window slope below <i>d</i>. The two rules give only this bound <span class="status status-ours">Ours</span>:</p>
+        <p class="display-math not-typeset">window slope ≤ <span class="frac"><span><i>d</i> − <i>G</i>(<i>θ</i>)</span><span><i>θ</i></span></span></p>
+        <p>This number is more than <i>d</i>, and it grows without limit when <i>θ</i> → 0. The cusp reaches it: there <i>G</i>(<i>θ</i>) = 2 − (1 + <i>a</i>) <i>θ</i> for <i>θ</i> &lt; 1/<i>a</i>, and the bound is 1 + <i>a</i>. Lean has checked that the window slope has no bound at all: for each number <i>M</i> there is a compact set in space of dimension <i>d</i> and a pair <i>η</i> &lt; <i>θ</i> with a window slope above <i>M</i> <span class="status status-formal">Formal</span>.</p>
+        <div class="table-scroll not-typeset">
+          <table class="data-table">
+            <thead><tr><th>Set and point</th><th>Window slope</th><th>Cell slope</th><th>Spectrum φ<sub><i>x</i></sub>(<i>θ</i>)</th></tr></thead>
+            <tbody>
+              <tr><td>The comb of the first page, bottom point, <i>θ</i> &lt; 1/2</td><td>1</td><td>3/2</td><td>1 + 1/(2(1 − <i>θ</i>))</td></tr>
+              <tr><td>The same, <i>θ</i> &gt; 1/2</td><td>2</td><td>2</td><td>2</td></tr>
+              <tr><td>The cusp, tip, <i>θ</i> &lt; 1/<i>a</i></td><td>1 + <i>a</i></td><td>2</td><td>(2 − (1 + <i>a</i>) <i>θ</i>) / (1 − <i>θ</i>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>What an estimate of dimension measures</h3>
+        <p>A common estimate of the dimension of data near a point uses the distances <i>T</i><sub>1</sub> ≤ <i>T</i><sub>2</sub> ≤ … ≤ <i>T</i><sub><i>k</i></sub> from the point to its <i>k</i> nearest neighbours (Levina and Bickel, 2004):</p>
+        <p class="display-math not-typeset">estimate = (<i>k</i> − 1) / ( log (<i>T</i><sub><i>k</i></sub>/<i>T</i><sub>1</sub>) + … + log (<i>T</i><sub><i>k</i></sub>/<i>T</i><sub><i>k</i> − 1</sub>) )</p>
+        <p>The sum in this formula is exactly the count of the data within the radius ρ, summed over all radii ρ from <i>T</i><sub>1</sub> to <i>T</i><sub><i>k</i></sub> on a logarithmic scale. So the estimate reads how the count grows with the radius, while the data stay as they are. That is a window slope.</p>
+        <div class="result-card not-typeset">
+          <p><b>Proposition (the estimate is the window slope, for regular counts).</b><span class="status status-ours">Ours</span></p>
+          <p>Take samples that are spread evenly at the cell size <i>r</i>, and all neighbours of <i>x</i> within <i>R</i> = <i>r</i><sup><i>θ</i></sup>. Suppose that the count in the part ρ/<i>R</i> of the window is about (ρ/<i>R</i>)<sup><i>s</i></sup> times the count in the window, for each fixed part, as <i>r</i> → 0. Then the estimate tends to <i>s</i>, and <i>s</i> is the window slope.</p>
+        </div>
+        <p>The condition is needed. Take the origin and the segments that stand at the places 1/2, 1/4, 1/8, … with the heights 1/2, 1/4, 1/8, … At the origin the window slope is 1. But all the samples of one segment have the same distance from the origin, and the estimate tends to 1/ln 2, about 1.44.</p>
+        <p>In the figure above, the last read-out is this estimate at the tip of the cusp. For <i>a</i> = 2 it is 3.</p>
+
+        <h3>A test on real data</h3>
+        <p>We ran the estimate on the tables of token vectors of two language models: MiniLM-L6 (30,522 tokens in dimension 384) and Qwen3-0.6B (151,936 tokens in dimension 1024). For 400 tokens chosen at random we sorted the distances to all other tokens. The table gives the median estimate.</p>
+        <div class="table-scroll not-typeset">
+          <table class="data-table">
+            <thead><tr><th>Data</th><th class="num"><i>k</i> = 10</th><th class="num">100</th><th class="num">1,000</th><th class="num">10,000</th></tr></thead>
+            <tbody>
+              <tr><td>MiniLM-L6</td><td class="num">60</td><td class="num">145</td><td class="num">127</td><td class="num">11</td></tr>
+              <tr><td>Qwen3-0.6B</td><td class="num">65</td><td class="num">337</td><td class="num">2,285</td><td class="num">8</td></tr>
+              <tr><td>For comparison: a random Gaussian cloud, 30,522 points in dimension 384</td><td class="num">117</td><td class="num">97</td><td class="num">77</td><td class="num">48</td></tr>
+              <tr><td>For comparison: 30,522 random points of a cube of dimension 10</td><td class="num">9.3</td><td class="num">8.5</td><td class="num">7.8</td><td class="num">6.4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>For the two models, the farthest token is only about twice as far away as the nearest. A limit with two tied sizes that both go to zero cannot be measured on such data.</li>
+          <li>The estimate changes much with the number of neighbours, and not in one direction. These tables have no single number "the dimension at this token".</li>
+          <li>For Qwen3 at <i>k</i> = 1,000 the estimate is 2,285. The space has only 1,024 dimensions. Many tokens lie at almost the same distance from a typical token. A window that grows a little meets all of them. This is a very large window slope, as at the tip of the cusp.</li>
+        </ul>
+        <p>For such data the theory gives no measured spectrum. It gives a rule of use: say which slope you estimate, and between which two sizes.</p>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the identity and the example</summary>
+        <p><b>The identity.</b> Let <i>N</i>(ρ) be the number of data points within ρ of <i>x</i>, without <i>x</i> itself. Between <i>T</i><sub><i>j</i></sub> and <i>T</i><sub><i>j</i> + 1</sub> this number is <i>j</i>. So the integral of <i>N</i>(ρ)/ρ from <i>T</i><sub>1</sub> to <i>T</i><sub><i>k</i></sub> is the sum of <i>j</i> · log (<i>T</i><sub><i>j</i> + 1</sub>/<i>T</i><sub><i>j</i></sub>) over <i>j</i> &lt; <i>k</i>. Sort this sum by the neighbours: it is the sum of log (<i>T</i><sub><i>k</i></sub>/<i>T</i><sub><i>j</i></sub>) over <i>j</i> &lt; <i>k</i>.</p>
+        <p><b>Regular counts.</b> Divide the identity by the count in the window. If the count in the part <i>t</i> of the window is about <i>t</i><sup><i>s</i></sup> times the full count, the integral tends to the integral of <i>t</i><sup><i>s</i> − 1</sup> from 0 to 1. That is 1/<i>s</i>. The proof needs one more bound, which keeps the small radii from adding too much: the count in the part <i>t</i> is at most <i>C</i> · <i>t</i><sup><i>c</i></sup> times the full count, with fixed <i>C</i> and <i>c</i> &gt; 0.</p>
+        <p><b>The example.</b> The distances are measured with the larger of the two coordinate differences. Then each sample of the segment at the place 2<sup>−<i>i</i></sup> has the distance 2<sup>−<i>i</i></sup> from the origin. The count jumps at these distances and is constant between them. The count in the window of radius <i>R</i> is about 2<i>R</i>/<i>r</i>, so the window slope is 1. The integral of the identity gives 1/ln 2 for the estimate.</p>
+        <p><b>The numbers.</b> The script <code>three_slopes.py</code> counts cells exactly. For the cusp with <i>a</i> = 2 it finds the window slopes 3.000, 2.998 and 2.973, the cell slopes 2.000, 1.999 and 1.987, and the estimates 2.84, 2.96 and 2.99 for 22,417, 175,945 and 1,400,709 neighbours. The script <code>embedding_scales.py</code> made the table of the token vectors.</p>
+      </details>
+    </section>

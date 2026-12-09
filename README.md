@@ -140,6 +140,13 @@ Research:
   graphs, computed bounds close to the box dimension, ratios for which the Assouad
   dimension is larger than the box dimension, and proofs that the proof checker Lean
   accepted: the formula for the Takagi function with b = 2, one bound, and one such ratio.
+- **The Assouad spectrum at one point** (`/open/research/pointwise-spectrum/`): a result
+  page of this project. Which functions occur as the pointwise Assouad spectrum of a set, a
+  set for each of them, and what the spectrum at each point says about the whole set.
+- **The spectrum at one point: five further results** (`/open/research/pointwise-further/`):
+  the second result page on this subject. The best error of an estimate at a point, the two
+  rules as bounds for slopes, level sets for a measure, a set with a chosen pointwise Assouad
+  dimension at every point, and the spectrum at the points of a carpet.
 
 ## Open the lab
 
@@ -650,6 +657,56 @@ node compute/sweep_json.mjs compute/results/takagi_sweep.tsv > memory-lab/open/t
 The folder `lean/` holds the formal proof. Its `README.md` says what is proved, what the
 proof rests on and how to check it (`lake build` in that folder). `node compute/lean_cert.mjs 7 10 800 1600 0.002`
 makes the table that Lean tests.
+
+### The Assouad spectrum at one point
+
+`/open/research/pointwise-spectrum/` is a result page in the form of the article topics: text
+and live figures alternate, in six steps. It presents results of this project on the pointwise
+Assouad spectrum of a set (a definition of Käenmäki and Rutar, arXiv:2309.11971, Section 1.3):
+
+1. the count at two sizes, with exact counts for one example (a comb of segments);
+2. the two rules that the spectrum at a point obeys, and the theorem that these are the only rules;
+3. the construction of a set for each such function;
+4. the comparison with the Assouad spectrum of the whole set and with Rutar's theorem;
+5. a compact set with the spectrum 0 at every point and the largest Assouad spectrum;
+6. the bound for the dimension of the set of crowded points.
+
+Each statement carries a mark (Proved, Preprint, Ours, Formal, Open). The statements marked
+Formal are theorems of `lean/Fractals/Pointwise/` (27 files; 21 of them belong to this page and
+6 to the second page). Nobody outside the project has refereed them. The page lists what is
+checked by hand only.
+
+```sh
+python scripts/package_pointwise_artifacts.py                       # Lean files and build records → the page's lean/ folder, after a hash check
+python scripts/build_exhibit_page.py open/research/pointwise-spectrum
+node --test tests/pointwise.test.mjs                                # the mathematics of the figures
+node tests/browser-pointwise.mjs                                    # the page, with the local server running
+```
+
+The mathematics of the figures is `memory-lab/open/research/pointwise-spectrum/engine.mjs`; the
+figures are in `figs/` and the text of the steps in `sections/` of the same folder.
+
+### The spectrum at one point: five further results
+
+`/open/research/pointwise-further/` has the same form, in five steps:
+
+1. the best error of an estimate of a function at one point, from noisy values on the set;
+2. the two rules as bounds for two slopes of the count, and an estimate of dimension from distances;
+3. the Hausdorff dimension of the set of points where the spectrum of a measure has one value;
+4. a compact set with a chosen pointwise Assouad dimension at every point of a given set;
+5. the spectrum at the points of a Bedford–McMullen carpet.
+
+Steps 1, 2 and 4 have theorems in Lean (six files of `lean/Fractals/Pointwise/`). Steps 3 and 5
+are written proofs only. The source of the text is `research/2026-12-09-pointwise/five-directions.md`.
+The scripts of the experiments are in `scripts/research/pointwise/`. The open questions of both
+pages are Part H of the problem list.
+
+```sh
+python scripts/package_pointwise_artifacts.py                       # also copies the note and the scripts → the page's files/ folder
+python scripts/build_exhibit_page.py open/research/pointwise-further
+node --test tests/pointwise-further.test.mjs                        # the mathematics of the figures
+node tests/browser-pointwise-further.mjs                            # the page, with the local server running
+```
 
 ## The Manim film
 

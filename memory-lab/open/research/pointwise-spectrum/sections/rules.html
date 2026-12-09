@@ -1,0 +1,66 @@
+<section class="chapter" id="rules" data-short="Two rules for every point">
+      <h2><span class="cell-no">2</span>Two rules that every point obeys</h2>
+      <p class="hook">A smaller window holds less. Smaller cells cannot fill a window more.</p>
+
+      <div class="prose typeset">
+        <p>Which functions can be the spectrum of a set at a point? Two facts about counting limit them. Both hold for every set and every point. The two figures show them on a set without any pattern.</p>
+      </div>
+
+      <div class="pair rules-pair">
+        <figure class="live not-typeset" id="rules-window" data-fig="cells" data-opts='{"mode":"window","value":6}'><figcaption><b class="k1">Rule 1.</b> Keep the cells and shrink the window. The count <i class="k3">N</i> cannot go up.</figcaption></figure>
+        <figure class="live not-typeset" id="rules-grain" data-fig="cells" data-opts='{"mode":"grain","value":3}'><figcaption><b class="k2">Rule 2.</b> Keep the window and halve the cells. Each occupied cell splits into at most 4 cells. So the occupied share of the cells cannot go up.</figcaption></figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>The two rules as formulas</h3>
+        <p>At the cell size <i>r</i> and the parameter <i>θ</i>, the count is about (<i>R</i>/<i>r</i>)<sup>φ(<i>θ</i>)</sup> with <i>R</i> = <i>r</i><sup><i>θ</i></sup>. Written with <i>r</i> alone, the count is <i>r</i> to the power −(1 − <i>θ</i>) φ(<i>θ</i>).</p>
+        <p><b class="k1" data-hl="r1">Rule 1.</b> A larger <i>θ</i> means a smaller window around the same cells. The count cannot go up. So:</p>
+        <p class="display-math not-typeset"><span class="k1">(1 − <i>θ</i>) φ(<i>θ</i>)</span>&emsp;does not increase with <i>θ</i></p>
+        <p><b class="k2" data-hl="r2">Rule 2.</b> Now keep the window <i>R</i>. Then <i>r</i> = <i>R</i><sup>1/<i>θ</i></sup>, and a smaller <i>θ</i> means smaller cells. In space of dimension <i>d</i> the window has about (<i>R</i>/<i>r</i>)<sup><i>d</i></sup> cells. The occupied share of them is <i>R</i> to the power (<i>d</i> − (1 − <i>θ</i>) φ(<i>θ</i>)) / <i>θ</i> − <i>d</i>. The share cannot go up when the cells get smaller. Because <i>R</i> is less than 1, this power cannot go down when <i>θ</i> goes down. So:</p>
+        <p class="display-math not-typeset"><span class="frac k2"><span><i>d</i> − (1 − <i>θ</i>) φ(<i>θ</i>)</span><span><i>θ</i></span></span>&emsp;does not increase with <i>θ</i></p>
+        <div class="result-card not-typeset">
+          <p><b>Theorem (the functions that occur).</b><span class="status status-ours">Ours</span><span class="status status-formal">Formal</span></p>
+          <p>Let φ be a function on the interval (0, 1), and let <i>d</i> be a dimension. There is a set <i>K</i> in space of dimension <i>d</i> and a point <i>x</i> of <i>K</i> with φ<sub><i>x</i></sub>(<i>θ</i>) = φ(<i>θ</i>) for every <i>θ</i>, if and only if 0 ≤ φ ≤ <i>d</i> and φ obeys rule 1 and rule 2. The set can then be chosen compact and countable, and such that the exponent has a limit as <i>r</i> → 0.</p>
+        </div>
+        <p>So these two rules are the only rules. Step 3 builds the set. Read as slopes, rule 1 says that the count cannot fall when the window grows, and rule 2 says that the count grows at most as fast as for the full space when the cells shrink. The slope in the window size can be more than <i>d</i>: see <a href="/open/research/pointwise-further/#slopes">step 2 of the second page</a>. The same theorem holds for the pointwise lower spectrum. The pictures on this page use the plane, where <i>d</i> = 2.</p>
+      </div>
+
+      <div class="row flip top">
+        <div class="text typeset">
+          <h3>One value limits the others</h3>
+          <p>Suppose the spectrum is known at one parameter: φ(<i>θ</i><sub>0</sub>) = <i data-hl="v">v</i>. The rules then limit the value at every other <i>θ</i>. Drag the point in the figure. The grey region holds the values that are still possible. A click beside the point moves the reading line.</p>
+          <ol class="try">
+            <li><button class="set" data-for="rules-region" data-set='{"t0":0.5,"v":1,"probe":0.6}'><i>v</i> = 1 at <i>θ</i><sub>0</sub> = 0.5</button> To the right of the point, <b class="k1" data-hl="r1">rule 1</b> is the upper edge and <b class="k2" data-hl="r2">rule 2</b> is the lower edge. To the left they change places.</li>
+            <li><button class="set" data-for="rules-region" data-set='{"t0":0.5,"v":2,"probe":0.8}'><i>v</i> = 2</button> The largest value. To the right only the value 2 is left. A point that is as crowded as possible for one <i>θ</i> stays so for every larger <i>θ</i>.</li>
+            <li><button class="set" data-for="rules-region" data-set='{"t0":0.5,"v":0,"probe":0.8}'><i>v</i> = 0</button> The same holds for the value 0.</li>
+            <li><button class="set" data-for="rules-region" data-set='{"t0":0.1,"v":1,"probe":0.6}'><i>v</i> = 1 at <i>θ</i><sub>0</sub> = 0.1</button> A value at a small <i>θ</i> says little about a large <i>θ</i>. From <i>θ</i> = 0.55 on, every value from 0 to 2 is possible.</li>
+          </ol>
+          <div class="result-card not-typeset">
+            <p><b>Theorem (two parameters).</b><span class="status status-ours">Ours</span><span class="status status-formal">Formal</span></p>
+            <p>Take two parameters <i>θ</i><sub>1</sub> &lt; <i>θ</i><sub>2</sub> and two numbers <i>v</i><sub>1</sub>, <i>v</i><sub>2</sub> between 0 and <i>d</i>. A set and a point with the spectrum <i>v</i><sub>1</sub> at <i>θ</i><sub>1</sub> and <i>v</i><sub>2</sub> at <i>θ</i><sub>2</sub> exist if and only if the two rules hold for this pair. So every point of the grey region occurs, and no point outside it.</p>
+          </div>
+        </div>
+        <figure class="live not-typeset" id="rules-region" data-fig="region" data-opts='{"t0":0.5,"v":1,"probe":0.6}'></figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>What the rules force <span class="status status-ours">Ours</span> <span class="status status-formal">Formal</span></h3>
+        <ul>
+          <li><b>No jumps.</b> A spectrum is a continuous function. Between two parameters <i>s</i> and <i>t</i> of an interval from <i>a</i> to <i>b</i>, it changes by at most <i>d</i> · |<i>t</i> − <i>s</i>| / (<i>a</i> (1 − <i>b</i>)).</li>
+          <li><b>A limit at 0.</b> The spectrum has a limit as <i>θ</i> → 0.</li>
+          <li><b>No limit at 1, in general.</b> The function <i>d</i> · (1/2 + ¼ sin log (1/(1 − <i>θ</i>))) obeys both rules. It swings up and down for ever as <i>θ</i> → 1. It is the "Wave" in the figures of steps 3 and 4.</li>
+          <li><b>The extreme values stay.</b> If a spectrum has the value <i>d</i> at one parameter, it has the value <i>d</i> at every larger parameter. The same holds for the value 0.</li>
+          <li><b>New functions from old.</b> If two functions obey the rules, then so do the larger of the two, the smaller of the two, and every weighted mean of them.</li>
+        </ul>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the two rules</summary>
+        <p><b>Rule 1.</b> Take <i>η</i> ≤ <i>θ</i>. Then <i>r</i><sup><i>θ</i></sup> ≤ <i>r</i><sup><i>η</i></sup>. The window for <i>θ</i> lies in the window for <i>η</i>, so it needs no more balls of radius <i>r</i>. The count for a parameter <i>t</i> is <i>r</i> to the power −(1 − <i>t</i>) times the exponent. So (1 − <i>θ</i>) φ(<i>θ</i>) ≤ (1 − <i>η</i>) φ(<i>η</i>).</p>
+        <p><b>Rule 2.</b> Fix the window <i>R</i> and take <i>η</i> ≤ <i>θ</i>. The cells are <i>r</i> = <i>R</i><sup>1/<i>θ</i></sup> for <i>θ</i> and the smaller <i>r′</i> = <i>R</i><sup>1/<i>η</i></sup> for <i>η</i>. One ball of radius <i>r</i> is covered by at most <i>C</i> · (<i>r</i>/<i>r′</i>)<sup><i>d</i></sup> balls of radius <i>r′</i>, with a number <i>C</i> that depends on <i>d</i> only. So the count for <i>r′</i> is at most <i>C</i> · (<i>r</i>/<i>r′</i>)<sup><i>d</i></sup> times the count for <i>r</i>. In exponents:</p>
+        <p class="display-math not-typeset"><i>θ</i> (1 − <i>η</i>) φ(<i>η</i>) ≤ <i>η</i> (1 − <i>θ</i>) φ(<i>θ</i>) + <i>d</i> (<i>θ</i> − <i>η</i>)</p>
+        <p>This says that (<i>d</i> − (1 − <i>θ</i>) φ(<i>θ</i>)) / <i>θ</i> does not increase.</p>
+        <p><b>Two parameters.</b> For <i>θ</i><sub>1</sub> &lt; <i>θ</i><sub>2</sub> the two rules read (1 − <i>θ</i><sub>2</sub>) <i>v</i><sub>2</sub> ≤ (1 − <i>θ</i><sub>1</sub>) <i>v</i><sub>1</sub> and <i>θ</i><sub>2</sub> (1 − <i>θ</i><sub>1</sub>) <i>v</i><sub>1</sub> ≤ <i>θ</i><sub>1</sub> (1 − <i>θ</i><sub>2</sub>) <i>v</i><sub>2</sub> + <i>d</i> (<i>θ</i><sub>2</sub> − <i>θ</i><sub>1</sub>). With equality, the first is the blue edge of the figure and the second is the brown edge.</p>
+        <p><b>In Lean.</b> The theorem is <code>exists_assouadSpectrumAt_eq_iff</code>, and <code>exists_lowerSpectrumAt_eq_iff</code> for the lower spectrum (<code>Classification.lean</code>). The theorem for two parameters is <code>exists_assouadSpectrumAt_pair_iff</code>. The list "What the rules force" is in <code>Shape.lean</code> and <code>Oscillation.lean</code>.</p>
+      </details>
+    </section>

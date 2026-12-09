@@ -1,0 +1,54 @@
+Second lake build of 9 December 2026 on ubuntu@linuxbox: Lean 4.35.0, Mathlib v4.35.0 (revisions in lean/lake-manifest.json).
+Commands: lake build; lake build Audit   (both ended with exit code 0: 9094 and 9095 jobs; all 46 modules of Fractals/ were compiled or replayed)
+This record covers the 8 modules that were added after the first record of this day (lake-build.log in this folder).
+
+SHA-256 of the new or changed sources that were built (the other sources are as in lake-build.log and in research/2026-12-02-lake/lake-build.log):
+d4dcba5606560eec5fec13293e3c3ad9980c25a86686166ee706f6c1a05485cd  Fractals.lean
+0014a615cc111abb3957057f66e9fd5c77136622816ca6908630d8435d4f3849  Audit.lean
+61b178fe06ce73ba3b6e347342b973577379d5016afd937a37ac1a15ddd03b11  Fractals/Pointwise/Shape.lean
+e6e0470e08dd6747cec86744a5e0837db7a01fee04ebd2569b23510b639bf0b5  Fractals/Pointwise/Chain.lean
+b94291aa63d55e3d8a5103a48e227e370adbd18b5397154bb8575d530565c9dd  Fractals/Pointwise/Constant.lean
+5503c8c8b917b9cc1510c0e8fdf454b7ff24015207e778fb363a8ed46bc931c1  Fractals/Pointwise/Invisible.lean
+26908e1a927e09b4252a959725a5c19963a777a70ad53d62fa4f3618ffdb4d4a  Fractals/Pointwise/Comb.lean
+05b4045a08dbc33df5300285580e7ad6dbeebccfcba5fafc11b90df593f50746  Fractals/Pointwise/Typical.lean
+d1a2be1f1f6acae51e26e307bf79e38bfdf5d555093cdcada4ec5d94ec359c28  Fractals/Pointwise/Cluster.lean
+1c67ac41083d247880897d6a843f4052aa414919a33cae30129402ab27dc4620  Fractals/Pointwise/MeasureSpectrum.lean
+
+Output of lake build for the new modules:
+✔ [9085/9094] Built Fractals.Pointwise.Cluster (3.8s)
+✔ [9086/9094] Built Fractals.Pointwise.MeasureSpectrum (4.0s)
+✔ [9087/9094] Built Fractals.Pointwise.Chain (4.3s)
+✔ [9088/9094] Built Fractals.Pointwise.Invisible (4.5s)
+✔ [9089/9094] Built Fractals.Pointwise.Comb (5.5s)
+✔ [9090/9094] Built Fractals.Pointwise.Shape (5.9s)
+✔ [9091/9094] Built Fractals.Pointwise.Constant (3.1s)
+✔ [9092/9094] Built Fractals.Pointwise.Typical (2.7s)
+
+Output of lake build Audit for the new theorems of Fractals/Pointwise:
+info: Audit.lean:61:0: 'Fractals.Pointwise.Admissible.abs_sub_le_of_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:62:0: 'Fractals.Pointwise.Admissible.continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:63:0: 'Fractals.Pointwise.Admissible.exists_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:64:0: 'Fractals.Pointwise.Admissible.eq_dim_of_eq_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:65:0: 'Fractals.Pointwise.admissible_sSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:66:0: 'Fractals.Pointwise.exists_admissible_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:67:0: 'Fractals.Pointwise.exists_compact_countable_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:68:0: 'Fractals.Pointwise.exists_assouadSpectrumAt_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:69:0: 'Fractals.Pointwise.admissible_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:70:0: 'Fractals.Pointwise.assouadSpectrumAt_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:71:0: 'Fractals.Pointwise.assouadSpectrum_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:72:0: 'Fractals.Pointwise.admissible_assouadSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:73:0: 'Fractals.Pointwise.exists_pointwise_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:74:0: 'Fractals.Pointwise.not_exists_assouadSpectrum_eq_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:75:0: 'Fractals.Pointwise.assouadSpectrumAt_eq_of_eq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:76:0: 'Fractals.Pointwise.rutar_of_forall_assouadSpectrumAt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:77:0: 'Fractals.Pointwise.exists_ball_assouadSpectrum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:78:0: 'Fractals.Pointwise.exists_compact_countable_invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:79:0: 'Fractals.Pointwise.comb_covNum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:80:0: 'Fractals.Pointwise.comb_tendsto_scaleExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:81:0: 'Fractals.Pointwise.comb_dimH_levelSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:82:0: 'Fractals.Pointwise.hausdorffMeasure_setOf_box_lt_assouadSpectrumAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:83:0: 'Fractals.Pointwise.hausdorffMeasure_setOf_assouadSpectrumAt_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:84:0: 'Fractals.Pointwise.mapClusterPt_scaleExponent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:85:0: 'Fractals.Pointwise.windowExponent_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:86:0: 'Fractals.Pointwise.measureSpectrumAt_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:87:0: 'Fractals.Pointwise.measureSpectrumAt_chain' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="An interactive book on self-similarity. Five further results on the Assouad spectrum at one point of a set: the best error of an estimate at a point, what an estimate of dimension measures, the size of level sets for a measure, a set with a chosen dimension at every point, and the spectrum at the points of a carpet. With proofs checked in Lean.">
+  <title>Self-similarity — The spectrum at one point: five further results</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/typeset.css">
+  <link rel="stylesheet" href="/article.css">
+  <link rel="stylesheet" href="../results.css">
+  <link rel="stylesheet" href="page.css">
+<script src="/theme.js?v=606e532c4a"></script>
+<link rel="stylesheet" href="/navigation.css?v=63f02570f3">
+</head>
+<body class="topic-pointwise" data-figs="open/research/pointwise-further/figs">
+  <!-- This page is made by scripts/build_exhibit_page.py open/research/pointwise-further from template.html and the
+       files in sections/. Change those files and run the script. Do not edit index.html. -->
+    <a class="skip-link" href="#learn">Skip to the first step</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity overview"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <nav class="menus" aria-label="Book pages"><details class="menu"><summary>Theory</summary><div class="topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/chaos/">Chaos</a><a href="/space/">In space</a><a href="/scaling/">Scaling laws</a><a href="/noise/">Noise and chance</a><a href="/work/">At work</a><a href="/data/">With data</a></div></details><details class="menu"><summary>Topics</summary><div class="topics"><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></div></details><details class="menu here"><summary>Research</summary><div class="topics"><a href="/open/research/">Research guide</a><a href="/open/research/problems/">Problem list</a><strong>Results</strong><a href="/open/research/profiles/">Which shadow profiles exist</a><a href="/open/research/fixed-dimension/">Shadows of a set of given dimension</a><a href="/open/research/local-shadows/">Local shadows and sums of finite sets</a><a href="/open/research/carpet-bounds/">How many transitions a carpet can have</a><a href="/open/research/four-crossings/">Four crossings and the six-map maximum</a><a href="/open/research/pointwise-spectrum/">The Assouad spectrum at one point</a><a href="/open/research/pointwise-further/" aria-current="page">The spectrum at one point: five further results</a><strong>Short notes</strong><a href="/notes/six-maps/">Why six maps give ten transitions</a><a href="/notes/distance-bounds/">Why distance estimates work</a></div></details><details class="menu"><summary>Experiments</summary><div class="topics"><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a><a href="/experiments/distance/">Distance to a fractal</a><a href="/experiments/quaternion/">Julia sets in four dimensions</a></div></details></nav>
+    <span class="page-name">The spectrum at one point: five further results</span>
+    <nav class="progress" aria-label="Steps of this page"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+    <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </header>
+
+  <main class="article" id="top">
+    <header class="opening typeset">
+      <h1>The spectrum at one point: five further results</h1>
+      <!-- lede -->
+      <p class="status-key not-typeset"><span><span class="status status-proved">Proved</span>published, with a proof</span><span><span class="status status-preprint">Preprint</span>a proof on arXiv, not yet in a journal as far as we know</span><span><span class="status status-ours">Ours</span>a proof of this project, not refereed</span><span><span class="status status-formal">Formal</span>also checked by the Lean proof assistant</span><span><span class="status status-open">Open</span>not known</span></p>
+      <nav class="contents not-typeset" aria-label="Contents"><ol>
+<!-- contents -->
+      </ol></nav>
+    </header>
+
+<!-- sections -->
+
+    <section class="chapter coda coda-grid" id="checked" data-short="What is checked, and what is open">
+      <div class="coda-text typeset">
+<!-- coda -->
+      </div>
+      <div class="coda-side typeset">
+        <h3>Downloads</h3>
+        <ul class="downloads not-typeset">
+          <li><a href="files/five-directions.md">The research note</a> <small>all statements, with the proofs by hand</small></li>
+          <li><a href="../pointwise-spectrum/lean/Learning.lean">Learning.lean</a> and <a href="../pointwise-spectrum/lean/LocalMean.lean">LocalMean.lean</a> <small>step 1</small></li>
+          <li><a href="../pointwise-spectrum/lean/Slopes.lean">Slopes.lean</a> <small>step 2</small></li>
+          <li><a href="../pointwise-spectrum/lean/PrescribedTools.lean">PrescribedTools.lean</a>, <a href="../pointwise-spectrum/lean/PrescribedSet.lean">PrescribedSet.lean</a> and <a href="../pointwise-spectrum/lean/Prescribed.lean">Prescribed.lean</a> <small>step 4</small></li>
+          <li><a href="../pointwise-spectrum/lean/README.md">All 27 Lean files, with their statements</a> <small>list</small></li>
+          <li><a href="../pointwise-spectrum/lean/lake-build-3.log">Build record 3</a> <small>9 December 2026</small></li>
+          <li><a href="files/learning_rate.py">learning_rate.py</a>, <a href="files/three_slopes.py">three_slopes.py</a>, <a href="files/embedding_scales.py">embedding_scales.py</a>, <a href="files/window_measure.py">window_measure.py</a>, <a href="files/carpet_counts.py">carpet_counts.py</a> <small>the computations</small></li>
+        </ul>
+        <h3>Sources</h3>
+        <ul class="sources">
+<!-- sources -->
+        </ul>
+        <h3>All results</h3>
+        <ul class="result-list not-typeset">
+          <li><a href="../profiles/">Which shadow profiles exist</a></li>
+          <li><a href="../fixed-dimension/">Shadows of a set of given dimension</a></li>
+          <li><a href="../local-shadows/">Local shadows and sums of finite sets</a></li>
+          <li><a href="../carpet-bounds/">How many transitions a carpet can have</a></li>
+          <li><a href="../four-crossings/">Four crossings and the six-map maximum</a></li>
+          <li><a href="../pointwise-spectrum/">The Assouad spectrum at one point</a></li>
+          <li><a href="../pointwise-further/" aria-current="page">The spectrum at one point: five further results</a></li>
+          <li><a href="../problems/">Problem list</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer"><a href="/">Self-similarity · overview of the book</a><a href="#top">Back to top ↑</a></footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="noscript">The figures need JavaScript. You can read the text without it.</p></noscript>
+  <script type="module">import {startArticle} from '/article.mjs'; startArticle();</script>
+</body>
+</html>

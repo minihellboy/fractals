@@ -1,0 +1,65 @@
+Lake build of 9 December 2026 on ubuntu@linuxbox: Lean 4.35.0, Mathlib v4.35.0 (revisions in lean/lake-manifest.json).
+Commands: lake build; lake build Audit   (both ended with exit code 0; all 38 modules of Fractals/ were compiled or replayed)
+
+SHA-256 of the new or changed sources that were built (the other sources are as in research/2026-12-02-lake/lake-build.log):
+62137c604e3c9bf5e809d575d9668948357fd17fa9be252560a8948d42c9d0e9  lakefile.toml
+ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
+efe0edd6f18c28d6eb8491e53e3ca81ac4845116b17beb9b38a29c96254282a5  lake-manifest.json
+2b0831af436f54f5d4cc143bce21500e72d5ca17021d2d21b51a70418997be53  Fractals.lean
+5473e622ffd7018bcc25fb8acb064e1552c2e26d04c24833a2b2c268fd559b1b  Audit.lean
+6ebb6bc66537a1ec09a4a1e4fb295fa6b7594b3beaaaefb9a0fcb5d1464caf32  Fractals/Pointwise/Basic.lean
+bc9d6adba24b9dc80480956ce7943cb860f428c7cc98a292ae0c217f8bd35f62  Fractals/Pointwise/Carpet.lean
+635c59cf76036610d8c3499bc35e450439e2ede76c9b4096aeb95ce568364f9c  Fractals/Pointwise/Classification.lean
+6fa3c8ab216f792bb72d4c1259ee20cbd1a4da08b14c3696619e4d2a61878369  Fractals/Pointwise/Dimensions.lean
+3fa4b609ac7e8d653c9d81ea3d1722090182323d2c976f36a96b14bdf00afd5e  Fractals/Pointwise/Euclid.lean
+73fc446ecb3b14ffc565d2280722a18ddeb106a752611eaf0d9f90fb8fd8f149  Fractals/Pointwise/Exact.lean
+fad89b0a68fb5e17480710a9459920f556919bd7ff954d9ec41e3c200ebab6a5  Fractals/Pointwise/Floor.lean
+4ee8503b4cea9d608e151893a61c77588d1679f0cf1bedfc26b92d44ba4d0cc8  Fractals/Pointwise/Generic.lean
+02e9230c9ed3e842b67d5c07caf29d9b1f47e0eb552c1df352c4e7ecd61bb426  Fractals/Pointwise/Grid.lean
+ada27acb691c459eb5b730952fed0d0b474d8eb7f9b84e9a376664986f2baa8d  Fractals/Pointwise/Joint.lean
+859346faf3b315afcd43f008708c8440376ad48b166285660748ad23f52725ae  Fractals/Pointwise/LevelSets.lean
+666049503523f31bfb5f23255a701a2a9476c4e170c926fe359ef637e63f9399  Fractals/Pointwise/Necessity.lean
+8049b37723ffb7b3d81cc796e515334957d1c7cd689778de52312bfc218ba060  Fractals/Pointwise/Oscillation.lean
+
+Output of lake build for the new modules (warnings about the module system of Mathlib removed):
+⚠ [9072/9086] Built Fractals.Pointwise.Oscillation (2.8s)
+⚠ [9073/9086] Built Fractals.Pointwise.Basic (3.3s)
+✔ [9074/9086] Built Fractals.Pointwise.Necessity (3.4s)
+✔ [9075/9086] Built Fractals.Pointwise.LevelSets (3.6s)
+✔ [9076/9086] Built Fractals.Pointwise.Grid (3.9s)
+✔ [9077/9086] Built Fractals.Pointwise.Dimensions (2.0s)
+✔ [9078/9086] Built Fractals.Pointwise.Euclid (3.2s)
+✔ [9079/9086] Built Fractals.Pointwise.Floor (3.3s)
+✔ [9080/9086] Built Fractals.Pointwise.Exact (4.8s)
+✔ [9081/9086] Built Fractals.Pointwise.Generic (3.8s)
+✔ [9082/9086] Built Fractals.Pointwise.Joint (3.6s)
+✔ [9083/9086] Built Fractals.Pointwise.Carpet (3.9s)
+✔ [9084/9086] Built Fractals.Pointwise.Classification (2.7s)
+
+Output of lake build Audit for the theorems of Fractals/Pointwise:
+info: Audit.lean:36:0: 'Fractals.Pointwise.antitoneOn_assouadSpectrumAt_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:37:0: 'Fractals.Pointwise.antitoneOn_assouadSpectrumAt_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:38:0: 'Fractals.Pointwise.antitoneOn_lowerSpectrumAt_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:39:0: 'Fractals.Pointwise.antitoneOn_lowerSpectrumAt_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:40:0: 'Fractals.Pointwise.exists_compact_countable_exact_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:41:0: 'Fractals.Pointwise.exists_compact_countable_joint_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:42:0: 'Fractals.Pointwise.exists_assouadSpectrumAt_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:43:0: 'Fractals.Pointwise.exists_lowerSpectrumAt_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:44:0: 'Fractals.Pointwise.exists_spectra_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:45:0: 'Fractals.Pointwise.exists_assouadSpectrumAt_eq_iff_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:46:0: 'Fractals.Pointwise.exists_lowerSpectrumAt_eq_iff_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:47:0: 'Fractals.Pointwise.exists_spectra_eq_iff_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:48:0: 'Fractals.Pointwise.exists_assouadSpectrumAt_not_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:49:0: 'Fractals.Pointwise.dimH_setOf_le_assouadSpectrumAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:50:0: 'Fractals.Pointwise.le_assouadSpectrumAt_of_uniformlySelfEmbeddable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:51:0: 'Fractals.Pointwise.exists_dense_Gδ_assouadSpectrumAt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:52:0: 'Fractals.Pointwise.lowerDimAt_le_assouadDimAt_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:53:0: 'Fractals.Pointwise.assouadSpectrumAt_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:54:0: 'Fractals.Pointwise.lowerSpectrumAt_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:55:0: 'Fractals.Pointwise.covNum_eq_toNat_externalCoveringNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:56:0: 'Fractals.Pointwise.carpetStep_carpet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:57:0: 'Fractals.Pointwise.carpet_selfEmbeddable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:58:0: 'Fractals.Pointwise.carpet_not_uniformlySelfEmbeddable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:59:0: 'Fractals.Pointwise.exists_selfEmbeddable_spectrum_lt_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All 24 theorems depend on propext, Classical.choice and Quot.sound only.
