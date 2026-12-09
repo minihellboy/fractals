@@ -14,13 +14,13 @@ export function build(el, {r = 3.7} = {}) {
   let g = null, maker = null, img = null, painted = 0, tick = null;
 
   const layout = (w, h) => {
-    const l = 46, r = w - 12, t = 22, mid = Math.round(h * .44), b = h - 28;
+    const l = 46, r = w - 12, t = 22, mid = Math.round(h * .44), b = h - 34;
     return {w, h, l, r, t, stripB: mid, plotT: mid + 22, b, cols: Math.max(20, Math.min(1400, Math.round(r - l))), rows: Math.max(20, Math.round(mid - t))};
   };
   const start = () => {
     maker = curveMaker(R0, R1, g.cols, {rows: g.rows});
     off.width = g.cols; off.height = g.rows; img = off.getContext('2d').createImageData(g.cols, g.rows); painted = 0;
-    img.data.fill(255);
+    for (let i = 0; i < img.data.length; i += 4) { img.data[i] = WASH[0]; img.data[i + 1] = WASH[1]; img.data[i + 2] = WASH[2]; img.data[i + 3] = 255; }
     tick?.start();
   };
   const paint = () => {
@@ -69,9 +69,10 @@ export function build(el, {r = 3.7} = {}) {
     // axis of r
     for (let v = 2.8; v <= 4.0001; v += .2) {
       ctx.strokeStyle = LINE; ctx.beginPath(); ctx.moveTo(X(v), b); ctx.lineTo(X(v), b + 4); ctx.stroke();
-      label(ctx, v.toFixed(1), X(v), b + 16, {align: 'center', size: 11});
+      const align = v < 2.85 ? 'left' : v > 3.95 ? 'right' : 'center';
+      label(ctx, v.toFixed(1), X(v), b + 15, {align, size: 11});
     }
-    label(ctx, 'r →', r, h - 2, {align: 'right', colour: K[1], font: SERIF, size: 14});
+    label(ctx, 'r →', r, h - 3, {align: 'right', colour: K[1], font: SERIF, size: 13.5});
     // the chosen r
     const px = X(state.r);
     ctx.strokeStyle = K[1]; ctx.lineWidth = state.lit === 'r' ? 2.4 : 1.4; ctx.beginPath(); ctx.moveTo(px, t); ctx.lineTo(px, b); ctx.stroke();
@@ -82,9 +83,9 @@ export function build(el, {r = 3.7} = {}) {
   let chosen = {lambda: lyapunov(state.r)};
   const fig = canvasIn(el.querySelector('.fig-canvas'), el.clientWidth < 640 ? .85 : .42, draw);
   fig.canvas.classList.add('draggable');
-  tick = animate(el, () => {
+  tick = animate(el, dt => {
     if (!maker) return false;
-    maker.advance(10); paint(); fig.redraw();
+    maker.advance(dt > 100 ? 1e6 : 10); paint(); fig.redraw();
     return maker.done < maker.count;
   });
   if (maker) tick.start();
@@ -97,18 +98,18 @@ export function build(el, {r = 3.7} = {}) {
     const cycle = findCycle(state.r);
     chosen = {lambda: lyapunov(state.r), cycle};
     outs.lambda.textContent = chosen.lambda.toFixed(3);
-    outs.run.textContent = cycle ? (cycle.period === 1 ? 'settles on one value' : `a loop of length ${cycle.period}`) : 'no loop of length ≤ 256 found';
+    outs.run.textContent = cycle ? (cycle.period === 1 ? 'settles on one value' : `a loop of length ${cycle.period}`) : Math.abs(state.r - 3) < 1e-6 ? 'converges slowly to 0.667' : 'no loop of length ≤ 256 found';
     const s = stepsPerDigit(chosen.lambda);
-    outs.digit.textContent = Number.isFinite(s) ? s.toFixed(2) : 'none: λ < 0';
+    outs.digit.textContent = Number.isFinite(s) ? s.toFixed(2) : 'none: λ ≤ 0';
     fig.redraw();
   };
   choose(state.r);
   // point or drag on the picture to choose r
   let down = false;
-  const pick = e => { const rect = fig.canvas.getBoundingClientRect(), u = (e.clientX - rect.left - g.l) / (g.r - g.l); if (u < 0 || u > 1) return; const v = R0 + u * (R1 - R0); rs.setValue(v); choose(v); };
-  fig.canvas.addEventListener('pointerdown', e => { down = true; rs.dispatchEvent(new Event('playstop')); pick(e); });
+  const pick = e => { const rect = fig.canvas.getBoundingClientRect(), u = Math.max(0, Math.min(1, (e.clientX - rect.left - g.l) / (g.r - g.l))); const v = R0 + u * (R1 - R0); rs.setValue(v); choose(v); };
+  fig.canvas.addEventListener('pointerdown', e => { down = true; fig.canvas.setPointerCapture(e.pointerId); rs.dispatchEvent(new Event('playstop')); pick(e); });
   fig.canvas.addEventListener('pointermove', e => { if (down) pick(e); });
-  for (const type of ['pointerup', 'pointerleave', 'pointercancel']) fig.canvas.addEventListener(type, () => { down = false; });
+  for (const type of ['pointerup', 'pointercancel']) fig.canvas.addEventListener(type, () => { down = false; });
 
   return {
     set(o) { if (o.r !== undefined) { rs.setValue(o.r); choose(o.r); } },

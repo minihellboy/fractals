@@ -1,0 +1,93 @@
+<section class="chapter" id="petersburg" data-short="The St. Petersburg game">
+      <h2><span class="cell-no">8</span>The St. Petersburg game</h2>
+      <p class="hook">A game with an infinite expected payout, in which three games in four pay 2 or 4.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>Here is the game as a program. Its state is the <em>pot</em>. On tails the pot doubles. On heads the game stops and pays the pot.</p>
+<pre class="petersburg-code not-typeset"><span class="k1">pot</span> ← 2
+<b>repeat</b>:
+    toss a coin
+    <b>if</b> heads: pay <span class="k1">pot</span> and stop
+    <span class="k1">pot</span> ← 2 · <span class="k1">pot</span></pre>
+          <p>If the first head comes at toss <i class="k1">J</i>, the payout is <i class="k1" data-hl="Y">Y</i> = 2<sup><i class="k1">J</i></sup>. Its probability is the chance of <i class="k1">J</i> − 1 tails and then a head:</p>
+          <p class="display-math not-typeset">P(<i class="k1">J</i> = <i>j</i>) = 2<sup>−<i>j</i></sup>,&emsp;&emsp;<i class="k1">Y</i> = 2<sup><i class="k1">J</i></sup>.</p>
+          <ol class="try">
+            <li>Half of all games pay 2, a quarter pay 4. The <span data-hl="med">median</span> stays at 2 or 4.</li>
+            <li>Each <span class="k4" data-hl="rec">purple bar</span> is a <em>record</em>: a payout larger than all before it.</li>
+            <li>Press ↻ New sample. The <span data-hl="mean">mean</span> jumps at each large record.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="petersburg-games" data-fig="petersburg" data-opts='{"seed":2}'>
+          <figcaption>Each bar is one game, with the payout <i class="k1">Y</i> on a log scale. <b class="k4">Purple</b>: records. Solid line: the mean so far. Dashed line: the median so far.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Why the mean is infinite</h3>
+          <p>The expectation adds probability times payout over the toss <i>j</i> of the first head. Every term is 1.</p>
+          <p class="display-math not-typeset">E[<i class="k1">Y</i>] = Σ<sub><i>j</i> ≥ 1</sub> 2<sup>−<i>j</i></sup> · 2<sup><i>j</i></sup> = 1 + 1 + 1 + ⋯ = ∞</p>
+          <p>A real bank pays at most 2<sup><i class="k2" data-hl="m">m</i></sup>, the <em>cap</em>. The games with <i class="k1">J</i> &gt; <i class="k2">m</i> have the probability 2<sup>−<i class="k2">m</i></sup> and pay 2<sup><i class="k2">m</i></sup>: one more term 1.</p>
+          <p class="display-math not-typeset"><span class="k3" data-hl="E">E[min(<i>Y</i>, 2<sup><i class="k2">m</i></sup>)] = <i class="k2">m</i> + 1</span></p>
+          <p>Each doubling of the bank adds only 1. Compare <button class="set" data-for="petersburg-terms" data-set='{"m":3}'><i>m</i> = 3</button> <button class="set" data-for="petersburg-terms" data-set='{"m":10}'>10</button> <button class="set" data-for="petersburg-terms" data-set='{"m":30}'>30</button>. A bank of 2<sup>30</sup>, about a billion, makes the game worth 31.</p>
+        </div>
+        <figure class="live not-typeset" id="petersburg-terms" data-fig="petersburg-terms" data-opts='{"m":10}'>
+          <figcaption><b class="k1">Blue</b>: the term 2<sup>−<i>j</i></sup> · 2<sup><i>j</i></sup> = 1 of each toss <i>j</i>. <b class="k2">Ochre</b>: the games with <i>J</i> &gt; <i class="k2">m</i>, which the cap cuts to 2<sup><i class="k2">m</i></sup>. <b class="k3">Green</b>: the running sum, which ends at <i class="k2">m</i> + 1.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The tail.</b> <i>Y</i> ≥ 2<sup><i>j</i></sup> exactly when the first <i>j</i> − 1 tosses are tails. So P(<i>Y</i> ≥ 2<sup><i>j</i></sup>) = 2<sup>−(<i>j</i> − 1)</sup>, that is, P(<i>Y</i> ≥ <i>y</i>) = 2/<i>y</i> at every <i>y</i> = 2<sup><i>j</i></sup>. A tail that falls like 1/<i>y</i> is the border case: for a tail like <i>y</i><sup>−<i>a</i></sup> the mean is finite exactly when <i>a</i> &gt; 1. The chapters <a href="/scaling/#trial">Put a power law on trial</a> and <a href="#levy">Lévy flights</a> meet such tails.</p>
+        <p><b>The median.</b> P(<i>Y</i> ≤ 2) = 1/2 and P(<i>Y</i> ≥ 4) = 1/2. So every value from 2 to 4 is a median, and P(<i>Y</i> ≤ 4) = 3/4.</p>
+        <p><b>The cap.</b> min(<i>Y</i>, 2<sup><i>m</i></sup>) has the expectation Σ<sub><i>j</i> ≤ <i>m</i></sub> 2<sup>−<i>j</i></sup> · 2<sup><i>j</i></sup> + P(<i>J</i> &gt; <i>m</i>) · 2<sup><i>m</i></sup> = <i>m</i> + 2<sup>−<i>m</i></sup> · 2<sup><i>m</i></sup> = <i>m</i> + 1. The tests of this page check it a second way: they list all 2<sup><i>m</i></sup> equally likely sequences of <i>m</i> tosses, for <i>m</i> ≤ 16, and add the payouts in whole numbers. The total is (<i>m</i> + 1) · 2<sup><i>m</i></sup>.</p>
+        <p><b>The coin in the code.</b> One call of the seeded generator gives 32 random bits. The program reads them as 32 tosses, 0 for tails. The number of leading zeros is the number of tails before the first head. If all 32 bits are 0, it calls the generator again. So P(<i>J</i> = <i>j</i>) = 2<sup>−<i>j</i></sup> exactly, with no largest payout.</p>
+      </details>
+
+      <div class="prose typeset">
+        <h3>The mean of many games</h3>
+        <p>A sample mean estimates an expectation. Here there is no finite value to estimate. Play <i>n</i> games and let <i class="k1" data-hl="S">S<sub>n</sub></i> be the sum of the payouts. The mean <i class="k1">S<sub>n</sub></i>/<i>n</i> keeps growing, but slowly, like <i class="k3" data-hl="log">log₂&nbsp;<i>n</i></i>.</p>
+        <p>In <i>n</i> games, the toss index <i>j</i> occurs about <i>n</i> · 2<sup>−<i>j</i></sup> times. So each <i>j</i> up to about log₂&nbsp;<i>n</i> occurs and adds about 1 to the mean. Larger <i>j</i> are rare: they are the <span class="k4" data-hl="rec">records</span>, and they add a random excess.</p>
+        <ol class="try">
+          <li><button class="set" data-for="petersburg-means" data-set='{"runs":1}'>1 run</button> Slow declines, then a jump at a purple record.</li>
+          <li><button class="set" data-for="petersburg-means" data-set='{"runs":24}'>24 runs</button> The median follows the green line, a little above it. At <i>n</i> = 2<sup>20</sup>, log₂&nbsp;<i>n</i> = 20 and the median is 22.84.</li>
+        </ol>
+      </div>
+
+      <figure class="live wide not-typeset" id="petersburg-means" data-fig="petersburg-means" data-opts='{"runs":6}'>
+        <figcaption><b class="k1">Blue</b>: the mean payout <i class="k1">S<sub>n</sub></i>/<i>n</i> of each seeded run (thin) and their median (thick). <b class="k4">Purple</b>: records that move a mean. <b class="k3">Green</b>: log₂&nbsp;<i>n</i>.</figcaption>
+      </figure>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Feller's weak law</h3>
+          <p>Feller (1945) proved that the mean, divided by log₂&nbsp;<i>n</i>, tends to 1:</p>
+          <p class="display-math not-typeset"><i class="k1" data-hl="S">S<sub>n</sub></i> / (<i>n</i> · log₂&nbsp;<i>n</i>) → <span class="k3" data-hl="one">1</span>&ensp;in probability</p>
+          <p><em>In probability</em> means: for every ε &gt; 0, the probability that the ratio is further than ε from 1 tends to 0 as <i>n</i> grows. A large payout still throws one run up for a while.</p>
+          <p>The convergence is slow. At <i>n</i> = 2<sup>20</sup>, the median ratio of 64 seeded runs is 1.17, and the <span class="k1" data-hl="band">middle 80%</span> of them still spans 0.99 to 1.81.</p>
+        </div>
+        <figure class="live not-typeset" id="petersburg-ratio" data-fig="petersburg-ratio">
+          <figcaption><b class="k1">Blue</b>: the ratio <i class="k1">S<sub>n</sub></i>/(<i>n</i> log₂&nbsp;<i>n</i>) of 64 seeded runs: the middle 80% (band) and the median (line). <b class="k3">Green</b>: the limit 1.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>A price for <i>n</i> games</h3>
+          <p>A price per game is <em>fair</em> if payouts and fees balance in the long run. No fixed price does that here. Feller's law gives a price that grows with the number of games: a fee of <i class="k3" data-hl="fee">log₂&nbsp;<i>n</i></i> per game. Then the total payout divided by the total fee tends to 1.</p>
+          <p>In the table, the <span class="k1" data-hl="med">median mean payout</span> stays about 3 above the fee, and most players end ahead. The ratio still tends to 1, because 3 / log₂&nbsp;<i>n</i> tends to 0. So the fee is fair only as a ratio. Add an offset <button class="set" data-for="petersburg-price" data-set='{"offset":3}'><i>c</i> = +3</button> (or reset to <button class="set" data-for="petersburg-price" data-set='{"offset":0}'>0</button>) to see the share of runs ahead cross 50%.</p>
+          <p>The game has its name from the journal of the St. Petersburg academy, where Daniel Bernoulli published his analysis of it in 1738, with a different answer: value money by the logarithm of its amount, its <em>utility</em>.</p>
+        </div>
+        <figure class="live not-typeset" id="petersburg-price" data-fig="petersburg-price">
+          <figcaption>Computed on this page from 200 seeded runs. <b class="k3">Green</b>: the fee. <b class="k1">Blue</b>: the median of the mean payout. Last column: the share of runs that end above the fee.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>Feller's statement.</b> Gut and Martin-Löf (2015) state it so: if <i>X</i><sub>1</sub>, <i>X</i><sub>2</sub>, … are independent with P(<i>X</i> = 2<sup><i>k</i></sup>) = 2<sup>−<i>k</i></sup>, and <i>S<sub>n</sub></i> = <i>X</i><sub>1</sub> + ⋯ + <i>X<sub>n</sub></i>, then <i>S<sub>n</sub></i>/(<i>n</i> log₂&nbsp;<i>n</i>) → 1 in probability. This is the convention of this chapter.</p>
+        <p><b>Why the median stays above log₂&nbsp;<i>n</i>.</b> The difference <i>S<sub>n</sub></i>/<i>n</i> − log₂&nbsp;<i>n</i> does not settle to one distribution as <i>n</i> grows. Martin-Löf (1985) showed that it has a limit distribution along the sequence <i>n</i> = 2<sup><i>k</i></sup> (as Gut and Martin-Löf report). The offset of about 3 in the table is computed on this page.</p>
+        <p><b>Bernoulli's utility.</b> Let the utility of a payout <i>y</i> be log₂ <i>y</i>. Then the expected utility of the game is Σ<sub><i>j</i></sub> 2<sup>−<i>j</i></sup> · <i>j</i> = 2. This is finite, and it equals the utility of a sure payout of 2<sup>2</sup> = 4. Bernoulli applied the logarithm to the wealth of the player, not to the payout alone; this simple form leaves the wealth out.</p>
+      </details>
+    </section>

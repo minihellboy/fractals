@@ -29,12 +29,19 @@ export function scale(lo, hi, p0, p1, log) {
 export function frame(ctx, box, X, Y, {xs, ys, xlabel = '', ylabel = '', xfmt = String, yfmt = String, small = false}) {
   const size = small ? 10.5 : 11.5;
   ctx.strokeStyle = FAINT; ctx.lineWidth = 1;
-  for (const v of xs) {
+  const xStep = xs.length > 7 ? Math.ceil(xs.length / 5) : 1;
+  const yStep = ys.length > 8 ? Math.ceil(ys.length / 6) : 1;
+  xs.forEach((v, i) => {
     const px = Math.round(X(v)) + .5; ctx.beginPath(); ctx.moveTo(px, box.t); ctx.lineTo(px, box.b); ctx.stroke();
-    ctx.font = `${size}px ${SANS}`; const half = ctx.measureText(xfmt(v)).width / 2;
-    label(ctx, xfmt(v), Math.min(px, box.r + 8 - half), box.b + 14, {align: 'center', size});
-  }
-  for (const v of ys) { const py = Math.round(Y(v)) + .5; ctx.beginPath(); ctx.moveTo(box.l, py); ctx.lineTo(box.r, py); ctx.stroke(); label(ctx, yfmt(v), box.l - 5, py + 4, {align: 'right', size}); }
+    if (i % xStep === 0 || i === xs.length - 1) {
+      ctx.font = `${size}px ${SANS}`; const half = ctx.measureText(xfmt(v)).width / 2;
+      label(ctx, xfmt(v), Math.min(px, box.r + 8 - half), box.b + 14, {align: 'center', size});
+    }
+  });
+  ys.forEach((v, i) => {
+    const py = Math.round(Y(v)) + .5; ctx.beginPath(); ctx.moveTo(box.l, py); ctx.lineTo(box.r, py); ctx.stroke();
+    if (i % yStep === 0 || i === ys.length - 1) label(ctx, yfmt(v), box.l - 5, py + 4, {align: 'right', size});
+  });
   ctx.strokeStyle = LINE; ctx.strokeRect(box.l + .5, box.t + .5, box.r - box.l, box.b - box.t);
   if (xlabel) label(ctx, xlabel, box.r, box.b + (small ? 27 : 30), {align: 'right', size, font: SERIF});
   if (ylabel) label(ctx, ylabel, box.l + 6, box.t + 15, {size: small ? 13 : 14, font: SERIF, colour: INK});
@@ -73,7 +80,7 @@ const VIEWS = {
   // where each curve gets its name: [x, offset right, offset down]
   linear: {title: 'Linear axes', xlog: false, ylog: false, xs: [0, 50, 100], ys: [0, .5, 1], at: {power: [9, 6, -6], exponential: [9, 6, -6], broken: [9, 6, -6]}},
   semilog: {title: 'Semilog axes', xlog: false, ylog: true, xs: [0, 50, 100], ys: [1e-3, 1e-2, .1, 1], at: {power: [52, 4, -8], exponential: [40, 6, -8], broken: [60, -4, 18]}},
-  loglog: {title: 'Log–log axes', xlog: true, ylog: true, xs: [1, 10, 100], ys: [1e-3, 1e-2, .1, 1], at: {power: [4.5, 6, -6], exponential: [11, 2, 16], broken: [4.5, 6, -6]}},
+  loglog: {title: 'Log–log axes', xlog: true, ylog: true, xs: [1, 10, 100], ys: [1e-3, 1e-2, .1, 1], at: {power: [4.5, 6, -6], exponential: [20, 6, -10], broken: [4.5, 6, -6]}},
 };
 
 export function build(el, {axes = 'loglog'} = {}) {
@@ -87,9 +94,9 @@ export function build(el, {axes = 'loglog'} = {}) {
       xfmt: v => view.xlog ? decadeLabel(v) : String(v), yfmt: v => view.ylog ? decadeLabel(v) : String(v)});
     const straight = {linear: null, semilog: 'exponential', loglog: 'power'}[axes];
     for (const kind of KINDS) {
-      const lit = state.lit === kind, dim = state.lit && state.lit !== 'x0' && !lit;
+      const lit = state.lit === kind, dim = KINDS.includes(state.lit) && !lit;
       ctx.globalAlpha = dim ? .3 : 1;
-      curve(ctx, box, X, Y, x => value(kind, x), view.xlog ? 1 : 1, 100, {colour: COLOUR[kind], width: lit ? 3.2 : kind === straight ? 2.4 : 1.7});
+      curve(ctx, box, X, Y, x => value(kind, x), 1, 100, {colour: COLOUR[kind], width: lit ? 3.2 : kind === straight ? 2.4 : 1.7});
       const [lx, dx, dy] = view.at[kind];
       label(ctx, NAME[kind].replace(' power law', ''), X(lx) + dx, Y(value(kind, lx)) + dy, {colour: COLOUR[kind], size: 11.5, align: dx < 0 ? 'right' : 'left'});
     }

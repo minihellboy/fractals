@@ -19,19 +19,19 @@ export function build(el, {kind = 'cantor'} = {}) {
 
   const fig = canvasIn(box, el.clientWidth < 640 ? .55 : .26, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
-    const P = {l: 44, r: w - 14, t: 12, b: h - 30};
+    const P = {l: 44, r: w - 14, t: 12, b: h - 34};
     const X = u => P.l + u / U_MAX * (P.r - P.l), Y = m => P.b - m * (P.b - P.t);
     frame = {P, X};
     ctx.strokeStyle = LINE; ctx.lineWidth = 1; ctx.strokeRect(P.l, P.t, P.r - P.l, P.b - P.t);
     for (const m of [0, .5, 1]) { label(ctx, String(m), P.l - 6, Y(m) + 4, {align: 'right', size: 11}); if (m === .5) { ctx.strokeStyle = FAINT; ctx.beginPath(); ctx.moveTo(P.l, Y(m)); ctx.lineTo(P.r, Y(m)); ctx.stroke(); } }
     // b on a log scale: grey ticks for 2, 5, 15; purple lines for the powers of 3
-    for (const b of [2, 5, 15]) { const x = X(Math.log(b) / Math.log(3)); label(ctx, String(b), x, P.b + 15, {align: 'center', size: 11}); }
+    for (const b of [2, 5, 15]) { const x = X(Math.log(b) / Math.log(3)); label(ctx, String(b), x, P.b + 14, {align: 'center', size: 11}); }
     for (let k = 0; k <= 3; k++) {
       const x = X(k); ctx.strokeStyle = K[3]; ctx.globalAlpha = state.lit === 'pow' ? .9 : .45; ctx.lineWidth = state.lit === 'pow' ? 2 : 1; ctx.setLineDash([4, 4]);
       ctx.beginPath(); ctx.moveTo(x, P.t); ctx.lineTo(x, P.b); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
-      label(ctx, `${3 ** k}`, x, P.b + 15, {align: 'center', size: 12, colour: K[3], weight: 600});
+      label(ctx, `${3 ** k}`, x, P.b + 14, {align: 'center', size: 12, colour: K[3], weight: 600});
     }
-    label(ctx, 'zoom b (log scale) →', P.r, h - 2, {align: 'right', size: 11});
+    label(ctx, 'zoom b (log scale) →', P.r, h - 3, {align: 'right', size: 11, colour: state.lit === 'b' ? K[1] : MUTED, weight: state.lit === 'b' ? '600' : ''});
     label(ctx, 'mismatch', P.l + 6, P.t + 13, {colour: RED, size: 11});
     // the curve, up to where the scan has come
     const k = Math.min(state.pts.length, Math.floor(state.shown));

@@ -1,0 +1,105 @@
+<section class="chapter" id="levy" data-short="Rare large jumps">
+      <h2><span class="cell-no">7</span>Rare large jumps</h2>
+      <p class="hook">For some random numbers, the mean of a million samples is no better than one sample.</p>
+
+      <div class="prose typeset">
+        <p>A common program estimates a quantity by averaging: draw a sample, add it to a sum, divide by the count. Here are three <em>generators</em>, each one line. Each turns uniform numbers <i>u</i> from a seeded generator into a sample <i class="k1" data-hl="mean">x</i>.</p>
+<pre class="levy-code">gauss()  = sqrt(−2·ln(1 − u₁)) · cos(2π·u₂)   <span class="levy-note"># Box–Muller</span>
+cauchy() = tan(π·(u − 1/2))
+levy()   = 1 / gauss()²                        <span class="levy-note"># always positive</span>
+
+sum, n = 0, 0
+<b>repeat</b>: <span class="k1">x</span> = draw();  sum += <span class="k1">x</span>;  n += 1;  <span class="k1">mean</span> = sum / n</pre>
+      </div>
+
+      <figure class="live wide not-typeset" id="levy-run" data-fig="levy" data-opts='{"seed":1}'>
+        <figcaption><b class="k1">Blue</b>: the running mean of one seeded run, with <i>n</i> on a log scale. <b class="k3">Green band</b>: the middle half of all possible means after <i>n</i> samples, exact. The Lévy panel has a log scale.</figcaption>
+      </figure>
+
+      <div class="prose typeset">
+        <p>Stop the three programs after <button class="set" data-for="levy-run" data-set='{"n":100}'><i>n</i> = 100</button> <button class="set" data-for="levy-run" data-set='{"n":10000}'>10,000</button> <button class="set" data-for="levy-run" data-set='{"n":1000000}'>1,000,000</button> samples. The Gaussian mean closes in on 0. The Cauchy mean jumps each time one sample is huge, and its <span class="k3" data-hl="band">band</span> does not get narrower. The Lévy mean climbs in steps, together with its band.</p>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>A width that needs no variance</h3>
+          <p>The Cauchy and Lévy laws have no finite variance, so the usual error bar σ/√<i>n</i> does not exist. Use the <em>interquartile range</em> instead: the distance between the 25 % and the 75 % points of a law. It is always finite. For the mean of <i>n</i> samples it is a power of <i>n</i>:</p>
+          <p class="display-math not-typeset"><span class="k1" data-hl="iqr">IQR</span>(mean of <i>n</i>) = IQR(1) · <i>n</i><sup><span class="k3" data-hl="slope">1/<i class="k2">α</i> − 1</span></sup></p>
+          <p>Here <i class="k2" data-hl="alpha">α</i> is the <em>index</em> of the law: 2, 1 and ½. Compare</p>
+          <ol class="try">
+            <li><button class="set" data-for="levy-width" data-set='{"law":"gauss"}'>Gaussian</button> The width shrinks like <i>n</i><sup>−1/2</sup>.</li>
+            <li><button class="set" data-for="levy-width" data-set='{"law":"cauchy"}'>Cauchy</button> The width stays at 2. The mean of <i>n</i> Cauchy numbers is again a Cauchy number.</li>
+            <li><button class="set" data-for="levy-width" data-set='{"law":"levy"}'>Lévy</button> The width grows like <i>n</i>.</li>
+          </ol>
+          <p>With seed 1 the measured slopes are −0.51, −0.01 and 1.00.</p>
+        </div>
+        <figure class="live not-typeset" id="levy-width" data-fig="levy-width" data-opts='{"law":"cauchy","seed":1}'>
+          <figcaption><b class="k1">Blue dots</b>: the IQR of 400 means of <i>n</i> samples. <b class="k3">Green</b>: the exact width, slope 1/<i>α</i> − 1. Grey: the other two laws.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>Why the shape survives.</b> A law is <em>stable</em> if the sum of independent copies has the same shape: <i>X</i><sub>1</sub> + … + <i>X</i><sub><i>n</i></sub> has the law of <i>c</i><sub><i>n</i></sub><i>X</i> + <i>d</i><sub><i>n</i></sub>. The only possible scale is <i>c</i><sub><i>n</i></sub> = <i>n</i><sup>1/<i>α</i></sup> with 0 &lt; <i>α</i> ≤ 2 (Nolan, chapter 1). All three laws here have <i>d</i><sub><i>n</i></sub> = 0. Divide by <i>n</i>: the mean has the law of <i>n</i><sup>1/<i>α</i> − 1</sup><i>X</i>. Every quantile, and so the IQR, is multiplied by the same factor.</p>
+        <p><b>The symmetric case in one line.</b> The characteristic function of a symmetric stable law with scale 1 is φ(<i>t</i>) = E e<sup><i>itX</i></sup> = e<sup>−|<i>t</i>|<sup><i>α</i></sup></sup>. For the mean of <i>n</i> copies, φ(<i>t</i>/<i>n</i>)<sup><i>n</i></sup> = e<sup>−<i>n</i>|<i>t</i>/<i>n</i>|<sup><i>α</i></sup></sup> = φ(<i>n</i><sup>1/<i>α</i> − 1</sup><i>t</i>). With <i>α</i> = 2 this is the Gaussian with variance 2; with <i>α</i> = 1 it is the Cauchy law, and the factor is <i>n</i><sup>0</sup> = 1.</p>
+        <p><b>The Lévy law.</b> 1/<i>Z</i><sup>2</sup> is stable with <i>α</i> = ½, and scales add as <i>γ</i><sup><i>α</i></sup> = <i>γ</i><sub>1</sub><sup><i>α</i></sup> + <i>γ</i><sub>2</sub><sup><i>α</i></sup> (Nolan, Proposition 1.17). So <i>n</i> copies sum to <i>n</i><sup>2</sup> · 1/<i>Z</i><sup>2</sup>, and the mean is <i>n</i> times one sample.</p>
+        <p><b>The quartiles.</b> Gaussian: ±0.674. Cauchy: ±1, since P(<i>X</i> ≤ <i>x</i>) = ½ + arctan(<i>x</i>)/π. Lévy: P(1/<i>Z</i><sup>2</sup> ≤ <i>x</i>) = P(|<i>Z</i>| ≥ 1/√<i>x</i>), which gives 0.756 and 9.85. A test on this page checks the law of the mean of 1,000 Cauchy numbers against the Cauchy law (Kolmogorov–Smirnov distance 0.014 for 2,000 means).</p>
+      </details>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Heavy tails</h3>
+          <p>Count the samples whose size is above <i>r</i>. The <em>tail</em> P(|<i class="k1" data-hl="x">X</i>| &gt; <i>r</i>) of the Gaussian falls faster than any power of <i>r</i>. The Cauchy tail is a power law:</p>
+          <p class="display-math not-typeset">P(|<i class="k1">X</i>| &gt; <i>r</i>) = (2/π) · arctan(1/<i>r</i>) ≈ 0.64 · <i>r</i><sup><span class="k3" data-hl="tail">−1</span></sup></p>
+          <p>The Lévy tail is about 0.80 · <i>r</i><sup>−1/2</sup>. On log–log axes a power law is a straight line, and its slope is −<i class="k2" data-hl="alpha">α</i>. A value 10 times larger is only 10<sup><i class="k2">α</i></sup> times rarer.</p>
+          <p>In 100,000 samples (seed 1), 277 Gaussian sizes are above 3, and 20,492 Cauchy sizes. One huge sample can move a sum of a million. For <i class="k2">α</i> ≤ 1 even E|<i class="k1">X</i>| is infinite.</p>
+        </div>
+        <figure class="live not-typeset" id="levy-tail" data-fig="levy-tail" data-opts='{"seed":1}'>
+          <figcaption><b class="k1">Blue</b>: 100,000 samples of each law. <b class="k3">Green, dashed</b>: the exact tails. The <b class="k3">shaded strip</b>, 10 ≤ <i>r</i> ≤ 1,000, is where the slopes are fitted.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>Stable laws.</b> Nolan (chapter 1) defines a stable law by the property above and lists the three laws with a closed-form density: Gaussian (<i>α</i> = 2), Cauchy (<i>α</i> = 1) and Lévy (<i>α</i> = ½, all mass on <i>x</i> &gt; 0). The generators of this page are his formulas (1.10)–(1.12).</p>
+        <p><b>Tails.</b> For <i>α</i> &lt; 2 at least one tail of a stable law is a power law: for the laws here, P(<i>X</i> &gt; <i>x</i>) is asymptotically a constant times <i>x</i><sup>−<i>α</i></sup> (Theorem 1.12). Then E|<i>X</i>|<sup><i>p</i></sup> is finite for <i>p</i> &lt; <i>α</i> and infinite for <i>p</i> ≥ <i>α</i>. So for <i>α</i> &lt; 2 the variance is infinite, and for <i>α</i> ≤ 1 the mean does not exist as a finite number (undefined for the symmetric Cauchy law, infinite for the positive Lévy law).</p>
+        <p><b>The generalized central limit theorem.</b> The classical theorem: if the variance is finite, the normalized sum <i>a</i><sub><i>n</i></sub>(<i>X</i><sub>1</sub> + … + <i>X</i><sub><i>n</i></sub>) − <i>b</i><sub><i>n</i></sub> tends to a Gaussian. Drop that condition, and a nondegenerate limit of such sums is always stable; each stable law is such a limit (Theorem 1.20). The rate at which the tails fall decides <i>α</i>. So the three laws of this chapter are not special cases: they are where sums of other heavy-tailed numbers end up.</p>
+        <p><b>The exact Lévy tail.</b> P(1/<i>Z</i><sup>2</sup> &gt; <i>r</i>) = P(|<i>Z</i>| &lt; 1/√<i>r</i>) = erf(1/√(2<i>r</i>)) ≈ √(2/(π<i>r</i>)) ≈ 0.80/√<i>r</i>.</p>
+      </details>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Lévy flights</h3>
+          <p>Now use heavy-tailed numbers as step lengths. A walker in the plane repeats one update:</p>
+<pre class="levy-code">θ = 2π·u₁               <span class="levy-note"># direction</span>
+L = (1 − u₂) ** (−1/<span class="k2">α</span>)  <span class="levy-note"># length</span>
+<span class="k1">x</span> += L·cos θ;  <span class="k1">y</span> += L·sin θ</pre>
+          <p>So P(<i>L</i> &gt; <i>r</i>) = <i>r</i><sup>−<i class="k2">α</i></sup> for <i>r</i> ≥ 1. Mandelbrot named such paths <em>Lévy flights</em>. Try</p>
+          <ol class="try">
+            <li><button class="set" data-for="levy-flight" data-set='{"alpha":2.5,"steps":3000}'><i>α</i> = 2.5</button> The steps have a finite variance; the path looks like Brownian motion.</li>
+            <li><button class="set" data-for="levy-flight" data-set='{"alpha":1.5,"steps":3000}'><i>α</i> = 1.5</button> Long jumps join clusters of short steps.</li>
+            <li><button class="set" data-for="levy-flight" data-set='{"alpha":0.7,"steps":3000}'><i>α</i> = 0.7</button> A few steps make most of the distance.</li>
+          </ol>
+          <p>The <span class="k4" data-hl="longest">longest step</span> is purple. Averaged over 200 seeds at <i>α</i> = 0.5, its share of the distance is 60 % for 1,000 steps and also for 10,000 steps. At <i>α</i> = 2 it falls from 2.3 % to 0.9 %. Compare <button class="set" data-for="levy-flight" data-set='{"alpha":0.5,"steps":300}'><i>α</i> = 0.5, <i>N</i> = 300</button> <button class="set" data-for="levy-flight" data-set='{"alpha":0.5,"steps":10000}'><i>N</i> = 10,000</button>.</p>
+        </div>
+        <figure class="live square not-typeset" id="levy-flight" data-fig="levy-flight" data-opts='{"alpha":1.5,"steps":3000,"seed":1}'>
+          <figcaption><b class="k1">Blue</b>: the path, scaled to fit. <b class="k4">Purple</b>: the longest step. The bar gives the scale; every step has length at least 1.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The longest step.</b> P(max ≤ <i>r</i>) = (1 − <i>r</i><sup>−<i>α</i></sup>)<sup><i>N</i></sup>, so the longest of <i>N</i> steps is of order <i>N</i><sup>1/<i>α</i></sup>.</p>
+        <p><b>The distance for <i>α</i> &gt; 1.</b> The mean step E<i>L</i> = <i>α</i>/(<i>α</i> − 1) is finite, so the distance is about <i>N</i> · <i>α</i>/(<i>α</i> − 1). The share is of order <i>N</i><sup>1/<i>α</i> − 1</sup> and tends to 0.</p>
+        <p><b>The distance for <i>α</i> &lt; 1.</b> E<i>L</i> is infinite. Cut the steps at the typical maximum <i>m</i> = <i>N</i><sup>1/<i>α</i></sup>: E[<i>L</i>; <i>L</i> ≤ <i>m</i>] ≈ <i>α</i>/(1 − <i>α</i>) · <i>m</i><sup>1 − <i>α</i></sup>. Times <i>N</i>, this is of order <i>N</i><sup>1/<i>α</i></sup>, the same order as the longest step. So the share does not shrink. This is a sketch; the numbers in the text are computed on this page.</p>
+      </details>
+
+      <div class="prose typeset">
+        <h3>Clusters inside clusters</h3>
+        <p>Zoom into a flight with <i class="k2">α</i> = 1.2. Each <span class="k4" data-hl="zoom">purple frame</span> is the square of the 5 × 5 grid that holds the most points. Inside it the path again shows clusters joined by long jumps, at a fifth of the scale. The tail <i>r</i><sup>−<i class="k2">α</i></sup> has no scale of its own, so no zoom picks out a typical step. Measuring such an exponent from data is the topic of <a href="/scaling/#trial">Put a power law on trial</a>.</p>
+      </div>
+
+      <figure class="live wide not-typeset" id="levy-zoom" data-fig="levy-zoom" data-opts='{"alpha":1.2,"seed":1}'>
+        <figcaption><b class="k1">Blue</b>: one flight of 20,000 steps, <i>α</i> = 1.2. <b class="k4">Purple</b>: the window of the next panel, 5 times smaller. Steps longer than a quarter of the window are faint.</figcaption>
+      </figure>
+    </section>

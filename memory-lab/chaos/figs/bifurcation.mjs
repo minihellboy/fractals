@@ -6,33 +6,38 @@
 //   mandel    add the real axis of the Mandelbrot set under the diagram, column by column at c = r/2 − r²/4
 //   marks     draw the lines of the first doublings
 import {canvasIn, animate, slider, choice, readout, label, K, INK, MUTED, LINE, PAPER, SERIF, MONO} from '../../article.mjs';
-import {MAPS, DELTA, R_INFINITY, PERIOD3, wholeView, zoomView, period3View, diagram, advance, clearCounts, shades, escapeTime, period, superstable} from '../engine-cascade.mjs';
+import {MAPS, DELTA, R_INFINITY, PERIOD3, wholeView, zoomView, period3View, diagram, advance, clearCounts, shades, escapeTime, period, superstable, accumulation} from '../engine-cascade.mjs';
 
 const BLUE = [49, 94, 180], WASH = [255, 254, 250];
 const MARKS = {logistic: [[3, '3'], [1 + Math.sqrt(6), '1 + √6'], [R_INFINITY, 'r∞'], [PERIOD3, '1 + √8']], sine: []};
 const fmtR = (v, span) => v.toFixed(Math.max(2, Math.min(9, Math.ceil(-Math.log10(span)) + 3)));
 
 export function build(el, {map: kind = 'logistic', view = 'whole', compact = false, mandel = false, marks = !compact, aspect} = {}) {
-  const map = MAPS[kind], pInf = kind === 'logistic' ? R_INFINITY : (() => { const S = superstable(map, 10); return S[9]; })();
+  const map = MAPS[kind], pInf = kind === 'logistic' ? R_INFINITY : accumulation(superstable(map, 10));
   const views = {whole: () => wholeView(map), zoom: k => zoomView(map, pInf, k), three: () => period3View(map)};
-  const state = {v: views[view](view === 'zoom' ? 1 : 0), k: 0, d: null, img: null, strip: null, pointer: null, lit: null};
+  const state = {v: views[view](view === 'zoom' ? 1 : 0), k: view === 'zoom' ? 1 : 0, d: null, img: null, strip: null, pointer: null, lit: null};
   el.insertAdjacentHTML('afterbegin', `<div class="fig-canvas"></div>`);
   if (!compact) el.insertAdjacentHTML('beforeend', `<div class="fig-controls"></div>`);
   const off = document.createElement('canvas'), offStrip = document.createElement('canvas');
   let g = null, run = null;
 
   const layout = (w, h) => {
-    const dpr = Math.min(2, window.devicePixelRatio || 1), stripH = mandel ? Math.round(h * .3) : 0;
+    const dpr = Math.min(2, window.devicePixelRatio || 1), stripH = mandel ? Math.round(h * .28) : 0;
     const top = compact ? (marks ? 22 : 8) : 26;
-    const l = compact ? 28 : 40, r = compact ? 8 : 12, t = top, b = h - (compact ? 22 : 28) - (mandel ? stripH + 18 : 0);
-    return {w, h, dpr, l, r: w - r, t, b, stripT: b + 18, stripB: b + 18 + stripH, cols: Math.max(10, Math.round((w - r - l) * dpr)), rows: Math.max(10, Math.round((b - t) * dpr)), stripRows: 2 * Math.round(stripH * dpr / 2)};
+    const l = compact ? 28 : 40, r = compact ? 8 : 12, t = top;
+    const bot = compact ? (mandel ? 20 : 22) : 34;
+    const b = h - bot - (mandel ? stripH + 24 : 0);
+    return {w, h, dpr, l, r: w - r, t, b, stripT: b + 24, stripB: b + 24 + stripH, cols: Math.max(10, Math.round((w - r - l) * dpr)), rows: Math.max(10, Math.round((b - t) * dpr)), stripRows: 2 * Math.round(stripH * dpr / 2)};
   };
 
   const startDiagram = () => {
     if (!g) return;
     state.d = diagram(map, state.v, g.cols, g.rows);
     advance(state.d, {skip: 300, count: 0}); clearCounts(state.d);
+    // Paint a quick initial preview synchronously so continuous ▷ zoom never flashes blank white.
+    advance(state.d, {skip: 0, count: 40});
     off.width = g.cols; off.height = g.rows; state.img = off.getContext('2d').createImageData(g.cols, g.rows);
+    paintImage();
     if (mandel) startStrip();
     run?.start();
   };
@@ -78,38 +83,57 @@ export function build(el, {map: kind = 'logistic', view = 'whole', compact = fal
     if (mandel) {
       ctx.drawImage(offStrip, l, g.stripT, r - l, g.stripB - g.stripT); ctx.strokeRect(l, g.stripT, r - l, g.stripB - g.stripT);
       label(ctx, 'Mandelbrot set, c = r/2 − r²/4', l + 6, g.stripT + 14, {colour: INK});
+      for (const rv of [2.8, 3.0, 3.4, 3.8, 4.0]) {
+        if (rv < p0 - 1e-6 || rv > p1 + 1e-6) continue;
+        const cv = rv / 2 - rv * rv / 4;
+        label(ctx, `c = ${cv.toFixed(2).replace('-', '−')}`, X(rv), g.stripB + 13, {align: rv === 2.8 ? 'left' : rv === 4.0 ? 'right' : 'center', size: 10.5});
+      }
     }
     // the first doublings
     if (marks) for (const [m, text] of MARKS[kind]) {
       if (m < p0 || m > p1) continue;
-      ctx.strokeStyle = K[2]; ctx.globalAlpha = state.lit === 'split' ? 1 : .7; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(X(m), t); ctx.lineTo(X(m), mandel ? g.stripB : b); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      ctx.strokeStyle = K[2]; ctx.globalAlpha = .7; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(X(m), t); ctx.lineTo(X(m), b);
+      if (mandel) { ctx.moveTo(X(m), g.stripT); ctx.lineTo(X(m), g.stripB); }
+      ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
       label(ctx, text, X(m), t - 8, {align: 'center', colour: K[2], size: 12});
     }
     // axes
     const span = p1 - p0, base = 10 ** Math.floor(Math.log10(span)), want = compact ? 3 : 5;
     const step = [1, .5, .2, .1].map(m => m * base).find(st => span / st >= want) || base / 10, digits = Math.max(1, -Math.floor(Math.log10(step) + 1e-9));
+    const minGap = compact ? 34 : Math.max(42, (digits + 3) * 7.5);
+    let lastTickX = -1e9;
+    const litR = state.lit === 'r';
+    if (litR) { ctx.strokeStyle = K[1]; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(l, b); ctx.lineTo(r, b); ctx.stroke(); ctx.lineWidth = 1; }
     for (let v = Math.ceil(p0 / step - 1e-9) * step; v <= p1 + step * 1e-6; v += step) {
-      ctx.strokeStyle = LINE; ctx.beginPath(); ctx.moveTo(X(v), b); ctx.lineTo(X(v), b + 4); ctx.stroke();
-      label(ctx, v.toFixed(digits), X(v), b + 16, {align: 'center', size: compact ? 11 : 12});
+      const xv = X(v);
+      ctx.strokeStyle = litR ? K[1] : LINE; ctx.beginPath(); ctx.moveTo(xv, b); ctx.lineTo(xv, b + 4); ctx.stroke();
+      if (xv - lastTickX >= minGap) {
+        const align = xv < l + 16 ? 'left' : xv > r - 16 ? 'right' : 'center';
+        label(ctx, v.toFixed(digits), xv, b + 15, {align, size: compact ? 11 : 12, colour: litR ? K[1] : MUTED});
+        lastTickX = xv;
+      }
     }
-    if (!compact) { label(ctx, 'r →', r, b + 16, {align: 'right', colour: K[1], font: SERIF, size: 14}); label(ctx, 'x', l - 26, (t + b) / 2 + 5, {colour: K[0], font: SERIF, size: 15}); }
+    const pSym = kind === 'sine' ? 'a →' : 'r →';
+    if (!compact) { label(ctx, pSym, r, h - 3, {align: 'right', colour: K[1], font: SERIF, size: 13.5, weight: litR ? '600' : ''}); label(ctx, 'x', l - 26, (t + b) / 2 + 5, {colour: K[0], font: SERIF, size: 15}); }
     for (const v of [x0, x1]) label(ctx, v.toFixed(v === 0 || v === 1 ? 0 : 3), l - 5, Y(v) + (v === x1 ? 10 : 0), {align: 'right', size: 11});
     // the pointer
     if (state.pointer !== null) {
       const px = X(state.pointer.r);
-      ctx.strokeStyle = K[1]; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(px, t); ctx.lineTo(px, mandel ? g.stripB : b); ctx.stroke();
+      ctx.strokeStyle = K[1]; ctx.lineWidth = litR ? 2 : 1.2; ctx.beginPath(); ctx.moveTo(px, t); ctx.lineTo(px, mandel ? g.stripB : b); ctx.stroke();
     }
     if (fresh) startDiagram();
   };
   const fig = canvasIn(el.querySelector('.fig-canvas'), aspect || (compact ? .62 : mandel ? .62 : .48), draw);
 
-  run = animate(el, () => {
+  run = animate(el, dt => {
     if (!state.d) return false;
-    const end = performance.now() + 9;
-    while (performance.now() < end && state.d.passes < 400) advance(state.d, {skip: 0, count: 40});
-    const stripDone = stripStep(4);
+    const reduced = dt > 100;
+    const end = performance.now() + (reduced ? 1e6 : 9), goal = reduced ? 200 : 400;
+    while (performance.now() < end && state.d.passes < goal) advance(state.d, {skip: 0, count: 40});
+    const stripDone = stripStep(reduced ? 1e6 : 4);
     paintImage(); fig.redraw();
-    return state.d.passes < 400 || !stripDone;
+    return state.d.passes < goal || !stripDone;
   });
   if (state.d) run.start();
 
@@ -125,6 +149,7 @@ export function build(el, {map: kind = 'logistic', view = 'whole', compact = fal
   if (!compact) {
     const controls = el.querySelector('.fig-controls');
     picks = choice(controls, [['whole', 'Whole picture'], ['zoom', 'Zoom into the end'], ['three', 'Window of period 3']], view, v => {
+      zoom.dispatchEvent(new Event('playstop'));
       zoom.parentElement.hidden = v !== 'zoom';
       if (v === 'zoom') { zoom.setValue(1); state.k = 1; setView(views.zoom(1)); } else setView(views[v]());
     }, 'View');
@@ -134,18 +159,21 @@ export function build(el, {map: kind = 'logistic', view = 'whole', compact = fal
     outs = readout(el, [['view', '<i class="k2">r</i> from'], ['r', 'Pointer at <i class="k2">r</i> ='], ['loop', 'Loop length:']]);
     report();
     const canvas = fig.canvas; let pending = 0;
-    canvas.addEventListener('pointermove', e => {
+    const inspect = e => {
       const rect = canvas.getBoundingClientRect(), u = (e.clientX - rect.left - g.l) / (g.r - g.l);
       if (u < 0 || u > 1) { state.pointer = null; fig.redraw(); report(); return; }
       const r = state.v.p0 + u * (state.v.p1 - state.v.p0);
       state.pointer = {r, q: state.pointer?.q}; fig.redraw();
       cancelAnimationFrame(pending); pending = requestAnimationFrame(() => { state.pointer && (state.pointer.q = period(map, r, {skip: 6000})); report(); });
-    });
+    };
+    canvas.addEventListener('pointermove', inspect);
+    canvas.addEventListener('pointerdown', inspect);
     canvas.addEventListener('pointerleave', () => { state.pointer = null; fig.redraw(); report(); });
   }
   return {
     set(o) {
-      if (o.view === 'zoom') { picks?.select('zoom'); if (zoom) { zoom.parentElement.hidden = false; zoom.setValue(o.k ?? 1); } setView(views.zoom(o.k ?? 1)); }
+      if (zoom) zoom.dispatchEvent(new Event('playstop'));
+      if (o.view === 'zoom') { state.k = o.k ?? 1; picks?.select('zoom'); if (zoom) { zoom.parentElement.hidden = false; zoom.setValue(state.k); } setView(views.zoom(state.k)); }
       else if (o.view) { picks?.select(o.view); if (zoom) zoom.parentElement.hidden = true; setView(views[o.view]()); }
     },
     highlight(key) { state.lit = key; fig.redraw(); }

@@ -1,0 +1,120 @@
+/* Noise and chance: what this topic adds to the shared stylesheet.
+   Made by scripts/build_exhibit_page.py from the files in sections/. */
+/* The colours of noise */
+/* Noise and chance, chapter 1, "The colours of noise": the program beside its signal, and two panels side by side. */
+@layer layout {
+  #colors .colors-figure { display: grid; grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+  #colors .colors-code { margin: 0; padding: 12px 14px; background: var(--wash); border: 1px solid var(--line); font: 13px/1.65 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #colors .text .colors-code { margin: 12px 0; }
+  #colors .colors-code b { font-weight: 600; }
+  #colors .colors-code sup { font-size: .78em; line-height: 0; }
+  #colors .colors-code .lit { background: color-mix(in oklab, currentColor 16%, transparent); }
+  #colors .colors-note { color: var(--muted); }
+  #colors .colors-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  #colors .fig-readout i, #colors figcaption i, #colors .fig-controls i { font: italic 1.12em var(--serif); }
+  #colors .colors-listen[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: var(--on-accent, white); }
+  @media (max-width: 680px) {
+    #colors .colors-figure, #colors .colors-panels { grid-template-columns: minmax(0, 1fr); }
+  }
+}
+
+/* Pink noise from many clocks */
+/* Noise and chance, chapter 2: the dice program beside its table, and the spectrum of the sum. */
+@layer layout {
+  #clocks .clocks-dice { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  #clocks .clocks-dice-left { display: grid; gap: 12px; min-width: 0; }
+  #clocks .clocks-code { margin: 0; padding: 12px 16px; background: var(--wash); border: 1px solid var(--line); font: 13px/1.55 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #clocks .clocks-code b { font-weight: 600; }
+  #clocks .clocks-code .lit { background: color-mix(in oklab, currentColor 16%, transparent); }
+  #clocks .clocks-trace { color: var(--muted); font-size: 12.5px; }
+  #clocks .clocks-listen[data-playing=true] { background: var(--blue); border-color: var(--blue); color: var(--on-accent, white); }
+  @media (max-width: 900px) { #clocks .clocks-dice { grid-template-columns: minmax(0, 1fr); } }
+}
+
+/* Zoom into a random path */
+/* Noise and chance, chapter 3, "Zoom into a random path": what its figures add to article.css. */
+@layer layout {
+  #hurst { --hurst-red: #b44436; }
+  #hurst .hurst-red { color: var(--hurst-red); }
+  #hurst .hurst-code { margin: 12px 0; padding: 12px 14px; background: var(--wash); border: 1px solid var(--line); font: 12.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #hurst .hurst-note { color: var(--muted); }
+  #hurst .hurst-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  #hurst .hurst-surface { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 12px; align-items: center; }
+  #hurst [data-panel=fit] { margin-top: 8px; }
+  #hurst canvas.draggable { touch-action: none; }
+  #hurst #hurst-surface canvas.draggable { cursor: ns-resize; }
+  #hurst .fig-readout i, #hurst figcaption i, #hurst .fig-controls i { font: italic 1.12em var(--serif); }
+  #hurst .trio .fig-readout { gap: 2px 16px; }
+  @media (max-width: 680px) { #hurst .hurst-panels, #hurst .hurst-surface { grid-template-columns: minmax(0, 1fr); } }
+}
+@media screen {
+  :root[data-theme=dark] #hurst { --hurst-red: #d98a7e; }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) #hurst { --hurst-red: #d98a7e; }
+}
+
+/* A walk hits a wall */
+/* Noise and chance, chapter 4 "A walk hits a wall": the two short programs in the text. */
+@layer layout {
+  #ruin .ruin-code { margin: 14px 0; padding: 12px 16px; background: var(--wash); border: 1px solid var(--line); font: 13px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #ruin .ruin-code b { font-weight: 600; }
+  #ruin .ruin-note { color: var(--muted); }
+  #ruin .ruin-nb { white-space: nowrap; }
+  #ruin .fig-head output { font: 13px var(--mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; }
+}
+
+/* How unfair a fair game looks */
+/* Noise and chance, chapter 5, "How unfair a fair game looks": the program beside the first game. */
+@layer layout {
+  #arcsine .arcsine-code { margin: 14px 0; padding: 12px 16px; background: var(--wash); border: 1px solid var(--line); font: 13px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #arcsine .arcsine-code b { font-weight: 600; }
+  #arcsine .arcsine-note { color: var(--muted); }
+  #arcsine figcaption i, #arcsine .fig-controls i { font: italic 1.12em var(--serif); }
+}
+
+/* The dust of zeros */
+/* Noise and chance, chapter 6, "The dust of zeros": the program beside the text. */
+@layer layout {
+  #zeros .zeros-code { margin: 14px 0; padding: 12px 16px; background: var(--wash); border: 1px solid var(--line); font: 13.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #zeros .zeros-code b { font-weight: 600; }
+  #zeros .zeros-note { color: var(--muted); }
+  #zeros .row.zeros-intro { align-items: start; }
+  #zeros .fig-readout i, #zeros figcaption i, #zeros .fig-controls i { font: italic 1.12em var(--serif); }
+  #zeros .trio figcaption { margin-top: 4px; }
+}
+
+/* Rare large jumps */
+/* Noise and chance, chapter 7 "Rare large jumps": the program in the text and the figures with three panels. */
+@layer layout {
+  #levy .levy-code { margin: 14px 0; padding: 12px 16px; background: var(--wash); border: 1px solid var(--line); font: 13px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #levy .levy-code b { font-weight: 600; }
+  #levy .levy-note { color: var(--muted); }
+  #levy .levy-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 24px); }
+  #levy .fig-readout i, #levy figcaption i, #levy .fig-controls i { font: italic 1.12em var(--serif); }
+  #levy .fig-readout .k4 { color: var(--k4); }
+  #levy .row > figure.square { max-width: 560px; }
+  @media (max-width: 680px) { #levy .levy-panels { grid-template-columns: minmax(0, 1fr); } }
+}
+
+/* The St. Petersburg game */
+/* Noise and chance, chapter 8, "The St. Petersburg game": the program beside the first figure, and the price table. */
+@layer layout {
+  #petersburg .petersburg-code { margin: 14px 0; padding: 12px 16px; background: var(--wash); border: 1px solid var(--line); font: 13.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #petersburg .petersburg-code b { font-weight: 600; }
+  #petersburg .petersburg-table { margin: 0 0 12px; }
+  #petersburg .petersburg-table th, #petersburg .petersburg-table td { padding: 6px 8px; }
+  #petersburg .petersburg-table i, #petersburg .fig-readout i, #petersburg figcaption i { font: italic 1.1em var(--serif); }
+  #petersburg .fig-readout sup { font-size: .75em; }
+  @media (max-width: 680px) { #petersburg .petersburg-table th { white-space: normal; } #petersburg .petersburg-table th, #petersburg .petersburg-table td { padding-inline: 4px; } }
+}
+
+/* Avalanches */
+/* Noise and chance, chapter 9 "Avalanches": the program beside the pile, the strip of sizes under the grid. */
+@layer layout {
+  #sandpile .sandpile-code { margin: 1em 0; padding: 12px 14px; background: var(--wash); border: 1px solid var(--line); font: 12.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #sandpile .sandpile-code b { font-weight: 600; }
+  #sandpile .sandpile-note { color: var(--muted); }
+  #sandpile .sandpile-strip, #sandpile .sandpile-spectrum { margin-top: 8px; }
+  #sandpile .fig-readout output { white-space: nowrap; }
+}

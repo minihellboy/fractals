@@ -1,0 +1,79 @@
+<section class="chapter" id="arcsine" data-short="How unfair a fair game looks">
+      <h2><span class="cell-no">5</span>How unfair a fair game looks</h2>
+      <p class="hook">In a fair coin game, one player is usually ahead for most of the game, not for half of it.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>Two players, <span class="k1">Blue</span> and <span class="k2">Ochre</span>, toss a fair coin 2<i>n</i> times. Heads gives Blue a point, tails gives Ochre a point. The state of the program is one number, the <em>lead</em> <i class="k1" data-hl="s">s</i>: Blue's points minus Ochre's points.</p>
+<pre class="arcsine-code not-typeset" aria-label="The program"><span class="k1">s</span> = 0;  <span class="k1">K</span> = 0           <span class="arcsine-note"># the lead, the steps ahead</span>
+<b>for</b> t <b>in</b> 1 … 2n:
+    prev = <span class="k1">s</span>
+    <span class="k1">s</span> = <span class="k1">s</span> + (1 <b>if</b> rng() &lt; 0.5 <b>else</b> −1)
+    <b>if</b> <span class="k1">s</span> &gt; 0 <b>or</b> (<span class="k1">s</span> == 0 <b>and</b> prev &gt; 0):
+        <span class="k1">K</span> = <span class="k1">K</span> + 1</pre>
+          <p>A step <em>counts as ahead</em> for Blue if <i class="k1">s</i> &gt; 0 after it, or if <i class="k1">s</i> = 0 after it and <i class="k1">s</i> &gt; 0 before it. So each step belongs to exactly one player, and <i class="k1" data-hl="ahead">K</i>, Blue's number of steps ahead, is always even.</p>
+          <ol class="try">
+            <li>Read the game of 1,000 tosses. Blue is ahead for 91.8 % of it. The <span class="k4" data-hl="tie">last tie</span> is at toss 376.</li>
+            <li>Press ↻ New game ten times. In about two games of three, one colour covers at least three quarters of the time.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="arcsine-game" data-fig="arcsine" data-opts='{"seed":1}'>
+          <figcaption>The lead <i class="k1">s</i> after each toss of one seeded game. <b class="k1">Blue</b>: steps where Blue is ahead. <b class="k2">Ochre</b>: steps where Ochre is ahead. <b class="k4">Purple</b>: the last tie. ↻ New game takes the next seed.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Four thousand games</h3>
+          <p>Now the program plays 4,000 games of 200 tosses and records the fraction <i class="k1" data-hl="ahead">a</i> = <i class="k1">K</i>/2<i>n</i> of the time Blue is ahead. The histogram does not peak at 1/2. It is lowest there. The green curve is the <em>arcsine density</em>:</p>
+          <p class="display-math not-typeset"><i class="k3" data-hl="density">f</i>(<i class="k1">a</i>) = 1 / (π √(<i class="k1">a</i> (1 − <i class="k1">a</i>)))</p>
+          <ol class="try">
+            <li><button class="set" data-for="arcsine-many" data-set='{"mode":"ahead"}'>time ahead</button> The bands “at most 10 % or at least 90 %” and “40 % to 60 %” have the same width. The first holds about three times as many games.</li>
+            <li><button class="set" data-for="arcsine-many" data-set='{"mode":"coin"}'>independent coin each step</button> A new coin decides each step, with no running sum. The fractions pile up near 1/2.</li>
+            <li><button class="set" data-for="arcsine-many" data-set='{"mode":"tie"}'>last tie</button> The time of the last tie, as a fraction of the game, has the same histogram.</li>
+            <li><button class="set" data-for="arcsine-many" data-set='{"mode":"peak"}'>time of peak</button> The time when Blue first reaches its highest lead follows the same U-shaped curve: the third arcsine law.</li>
+          </ol>
+          <p>The difference is memory. In the walk, the new lead is the old lead ± 1, so a lead of 10 points needs at least 10 steps to disappear.</p>
+        </div>
+        <figure class="live not-typeset" id="arcsine-many" data-fig="arcsine-many" data-opts='{"mode":"ahead","seed":1}'>
+          <figcaption><b class="k1">Blue bars</b>: the share of games in each bin, divided by the bin width. <b class="k3">Green</b>: the arcsine density <i class="k3">f</i>. ↻ New sample changes the seed.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>The exact law</h3>
+        <p>Let <i>u</i><sub>2<i>m</i></sub> be the probability that a fair walk is back at 0 after 2<i>m</i> steps. Of the 4<sup><i>m</i></sup> paths, C(2<i>m</i>, <i>m</i>) end at 0, so <i>u</i><sub>2<i>m</i></sub> = C(2<i>m</i>, <i>m</i>)/4<sup><i>m</i></sup>. A loop computes it without large numbers: <i>u</i> ← <i>u</i> · (2<i>m</i> − 1)/(2<i>m</i>). For a game of 2<i>n</i> tosses,</p>
+        <p class="display-math not-typeset"><span class="k1" data-hl="law">P(<i>K</i> = 2<i>k</i>)</span> = <i>u</i><sub>2<i>k</i></sub> · <i>u</i><sub>2<i>n</i> − 2<i>k</i></sub>,&emsp;<i>k</i> = 0, 1, …, <i>n</i>.</p>
+        <p>The law is largest at the ends and smallest in the middle. For 200 tosses, Blue is 8.9 times as likely to be ahead on all 200 steps as on exactly 100. The law is due to Chung and Feller (1949); Grinstead and Snell prove it (Theorem 12.4).</p>
+      </div>
+
+      <div class="trio">
+        <figure class="live not-typeset" id="arcsine-exact-10" data-fig="arcsine-exact" data-opts='{"n":5}'><figcaption><b class="k1">Blue</b>: <i>n</i> · P(<i>K</i> = 2<i>k</i>) at <i>a</i> = <i>k</i>/<i>n</i>, for 10 tosses. <b class="k3">Green</b>: the density <i class="k3">f</i>.</figcaption></figure>
+        <figure class="live not-typeset" id="arcsine-exact-40" data-fig="arcsine-exact" data-opts='{"n":20}'><figcaption>40 tosses. The stems move toward the green curve.</figcaption></figure>
+        <figure class="live not-typeset" id="arcsine-exact-200" data-fig="arcsine-exact" data-opts='{"n":100}'><figcaption>200 tosses: the law of the histogram above, exact.</figcaption></figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>First returns.</b> Let <i>f</i><sub>2<i>j</i></sub> be the probability that the first return to 0 is at step 2<i>j</i>. Split a path that is at 0 at step 2<i>m</i> at its first return: <i>u</i><sub>2<i>m</i></sub> = Σ<sub><i>j</i>=1…<i>m</i></sub> <i>f</i><sub>2<i>j</i></sub> <i>u</i><sub>2<i>m</i>−2<i>j</i></sub> for <i>m</i> ≥ 1 (Grinstead and Snell, Theorem 12.2).</p>
+        <p><b>Induction.</b> Write <i>b</i><sub>2<i>k</i>,2<i>m</i></sub> for P(<i>K</i> = 2<i>k</i>) in a game of 2<i>m</i> tosses. For 0 &lt; <i>k</i> &lt; <i>m</i> the walk returns to 0 before the end, first at some 2<i>j</i>. Before it, the walk is above the axis or below it, with probability 1/2 each. Above, the first 2<i>j</i> steps are ahead; below, none are. So <i>b</i><sub>2<i>k</i>,2<i>m</i></sub> = ½ Σ <i>f</i><sub>2<i>j</i></sub> <i>b</i><sub>2<i>k</i>−2<i>j</i>,2<i>m</i>−2<i>j</i></sub> + ½ Σ <i>f</i><sub>2<i>j</i></sub> <i>b</i><sub>2<i>k</i>,2<i>m</i>−2<i>j</i></sub>. Put in <i>b</i> = <i>u</i> · <i>u</i> for shorter games and use the first-return sum twice: the result is ½ <i>u</i><sub>2<i>m</i>−2<i>k</i></sub><i>u</i><sub>2<i>k</i></sub> + ½ <i>u</i><sub>2<i>k</i></sub><i>u</i><sub>2<i>m</i>−2<i>k</i></sub>. The end cases <i>k</i> = 0 and <i>k</i> = <i>m</i> are <i>u</i><sub>2<i>m</i></sub>, the probability that a walk never goes below 0 in 2<i>m</i> steps (exercises 12.1.7–8).</p>
+        <p><b>The density.</b> By Stirling's formula, <i>u</i><sub>2<i>m</i></sub> ≈ 1/√(π<i>m</i>). So P(<i>K</i> = 2<i>k</i>) ≈ 1/(π√(<i>k</i>(<i>n</i> − <i>k</i>))) = (1/<i>n</i>) · <i>f</i>(<i>k</i>/<i>n</i>). The integral of <i>f</i> from 0 to <i>a</i> is <i>F</i>(<i>a</i>) = (2/π) arcsin √<i>a</i>.</p>
+        <p><b>The last tie and the peak.</b> A path with its last tie at step 2<i>k</i> is a path of 2<i>k</i> steps that ends at 0, then a path of 2<i>n</i> − 2<i>k</i> steps with no tie. The second part has the probability <i>u</i><sub>2<i>n</i>−2<i>k</i></sub>, so the last tie has the same law (Grinstead and Snell, section 12.3 and exercises 12.1.6–7). Likewise, the time <i>T</i><sub>max</sub> of the first maximum obeys P(<i>T</i><sub>max</sub> = 0) = <i>u</i><sub>2<i>n</i></sub> and P(<i>T</i><sub>max</sub> = <i>t</i>) = ½ <i>u</i><sub>2⌊<i>t</i>/2⌋</sub> · <i>u</i><sub>2<i>n</i>−2⌊<i>t</i>/2⌋</sub> for 1 ≤ <i>t</i> ≤ 2<i>n</i>, giving the same arcsine limit. The tests of this page check all three laws against every path of up to 20 tosses.</p>
+      </details>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Numbers that surprise</h3>
+          <p>The area under the green curve from 0 to <i>a</i> is <i>F</i>(<i>a</i>) = (2/π) arcsin √<i>a</i>, the <em>arcsine distribution</em>. For long games and <i class="k4" data-hl="a">a</i> ≥ 1/2, one of the players is ahead for at least the fraction <i class="k4">a</i> of the time with probability 2 − (4/π) arcsin √<i class="k4">a</i>.</p>
+          <ol class="try">
+            <li><button class="set" data-for="arcsine-tails" data-set='{"a":0.75,"n":100}'><i>a</i> = 75 %</button> The limit is exactly 2/3, because arcsin √(3/4) = π/3.</li>
+            <li><button class="set" data-for="arcsine-tails" data-set='{"a":0.9,"n":100}'><i>a</i> = 90 %</button> 42.4 % for 200 tosses, 41.0 % in the limit: about two games in five.</li>
+            <li><button class="set" data-for="arcsine-tails" data-set='{"a":0.99,"n":10}'>99 %, 20 tosses</button> <button class="set" data-for="arcsine-tails" data-set='{"a":0.99,"n":1000}'>2,000 tosses</button> The exact value falls toward the limit as the game grows.</li>
+          </ol>
+          <p>For <a href="/chance/#brownian">Brownian motion</a>, the limit of such walks, the law is attributed to Paul Lévy (1939). Feller wrote that “even sophisticated colleagues doubted that coins actually misbehave as theory predicts” (quoted by Grinstead and Snell).</p>
+        </div>
+        <figure class="live not-typeset" id="arcsine-tails" data-fig="arcsine-tails" data-opts='{"a":0.9,"n":100}'>
+          <figcaption><b class="k1">Blue stems</b>: the exact law, strong where one player is ahead at least <i class="k4">a</i> of the time. <b class="k4">Purple</b>: the thresholds 1 − <i class="k4">a</i> and <i class="k4">a</i>. <b class="k3">Green</b>: the density.</figcaption>
+        </figure>
+      </div>
+    </section>

@@ -43,12 +43,13 @@ export function build(el, {law = 'power', k = 2} = {}) {
     xs.forEach((x, i) => { const y = lg(F(10 ** x)); i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)); });
     [...xs].reverse().forEach(x => ctx.lineTo(X(x), Y(lg(F(k * 10 ** x) / g))));
     ctx.fill(); ctx.restore();
-    line(x => F(k * x), K[1], 1.4, [], .35);
+    line(x => F(k * x), K[1], state.lit === 'k' ? 2.6 : 1.4, [], state.lit === 'k' ? .65 : .35);
     line(F, INK, state.lit === 'a' ? 3.4 : 2.4);
-    line(x => F(k * x) / g, K[1], 2.2, [7, 5]);
+    line(x => F(k * x) / g, K[1], state.lit === 'k' ? 3 : 2.2, [7, 5]);
     formula(ctx, NAMES[state.law], box.l + 8, box.b - 10);
     if (state.law === 'power') label(ctx, 'slope a = 1.5', X(.35), Y(lg(F(10 ** .35))) + 18, {colour: K[2], weight: state.lit === 'a' ? 600 : ''});
-    label(ctx, `F(k x), k = ${k.toFixed(2)}`, X(-.95), Y(lg(F(k * .112))) - 8, {colour: K[1], size: 11.5});
+    const fxY = Y(lg(F(k * .112))) - 8, nearFormula = fxY > box.b - 36;
+    label(ctx, `F(k x), k = ${k.toFixed(2)}`, nearFormula ? box.r - 8 : X(-.95), nearFormula ? Math.max(box.t + 16, Y(lg(F(k * 7))) - 10) : fxY, {align: nearFormula ? 'right' : 'left', colour: K[1], size: 11.5, weight: state.lit === 'k' ? '600' : ''});
   };
   const fig = canvasIn(el.querySelector('.fig-canvas'), el.clientWidth < 560 ? .8 : .62, draw);
   fig.canvas.setAttribute('role', 'img');

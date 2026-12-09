@@ -1,6 +1,8 @@
 // Mathematics of the exhibit "hall": a rectangular hall and its scale model, seen in plan.
 // Sound paths come from image sources; the absorption of sound by air follows ISO 9613-1:1993.
 // Pure functions, no DOM.
+import {seededRandom} from '../engine.mjs';
+import {fft} from '../work/engine.mjs';
 
 export const T0 = 293.15, T01 = 273.16, P_REF = 101.325;        // kelvin, kelvin, kilopascal
 export const C0 = 343.2;                                         // speed of sound at T0, m/s
@@ -152,4 +154,76 @@ export function unitMismatch(F, k, samples = 201) {
   let worst = 0;
   for (let i = 0; i < samples; i++) { const x = 10 ** (-1 + 2 * i / (samples - 1)); worst = Math.max(worst, Math.abs(Math.log10(F(k * x) / (g * F(x))))); }
   return worst;
+}
+
+// ---- Audible scale-model hall: multiband handclap impulse response ----
+// Seven octave bands spanning human speech and clap brightness; ISO 9613-1 air absorption is applied per band and
+// per reflection path, so room air at 1:10 visibly and audibly damps the high frequencies while dried air restores them.
+export const AUDIO_BANDS = [125, 250, 500, 1000, 2000, 4000, 8000];
+const CLAP_FFT = 512, CLAP_LEN = 256;
+
+// Decompose a short seeded handclap into contiguous raised-cosine bands whose spectra sum identically to 1.
+const clapCache = new Map();
+function clapKernels(rate) {
+  if (clapCache.has(rate)) return clapCache.get(rate);
+  const rand = seededRandom(42), base = new Float64Array(CLAP_FFT);
+  const attack = Math.max(1, Math.round(rate * .0006)), decay = rate * .0022;
+  for (let i = 0; i < CLAP_LEN; i++) {
+    const env = i < attack ? i / attack : Math.exp(-(i - attack) / decay);
+    const noise = (rand() * 2 - 1) + .45 * Math.sin(2 * Math.PI * 1350 * i / rate);
+    base[i] = env * noise;
+  }
+  const re0 = Float64Array.from(base), im0 = new Float64Array(CLAP_FFT);
+  fft(re0, im0);
+  // crossover edges midway in log frequency between consecutive octave bands
+  const edges = AUDIO_BANDS.slice(0, -1).map((f, i) => Math.sqrt(f * AUDIO_BANDS[i + 1]));
+  const kernels = AUDIO_BANDS.map((_, b) => {
+    const re = new Float64Array(CLAP_FFT), im = new Float64Array(CLAP_FFT);
+    for (let k = 0; k < CLAP_FFT; k++) {
+      const f = Math.min(k, CLAP_FFT - k) * rate / CLAP_FFT;
+      const lo = b === 0 ? -1 : edges[b - 1], hi = b === AUDIO_BANDS.length - 1 ? Infinity : edges[b];
+      if (f >= lo && f < hi) { re[k] = re0[k]; im[k] = im0[k]; }
+    }
+    fft(re, im, true);
+    return Float32Array.from(re.subarray(0, CLAP_LEN));
+  });
+  clapCache.set(rate, kernels);
+  return kernels;
+}
+
+// Synthesize a handclap in the hall (scale = 1, stretch = 1) or in a 1:n model (scale = 1/n) played back stretched
+// by `stretch` in time (so listening frequency f comes from physical frequency stretch·f in the model).
+// Returns {samples, rate, bandEnergy} normalized to a shared lossless reference so hall and model levels stay directly comparable.
+export function clapResponse({scale = 1, air = 'room', stretch = 1, rate = 44100, duration = .75, hall = HALL, T = T0} = {}) {
+  const c = soundSpeed(T), list = paths(c * duration, hall), d0 = list[0].d;
+  const kernels = clapKernels(rate), nb = AUDIO_BANDS.length;
+  const airObj = air === 'dry' ? DRY_AIR : HALL_AIR;
+  const ms = AUDIO_BANDS.map(f => air === 'ideal' ? absorption(f * stretch * scale, HALL_AIR) / scale : absorption(f * stretch, airObj));
+  const lead = Math.round(.008 * rate), tail = Math.ceil(duration * scale * stretch * rate) + CLAP_LEN + lead + 64;
+  const out = new Float32Array(tail), bandEnergy = new Float64Array(nb);
+  const wBand = new Float64Array(nb);
+  for (const p of list) {
+    const geo = (d0 / p.d) * Math.sqrt(WALL) ** p.bounces * (p.bounces % 2 === 0 ? 1 : -1);
+    const idx = lead + Math.round((p.d - d0) / c * scale * stretch * rate);
+    if (idx + CLAP_LEN >= tail) continue;
+    const dist = scale * p.d;
+    for (let b = 0; b < nb; b++) {
+      const g = geo * 10 ** (-ms[b] * dist / 20);
+      wBand[b] = g; bandEnergy[b] += g * g;
+    }
+    for (let j = 0; j < CLAP_LEN; j++) {
+      let s = 0;
+      for (let b = 0; b < nb; b++) s += wBand[b] * kernels[b][j];
+      out[idx + j] += s;
+    }
+  }
+  // normalize by a fixed reference peak (direct clap with no air loss) so hall vs model loudness/timbre are directly comparable
+  let refPeak = 0;
+  for (let j = 0; j < CLAP_LEN; j++) {
+    let s = 0; for (let b = 0; b < nb; b++) s += kernels[b][j];
+    refPeak = Math.max(refPeak, Math.abs(s));
+  }
+  const norm = .78 / (refPeak || 1);
+  for (let i = 0; i < out.length; i++) out[i] = Math.max(-1, Math.min(1, out[i] * norm));
+  return {samples: out, rate, bandEnergy};
 }

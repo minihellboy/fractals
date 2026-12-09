@@ -1,0 +1,8 @@
+/* Noise and chance, chapter 4 "A walk hits a wall": the two short programs in the text. */
+@layer layout {
+  #ruin .ruin-code { margin: 14px 0; padding: 12px 16px; background: var(--wash); border: 1px solid var(--line); font: 13px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #ruin .ruin-code b { font-weight: 600; }
+  #ruin .ruin-note { color: var(--muted); }
+  #ruin .ruin-nb { white-space: nowrap; }
+  #ruin .fig-head output { font: 13px var(--mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; }
+}

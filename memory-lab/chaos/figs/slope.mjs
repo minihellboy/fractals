@@ -27,28 +27,46 @@ export function build(el, {r = 2.8} = {}) {
     for (let n = 1; n <= 10; n++) { ctx.globalAlpha = 1 - n / 13; ctx.beginPath(); ctx.moveTo(A.X(xs[n - 1]), A.Y(xs[n - 1])); ctx.lineTo(A.X(xs[n - 1]), A.Y(xs[n])); ctx.lineTo(A.X(xs[n]), A.Y(xs[n])); ctx.stroke(); }
     ctx.globalAlpha = 1; ctx.restore();
     ctx.strokeStyle = LINE; ctx.strokeRect(L.l, L.t, L.r - L.l, L.b - L.t);
-    ctx.fillStyle = K[3]; ctx.beginPath(); ctx.arc(A.X(xs0), A.Y(xs0), 5, 0, 7); ctx.fill();
+    ctx.fillStyle = K[3]; ctx.beginPath(); ctx.arc(A.X(xs0), A.Y(xs0), state.lit === 'xs' ? 7 : 5, 0, 7); ctx.fill();
+    if (state.lit === 'xs') { ctx.strokeStyle = K[3]; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(A.X(xs0), A.Y(xs0), 10, 0, 7); ctx.stroke(); }
     label(ctx, 'x*', A.X(xs0) + 8, A.Y(xs0) + 16, {colour: K[3], font: SERIF, size: 15});
-    label(ctx, `tangent, slope ${s.toFixed(2)}`, L.l + 8, L.t + 16, {colour: K[2]});
-    label(ctx, 'near the fixed point', (L.l + L.r) / 2, h - 8, {align: 'center'});
+    const compact = w < 440;
+    label(ctx, compact ? `slope ${s.toFixed(2)}` : `tangent, slope ${s.toFixed(2)}`, L.l + 6, L.t + 15, {colour: K[2], size: compact ? 11 : 12});
+    label(ctx, 'near the fixed point', (L.l + L.r) / 2, h - 8, {align: 'center', size: compact ? 11 : 12});
 
-    // right panel: the error after each pass
-    const R = {l: half + 52, r: w - 10, t: 10, b: h - 26}, top = OFF * 1.6;
+    // right panel: the error after each pass, with adaptive scale so growing errors are not squashed flat
+    const R = {l: half + 52, r: w - 10, t: 10, b: h - 26};
+    let maxE = OFF * 1.4;
+    for (let n = 0; n <= N; n++) maxE = Math.max(maxE, Math.abs(xs[n] - xs0));
+    const big = maxE > OFF * 1.65, tick = big ? .2 : .04, top = big ? Math.max(.26, maxE * 1.25) : OFF * 1.65;
     const B = axes(ctx, R, {x0: -.5, x1: N + .5, y0: -top, y1: top});
     ctx.strokeStyle = LINE; ctx.strokeRect(R.l, R.t, R.r - R.l, R.b - R.t);
     ctx.beginPath(); ctx.moveTo(R.l, B.Y(0)); ctx.lineTo(R.r, B.Y(0)); ctx.stroke();
+    // faint linearized prediction s^n · e0 (where it stays inside the frame)
+    ctx.save(); ctx.beginPath(); ctx.rect(R.l, R.t, R.r - R.l, R.b - R.t); ctx.clip();
+    ctx.strokeStyle = K[2]; ctx.globalAlpha = state.lit === 's' ? .85 : .4; ctx.setLineDash([3, 3]); ctx.lineWidth = state.lit === 's' ? 2 : 1.2;
+    ctx.beginPath(); let pen = false;
+    for (let n = 0; n <= N; n++) {
+      const lin = OFF * s ** n;
+      if (Math.abs(lin) > top * 1.1) break;
+      pen ? ctx.lineTo(B.X(n), B.Y(lin)) : ctx.moveTo(B.X(n), B.Y(lin)); pen = true;
+    }
+    ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
     const bw = Math.max(2, (R.r - R.l) / (N + 1) * .6);
     for (let n = 0; n <= N; n++) {
-      const e = Math.max(-top, Math.min(top, xs[n] - xs0));
+      const e = xs[n] - xs0;
       ctx.fillStyle = state.lit === 'e' ? K[1] : K[0]; ctx.fillRect(B.X(n) - bw / 2, Math.min(B.Y(0), B.Y(e)), bw, Math.abs(B.Y(e) - B.Y(0)));
     }
-    label(ctx, 'error e = x − x*', R.l + 8, R.t + 16, {colour: K[1]});
-    label(ctx, '+0.04', R.l - 6, B.Y(OFF) + 4, {align: 'right'}); label(ctx, '−0.04', R.l - 6, B.Y(-OFF) + 4, {align: 'right'}); label(ctx, '0', R.l - 6, B.Y(0) + 4, {align: 'right'});
-    for (const n of [0, 8, 16, 24]) label(ctx, String(n), B.X(n), R.b + 16, {align: 'center'});
-    label(ctx, 'pass n →', R.r - 6, R.t + 16, {align: 'right'});
+    ctx.restore();
+    label(ctx, compact ? 'error e' : 'error e = x − x*', R.l + 6, R.t + 15, {colour: K[1], size: compact ? 11 : 12});
+    label(ctx, `+${tick.toFixed(2)}`, R.l - 6, B.Y(tick) + 4, {align: 'right', size: 11});
+    label(ctx, `−${tick.toFixed(2)}`, R.l - 6, B.Y(-tick) + 4, {align: 'right', size: 11});
+    label(ctx, '0', R.l - 6, B.Y(0) + 4, {align: 'right', size: 11});
+    for (const n of [0, 8, 16, 24]) label(ctx, String(n), B.X(n), R.b + 15, {align: 'center', size: 11});
+    label(ctx, 'pass n →', R.r - 4, R.t + 15, {align: 'right', size: compact ? 11 : 12});
   });
 
-  const outs = readout(el, [['s', 'Slope <i class="k3">s</i> = 2 − <i class="k2">r</i>'], ['verdict', '']]);
+  const outs = readout(el, [['s', 'Slope <i class="k3">s</i> = 2 − <i class="k2">r</i> ='], ['verdict', '']]);
   const report = () => {
     const s = 2 - state.r;
     outs.s.textContent = s.toFixed(2);

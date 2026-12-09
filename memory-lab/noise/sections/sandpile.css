@@ -1,0 +1,8 @@
+/* Noise and chance, chapter 9 "Avalanches": the program beside the pile, the strip of sizes under the grid. */
+@layer layout {
+  #sandpile .sandpile-code { margin: 1em 0; padding: 12px 14px; background: var(--wash); border: 1px solid var(--line); font: 12.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #sandpile .sandpile-code b { font-weight: 600; }
+  #sandpile .sandpile-note { color: var(--muted); }
+  #sandpile .sandpile-strip, #sandpile .sandpile-spectrum { margin-top: 8px; }
+  #sandpile .fig-readout output { white-space: nowrap; }
+}

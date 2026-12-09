@@ -1,0 +1,21 @@
+/* Noise and chance, chapter 3, "Zoom into a random path": what its figures add to article.css. */
+@layer layout {
+  #hurst { --hurst-red: #b44436; }
+  #hurst .hurst-red { color: var(--hurst-red); }
+  #hurst .hurst-code { margin: 12px 0; padding: 12px 14px; background: var(--wash); border: 1px solid var(--line); font: 12.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #hurst .hurst-note { color: var(--muted); }
+  #hurst .hurst-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  #hurst .hurst-surface { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 12px; align-items: center; }
+  #hurst [data-panel=fit] { margin-top: 8px; }
+  #hurst canvas.draggable { touch-action: none; }
+  #hurst #hurst-surface canvas.draggable { cursor: ns-resize; }
+  #hurst .fig-readout i, #hurst figcaption i, #hurst .fig-controls i { font: italic 1.12em var(--serif); }
+  #hurst .trio .fig-readout { gap: 2px 16px; }
+  @media (max-width: 680px) { #hurst .hurst-panels, #hurst .hurst-surface { grid-template-columns: minmax(0, 1fr); } }
+}
+@media screen {
+  :root[data-theme=dark] #hurst { --hurst-red: #d98a7e; }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) #hurst { --hurst-red: #d98a7e; }
+}

@@ -57,8 +57,8 @@ export function build(el, {k = -1, lambda = 2} = {}) {
     ctx.beginPath(); ctx.moveTo(box.l, Y(0)); ctx.lineTo(box.r, Y(0)); ctx.stroke();
     for (const v of [-big, big]) label(ctx, minus(+v.toFixed(2)), box.l - 6, Y(v) + 4, {align: 'right', size: 11});
     label(ctx, '0', box.l - 6, Y(0) + 4, {align: 'right', size: 11});
-    label(ctx, 'x-coordinate', box.l + 6, box.t + 14, {size: 11.5});
-    label(ctx, 'time t →', box.r, h - 6, {align: 'right', size: 11.5});
+    label(ctx, 'x-coordinate', box.l + 6, box.t - 3, {size: 11.5});
+    label(ctx, 'time t →', box.r, h - 4, {align: 'right', size: 11.5});
     // the two runs: thin = small, thick = large; solid up to now
     for (const [tr, width] of [[sim.small, 1.3], [sim.big, 2.4]]) {
       ctx.strokeStyle = FAINT; ctx.lineWidth = width; ctx.beginPath();
@@ -69,10 +69,12 @@ export function build(el, {k = -1, lambda = 2} = {}) {
     // the prediction λ·x(t/τ), as purple dots
     ctx.fillStyle = K[3];
     for (let j = 0; j <= 48; j++) { const t = sim.window * j / 48, [x] = positionAt(sim.small, t / sim.tau); ctx.beginPath(); ctx.arc(X(t), Y(state.lambda * x), lit === 'pred' ? 3.6 : 2.6, 0, TAU); ctx.fill(); }
-    // the clock: the first lap of the small run, T, and τ·T
+    // the clock: the first lap of the small run, T, and τ·T (merge when close, e.g. k = 2 or λ = 1)
     if (lap > 0) {
       ctx.strokeStyle = K[2]; ctx.fillStyle = K[2]; ctx.lineWidth = lit === 'tau' ? 2.6 : 1.4;
-      for (const [t, text] of [[lap, 'T'], [lap * sim.tau, 'τT']]) {
+      const t2 = lap * sim.tau, merged = t2 <= sim.window && Math.abs(X(lap) - X(t2)) < 26;
+      const marks = merged ? [[(lap + t2) / 2, Math.abs(sim.tau - 1) < 1e-3 ? 'T = τT' : 'T, τT']] : [[lap, 'T'], [t2, 'τT']];
+      for (const [t, text] of marks) {
         if (t > sim.window) continue;
         ctx.beginPath(); ctx.moveTo(X(t), box.b); ctx.lineTo(X(t), box.b + 7); ctx.stroke();
         label(ctx, text, X(t), box.b + 20, {align: 'center', colour: K[2], font: SERIF, size: 14, weight: lit === 'tau' ? 700 : ''});

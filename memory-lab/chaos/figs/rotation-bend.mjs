@@ -44,6 +44,13 @@ export function build(el, {K: bend = 1, omega = .36} = {}) {
       prev = y;
     }
     ctx.stroke();
+    // highlight the vertical shift Ω at θ = 0 when Omega is pointed at in the text
+    if (state.lit === 'Omega') {
+      const om = frac(state.omega);
+      ctx.strokeStyle = K[1]; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X(0) + 1.5, Y(0)); ctx.lineTo(X(0) + 1.5, Y(om)); ctx.stroke();
+      dot(ctx, X(0), Y(om), 5, K[1]);
+      label(ctx, `Ω = ${state.omega.toFixed(2)}`, X(0) + 8, Math.max(box.t + 14, Y(om) + 4), {colour: K[1], size: 12, weight: 500});
+    }
     // the cobweb of the last passes
     for (let n = Math.max(1, k - WEB); n <= k; n++) {
       const a = xs[n - 1], b = xs[n];
@@ -56,7 +63,7 @@ export function build(el, {K: bend = 1, omega = .36} = {}) {
     label(ctx, 'θ → next θ', X(.03), Y(.97) + 6, {font: SERIF, size: 13, colour: MUTED});
 
     // the circle
-    const r = Math.min((w - box.r - 40) / 2, h / 2 - 22), cx = (box.r + w) / 2 + 4, cy = h / 2 - 6;
+    const r = Math.min((w - box.r - 40) / 2, h / 2 - 28), cx = (box.r + w) / 2 + 4, cy = h / 2 - 10;
     ctx.strokeStyle = LINE; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke();
     const [sx, sy] = onCircle(cx, cy, r, 0); ring(ctx, sx, sy, 8, MUTED, 1.2);
     for (let n = 0; n <= k; n++) { const [x, y] = onCircle(cx, cy, r, xs[n]); ctx.globalAlpha = n === k ? 1 : .55; dot(ctx, x, y, n === k ? 5.5 : state.lit === 'theta' ? 3.4 : 2.4, K[0]); }

@@ -16,14 +16,16 @@ export function build(el, {} = {}) {
   const [gridBox, plotBox] = el.querySelectorAll('.fig-canvas'), controls = el.querySelector('.fig-controls');
 
   const grid = canvasIn(gridBox, 1, (ctx, w) => paintGrid(ctx, L, clusters.kind, 0, 0, w));
+  let plotBoxGeom = null;
   const plot = canvasIn(plotBox, .78, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
-    const box = {l: 34, r: w - 12, t: 14, b: h - 30}, {X, Y} = axes(ctx, box, {x0: 0, x1: 1, y0: 0, y1: 1});
+    const box = {l: 34, r: w - 12, t: 14, b: h - 36}, {X, Y} = axes(ctx, box, {x0: 0, x1: 1, y0: 0, y1: 1});
+    plotBoxGeom = box;
     ctx.strokeStyle = LINE; ctx.lineWidth = 1;
     for (const v of [0, 1]) { ctx.beginPath(); ctx.moveTo(box.l, Y(v)); ctx.lineTo(box.r, Y(v)); ctx.stroke(); }
     label(ctx, 'no', box.l - 6, Y(0) + 4, {align: 'right'}); label(ctx, 'yes', box.l - 6, Y(1) + 4, {align: 'right'});
-    for (const v of [0, .25, .5, .75, 1]) label(ctx, String(v), X(v), box.b + 16, {align: 'center'});
-    label(ctx, 'share of open cells n/N →', box.r, box.b + 28, {align: 'right'});
+    for (const v of [0, .25, .5, .75, 1]) label(ctx, String(v), X(v), box.b + 15, {align: v === 1 ? 'right' : v === 0 ? 'left' : 'center'});
+    label(ctx, 'share of open cells n/N →', box.r, h - 4, {align: 'right'});
     // every earlier sample: a faint step at its threshold
     ctx.strokeStyle = FAINT; ctx.lineWidth = 1;
     for (const s of state.stars.slice(0, -1)) { ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(s / N), Y(0)); ctx.lineTo(X(s / N), Y(1)); ctx.lineTo(X(1), Y(1)); ctx.stroke(); }
@@ -33,7 +35,7 @@ export function build(el, {} = {}) {
       ctx.strokeStyle = K[0]; ctx.globalAlpha = .55; ctx.lineWidth = state.lit === 'R' ? 4 : 2.5; ctx.beginPath(); ctx.moveTo(X(0), Y(0));
       sorted.forEach((s, i) => { ctx.lineTo(X(s / N), Y(i / k)); ctx.lineTo(X(s / N), Y((i + 1) / k)); });
       ctx.lineTo(X(1), Y(1)); ctx.stroke(); ctx.globalAlpha = 1;
-      label(ctx, `share of ${k} samples that span`, X(.02), Y(.62), {colour: K[0]});
+      label(ctx, w < 340 ? `average (${k})` : `share of ${k} samples that span`, X(.02), Y(.72), {colour: K[0]});
     }
     // this sample, as far as it has run
     const m = state.n / N;
@@ -41,7 +43,7 @@ export function build(el, {} = {}) {
     if (state.n < star) ctx.lineTo(X(m), Y(0)); else { ctx.lineTo(X(star / N), Y(0)); ctx.lineTo(X(star / N), Y(1)); ctx.lineTo(X(m), Y(1)); }
     ctx.stroke();
     ctx.strokeStyle = K[1]; ctx.lineWidth = state.lit === 'n' ? 3 : 1.5; ctx.beginPath(); ctx.moveTo(X(m), box.t); ctx.lineTo(X(m), box.b); ctx.stroke();
-    label(ctx, 'n', X(m) + 4, box.b - 8, {colour: K[1], font: SERIF, size: 14});
+    label(ctx, 'n', X(m) > box.r - 18 ? X(m) - 5 : X(m) + 4, box.b - 8, {align: X(m) > box.r - 18 ? 'right' : 'left', colour: K[1], font: SERIF, size: 14});
     if (state.n >= star) {
       ctx.fillStyle = K[3]; ctx.beginPath(); ctx.arc(X(star / N), Y(1), state.lit === 'star' ? 7 : 5, 0, 7); ctx.fill();
       label(ctx, 'n*', X(star / N) - 6, Y(1) + 18, {colour: K[3], font: SERIF, size: 14, align: 'right'});
@@ -77,6 +79,16 @@ export function build(el, {} = {}) {
   button('↻ Next sample', () => { next(); restart(); });
   button('+ 50 samples', () => { for (let i = 0; i < 50; i++) next(); playing = false; state.n = star; cells.setValue(star); show(); });
   controls.append(group);
+
+  // click or drag on the plot to scrub n directly
+  plot.canvas.classList.add('draggable');
+  const scrub = e => {
+    if (!plotBoxGeom) return;
+    const rect = plot.canvas.getBoundingClientRect(), u = Math.max(0, Math.min(1, (e.clientX - rect.left - plotBoxGeom.l) / (plotBoxGeom.r - plotBoxGeom.l)));
+    playing = false; state.n = Math.round(u * N); state.t = state.n; cells.setValue(state.n); show();
+  };
+  plot.canvas.addEventListener('pointerdown', e => { plot.canvas.setPointerCapture(e.pointerId); scrub(e); });
+  plot.canvas.addEventListener('pointermove', e => { if (plot.canvas.hasPointerCapture(e.pointerId)) scrub(e); });
 
   show();
   el.addEventListener('onscreen', () => { if (!state.t) { playing = true; run.start(); } });

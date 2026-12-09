@@ -1,0 +1,7 @@
+/* Noise and chance, chapter 5, "How unfair a fair game looks": the program beside the first game. */
+@layer layout {
+  #arcsine .arcsine-code { margin: 14px 0; padding: 12px 16px; background: var(--wash); border: 1px solid var(--line); font: 13px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #arcsine .arcsine-code b { font-weight: 600; }
+  #arcsine .arcsine-note { color: var(--muted); }
+  #arcsine figcaption i, #arcsine .fig-controls i { font: italic 1.12em var(--serif); }
+}

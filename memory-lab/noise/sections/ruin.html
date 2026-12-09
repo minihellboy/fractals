@@ -1,0 +1,93 @@
+<section class="chapter" id="ruin" data-short="A walk hits a wall">
+      <h2><span class="cell-no">4</span>A walk hits a wall</h2>
+      <p class="hook">Two hundred fair random walks start at the same place and stop at the first wall; most of them stop at the nearer one.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>The program</h3>
+          <p>Two players toss a fair coin. The loser of a toss pays the winner 1 unit. They stop when one player has nothing. The whole game is a short program. Its state is your money <i class="k1" data-hl="k">k</i>. The <em>walls</em> are <span class="k4" data-hl="N">0 and <i>N</i></span>, where <i class="k4">N</i> is the money of both players together.</p>
+<pre class="ruin-code">k = 13            <span class="ruin-note"># your money</span>
+<b>while</b> 0 &lt; k &lt; N:
+    k += +1 with probability p, else −1
+ruined = (k == 0)</pre>
+          <p>One run is a <em>random walk</em> that stops at the first wall. The figure runs 200 walks, with <i class="k4">N</i> = 48 and <i class="k2" data-hl="p">p</i> = 1/2.</p>
+          <ol class="try">
+            <li><button class="set" data-for="ruin-walks" data-set='{"k":13}'><i>k</i> = 13</button> You have 13 of the 48 units. About three walks in four end at <span class="k4">0</span>.</li>
+            <li><button class="set" data-for="ruin-walks" data-set='{"k":24}'><i>k</i> = 24</button> Equal money: about half.</li>
+            <li><button class="set" data-for="ruin-walks" data-set='{"k":40}'><i>k</i> = 40</button> Now the other player is ruined most of the time.</li>
+            <li>Press ↻ New sample. The count changes by a few walks. The fraction stays near the exact value.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="ruin-walks" data-fig="ruin" data-opts='{"k":13}'>
+          <figcaption><b class="k1">Blue</b>: the walks, position against step; five are drawn strong. <b class="k4">Purple</b>: the walls, and a dot where each walk hit one. The readings compare the fraction that ended at 0 with the exact <i class="k3">u</i><sub><i>k</i></sub>.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>The exact answer, computed by a loop</h3>
+          <p>Let <i class="k3" data-hl="u">u</i><sub><i class="k1">k</i></sub> be the probability of ruin from <i class="k1">k</i>. Look at the first step. With probability <i class="k2">p</i> the walk goes to <i class="k1">k</i> + 1, and from there the probability is <i class="k3">u</i><sub><i>k</i>+1</sub>. So</p>
+          <p class="display-math not-typeset"><i class="k3">u</i><sub><i class="k1">k</i></sub> = <i class="k2">p</i> · <i class="k3">u</i><sub><i class="k1">k</i>+1</sub> + <i class="k2">q</i> · <i class="k3">u</i><sub><i class="k1">k</i>−1</sub>,&emsp; <span class="ruin-nb"><i class="k4">u</i><sub>0</sub> = 1,&ensp; <i class="k4">u</i><sub><i>N</i></sub> = 0</span></p>
+          <p>with <i class="k2">q</i> = 1 − <i class="k2">p</i>. A program solves this by <em>value iteration</em>: sweep over the array and replace each entry by its right side, again and again.</p>
+<pre class="ruin-code">u = [1, 0, 0, …, 0]
+<b>repeat</b>:
+    <b>for</b> k <b>in</b> 1 … N−1:
+        u[k] = p·u[k+1] + q·u[k−1]</pre>
+          <p>The first pass gives <i class="k3">u</i><sub><i class="k1">k</i></sub> = <i class="k2">q</i><sup><i class="k1">k</i></sup>: the 1 at the wall shrinks by the factor <i class="k2">q</i> at each step. Later passes fill in the rest, slowly. Compare <button class="set" data-for="ruin-iterate" data-set='{"p":0.5}'><i>p</i> = 0.5</button> <button class="set" data-for="ruin-iterate" data-set='{"p":0.49}'>0.49</button> <button class="set" data-for="ruin-iterate" data-set='{"p":0.47}'>0.47</button>. For <i class="k2">p</i> = 1/2 the answer is a straight line, <i class="k3">u</i><sub><i class="k1">k</i></sub> = 1 − <i class="k1">k</i>/<i class="k4">N</i>. The loop needs 2,032 passes to bring the <span class="k2" data-hl="e">largest error</span> below 0.0001.</p>
+        </div>
+        <figure class="live not-typeset" id="ruin-iterate" data-fig="ruin-iterate" data-opts='{"p":0.5}'>
+          <figcaption><b class="k1">Blue</b>: the array <i>u</i> after the current pass. <b class="k3">Green</b>: the exact <i class="k3">u</i><sub><i>k</i></sub>. <b class="k2">Ochre</b>: the error at each <i>k</i>. <b class="k4">Purple</b>: the two entries that the walls fix.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The fair case.</b> For <i>p</i> = <i>q</i> = 1/2 the equation says <i>u</i><sub><i>k</i>+1</sub> − <i>u</i><sub><i>k</i></sub> = <i>u</i><sub><i>k</i></sub> − <i>u</i><sub><i>k</i>−1</sub>. All steps of <i>u</i> are equal, so <i>u</i> is the straight line from <i>u</i><sub>0</sub> = 1 to <i>u</i><sub><i>N</i></sub> = 0: <i>u</i><sub><i>k</i></sub> = 1 − <i>k</i>/<i>N</i>.</p>
+        <p><b>A biased game.</b> Try <i>u</i><sub><i>k</i></sub> = <i>r</i><sup><i>k</i></sup>. Then <i>p</i><i>r</i>² − <i>r</i> + <i>q</i> = 0, with the roots <i>r</i> = 1 and <i>r</i> = <i>q</i>/<i>p</i>. So <i>u</i><sub><i>k</i></sub> = <i>A</i> + <i>B</i>(<i>q</i>/<i>p</i>)<sup><i>k</i></sup>, and the two walls fix <i>A</i> and <i>B</i>:</p>
+        <p class="display-math not-typeset"><i>u</i><sub><i>k</i></sub> = ((<i>q</i>/<i>p</i>)<sup><i>k</i></sup> − (<i>q</i>/<i>p</i>)<sup><i>N</i></sup>) / (1 − (<i>q</i>/<i>p</i>)<sup><i>N</i></sup>)</p>
+        <p>This is the formula in the MATH2750 notes of Aldridge (Leeds). The tests on this page check it against a direct solve of the same linear system.</p>
+        <p><b>The cost of the loop.</b> The equations form a tridiagonal linear system. Gaussian elimination solves it with a number of operations proportional to <i>N</i>. Value iteration is slower: for <i>p</i> = 1/2 it needs 505, 2,032 and 8,154 passes for <i>N</i> = 24, 48 and 96 (computed on this page). The count grows like <i>N</i>², and each pass costs <i>N</i> operations. The same loop is still useful when the system is too large or too irregular to solve directly.</p>
+      </details>
+
+      <div class="prose typeset">
+        <h3>A small bias is enough</h3>
+        <p>Now let each toss favour the other player a little: <i class="k2">p</i> = 0.49 instead of 0.5. Take <i class="k4">N</i> = 200 and equal money, <i class="k1">k</i> = 100. The three panels show the exact <i class="k3">u</i><sub><i class="k1">k</i></sub> for three values of <i class="k2">p</i>.</p>
+      </div>
+
+      <div class="trio">
+        <figure class="live not-typeset" id="ruin-bias-50" data-fig="ruin-bias" data-opts='{"p":0.5}'><figcaption>A fair game: the <b class="k3">green</b> line. With equal money, ruin has probability 1/2.</figcaption></figure>
+        <figure class="live not-typeset" id="ruin-bias-49" data-fig="ruin-bias" data-opts='{"p":0.49}'><figcaption>A bias of 0.01 per toss bends the curve far above the fair line (dashed).</figcaption></figure>
+        <figure class="live not-typeset" id="ruin-bias-45" data-fig="ruin-bias" data-opts='{"p":0.45}'><figcaption>With <i class="k2">p</i> = 0.45, ruin is almost certain from any start below 150.</figcaption></figure>
+      </div>
+
+      <div class="prose typeset">
+        <p>With <i class="k2">p</i> = 0.49 and equal money you are ruined with probability 0.982. With 150 of the 200 units it is still 0.865. The reason: after <i>n</i> tosses the bias moves the walk by (<i class="k2">q</i> − <i class="k2">p</i>) · <i>n</i> on average, but the fair noise has a standard deviation of only about √<i>n</i>. Over a long game the drift wins.</p>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>How long it takes</h3>
+          <p>Let <i class="k3" data-hl="D">D</i><sub><i class="k1">k</i></sub> be the mean number of steps from <i class="k1">k</i> until a wall. For a fair game it is the product of the two fortunes:</p>
+          <p class="display-math not-typeset"><i class="k3">D</i><sub><i class="k1">k</i></sub> = <i class="k1">k</i> · (<i class="k4">N</i> − <i class="k1">k</i>)</p>
+          <p>The histogram counts the <span class="k1" data-hl="k">stopping times</span> of 2,000 walks.</p>
+          <ol class="try">
+            <li><button class="set" data-for="ruin-durations" data-set='{"k":24}'><i>k</i> = 24</button> The mean is 576. Half of the walks end within 426 steps. But 11% take more than twice the mean, and the <span class="k4" data-hl="T">longest</span> takes 3,784.</li>
+            <li><button class="set" data-for="ruin-durations" data-set='{"k":6}'><i>k</i> = 6</button> The mean falls to 252. The longest walk still takes 2,904 steps, more than 11 times the mean.</li>
+            <li><button class="set" data-for="ruin-durations" data-set='{"log":true}'>log count</button> On a log scale the rare long walks become visible. Press ↻ New sample and watch the far right.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="ruin-durations" data-fig="ruin-durations" data-opts='{"k":24}'>
+          <figcaption><b class="k1">Blue</b>: the stopping times of 2,000 walks with <i>N</i> = 48 (seeded), and their mean (dashed). <b class="k3">Green</b>: the exact mean <i>k</i>(<i>N</i> − <i>k</i>). <b class="k4">Purple</b>: the longest walk.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The mean duration.</b> Condition on the first step again. One step is spent, and the walk continues from <i>k</i> + 1 or <i>k</i> − 1, each with probability 1/2:</p>
+        <p class="display-math not-typeset"><i>D</i><sub><i>k</i></sub> = 1 + (<i>D</i><sub><i>k</i>+1</sub> + <i>D</i><sub><i>k</i>−1</sub>) / 2,&emsp; <span class="ruin-nb"><i>D</i><sub>0</sub> = <i>D</i><sub><i>N</i></sub> = 0</span></p>
+        <p>So the second difference <i>D</i><sub><i>k</i>+1</sub> − 2<i>D</i><sub><i>k</i></sub> + <i>D</i><sub><i>k</i>−1</sub> = −2 is constant. A quadratic with this second difference is −<i>k</i>² + <i>bk</i> + <i>c</i>. The walls give <i>c</i> = 0 and <i>b</i> = <i>N</i>, so <i>D</i><sub><i>k</i></sub> = <i>k</i>(<i>N</i> − <i>k</i>). Meyer's slides for MIT 6.042 call this “initial stake · intended profit”: from 1 dollar to 1,000 dollars takes 999 bets on average.</p>
+        <p><b>A biased game.</b> Then <i>D</i><sub><i>k</i></sub> = (<i>k</i> − <i>N</i>(1 − <i>u</i><sub><i>k</i></sub>)) / (<i>q</i> − <i>p</i>) (Aldridge's notes). With <i>p</i> = 0.49 and <i>N</i> = 200 it gives 4,820 steps from <i>k</i> = 100, against 10,000 in a fair game.</p>
+        <p><b>The martingale view.</b> In a fair game your money is a <em>martingale</em>: its expected next value is its present value. The optional stopping theorem then gives E[money at the end] = <i>k</i>, so the probability to reach <i>N</i> is <i>k</i>/<i>N</i>. The same theorem applied to (money)² − (steps) gives the mean duration <i>k</i>(<i>N</i> − <i>k</i>). Both proofs are in Lecture 8 of the Cambridge course Probability and Computation.</p>
+        <p><b>The tail, measured.</b> From <i>k</i> = 24 with seed 1, 11% of the 2,000 walks last more than twice the mean, and 53 of them more than three times the mean (computed on this page). A long walk is one that keeps away from both walls; that is rare, but not very rare.</p>
+      </details>
+    </section>

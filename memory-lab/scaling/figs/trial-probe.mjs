@@ -23,12 +23,12 @@ export function build(el, {curve: kind0 = 'power', x = 3} = {}) {
     label(ctx, 'y  (log scale)', top.l + 8, top.b - 8, {font: SERIF, size: 13, colour: MUTED});
     // the other two curves, faint; the chosen one in its colour
     for (const kind of KINDS) if (kind !== state.kind) curve(ctx, top, X, Y, x => value(kind, x), XMIN, XMAX, {colour: LINE, width: 1.4});
-    curve(ctx, top, X, Y, x => value(state.kind, x), XMIN, XMAX, {colour: COLOUR[state.kind], width: state.lit === 'y' ? 3.2 : 2.2});
+    curve(ctx, top, X, Y, x => value(state.kind, x), XMIN, XMAX, {colour: COLOUR[state.kind], width: state.lit === state.kind ? 3.2 : 2.2});
     label(ctx, NAME[state.kind], top.r - 8, top.t + 16, {align: 'right', colour: COLOUR[state.kind], weight: 500});
     // the tangent at the probe: a straight line in (ln x, ln y), half a decade each side
     const xp = state.x, lp = lnValue(state.kind, xp), s = logLogSlope(state.kind, xp);
     const tan = t => Math.exp(lp + s * (Math.log(t) - Math.log(xp)));
-    const lit = state.lit === 's' || state.lit === 'a';
+    const lit = state.lit === 's';
     curve(ctx, top, X, Y, tan, xp / 10 ** .55, xp * 10 ** .55, {colour: K[2], width: lit ? 3.6 : 2.4});
     if (state.kind === 'broken') {
       const x0 = CURVES.broken.x0; ctx.fillStyle = K[3];
@@ -36,9 +36,11 @@ export function build(el, {curve: kind0 = 'power', x = 3} = {}) {
       label(ctx, 'break x₀ = 20', X(x0) + 8, Y(value('broken', x0)) - 8, {colour: K[3], size: 11.5});
     }
     // the probe
+    const pxp = X(xp), pyp = Y(Math.exp(lp));
     ctx.fillStyle = PAPER; ctx.strokeStyle = INK; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(X(xp), Y(Math.exp(lp)), state.lit === 'probe' ? 7.5 : 6, 0, 7); ctx.fill(); ctx.stroke();
-    label(ctx, `slope ${fmt(s)}`, X(xp) + 12, Y(Math.exp(lp)) - 12, {colour: K[2], weight: 500});
+    ctx.beginPath(); ctx.arc(pxp, pyp, state.lit === 'probe' ? 7.5 : 6, 0, 7); ctx.fill(); ctx.stroke();
+    const flipLeft = pxp > top.r - 86, nearTop = pyp < top.t + 26;
+    label(ctx, `slope ${fmt(s)}`, flipLeft ? pxp - 12 : pxp + 12, nearTop ? pyp + 20 : Math.min(top.b - 6, pyp - 12), {align: flipLeft ? 'right' : 'left', colour: K[2], weight: 500});
 
     // bottom: the local slope along the curve
     const S = scale(-5.2, .3, bottom.b, bottom.t, false);

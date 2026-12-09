@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="An interactive book on self-similarity. Noise and chance: the colours of noise, pink noise from many relaxation times, the Hurst exponent and mountains from a spectrum, the gambler's ruin, the arcsine law, the zeros of a random walk, Lévy flights and stable laws, the St. Petersburg game, and the sandpile.">
+  <title>Self-similarity — Noise and chance</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/typeset.css">
+  <link rel="stylesheet" href="/article.css">
+  <link rel="stylesheet" href="page.css">
+<script src="/theme.js?v=606e532c4a"></script>
+<link rel="stylesheet" href="/navigation.css?v=63f02570f3">
+</head>
+<body class="topic-noise" data-figs="noise/figs">
+  <!-- This page is made by scripts/build_exhibit_page.py noise from template.html and the files in sections/.
+       Change those files and run the script. Do not edit index.html. -->
+    <a class="skip-link" href="#colors">Skip to the first chapter</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Self-similarity overview"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
+    <nav class="menus" aria-label="Book pages"><details class="menu here"><summary>Theory</summary><div class="topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/chaos/">Chaos</a><a href="/space/">In space</a><a href="/scaling/">Scaling laws</a><a href="/noise/" aria-current="page">Noise and chance</a><a href="/work/">At work</a><a href="/data/">With data</a></div></details><details class="menu"><summary>Topics</summary><div class="topics"><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></div></details><details class="menu"><summary>Research</summary><div class="topics"><a href="/open/research/">Research guide</a><a href="/open/research/problems/">Problem list</a><strong>Results</strong><a href="/open/research/profiles/">Which shadow profiles exist</a><a href="/open/research/fixed-dimension/">Shadows of a set of given dimension</a><a href="/open/research/local-shadows/">Local shadows and sums of finite sets</a><a href="/open/research/carpet-bounds/">How many transitions a carpet can have</a><a href="/open/research/four-crossings/">Four crossings and the six-map maximum</a><strong>Short notes</strong><a href="/notes/six-maps/">Why six maps give ten transitions</a><a href="/notes/distance-bounds/">Why distance estimates work</a></div></details><details class="menu"><summary>Experiments</summary><div class="topics"><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a><a href="/experiments/distance/">Distance to a fractal</a><a href="/experiments/quaternion/">Julia sets in four dimensions</a></div></details></nav>
+    <span class="page-name">Noise and chance</span>
+    <nav class="progress" aria-label="Chapters of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
+    <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </header>
+
+  <main class="article" id="top">
+    <header class="opening typeset">
+      <h1>Noise and chance</h1>
+      <p class="lede">A random number generator gives a new number on each call, with no memory of the last one. Add these numbers up, filter them or let them pile up, and the result has structure: a sound with a colour, a path that looks the same at every zoom, a mountain range, a run of luck that lasts far longer than seems fair. This topic follows the ideas of Manfred Schroeder's book <i>Fractals, Chaos, Power Laws</i>. It starts with noise you can hear and ends with a sandpile that makes its own power law. On the way it measures how a random path scales, where a random walk stops, how often it returns to zero, and why some averages never settle. Each figure runs the real computation in your browser, with a seeded generator, so that a run can be repeated.</p>
+      <nav class="contents not-typeset" aria-label="Contents"><ol>
+        <li><a href="#colors"><span class="cell-no">1</span>The colours of noise</a></li>
+        <li><a href="#clocks"><span class="cell-no">2</span>Pink noise from many clocks</a></li>
+        <li><a href="#hurst"><span class="cell-no">3</span>Zoom into a random path</a></li>
+        <li><a href="#ruin"><span class="cell-no">4</span>A walk hits a wall</a></li>
+        <li><a href="#arcsine"><span class="cell-no">5</span>How unfair a fair game looks</a></li>
+        <li><a href="#zeros"><span class="cell-no">6</span>The dust of zeros</a></li>
+        <li><a href="#levy"><span class="cell-no">7</span>Rare large jumps</a></li>
+        <li><a href="#petersburg"><span class="cell-no">8</span>The St. Petersburg game</a></li>
+        <li><a href="#sandpile"><span class="cell-no">9</span>Avalanches</a></li>
+      </ol></nav>
+    </header>
+
+    <section class="chapter" id="colors" data-short="The colours of noise">
+      <h2><span class="cell-no">1</span>The colours of noise</h2>
+      <p class="hook">One list of random numbers, filtered in four ways, gives four noises that you can see and hear: white, pink, brown and black.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>A program of three lines</h3>
+          <p>A <em>seeded random number generator</em> gives a list of independent Gaussian numbers <i class="k1" data-hl="x">x</i>. This list is <em>white noise</em>. The program changes it in the frequency domain: it transforms the list, multiplies frequency bin <i>f</i> by a gain, and transforms back.</p>
+          <p class="display-math not-typeset">gain(<i>f</i>) = <i>f</i><sup>−<i class="k2" data-hl="beta">β</i>/2</sup></p>
+          <p>The exponent <i class="k2" data-hl="beta">β</i> is the only setting.</p>
+          <ol class="try">
+            <li><button class="set" data-for="colors-make" data-set='{"beta":0}'>white, <i>β</i> = 0</button> Every gain is 1. The list comes back unchanged.</li>
+            <li><button class="set" data-for="colors-make" data-set='{"beta":1}'>pink, <i>β</i> = 1</button> Slow waves appear under the fast ones.</li>
+            <li><button class="set" data-for="colors-make" data-set='{"beta":2}'>brown, <i>β</i> = 2</button> The slow waves win. The signal wanders.</li>
+            <li><button class="set" data-for="colors-make" data-set='{"beta":3}'>black, <i>β</i> = 3</button> Almost smooth.</li>
+          </ol>
+          <p>Press ♪ Listen, then press the colours. Each step moves power to lower tones.</p>
+        </div>
+        <figure class="live not-typeset" id="colors-make" data-fig="colors" data-opts='{"beta":1}'></figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>The spectrum is a straight line</h3>
+          <p>The <em>power spectrum</em> <i class="k1" data-hl="P">P</i>(<i>f</i>) is the squared size of bin <i>f</i> after the transform. The program multiplies each bin by <i>f</i><sup>−<i class="k2">β</i>/2</sup>, so it multiplies its power by the square of that:</p>
+          <p class="display-math not-typeset"><i class="k1" data-hl="P">P</i>(<i>f</i>) ∝ <i>f</i><sup> −<i class="k2" data-hl="beta">β</i></sup></p>
+          <p>On log–log axes this is a line of <span class="k3" data-hl="slope">slope −<i>β</i></span>. Compare <button class="set" data-for="colors-spectrum" data-set='{"beta":0}'>white</button> <button class="set" data-for="colors-spectrum" data-set='{"beta":1}'>pink</button> <button class="set" data-for="colors-spectrum" data-set='{"beta":2}'>brown</button> <button class="set" data-for="colors-spectrum" data-set='{"beta":3}'>black</button>.</p>
+          <p>One bin alone scatters widely, because it is one random number. Averages over neighbouring bins follow the line. Pink noise is also called <em>1/<i>f</i> noise</em>.</p>
+        </div>
+        <figure class="live not-typeset" id="colors-spectrum" data-fig="colors-spectrum" data-opts='{"beta":1}'>
+          <figcaption>Grey: the power of each bin. <b class="k1">Blue</b>: averages over a quarter octave. <b class="k3">Green</b>: a line of slope −<i class="k2">β</i>. The reading is the slope fitted to all bins.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Power per octave</h3>
+          <p>An <em>octave</em> is a band from <i>f</i> to 2<i>f</i>. The next octave holds twice as many bins. Each of them has about 2<sup>−<i class="k2">β</i></sup> times the power of a bin one octave lower. So:</p>
+          <p class="display-math not-typeset">power of the next octave = <span class="k3" data-hl="ratio">2<sup>1 − <i>β</i></sup></span> × power of this one</p>
+          <ol class="try">
+            <li><button class="set" data-for="colors-octaves" data-set='{"beta":0}'>white</button> The power doubles from octave to octave.</li>
+            <li><button class="set" data-for="colors-octaves" data-set='{"beta":1}'>pink</button> Every octave has the same power.</li>
+            <li><button class="set" data-for="colors-octaves" data-set='{"beta":2}'>brown</button> The power halves.</li>
+          </ol>
+          <p>This is the definition of pink noise in acoustics: noise with <em>equal power per octave</em>.</p>
+        </div>
+        <figure class="live not-typeset" id="colors-octaves" data-fig="colors-octaves" data-opts='{"beta":1}'>
+          <figcaption><b class="k1">Blue</b>: the power in each octave, on a log scale. <b class="k3">Green</b>: the factor 2<sup>1 − <i class="k2">β</i></sup> per octave. The pale bars hold only 1, 2 and 4 bins and are left out of the fit.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The octave sum.</b> The program gives bin <i>k</i> the expected power <i>c</i> · <i>k</i><sup>−<i>β</i></sup>. The octave from bin <i>K</i> to bin 2<i>K</i> − 1 has the expected power <i>c</i> Σ <i>k</i><sup>−<i>β</i></sup>. For large <i>K</i> the sum is close to the integral</p>
+        <p class="display-math not-typeset">∫<sub><i>K</i></sub><sup>2<i>K</i></sup> <i>u</i><sup>−<i>β</i></sup> d<i>u</i> = <i>K</i><sup>1−<i>β</i></sup> · (2<sup>1−<i>β</i></sup> − 1) / (1 − <i>β</i>),&emsp; and ln 2 for <i>β</i> = 1.</p>
+        <p>Replace <i>K</i> by 2<i>K</i>: the integral changes by the factor 2<sup>1−<i>β</i></sup>. For pink noise it does not change at all. The exact sums approach this ratio quickly: for pink noise the ratio of the octaves from bin 16 and from bin 8 is 0.977, and from bin 512 and bin 256 it is 0.999.</p>
+        <p><b>The fitted slope.</b> The power of one bin of Gaussian noise is its expected value times an exponential random number. So ln <i>P</i>(<i>k</i>) is low by the same constant at every <i>k</i>, and a straight-line fit to the logarithms of all bins has no bias. The fit gives the bin <i>k</i> the weight 1/<i>k</i>, so that each octave counts once. A fit to averages of a few bins would be biased, because the logarithm of an average of <i>m</i> such numbers is low by about 1/(2<i>m</i>).</p>
+        <p><b>The names.</b> White noise is named after white light. Brown noise is named after Robert Brown and Brownian motion, not after the colour. The name black is used for <i>β</i> &gt; 2 by some authors, and it has other meanings as well.</p>
+      </details>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Brown noise is a running sum</h3>
+          <p>A second program makes brown noise. It adds up the white numbers, one per step of a loop:</p>
+          <pre class="colors-code not-typeset"><span class="k1">y</span> ← 0
+<b>for</b> t <b>in</b> 0 … n − 1:
+    <span class="k1">y</span> ← <span class="k1">y</span> + x[t]</pre>
+          <p>The state <i class="k1" data-hl="y">y</i> is a <em>random walk</em>. Its spectrum falls faster: the fitted slope drops from about 0 to about −2. Press <button class="set" data-for="colors-sum" data-set='{"seed":2}'>seed 2</button> <button class="set" data-for="colors-sum" data-set='{"seed":3}'>seed 3</button>. The <span class="k3" data-hl="slope">difference</span> stays at −2.00.</p>
+          <p>So one running sum adds 2 to <i class="k2">β</i>. White noise becomes brown, and pink noise becomes black.</p>
+        </div>
+        <figure class="live not-typeset" id="colors-sum" data-fig="colors-sum">
+          <figcaption>Left: white noise <i>x</i> (grey) and its <b class="k1">running sum</b> <i class="k1">y</i> (after subtracting the mean of <i>x</i>). Right: their spectra, averaged over quarter octaves, and the fitted <b class="k3">lines</b>. The fit uses frequencies up to 1/8 cycle per sample.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The transform of a difference.</b> The loop gives <i>x</i><sub><i>t</i></sub> = <i>y</i><sub><i>t</i></sub> − <i>y</i><sub><i>t</i>−1</sub>. In the discrete Fourier transform of length <i>n</i>, a delay of one sample multiplies bin <i>k</i> by e<sup>−2π<i>ik</i>/<i>n</i></sup>. So <i>X</i><sub><i>k</i></sub> = (1 − e<sup>−2π<i>ik</i>/<i>n</i></sup>) <i>Y</i><sub><i>k</i></sub>. With |1 − e<sup>−<i>iω</i></sup>|² = 2 − 2 cos <i>ω</i> = 4 sin²(<i>ω</i>/2):</p>
+        <p class="display-math not-typeset"><i>P</i><sub><i>y</i></sub>(<i>f</i>) = <i>P</i><sub><i>x</i></sub>(<i>f</i>) / (4 sin²(π<i>f</i>)) ≈ <i>P</i><sub><i>x</i></sub>(<i>f</i>) / (2π<i>f</i>)²,&emsp;<i>f</i> = <i>k</i>/<i>n</i>.</p>
+        <p>The power at <i>f</i> is divided by about <i>f</i>², so the exponent <i>β</i> grows by 2.</p>
+        <p><b>The ends.</b> The transform treats the list as a loop, with <i>y</i><sub>−1</sub> = <i>y</i><sub><i>n</i>−1</sub>. The formula is exact when the sum ends where it starts. So the figure first subtracts the mean of <i>x</i>. Then <i>y</i><sub><i>n</i>−1</sub> = 0.</p>
+        <p><b>The fit.</b> Up to <i>f</i> = 1/8, 2 sin(π<i>f</i>) is within 3 % of 2π<i>f</i>. The gain does not depend on the sample. So the difference of the two fitted slopes is the same for every seed: −1.997.</p>
+      </details>
+
+      <div class="prose typeset">
+        <h3>A window looks like the whole</h3>
+        <p>Cut the <span class="k4" data-hl="window">first quarter</span> out of a brown signal. Stretch it by 4 in time and by <i class="k2">2</i> in value. It looks like the whole, in roughness and in size. A shape that stays alike when time and value are stretched by different factors is <em>self-affine</em>. For a random walk the factor is 4<sup>1/2</sup> = 2, because the spread of <i>n</i> steps grows like √<i>n</i>.</p>
+        <p>Fractional Brownian motion with Hurst exponent <i>H</i> has the spectrum <i>f</i><sup> −(2<i>H</i> + 1)</sup> (Abry, Gonçalvès and Flandrin, 1995). So for 1 &lt; <i class="k2">β</i> &lt; 3, <i>H</i> = (<i class="k2">β</i> − 1)/2, and the factor is 4<sup><i>H</i></sup>. White and pink noise need a factor of about 1. <a href="#hurst">Zoom into a random path</a> measures <i>H</i>.</p>
+      </div>
+      <div class="trio">
+        <figure class="live not-typeset" id="colors-zoom-white" data-fig="colors-zoom" data-opts='{"kind":"white"}'><figcaption><b>White</b> · × 1 in value. A quarter is as wide as the whole.</figcaption></figure>
+        <figure class="live not-typeset" id="colors-zoom-pink" data-fig="colors-zoom" data-opts='{"kind":"pink"}'><figcaption><b>Pink</b> · × 1 in value. Close, but the quarter is a little narrower.</figcaption></figure>
+        <figure class="live not-typeset" id="colors-zoom-brown" data-fig="colors-zoom" data-opts='{"kind":"brown"}'><figcaption><b>Brown</b> · × <span class="k2">2</span> = 4<sup>1/2</sup> in value. Without it, the quarter would be half as wide.</figcaption></figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>Where 1/<i>f</i> noise was found</h3>
+        <p>Voss and Clarke (1975) wrote that many fluctuating physical quantities have spectra close to <i>f</i><sup> −<i>γ</i></sup>, with <i>γ</i> between about 0.5 and 1.5. They found 1/<i>f</i> spectra in the loudness of music and speech, and in the pitch of music. <a href="#clocks">The next chapter</a> builds pink noise from many slow processes.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="clocks" data-short="Pink noise from many clocks">
+      <h2><span class="cell-no">2</span>Pink noise from many clocks</h2>
+      <p class="hook">One slow random process has a spectrum with a knee; many of them, with time constants spread evenly on a log scale, add up to a spectrum that falls like 1/<i>f</i>.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>One clock</h3>
+          <p>A <em>clock</em> here is a program with one number of state, <i class="k1" data-hl="x">x</i>. At each step it keeps a fraction <i class="k2">a</i> of <i class="k1">x</i> and adds a fresh Gaussian number <i>g</i> from a seeded generator:</p>
+          <p class="display-math not-typeset"><i class="k1">x</i> ← <i class="k2">a</i> · <i class="k1">x</i> + √(1 − <i class="k2">a</i>²) · <i>g</i>,&emsp; <i class="k2">a</i> = e<sup>−1/<i class="k2">τ</i></sup></p>
+          <p>The state remembers its past for about <i class="k2" data-hl="tau">τ</i> steps. <i class="k2">τ</i> is the <em>time constant</em>. The factor √(1 − <i class="k2">a</i>²) keeps the variance of <i class="k1">x</i> at 1. In signal processing this is a first-order recursive filter; in statistics it is the AR(1) process.</p>
+          <ol class="try">
+            <li><button class="set" data-for="clocks-one" data-set='{"tau":4}'><i>τ</i> = 4</button> A rough trace. The corner is far right.</li>
+            <li><button class="set" data-for="clocks-one" data-set='{"tau":32}'><i>τ</i> = 32</button> Slower waves. The corner moves left.</li>
+            <li><button class="set" data-for="clocks-one" data-set='{"tau":256}'><i>τ</i> = 256</button> Long swings. The spectrum is flat below the corner and falls with slope −2 above it.</li>
+          </ol>
+          <p>The <em>power spectrum</em> <i class="k3" data-hl="S">S</i>(<i>f</i>) shows how the variance divides among the frequencies <i>f</i>, in cycles per step (<a href="#colors">chapter 1</a>). For this filter it is exact:</p>
+          <p class="display-math not-typeset"><i class="k3">S</i>(<i>f</i>) = (1 − <i class="k2">a</i>²) / |1 − <i class="k2">a</i> e<sup>−2π<i>if</i></sup>|² ≈ 2<i class="k2">τ</i> / (1 + (2π<i>f</i><i class="k2">τ</i>)²)</p>
+          <p>At the <em>corner frequency</em> <i class="k4" data-hl="fc">f</i><sub class="k4">c</sub> = 1/(2π<i class="k2">τ</i>) the power is half of the flat level.</p>
+        </div>
+        <figure class="live not-typeset" id="clocks-one" data-fig="clocks" data-opts='{"tau":32}'>
+          <figcaption>Top: 512 steps of the state <b class="k1">x</b>; the <b class="k2">ochre</b> bar is <i>τ</i> steps long. Bottom: the spectrum measured from 131,072 steps (<b class="k1">blue</b>), the exact spectrum (<b class="k3">green</b>) and the corner <i>f</i><sub>c</sub> (<b class="k4">purple</b>).</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Many clocks</h3>
+          <p>Now run <i class="k2" data-hl="K">K</i> clocks side by side and output the sum of their states. Give them time constants that double from one clock to the next:</p>
+          <p class="display-math not-typeset"><i class="k1">x</i> = <i class="k1">x</i><sub>1</sub> + <i class="k1">x</i><sub>2</sub> + … + <i class="k1">x</i><sub><i class="k2">K</i></sub>,&emsp; <i class="k2">τ</i><sub><i>j</i></sub> = 2<sup><i>j</i></sup></p>
+          <p>Each clock adds its own knee. The <span class="k4" data-hl="fc">corners</span> sit at equal distances on the log frequency axis.</p>
+          <ol class="try">
+            <li><button class="set" data-for="clocks-many" data-set='{"K":1,"mode":"log"}'><i>K</i> = 1</button> One knee.</li>
+            <li><button class="set" data-for="clocks-many" data-set='{"K":10,"mode":"log"}'><i>K</i> = 10</button> Between the slowest and the fastest corner, the <span class="k3" data-hl="S">sum</span> is a straight line of slope −1.00. This is <em>pink noise</em>: <i class="k3">S</i>(<i>f</i>) ∝ 1/<i>f</i>.</li>
+            <li><button class="set" data-for="clocks-many" data-set='{"K":10,"mode":"linear"}'>Linear spacing</button> The same ends with equal steps: 2, 116, 229, …, 1,024. Most clocks are now slow, and the slope is −1.55.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="clocks-many" data-fig="clocks-many" data-opts='{"K":10,"mode":"log"}'>
+          <figcaption>Thin <b class="k3">green</b>: the exact spectrum of each clock. Thick <b class="k3">green</b>: their sum. <b class="k1">Blue</b>: the spectrum measured from 262,144 steps of the summed signal. <b class="k4">Purple</b>: the corner of each clock. Shaded: the band of the fitted slope, from twice the slowest corner to half the fastest.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Why equal steps on a log scale</h3>
+          <p>Multiply the spectrum of each clock by <i>f</i>. On a log axis, <i>f</i> · <i class="k3">S</i>(<i>f</i>) is a <span class="k3" data-hl="bump">bump</span> of the same shape for every clock, with its peak at the <span class="k4" data-hl="fc">corner</span>. Doubling <i class="k2">τ</i> moves the bump to the left by the same distance. Equal bumps at equal distances add up to a nearly flat line:</p>
+          <p class="display-math not-typeset"><i>f</i> · <i class="k3">S</i>(<i>f</i>) ≈ <span data-hl="plateau">1/(2 ln 2)</span>,&emsp; so &emsp;<i class="k3">S</i>(<i>f</i>) ≈ 1 / (2 ln 2 · <i>f</i>)</p>
+          <p>Compare <button class="set" data-for="clocks-bumps" data-set='{"mode":"log"}'>log spacing</button> <button class="set" data-for="clocks-bumps" data-set='{"mode":"linear"}'>linear spacing</button>. With linear spacing the bumps crowd together at low frequencies, and their sum is not flat.</p>
+        </div>
+        <figure class="live not-typeset" id="clocks-bumps" data-fig="clocks-bumps" data-opts='{"mode":"log"}'>
+          <figcaption><i>f</i> · <i>S</i>(<i>f</i>) for ten clocks (thin <b class="k3">green</b>), their sum (thick <b class="k3">green</b>) and the level 1/(2 ln 2) (dashed). <b class="k4">Purple</b>: the peaks, at the corners.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>One clock.</b> The covariance of <i>x</i><sub><i>n</i></sub> and <i>x</i><sub><i>n</i>+<i>m</i></sub> is <i>a</i><sup>|<i>m</i>|</sup>. Its Fourier series is the spectrum: Σ<sub><i>m</i></sub> <i>a</i><sup>|<i>m</i>|</sup> e<sup>−2π<i>ifm</i></sup> = (1 − <i>a</i>²)/(1 − 2<i>a</i> cos 2π<i>f</i> + <i>a</i>²). For large <i>τ</i> and small <i>f</i>, 1 − <i>a</i> ≈ 1/<i>τ</i>, and the denominator is about 1/<i>τ</i>² + (2π<i>f</i>)². This gives the Lorentzian 2<i>τ</i>/(1 + (2π<i>fτ</i>)²). It halves at 2π<i>fτ</i> = 1.</p>
+        <p><b>The bump.</b> Put <i>u</i> = 2π<i>fτ</i>. Then <i>f</i> · 2<i>τ</i>/(1 + <i>u</i>²) = (1/π) · <i>u</i>/(1 + <i>u</i>²) = sech(ln <i>u</i>)/(2π). As a function of ln <i>f</i> it is the same curve for every <i>τ</i>, moved by ln <i>τ</i>.</p>
+        <p><b>The sum.</b> With <i>τ</i><sub><i>j</i></sub> = <i>τ</i><sub>0</sub><i>r</i><sup><i>j</i></sup>, the bumps are spaced by ln <i>r</i>. Far from both ends their sum is close to the integral divided by the spacing: (1/ln <i>r</i>) · ∫ sech(<i>s</i>) d<i>s</i> / (2π) = 1/(2 ln <i>r</i>). So <i>S</i>(<i>f</i>) ≈ 1/(2 ln <i>r</i> · <i>f</i>) for 1/<i>τ</i><sub>max</sub> ≪ 2π<i>f</i> ≪ 1/<i>τ</i><sub>min</sub>. A density of time constants ∝ d<i>τ</i>/<i>τ</i> gives the same: ∫ 2<i>τ</i>/(1 + (2π<i>fτ</i>)²) d<i>τ</i>/<i>τ</i> = [arctan(2π<i>fτ</i>)]/(π<i>f</i>) ≈ 1/(2<i>f</i>) inside the band. For equal steps in <i>τ</i> the integral is ln(1 + (2π<i>fτ</i>)²)/(4π²<i>f</i>²) between the ends: <i>f</i><sup>−2</sup> times a logarithm, steeper than 1/<i>f</i>.</p>
+        <p><b>History</b> (after Milotti, 2002). Johnson (1925) measured an unexpected flicker noise in vacuum tubes. Schottky (1926) modelled it with one relaxation: flat, then 1/<i>f</i><sup>2</sup>. Bernamont (1937) used a spread of relaxation rates. With rates <i>λ</i> uniform between two values and pulses of one size, the spectrum is ∫ d<i>λ</i>/(<i>λ</i>² + <i>ω</i>²); <i>λ</i> = 1/<i>τ</i> turns it into the integral above (up to a factor of 2).</p>
+        <p><b>The dice.</b> A die held for <i>T</i> steps has, averaged over time, the covariance <i>σ</i>² · max(0, 1 − |<i>m</i>|/<i>T</i>) and the spectrum <i>σ</i>² sin²(π<i>fT</i>)/(<i>T</i> sin²(π<i>f</i>)): flat below about 1/<i>T</i>, then falling like <i>f</i><sup>−2</sup> on average. With <i>T</i> = 2<sup><i>k</i></sup> the rows are spaced by a factor 2.</p>
+      </details>
+
+      <div class="prose typeset">
+        <h3>A cheaper program: dice</h3>
+        <p><i class="k2">K</i> clocks cost <i class="k2">K</i> multiplications and <i class="k2">K</i> Gaussian numbers per step. A table of dice does a similar job with two random numbers per step. Row <i>k</i> holds one die, and the program rerolls it once every 2<sup><i>k</i></sup> steps. So row <i>k</i> is a crude clock with a memory of 2<sup><i>k</i></sup> steps. The output is the sum of the rows.</p>
+        <p>The function <span class="k4" data-hl="ctz">ctz(<i>n</i>)</span> counts the trailing zero bits of the step number <i>n</i>. It is <i>j</i> for the odd multiples of 2<sup><i>j</i></sup>, so row <i>j</i> + 1 comes up once every 2<sup><i>j</i>+1</sup> steps.</p>
+      </div>
+
+      <figure class="live wide not-typeset" id="clocks-dice" data-fig="clocks-dice" data-opts='{"K":8}'>
+        <figcaption>Left: the program and its last steps; <b class="k4">purple</b> cells were rerolled at that step. Right: the spectrum of the sum (<b class="k1">blue</b>, 131,072 steps), the exact spectrum (grey) and a line of slope −1 (<b class="k3">green</b>).</figcaption>
+      </figure>
+
+      <div class="prose typeset">
+        <ol class="try">
+          <li>Watch the <span class="k4" data-hl="ctz">purple cells</span>. Row 1 changes every 2 steps, row 2 every 4, row 3 every 8.</li>
+          <li>Set <button class="set" data-for="clocks-dice" data-set='{"K":4}'><i>K</i> = 4</button> <button class="set" data-for="clocks-dice" data-set='{"K":8}'>8</button> <button class="set" data-for="clocks-dice" data-set='{"K":12}'>12</button>. Each new row doubles the longest hold time, so the band of <span class="k3" data-hl="slope">slope −1</span> grows by one octave.</li>
+          <li>Press ♪ Listen. The sound card plays the same program, one step per sample, for 4 seconds.</li>
+        </ol>
+        <p>In Voss's original scheme, which Gardner made known in 1978, every die whose bit changes between <i>n</i> − 1 and <i>n</i> is rerolled (Pachet et al., 2015). McCartney (1999) rerolled one die per step, chosen by the trailing zeros, and added a white row like row 0.</p>
+      </div>
+
+      <div class="trio">
+        <figure class="live not-typeset" id="clocks-k6" data-fig="clocks-octaves" data-opts='{"K":6}'><figcaption><b class="k2">K = 6</b> · a band of one octave</figcaption></figure>
+        <figure class="live not-typeset" id="clocks-k9" data-fig="clocks-octaves" data-opts='{"K":9}'><figcaption><b class="k2">K = 9</b> · four octaves</figcaption></figure>
+        <figure class="live not-typeset" id="clocks-k12" data-fig="clocks-octaves" data-opts='{"K":12}'><figcaption><b class="k2">K = 12</b> · seven octaves; the measured slope stays near −1</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="hurst" data-short="Zoom into a random path">
+      <h2><span class="cell-no">3</span>Zoom into a random path</h2>
+      <p class="hook">Cut a piece out of a random path, stretch it the right way, and it looks like the whole path.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>The <span class="k1" data-hl="B">blue line</span> is a random path <i class="k1" data-hl="B">B</i>. The <span class="k2" data-hl="window">ochre window</span> is 1/4 of its length. The right panel stretches the window by 4 in time and by 4<sup><i class="k2" data-hl="H">H</i></sup> in height. The result is not the same line, but it is the same kind of line: as rough, and as tall as the grey band.</p>
+          <ol class="try">
+            <li>Zoom deeper: <button class="set" data-for="hurst-zoom" data-set='{"depth":1}'><i>k</i> = 1</button> <button class="set" data-for="hurst-zoom" data-set='{"depth":2}'>2</button> <button class="set" data-for="hurst-zoom" data-set='{"depth":3}'>3</button>. At depth <i>k</i> the window is 4<sup>−<i>k</i></sup> long. The stretched piece stays as rough as the whole.</li>
+            <li>Use the Brownian rule, height × 2<sup><i>k</i></sup>, with <button class="set" data-for="hurst-zoom" data-set='{"H":0.75,"depth":2,"rule":"half"}'><i>H</i> = 0.75</button>. The piece comes out too flat: its steps are half as large. With <button class="set" data-for="hurst-zoom" data-set='{"H":0.25,"depth":2,"rule":"half"}'><i>H</i> = 0.25</button> they are twice too large.</li>
+            <li>Drag across the left panel to move the window.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="hurst-zoom" data-fig="hurst" data-opts='{"H":0.7,"depth":1}'>
+          <figcaption><b class="k1">Blue</b>: the path, and the window after the stretch. <b class="k2">Ochre</b>: the window. <b class="hurst-red">Red</b>: a stretch with the wrong height factor. The step-size ratio compares steps at 1/64 of the panel width.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>One rule for every scale</h3>
+        <p>A <em>fractional Brownian motion</em> <i class="k1">B</i> is a random path with <i class="k1">B</i>(0) = 0 and Gaussian values, defined by one rule for its differences:</p>
+        <p class="display-math not-typeset">E (<i class="k1">B</i>(<i>t</i> + <i>d</i>) − <i class="k1">B</i>(<i>t</i>))<sup>2</sup> = <i>d</i><sup> 2<i class="k2">H</i></sup>,&emsp;&emsp;0 &lt; <i class="k2">H</i> &lt; 1</p>
+        <p>The number <i class="k2" data-hl="H">H</i> is the <em>Hurst exponent</em>. Stretch the lag <i>d</i> by 4, and the mean square grows by 4<sup>2<i class="k2">H</i></sup>. So a typical height difference grows by 4<sup><i class="k2">H</i></sup>. That is the whole zoom. <i class="k2">H</i> = 1/2 gives ordinary <a href="/chance/#brownian">Brownian motion</a>. The exponent is named after H. E. Hurst, who studied how to size dams on the Nile. Mandelbrot and Van Ness defined <i class="k1">B</i> in 1968.</p>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>A generator in one FFT</h3>
+          <p>The steps <i class="k1" data-hl="X">X</i><sub><i>k</i></sub> = <i class="k1">B</i>(<i>k</i> + 1) − <i class="k1">B</i>(<i>k</i>) are <em>fractional Gaussian noise</em>. They are not independent. The rule fixes their covariance <i class="k3">γ</i>(<i>k</i>) (derivation below). The method of Davies and Harte makes <i>n</i> steps with exactly this covariance:</p>
+<pre class="hurst-code" aria-label="The generator">r = [γ(0), γ(1), …, γ(n), γ(n−1), …, γ(1)]   <span class="hurst-note"># 2n numbers</span>
+<span class="k3">λ</span> = fft(r)                      <span class="hurst-note"># all ≥ 0</span>
+w[k] = sqrt(<span class="k3">λ</span>[k] / 2n) * (gauss() + i*gauss())
+<span class="k1">X</span> = real(fft(w))[0 : n]        <span class="hurst-note"># exact covariance</span>
+<span class="k1">B</span> = cumsum(<span class="k1">X</span>)</pre>
+          <p>The cost is two FFTs of length 2<i>n</i>. Compare <button class="set" data-for="hurst-steps" data-set='{"H":0.25}'><i>H</i> = 0.25</button> <button class="set" data-for="hurst-steps" data-set='{"H":0.5}'>0.5</button> <button class="set" data-for="hurst-steps" data-set='{"H":0.75}'>0.75</button>. At 0.5 the <span class="k3" data-hl="lambda">weights</span> are flat: white noise.</p>
+        </div>
+        <figure class="live not-typeset" id="hurst-steps" data-fig="hurst-steps" data-opts='{"H":0.75}'>
+          <figcaption><b class="k3">Green</b>: the weights √<i>λ</i><sub><i>k</i></sub>, a filter on white noise. <b class="k1">Blue</b>: the steps <i>X</i><sub><i>k</i></sub>, then the path <i>B</i>, their running sum. The readings compare the covariance of neighbouring steps in this sample with the exact value.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>Memory in the steps</h3>
+        <p>The correlation of two neighbouring steps is</p>
+        <p class="display-math not-typeset"><i class="k3" data-hl="rho">ρ</i><sub>1</sub> = 2<sup>2<i class="k2">H</i> − 1</sup> − 1.</p>
+        <p>For <i class="k2">H</i> &lt; 1/2 it is negative. A step up tends to follow a step down, and the path zigzags: it is <em>anti-persistent</em>. For <i class="k2">H</i> = 1/2 the steps are independent. For <i class="k2">H</i> &gt; 1/2 it is positive, and trends persist. The three paths use the same seed, so only <i class="k2">H</i> differs.</p>
+      </div>
+
+      <div class="trio">
+        <figure class="live not-typeset" id="hurst-low" data-fig="hurst-trio" data-opts='{"H":0.25}'><figcaption><b class="k2">H = 0.25</b>, anti-persistent: <i class="k3">ρ</i><sub>1</sub> = −0.29.</figcaption></figure>
+        <figure class="live not-typeset" id="hurst-half" data-fig="hurst-trio" data-opts='{"H":0.5}'><figcaption><b class="k2">H = 0.5</b>, Brownian: independent steps, <i class="k3">ρ</i><sub>1</sub> = 0.</figcaption></figure>
+        <figure class="live not-typeset" id="hurst-high" data-fig="hurst-trio" data-opts='{"H":0.75}'><figcaption><b class="k2">H = 0.75</b>, persistent: <i class="k3">ρ</i><sub>1</sub> = 0.41.</figcaption></figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The covariance.</b> From 2<i>ab</i> = <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> − (<i>a</i> − <i>b</i>)<sup>2</sup> and the rule: E <i>B</i>(<i>s</i>)<i>B</i>(<i>t</i>) = (<i>s</i><sup>2<i>H</i></sup> + <i>t</i><sup>2<i>H</i></sup> − |<i>t</i> − <i>s</i>|<sup>2<i>H</i></sup>)/2.</p>
+        <p><b>Why the zoom is exact.</b> Replace <i>s</i>, <i>t</i> by <i>as</i>, <i>at</i>: the covariance is multiplied by <i>a</i><sup>2<i>H</i></sup>, which is the covariance of <i>a</i><sup><i>H</i></sup><i>B</i>. A Gaussian process with mean 0 is fixed by its covariance. So <i>B</i>(<i>at</i>) and <i>a</i><sup><i>H</i></sup><i>B</i>(<i>t</i>) have the same law (Dieker, 2004). The rule depends only on <i>d</i>, so a window moved to start at 0 is again a path <i>B</i>.</p>
+        <p><b>The steps.</b> Apply the covariance to <i>X</i><sub><i>j</i></sub> and <i>X</i><sub><i>j</i>+<i>k</i></sub>: <i>γ</i>(<i>k</i>) = (|<i>k</i> − 1|<sup>2<i>H</i></sup> − 2|<i>k</i>|<sup>2<i>H</i></sup> + |<i>k</i> + 1|<sup>2<i>H</i></sup>)/2, with <i>γ</i>(0) = 1. So <i>ρ</i><sub>1</sub> = <i>γ</i>(1) = (2<sup>2<i>H</i></sup> − 2)/2 = 2<sup>2<i>H</i>−1</sup> − 1. It is 0 exactly at <i>H</i> = 1/2.</p>
+        <p><b>The wrong rule.</b> At depth <i>k</i>, a step of the window has the size of a step of the whole path times 4<sup>−<i>kH</i></sup>. A height factor 4<sup><i>k</i>/2</sup> gives the ratio 4<sup><i>k</i>(1/2 − <i>H</i>)</sup>: 0.5 for <i>H</i> = 0.75 at <i>k</i> = 2.</p>
+        <p><b>The generator.</b> The circulant matrix has the first row <i>r</i>. Its eigenvalues are the FFT of <i>r</i>, and its top-left <i>n</i> × <i>n</i> block is the covariance of <i>n</i> steps. If every <i>λ</i><sub><i>k</i></sub> ≥ 0, then the weighted noise has exactly the covariance <i>r</i> after one more FFT (Dieker, 2004, section 2.1.3). The figure shows the smallest <i>λ</i><sub><i>k</i></sub>; it is positive for every <i>H</i> on the slider.</p>
+      </details>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Estimate <i class="k2">H</i> from a sample</h3>
+          <p>Data come without a label. To read <i class="k2">H</i> off a path, compute its mean square difference at the lags <i>d</i> = 1, 2, 4, …, 256:</p>
+          <p class="display-math not-typeset"><i class="k1">V</i>(<i>d</i>) = mean over <i>i</i> of (<i class="k1">B</i>(<i>i</i> + <i>d</i>) − <i class="k1">B</i>(<i>i</i>))<sup>2</sup></p>
+          <p>By the rule, <i class="k1">V</i>(<i>d</i>) ≈ <i>d</i><sup> 2<i class="k2">H</i></sup>: a line of <span class="k3" data-hl="slope">slope 2<i>H</i></span> on log–log axes. Fit the line; half its slope is the estimate <i class="k3" data-hl="slope">Ĥ</i>. Dieker (2004) describes this estimator among the discrete-variations methods.</p>
+          <ol class="try">
+            <li>The first sample has <i class="k2">H</i> = 0.7 and gives <i class="k3">Ĥ</i> = 0.677.</li>
+            <li>Press ↻ New sample several times. On the seeds 1 to 10, <i class="k3">Ĥ</i> lies between 0.66 and 0.75.</li>
+            <li>Set <button class="set" data-for="hurst-estimate" data-set='{"H":0.2,"seed":1}'><i>H</i> = 0.2</button> <button class="set" data-for="hurst-estimate" data-set='{"H":0.5,"seed":1}'>0.5</button> <button class="set" data-for="hurst-estimate" data-set='{"H":0.8,"seed":1}'>0.8</button>. The green line follows the ochre one.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="hurst-estimate" data-fig="hurst-estimate" data-opts='{"H":0.7}'>
+          <figcaption>Top: the sample <i class="k1">B</i>. Bottom: <b class="k1">blue</b> dots, <i>V</i>(<i>d</i>) of this sample; <b class="k3">green</b>, the fitted line of slope 2<i>Ĥ</i>; <b class="k2">ochre, dashed</b>, the exact law <i>d</i><sup>2<i>H</i></sup>.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>The same in two dimensions</h3>
+          <p>A <em>fractional Brownian surface</em> is a height map with the same rule in every direction, with the distance |<i>v</i>| in place of <i>d</i>. <em>Spectral synthesis</em> makes one: weight complex Gaussian numbers by <i>f</i><sup> −(<i class="k2">H</i> + 1)</sup> at the frequency <i>f</i>, then apply one inverse 2D FFT. Cut the map along a <span class="k4" data-hl="cut">line</span>. The heights along it are a path with the same <i class="k2">H</i>. <a href="/work/#terrain">Fractal terrain</a> builds such landscapes and turns them in 3D.</p>
+          <p>Roughness has a dimension. For a self-similar Gaussian model, the graph of a path has dimension 2 − <i class="k2">H</i>, and a surface 3 − <i class="k2">H</i> (Gneiting and Schlather, 2004). Compare <button class="set" data-for="hurst-surface" data-set='{"H":0.3}'><i>H</i> = 0.3</button> <button class="set" data-for="hurst-surface" data-set='{"H":0.8}'>0.8</button>. A grid of frequencies only approximates the surface, so <i class="k3">Ĥ</i> is near <i class="k2">H</i>, not equal to it.</p>
+        </div>
+        <figure class="live not-typeset" id="hurst-surface" data-fig="hurst-surface" data-opts='{"H":0.7}'>
+          <figcaption>Left: the surface from above, stronger blue is higher. <b class="k4">Purple</b>: the cut; drag on the map to move it. Right: the heights along the cut (<b class="k1">blue</b>).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="ruin" data-short="A walk hits a wall">
+      <h2><span class="cell-no">4</span>A walk hits a wall</h2>
+      <p class="hook">Two hundred fair random walks start at the same place and stop at the first wall; most of them stop at the nearer one.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>The program</h3>
+          <p>Two players toss a fair coin. The loser of a toss pays the winner 1 unit. They stop when one player has nothing. The whole game is a short program. Its state is your money <i class="k1" data-hl="k">k</i>. The <em>walls</em> are <span class="k4" data-hl="N">0 and <i>N</i></span>, where <i class="k4">N</i> is the money of both players together.</p>
+<pre class="ruin-code">k = 13            <span class="ruin-note"># your money</span>
+<b>while</b> 0 &lt; k &lt; N:
+    k += +1 with probability p, else −1
+ruined = (k == 0)</pre>
+          <p>One run is a <em>random walk</em> that stops at the first wall. The figure runs 200 walks, with <i class="k4">N</i> = 48 and <i class="k2" data-hl="p">p</i> = 1/2.</p>
+          <ol class="try">
+            <li><button class="set" data-for="ruin-walks" data-set='{"k":13}'><i>k</i> = 13</button> You have 13 of the 48 units. About three walks in four end at <span class="k4">0</span>.</li>
+            <li><button class="set" data-for="ruin-walks" data-set='{"k":24}'><i>k</i> = 24</button> Equal money: about half.</li>
+            <li><button class="set" data-for="ruin-walks" data-set='{"k":40}'><i>k</i> = 40</button> Now the other player is ruined most of the time.</li>
+            <li>Press ↻ New sample. The count changes by a few walks. The fraction stays near the exact value.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="ruin-walks" data-fig="ruin" data-opts='{"k":13}'>
+          <figcaption><b class="k1">Blue</b>: the walks, position against step; five are drawn strong. <b class="k4">Purple</b>: the walls, and a dot where each walk hit one. The readings compare the fraction that ended at 0 with the exact <i class="k3">u</i><sub><i>k</i></sub>.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>The exact answer, computed by a loop</h3>
+          <p>Let <i class="k3" data-hl="u">u</i><sub><i class="k1">k</i></sub> be the probability of ruin from <i class="k1">k</i>. Look at the first step. With probability <i class="k2">p</i> the walk goes to <i class="k1">k</i> + 1, and from there the probability is <i class="k3">u</i><sub><i>k</i>+1</sub>. So</p>
+          <p class="display-math not-typeset"><i class="k3">u</i><sub><i class="k1">k</i></sub> = <i class="k2">p</i> · <i class="k3">u</i><sub><i class="k1">k</i>+1</sub> + <i class="k2">q</i> · <i class="k3">u</i><sub><i class="k1">k</i>−1</sub>,&emsp; <span class="ruin-nb"><i class="k4">u</i><sub>0</sub> = 1,&ensp; <i class="k4">u</i><sub><i>N</i></sub> = 0</span></p>
+          <p>with <i class="k2">q</i> = 1 − <i class="k2">p</i>. A program solves this by <em>value iteration</em>: sweep over the array and replace each entry by its right side, again and again.</p>
+<pre class="ruin-code">u = [1, 0, 0, …, 0]
+<b>repeat</b>:
+    <b>for</b> k <b>in</b> 1 … N−1:
+        u[k] = p·u[k+1] + q·u[k−1]</pre>
+          <p>The first pass gives <i class="k3">u</i><sub><i class="k1">k</i></sub> = <i class="k2">q</i><sup><i class="k1">k</i></sup>: the 1 at the wall shrinks by the factor <i class="k2">q</i> at each step. Later passes fill in the rest, slowly. Compare <button class="set" data-for="ruin-iterate" data-set='{"p":0.5}'><i>p</i> = 0.5</button> <button class="set" data-for="ruin-iterate" data-set='{"p":0.49}'>0.49</button> <button class="set" data-for="ruin-iterate" data-set='{"p":0.47}'>0.47</button>. For <i class="k2">p</i> = 1/2 the answer is a straight line, <i class="k3">u</i><sub><i class="k1">k</i></sub> = 1 − <i class="k1">k</i>/<i class="k4">N</i>. The loop needs 2,032 passes to bring the <span class="k2" data-hl="e">largest error</span> below 0.0001.</p>
+        </div>
+        <figure class="live not-typeset" id="ruin-iterate" data-fig="ruin-iterate" data-opts='{"p":0.5}'>
+          <figcaption><b class="k1">Blue</b>: the array <i>u</i> after the current pass. <b class="k3">Green</b>: the exact <i class="k3">u</i><sub><i>k</i></sub>. <b class="k2">Ochre</b>: the error at each <i>k</i>. <b class="k4">Purple</b>: the two entries that the walls fix.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The fair case.</b> For <i>p</i> = <i>q</i> = 1/2 the equation says <i>u</i><sub><i>k</i>+1</sub> − <i>u</i><sub><i>k</i></sub> = <i>u</i><sub><i>k</i></sub> − <i>u</i><sub><i>k</i>−1</sub>. All steps of <i>u</i> are equal, so <i>u</i> is the straight line from <i>u</i><sub>0</sub> = 1 to <i>u</i><sub><i>N</i></sub> = 0: <i>u</i><sub><i>k</i></sub> = 1 − <i>k</i>/<i>N</i>.</p>
+        <p><b>A biased game.</b> Try <i>u</i><sub><i>k</i></sub> = <i>r</i><sup><i>k</i></sup>. Then <i>p</i><i>r</i>² − <i>r</i> + <i>q</i> = 0, with the roots <i>r</i> = 1 and <i>r</i> = <i>q</i>/<i>p</i>. So <i>u</i><sub><i>k</i></sub> = <i>A</i> + <i>B</i>(<i>q</i>/<i>p</i>)<sup><i>k</i></sup>, and the two walls fix <i>A</i> and <i>B</i>:</p>
+        <p class="display-math not-typeset"><i>u</i><sub><i>k</i></sub> = ((<i>q</i>/<i>p</i>)<sup><i>k</i></sup> − (<i>q</i>/<i>p</i>)<sup><i>N</i></sup>) / (1 − (<i>q</i>/<i>p</i>)<sup><i>N</i></sup>)</p>
+        <p>This is the formula in the MATH2750 notes of Aldridge (Leeds). The tests on this page check it against a direct solve of the same linear system.</p>
+        <p><b>The cost of the loop.</b> The equations form a tridiagonal linear system. Gaussian elimination solves it with a number of operations proportional to <i>N</i>. Value iteration is slower: for <i>p</i> = 1/2 it needs 505, 2,032 and 8,154 passes for <i>N</i> = 24, 48 and 96 (computed on this page). The count grows like <i>N</i>², and each pass costs <i>N</i> operations. The same loop is still useful when the system is too large or too irregular to solve directly.</p>
+      </details>
+
+      <div class="prose typeset">
+        <h3>A small bias is enough</h3>
+        <p>Now let each toss favour the other player a little: <i class="k2">p</i> = 0.49 instead of 0.5. Take <i class="k4">N</i> = 200 and equal money, <i class="k1">k</i> = 100. The three panels show the exact <i class="k3">u</i><sub><i class="k1">k</i></sub> for three values of <i class="k2">p</i>.</p>
+      </div>
+
+      <div class="trio">
+        <figure class="live not-typeset" id="ruin-bias-50" data-fig="ruin-bias" data-opts='{"p":0.5}'><figcaption>A fair game: the <b class="k3">green</b> line. With equal money, ruin has probability 1/2.</figcaption></figure>
+        <figure class="live not-typeset" id="ruin-bias-49" data-fig="ruin-bias" data-opts='{"p":0.49}'><figcaption>A bias of 0.01 per toss bends the curve far above the fair line (dashed).</figcaption></figure>
+        <figure class="live not-typeset" id="ruin-bias-45" data-fig="ruin-bias" data-opts='{"p":0.45}'><figcaption>With <i class="k2">p</i> = 0.45, ruin is almost certain from any start below 150.</figcaption></figure>
+      </div>
+
+      <div class="prose typeset">
+        <p>With <i class="k2">p</i> = 0.49 and equal money you are ruined with probability 0.982. With 150 of the 200 units it is still 0.865. The reason: after <i>n</i> tosses the bias moves the walk by (<i class="k2">q</i> − <i class="k2">p</i>) · <i>n</i> on average, but the fair noise has a standard deviation of only about √<i>n</i>. Over a long game the drift wins.</p>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>How long it takes</h3>
+          <p>Let <i class="k3" data-hl="D">D</i><sub><i class="k1">k</i></sub> be the mean number of steps from <i class="k1">k</i> until a wall. For a fair game it is the product of the two fortunes:</p>
+          <p class="display-math not-typeset"><i class="k3">D</i><sub><i class="k1">k</i></sub> = <i class="k1">k</i> · (<i class="k4">N</i> − <i class="k1">k</i>)</p>
+          <p>The histogram counts the <span class="k1" data-hl="k">stopping times</span> of 2,000 walks.</p>
+          <ol class="try">
+            <li><button class="set" data-for="ruin-durations" data-set='{"k":24}'><i>k</i> = 24</button> The mean is 576. Half of the walks end within 426 steps. But 11% take more than twice the mean, and the <span class="k4" data-hl="T">longest</span> takes 3,784.</li>
+            <li><button class="set" data-for="ruin-durations" data-set='{"k":6}'><i>k</i> = 6</button> The mean falls to 252. The longest walk still takes 2,904 steps, more than 11 times the mean.</li>
+            <li><button class="set" data-for="ruin-durations" data-set='{"log":true}'>log count</button> On a log scale the rare long walks become visible. Press ↻ New sample and watch the far right.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="ruin-durations" data-fig="ruin-durations" data-opts='{"k":24}'>
+          <figcaption><b class="k1">Blue</b>: the stopping times of 2,000 walks with <i>N</i> = 48 (seeded), and their mean (dashed). <b class="k3">Green</b>: the exact mean <i>k</i>(<i>N</i> − <i>k</i>). <b class="k4">Purple</b>: the longest walk.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The mean duration.</b> Condition on the first step again. One step is spent, and the walk continues from <i>k</i> + 1 or <i>k</i> − 1, each with probability 1/2:</p>
+        <p class="display-math not-typeset"><i>D</i><sub><i>k</i></sub> = 1 + (<i>D</i><sub><i>k</i>+1</sub> + <i>D</i><sub><i>k</i>−1</sub>) / 2,&emsp; <span class="ruin-nb"><i>D</i><sub>0</sub> = <i>D</i><sub><i>N</i></sub> = 0</span></p>
+        <p>So the second difference <i>D</i><sub><i>k</i>+1</sub> − 2<i>D</i><sub><i>k</i></sub> + <i>D</i><sub><i>k</i>−1</sub> = −2 is constant. A quadratic with this second difference is −<i>k</i>² + <i>bk</i> + <i>c</i>. The walls give <i>c</i> = 0 and <i>b</i> = <i>N</i>, so <i>D</i><sub><i>k</i></sub> = <i>k</i>(<i>N</i> − <i>k</i>). Meyer's slides for MIT 6.042 call this “initial stake · intended profit”: from 1 dollar to 1,000 dollars takes 999 bets on average.</p>
+        <p><b>A biased game.</b> Then <i>D</i><sub><i>k</i></sub> = (<i>k</i> − <i>N</i>(1 − <i>u</i><sub><i>k</i></sub>)) / (<i>q</i> − <i>p</i>) (Aldridge's notes). With <i>p</i> = 0.49 and <i>N</i> = 200 it gives 4,820 steps from <i>k</i> = 100, against 10,000 in a fair game.</p>
+        <p><b>The martingale view.</b> In a fair game your money is a <em>martingale</em>: its expected next value is its present value. The optional stopping theorem then gives E[money at the end] = <i>k</i>, so the probability to reach <i>N</i> is <i>k</i>/<i>N</i>. The same theorem applied to (money)² − (steps) gives the mean duration <i>k</i>(<i>N</i> − <i>k</i>). Both proofs are in Lecture 8 of the Cambridge course Probability and Computation.</p>
+        <p><b>The tail, measured.</b> From <i>k</i> = 24 with seed 1, 11% of the 2,000 walks last more than twice the mean, and 53 of them more than three times the mean (computed on this page). A long walk is one that keeps away from both walls; that is rare, but not very rare.</p>
+      </details>
+    </section>
+
+    <section class="chapter" id="arcsine" data-short="How unfair a fair game looks">
+      <h2><span class="cell-no">5</span>How unfair a fair game looks</h2>
+      <p class="hook">In a fair coin game, one player is usually ahead for most of the game, not for half of it.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>Two players, <span class="k1">Blue</span> and <span class="k2">Ochre</span>, toss a fair coin 2<i>n</i> times. Heads gives Blue a point, tails gives Ochre a point. The state of the program is one number, the <em>lead</em> <i class="k1" data-hl="s">s</i>: Blue's points minus Ochre's points.</p>
+<pre class="arcsine-code not-typeset" aria-label="The program"><span class="k1">s</span> = 0;  <span class="k1">K</span> = 0           <span class="arcsine-note"># the lead, the steps ahead</span>
+<b>for</b> t <b>in</b> 1 … 2n:
+    prev = <span class="k1">s</span>
+    <span class="k1">s</span> = <span class="k1">s</span> + (1 <b>if</b> rng() &lt; 0.5 <b>else</b> −1)
+    <b>if</b> <span class="k1">s</span> &gt; 0 <b>or</b> (<span class="k1">s</span> == 0 <b>and</b> prev &gt; 0):
+        <span class="k1">K</span> = <span class="k1">K</span> + 1</pre>
+          <p>A step <em>counts as ahead</em> for Blue if <i class="k1">s</i> &gt; 0 after it, or if <i class="k1">s</i> = 0 after it and <i class="k1">s</i> &gt; 0 before it. So each step belongs to exactly one player, and <i class="k1" data-hl="ahead">K</i>, Blue's number of steps ahead, is always even.</p>
+          <ol class="try">
+            <li>Read the game of 1,000 tosses. Blue is ahead for 91.8 % of it. The <span class="k4" data-hl="tie">last tie</span> is at toss 376.</li>
+            <li>Press ↻ New game ten times. In about two games of three, one colour covers at least three quarters of the time.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="arcsine-game" data-fig="arcsine" data-opts='{"seed":1}'>
+          <figcaption>The lead <i class="k1">s</i> after each toss of one seeded game. <b class="k1">Blue</b>: steps where Blue is ahead. <b class="k2">Ochre</b>: steps where Ochre is ahead. <b class="k4">Purple</b>: the last tie. ↻ New game takes the next seed.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Four thousand games</h3>
+          <p>Now the program plays 4,000 games of 200 tosses and records the fraction <i class="k1" data-hl="ahead">a</i> = <i class="k1">K</i>/2<i>n</i> of the time Blue is ahead. The histogram does not peak at 1/2. It is lowest there. The green curve is the <em>arcsine density</em>:</p>
+          <p class="display-math not-typeset"><i class="k3" data-hl="density">f</i>(<i class="k1">a</i>) = 1 / (π √(<i class="k1">a</i> (1 − <i class="k1">a</i>)))</p>
+          <ol class="try">
+            <li><button class="set" data-for="arcsine-many" data-set='{"mode":"ahead"}'>time ahead</button> The bands “at most 10 % or at least 90 %” and “40 % to 60 %” have the same width. The first holds about three times as many games.</li>
+            <li><button class="set" data-for="arcsine-many" data-set='{"mode":"coin"}'>independent coin each step</button> A new coin decides each step, with no running sum. The fractions pile up near 1/2.</li>
+            <li><button class="set" data-for="arcsine-many" data-set='{"mode":"tie"}'>last tie</button> The time of the last tie, as a fraction of the game, has the same histogram.</li>
+            <li><button class="set" data-for="arcsine-many" data-set='{"mode":"peak"}'>time of peak</button> The time when Blue first reaches its highest lead follows the same U-shaped curve: the third arcsine law.</li>
+          </ol>
+          <p>The difference is memory. In the walk, the new lead is the old lead ± 1, so a lead of 10 points needs at least 10 steps to disappear.</p>
+        </div>
+        <figure class="live not-typeset" id="arcsine-many" data-fig="arcsine-many" data-opts='{"mode":"ahead","seed":1}'>
+          <figcaption><b class="k1">Blue bars</b>: the share of games in each bin, divided by the bin width. <b class="k3">Green</b>: the arcsine density <i class="k3">f</i>. ↻ New sample changes the seed.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>The exact law</h3>
+        <p>Let <i>u</i><sub>2<i>m</i></sub> be the probability that a fair walk is back at 0 after 2<i>m</i> steps. Of the 4<sup><i>m</i></sup> paths, C(2<i>m</i>, <i>m</i>) end at 0, so <i>u</i><sub>2<i>m</i></sub> = C(2<i>m</i>, <i>m</i>)/4<sup><i>m</i></sup>. A loop computes it without large numbers: <i>u</i> ← <i>u</i> · (2<i>m</i> − 1)/(2<i>m</i>). For a game of 2<i>n</i> tosses,</p>
+        <p class="display-math not-typeset"><span class="k1" data-hl="law">P(<i>K</i> = 2<i>k</i>)</span> = <i>u</i><sub>2<i>k</i></sub> · <i>u</i><sub>2<i>n</i> − 2<i>k</i></sub>,&emsp;<i>k</i> = 0, 1, …, <i>n</i>.</p>
+        <p>The law is largest at the ends and smallest in the middle. For 200 tosses, Blue is 8.9 times as likely to be ahead on all 200 steps as on exactly 100. The law is due to Chung and Feller (1949); Grinstead and Snell prove it (Theorem 12.4).</p>
+      </div>
+
+      <div class="trio">
+        <figure class="live not-typeset" id="arcsine-exact-10" data-fig="arcsine-exact" data-opts='{"n":5}'><figcaption><b class="k1">Blue</b>: <i>n</i> · P(<i>K</i> = 2<i>k</i>) at <i>a</i> = <i>k</i>/<i>n</i>, for 10 tosses. <b class="k3">Green</b>: the density <i class="k3">f</i>.</figcaption></figure>
+        <figure class="live not-typeset" id="arcsine-exact-40" data-fig="arcsine-exact" data-opts='{"n":20}'><figcaption>40 tosses. The stems move toward the green curve.</figcaption></figure>
+        <figure class="live not-typeset" id="arcsine-exact-200" data-fig="arcsine-exact" data-opts='{"n":100}'><figcaption>200 tosses: the law of the histogram above, exact.</figcaption></figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>First returns.</b> Let <i>f</i><sub>2<i>j</i></sub> be the probability that the first return to 0 is at step 2<i>j</i>. Split a path that is at 0 at step 2<i>m</i> at its first return: <i>u</i><sub>2<i>m</i></sub> = Σ<sub><i>j</i>=1…<i>m</i></sub> <i>f</i><sub>2<i>j</i></sub> <i>u</i><sub>2<i>m</i>−2<i>j</i></sub> for <i>m</i> ≥ 1 (Grinstead and Snell, Theorem 12.2).</p>
+        <p><b>Induction.</b> Write <i>b</i><sub>2<i>k</i>,2<i>m</i></sub> for P(<i>K</i> = 2<i>k</i>) in a game of 2<i>m</i> tosses. For 0 &lt; <i>k</i> &lt; <i>m</i> the walk returns to 0 before the end, first at some 2<i>j</i>. Before it, the walk is above the axis or below it, with probability 1/2 each. Above, the first 2<i>j</i> steps are ahead; below, none are. So <i>b</i><sub>2<i>k</i>,2<i>m</i></sub> = ½ Σ <i>f</i><sub>2<i>j</i></sub> <i>b</i><sub>2<i>k</i>−2<i>j</i>,2<i>m</i>−2<i>j</i></sub> + ½ Σ <i>f</i><sub>2<i>j</i></sub> <i>b</i><sub>2<i>k</i>,2<i>m</i>−2<i>j</i></sub>. Put in <i>b</i> = <i>u</i> · <i>u</i> for shorter games and use the first-return sum twice: the result is ½ <i>u</i><sub>2<i>m</i>−2<i>k</i></sub><i>u</i><sub>2<i>k</i></sub> + ½ <i>u</i><sub>2<i>k</i></sub><i>u</i><sub>2<i>m</i>−2<i>k</i></sub>. The end cases <i>k</i> = 0 and <i>k</i> = <i>m</i> are <i>u</i><sub>2<i>m</i></sub>, the probability that a walk never goes below 0 in 2<i>m</i> steps (exercises 12.1.7–8).</p>
+        <p><b>The density.</b> By Stirling's formula, <i>u</i><sub>2<i>m</i></sub> ≈ 1/√(π<i>m</i>). So P(<i>K</i> = 2<i>k</i>) ≈ 1/(π√(<i>k</i>(<i>n</i> − <i>k</i>))) = (1/<i>n</i>) · <i>f</i>(<i>k</i>/<i>n</i>). The integral of <i>f</i> from 0 to <i>a</i> is <i>F</i>(<i>a</i>) = (2/π) arcsin √<i>a</i>.</p>
+        <p><b>The last tie and the peak.</b> A path with its last tie at step 2<i>k</i> is a path of 2<i>k</i> steps that ends at 0, then a path of 2<i>n</i> − 2<i>k</i> steps with no tie. The second part has the probability <i>u</i><sub>2<i>n</i>−2<i>k</i></sub>, so the last tie has the same law (Grinstead and Snell, section 12.3 and exercises 12.1.6–7). Likewise, the time <i>T</i><sub>max</sub> of the first maximum obeys P(<i>T</i><sub>max</sub> = 0) = <i>u</i><sub>2<i>n</i></sub> and P(<i>T</i><sub>max</sub> = <i>t</i>) = ½ <i>u</i><sub>2⌊<i>t</i>/2⌋</sub> · <i>u</i><sub>2<i>n</i>−2⌊<i>t</i>/2⌋</sub> for 1 ≤ <i>t</i> ≤ 2<i>n</i>, giving the same arcsine limit. The tests of this page check all three laws against every path of up to 20 tosses.</p>
+      </details>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Numbers that surprise</h3>
+          <p>The area under the green curve from 0 to <i>a</i> is <i>F</i>(<i>a</i>) = (2/π) arcsin √<i>a</i>, the <em>arcsine distribution</em>. For long games and <i class="k4" data-hl="a">a</i> ≥ 1/2, one of the players is ahead for at least the fraction <i class="k4">a</i> of the time with probability 2 − (4/π) arcsin √<i class="k4">a</i>.</p>
+          <ol class="try">
+            <li><button class="set" data-for="arcsine-tails" data-set='{"a":0.75,"n":100}'><i>a</i> = 75 %</button> The limit is exactly 2/3, because arcsin √(3/4) = π/3.</li>
+            <li><button class="set" data-for="arcsine-tails" data-set='{"a":0.9,"n":100}'><i>a</i> = 90 %</button> 42.4 % for 200 tosses, 41.0 % in the limit: about two games in five.</li>
+            <li><button class="set" data-for="arcsine-tails" data-set='{"a":0.99,"n":10}'>99 %, 20 tosses</button> <button class="set" data-for="arcsine-tails" data-set='{"a":0.99,"n":1000}'>2,000 tosses</button> The exact value falls toward the limit as the game grows.</li>
+          </ol>
+          <p>For <a href="/chance/#brownian">Brownian motion</a>, the limit of such walks, the law is attributed to Paul Lévy (1939). Feller wrote that “even sophisticated colleagues doubted that coins actually misbehave as theory predicts” (quoted by Grinstead and Snell).</p>
+        </div>
+        <figure class="live not-typeset" id="arcsine-tails" data-fig="arcsine-tails" data-opts='{"a":0.9,"n":100}'>
+          <figcaption><b class="k1">Blue stems</b>: the exact law, strong where one player is ahead at least <i class="k4">a</i> of the time. <b class="k4">Purple</b>: the thresholds 1 − <i class="k4">a</i> and <i class="k4">a</i>. <b class="k3">Green</b>: the density.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="zeros" data-short="The dust of zeros">
+      <h2><span class="cell-no">6</span>The dust of zeros</h2>
+      <p class="hook">Mark every step where a fair random walk is back at zero: the marks form a dust, with clusters inside clusters.</p>
+
+      <div class="row zeros-intro">
+        <div class="text typeset">
+          <p>A <em>simple random walk</em> is a program with one integer of state, <i class="k1" data-hl="s">s</i>. Each step adds +1 or −1, chosen by a fair coin from a seeded random number generator. When the state is back at 0, the program records the step number <i>t</i>. The recorded list is the <em>zero set</em> of the walk.</p>
+          <pre class="zeros-code" aria-label="The program"><span class="k1">s</span> ← 0
+<b>for</b> t <b>in</b> 1 … L:
+    <span class="k1">s</span> ← <span class="k1">s</span> + coin()      <span class="zeros-note"># +1 or −1, fair</span>
+    <b>if</b> <span class="k1">s</span> = 0: record(<span class="k4">t</span>)</pre>
+          <p>Below, the program runs for <i>L</i> = 2<sup>16</sup> = 65,536 steps. The <span class="k4" data-hl="zero">zeros</span> are not spread evenly. They come in clusters, separated by long gaps.</p>
+        </div>
+        <div class="text typeset">
+          <ol class="try">
+            <li>Move <span class="k2" data-hl="w">window 1</span>. It centres on the zero nearest to the slider. Its picture looks like the whole run.</li>
+            <li>Move <span class="k2" data-hl="w">window 2</span>. The same pattern appears at 1/64 of the length.</li>
+            <li>Compare walks <button class="set" data-for="zeros-walk" data-set='{"seed":4}'>seed 4</button> <button class="set" data-for="zeros-walk" data-set='{"seed":9}'>seed 9</button> <button class="set" data-for="zeros-walk" data-set='{"seed":7}'>seed 7</button>. Seed 7 returns only 8 times.</li>
+          </ol>
+          <p>Random Cantor sets, made by cutting at random, look alike: see <a href="/chance/#cantor">Random Cantor sets</a>.</p>
+        </div>
+      </div>
+
+      <figure class="live wide not-typeset" id="zeros-walk" data-fig="zeros" data-opts='{"seed":4}'>
+        <figcaption><b class="k1">Blue</b>: the state <i class="k1">s</i> against the step <i>t</i>. <b class="k4">Purple</b> ticks: the recorded zeros. <b class="k2">Ochre</b> frames: the zoom windows, each 1/8 of the band above; drag on the top two bands or move the sliders. Each band has its own vertical scale.</figcaption>
+      </figure>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Count the boxes that hold a zero</h3>
+          <p>Cut the run into boxes of <i class="k2" data-hl="delta">b</i> steps. As a fraction of the run, the box size is <i class="k2" data-hl="delta">δ</i> = <i class="k2">b</i>/<i>L</i>. Let <i class="k1" data-hl="N">N</i>(<i class="k2">δ</i>) be the number of boxes with at least one zero. For a full segment, <i class="k1">N</i> = 1/<i class="k2">δ</i>. For the dust, <i class="k1">N</i> grows more slowly:</p>
+          <p class="display-math not-typeset"><i class="k1">N</i>(<i class="k2">δ</i>) ∝ <i class="k2">δ</i><sup>−<i class="k3" data-hl="D">D</i></sup>,&emsp;<i class="k3" data-hl="D">D</i> = 1/2</p>
+          <p>On log–log axes the counts lie near a line of slope −<i class="k3">D</i>. The exponent <i class="k3">D</i> is the <em>box-counting dimension</em> of the set.</p>
+          <ol class="try">
+            <li>Set <button class="set" data-for="zeros-boxes" data-set='{"k":12}'><i>b</i> = 4,096</button> <button class="set" data-for="zeros-boxes" data-set='{"k":9}'>512</button> <button class="set" data-for="zeros-boxes" data-set='{"k":6}'>64</button> <button class="set" data-for="zeros-boxes" data-set='{"k":3}'>8</button>. Boxes 8 times smaller give about 3 times as many full boxes (√8 ≈ 2.8), not 8 times.</li>
+            <li>Press ↻ New walk a few times. The slope changes from walk to walk; most walks give −0.4 to −0.6. The mean count of 200 walks gives a slope close to −0.5.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="zeros-boxes" data-fig="zeros-boxes" data-opts='{"seed":4,"k":9}'>
+          <figcaption>Top: the same run in boxes of <i class="k2">b</i> steps; <b class="k2">ochre</b> boxes hold a <b class="k4">zero</b>. Bottom: <b class="k1">blue</b> dots, <i class="k1">N</i>(<i class="k2">δ</i>); filled dots are fitted. Dashed: the fitted line. <b class="k3">Green</b>: slope −1/2.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The limit.</b> With time scaled by <i>L</i> and height by √<i>L</i>, the walk tends to Brownian motion (Donsker's invariance principle; Mörters and Peres, Theorem 5.22). The zero set of Brownian motion has Hausdorff dimension 1/2, with probability one (Theorem 4.24). It is a closed set with no isolated points (Theorem 2.25). A finite walk shows the power law only between the step and the length of the run.</p>
+        <p><b>The box count in the proof.</b> Cut [0, 1] into the 2<sup><i>k</i></sup> intervals of length 2<sup>−<i>k</i></sup>. An interval (<i>a</i>, <i>a</i> + ε) holds a zero with probability at most <i>C</i> √(ε/(<i>a</i> + ε)) (Lemma 4.22). Summed over the intervals, the expected number of boxes with a zero is at most a constant times 2<sup><i>k</i>/2</sup> = δ<sup>−1/2</sup>. This gives the box-counting upper bound 1/2, and because Hausdorff dimension never exceeds box-counting dimension, it gives the same upper bound for Hausdorff dimension. A lower bound by a measure on the zeros gives 1/2 for both.</p>
+        <p><b>The lattice.</b> The walk can be at 0 only at even steps. A box of 1 or 2 steps holds at most one even step, so <i>N</i> is the same for <i>b</i> = 1 and 2. The fit therefore uses the boxes of 8 to 4,096 steps; larger boxes are fewer than 16.</p>
+        <p><b>How many zeros.</b> The expected number of returns up to step <i>L</i> = 2<i>M</i> is Σ<sub><i>m</i>=1…<i>M</i></sub> <i>u</i>(<i>m</i>) = (2<i>M</i> + 1) <i>u</i>(<i>M</i>) − 1 ≈ √(2<i>L</i>/π), with <i>u</i>(<i>m</i>) from the next section (Grinstead and Snell, Example 12.3). For <i>L</i> = 65,536 this is 203.3: four times as many steps give only twice as many zeros.</p>
+      </details>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Why there are gaps of every size</h3>
+          <p>Start a walk at 0 and run it until its first return. Call the number of steps <i class="k1" data-hl="T">T</i>, the <em>first return time</em>. The walk is still away after 2<i>n</i> steps with the probability</p>
+          <p class="display-math not-typeset"><i>P</i>(<i class="k1">T</i> &gt; 2<i>n</i>) = <span data-hl="exact">C(2<i>n</i>, <i>n</i>) / 4<sup><i>n</i></sup></span> ≈ <span class="k3" data-hl="slope">1/√(π<i>n</i>)</span></p>
+          <p>This is also the probability that the walk is at 0 at step 2<i>n</i>; call it <i>u</i>(<i>n</i>). The tail falls slowly, like <i>n</i><sup>−1/2</sup>. About 8 % of walks are still away after 100 steps, and 0.8 % after 10,000.</p>
+          <p>After each return the walk starts again with the same law. So the gaps are a sample from this slow tail: they come in every size. The mean of <i class="k1">T</i> is even infinite.</p>
+          <ol class="try">
+            <li>Run <button class="set" data-for="zeros-tail" data-set='{"n":1000}'>1,000 walks</button> <button class="set" data-for="zeros-tail" data-set='{"n":100000}'>100,000 walks</button>. The blue dots come closer to the solid curve.</li>
+            <li>Compare the measured and the exact <i>P</i>(<i class="k1">T</i> &gt; 100).</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="zeros-tail" data-fig="zeros-tail" data-opts='{"n":10000}'>
+          <figcaption>Log–log axes. Solid line: the exact tail <i>P</i>(<i class="k1">T</i> &gt; 2<i>n</i>). <b class="k3">Green</b>, dashed: 1/√(π<i>n</i>), slope −1/2. <b class="k1">Blue</b> dots: the fraction of simulated walks still away after 2<i>n</i> steps. Each walk stops at 16,384 steps.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>Returns.</b> A walk of 2<i>m</i> steps ends at 0 when it has <i>m</i> steps up and <i>m</i> down. There are C(2<i>m</i>, <i>m</i>) such walks among the 4<sup><i>m</i></sup> equally likely ones, so <i>u</i>(<i>m</i>) = C(2<i>m</i>, <i>m</i>)/4<sup><i>m</i></sup> (Grinstead and Snell, Theorem 12.1).</p>
+        <p><b>First returns.</b> The probability that the first return is at step 2<i>m</i> is <i>f</i>(<i>m</i>) = <i>u</i>(<i>m</i>)/(2<i>m</i> − 1) (Theorem 12.3). Since <i>u</i>(<i>m</i> − 1)/<i>u</i>(<i>m</i>) = 2<i>m</i>/(2<i>m</i> − 1), this equals <i>u</i>(<i>m</i> − 1) − <i>u</i>(<i>m</i>). The sum telescopes: <i>P</i>(<i>T</i> ≤ 2<i>n</i>) = <i>f</i>(1) + … + <i>f</i>(<i>n</i>) = 1 − <i>u</i>(<i>n</i>). So <i>P</i>(<i>T</i> &gt; 2<i>n</i>) = <i>u</i>(<i>n</i>). As <i>u</i>(<i>n</i>) → 0, the walk returns with probability 1.</p>
+        <p><b>The slope.</b> Stirling's formula gives <i>u</i>(<i>n</i>) ∼ 1/√(π<i>n</i>) (Grinstead and Snell, Exercise 12.1.4). On log–log axes this is a line of slope −1/2.</p>
+        <p><b>The infinite mean.</b> For a count, E[<i>T</i>] = Σ<sub><i>k</i>≥0</sub> <i>P</i>(<i>T</i> &gt; <i>k</i>). <i>T</i> is even, so <i>P</i>(<i>T</i> &gt; 2<i>n</i> + 1) = <i>P</i>(<i>T</i> &gt; 2<i>n</i>), and E[<i>T</i>] = 2 Σ<sub><i>n</i>≥0</sub> <i>u</i>(<i>n</i>). The terms fall like 1/√(π<i>n</i>), too slowly for the sum to converge. A program that waits at most 2<i>N</i> steps sees the mean E[min(<i>T</i>, 2<i>N</i>)] = 2(2<i>N</i> − 1) <i>u</i>(<i>N</i> − 1) ≈ 4√(<i>N</i>/π). It grows without bound as the limit grows.</p>
+      </details>
+
+      <div class="prose typeset">
+        <h3>The longest gap</h3>
+        <p>Cut a run at its zeros. The pieces are the <em>gaps</em>. The piece after the last zero counts too, although the walk has not come back yet. Because the tail of <i class="k1">T</i> is slow, one <span class="k4" data-hl="gap">gap</span> often takes much of the run. Three walks of 4,096 steps, seeds 1, 2 and 3:</p>
+      </div>
+
+      <div class="trio">
+        <figure class="live not-typeset" id="zeros-gap-1" data-fig="zeros-gap" data-opts='{"seed":1}'><figcaption>Seed 1</figcaption></figure>
+        <figure class="live not-typeset" id="zeros-gap-2" data-fig="zeros-gap" data-opts='{"seed":2}'><figcaption>Seed 2</figcaption></figure>
+        <figure class="live not-typeset" id="zeros-gap-3" data-fig="zeros-gap" data-opts='{"seed":3}'><figcaption>Seed 3</figcaption></figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <p>Now take 1,000 walks of 4,096 steps, seeds 1 to 1,000. On average the <span class="k4" data-hl="gap">longest gap</span> takes 62 % of the run. In 63 % of the walks it is longer than all the other gaps together.</p>
+          <p>So a run of fair coin flips is mostly one long excursion. The returns crowd into a small part of the time. The chapter on the <a href="#arcsine">arcsine law</a> measures a related share: the time spent above zero.</p>
+        </div>
+        <figure class="live not-typeset" id="zeros-share" data-fig="zeros-share">
+          <figcaption><b class="k4">Purple</b> bars: the number of walks whose longest gap takes each share of the run. <b class="k3">Green</b>: the <span data-hl="mean">mean share</span>. Ticks 1, 2, 3: the three walks above.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="levy" data-short="Rare large jumps">
+      <h2><span class="cell-no">7</span>Rare large jumps</h2>
+      <p class="hook">For some random numbers, the mean of a million samples is no better than one sample.</p>
+
+      <div class="prose typeset">
+        <p>A common program estimates a quantity by averaging: draw a sample, add it to a sum, divide by the count. Here are three <em>generators</em>, each one line. Each turns uniform numbers <i>u</i> from a seeded generator into a sample <i class="k1" data-hl="mean">x</i>.</p>
+<pre class="levy-code">gauss()  = sqrt(−2·ln(1 − u₁)) · cos(2π·u₂)   <span class="levy-note"># Box–Muller</span>
+cauchy() = tan(π·(u − 1/2))
+levy()   = 1 / gauss()²                        <span class="levy-note"># always positive</span>
+
+sum, n = 0, 0
+<b>repeat</b>: <span class="k1">x</span> = draw();  sum += <span class="k1">x</span>;  n += 1;  <span class="k1">mean</span> = sum / n</pre>
+      </div>
+
+      <figure class="live wide not-typeset" id="levy-run" data-fig="levy" data-opts='{"seed":1}'>
+        <figcaption><b class="k1">Blue</b>: the running mean of one seeded run, with <i>n</i> on a log scale. <b class="k3">Green band</b>: the middle half of all possible means after <i>n</i> samples, exact. The Lévy panel has a log scale.</figcaption>
+      </figure>
+
+      <div class="prose typeset">
+        <p>Stop the three programs after <button class="set" data-for="levy-run" data-set='{"n":100}'><i>n</i> = 100</button> <button class="set" data-for="levy-run" data-set='{"n":10000}'>10,000</button> <button class="set" data-for="levy-run" data-set='{"n":1000000}'>1,000,000</button> samples. The Gaussian mean closes in on 0. The Cauchy mean jumps each time one sample is huge, and its <span class="k3" data-hl="band">band</span> does not get narrower. The Lévy mean climbs in steps, together with its band.</p>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>A width that needs no variance</h3>
+          <p>The Cauchy and Lévy laws have no finite variance, so the usual error bar σ/√<i>n</i> does not exist. Use the <em>interquartile range</em> instead: the distance between the 25 % and the 75 % points of a law. It is always finite. For the mean of <i>n</i> samples it is a power of <i>n</i>:</p>
+          <p class="display-math not-typeset"><span class="k1" data-hl="iqr">IQR</span>(mean of <i>n</i>) = IQR(1) · <i>n</i><sup><span class="k3" data-hl="slope">1/<i class="k2">α</i> − 1</span></sup></p>
+          <p>Here <i class="k2" data-hl="alpha">α</i> is the <em>index</em> of the law: 2, 1 and ½. Compare</p>
+          <ol class="try">
+            <li><button class="set" data-for="levy-width" data-set='{"law":"gauss"}'>Gaussian</button> The width shrinks like <i>n</i><sup>−1/2</sup>.</li>
+            <li><button class="set" data-for="levy-width" data-set='{"law":"cauchy"}'>Cauchy</button> The width stays at 2. The mean of <i>n</i> Cauchy numbers is again a Cauchy number.</li>
+            <li><button class="set" data-for="levy-width" data-set='{"law":"levy"}'>Lévy</button> The width grows like <i>n</i>.</li>
+          </ol>
+          <p>With seed 1 the measured slopes are −0.51, −0.01 and 1.00.</p>
+        </div>
+        <figure class="live not-typeset" id="levy-width" data-fig="levy-width" data-opts='{"law":"cauchy","seed":1}'>
+          <figcaption><b class="k1">Blue dots</b>: the IQR of 400 means of <i>n</i> samples. <b class="k3">Green</b>: the exact width, slope 1/<i>α</i> − 1. Grey: the other two laws.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>Why the shape survives.</b> A law is <em>stable</em> if the sum of independent copies has the same shape: <i>X</i><sub>1</sub> + … + <i>X</i><sub><i>n</i></sub> has the law of <i>c</i><sub><i>n</i></sub><i>X</i> + <i>d</i><sub><i>n</i></sub>. The only possible scale is <i>c</i><sub><i>n</i></sub> = <i>n</i><sup>1/<i>α</i></sup> with 0 &lt; <i>α</i> ≤ 2 (Nolan, chapter 1). All three laws here have <i>d</i><sub><i>n</i></sub> = 0. Divide by <i>n</i>: the mean has the law of <i>n</i><sup>1/<i>α</i> − 1</sup><i>X</i>. Every quantile, and so the IQR, is multiplied by the same factor.</p>
+        <p><b>The symmetric case in one line.</b> The characteristic function of a symmetric stable law with scale 1 is φ(<i>t</i>) = E e<sup><i>itX</i></sup> = e<sup>−|<i>t</i>|<sup><i>α</i></sup></sup>. For the mean of <i>n</i> copies, φ(<i>t</i>/<i>n</i>)<sup><i>n</i></sup> = e<sup>−<i>n</i>|<i>t</i>/<i>n</i>|<sup><i>α</i></sup></sup> = φ(<i>n</i><sup>1/<i>α</i> − 1</sup><i>t</i>). With <i>α</i> = 2 this is the Gaussian with variance 2; with <i>α</i> = 1 it is the Cauchy law, and the factor is <i>n</i><sup>0</sup> = 1.</p>
+        <p><b>The Lévy law.</b> 1/<i>Z</i><sup>2</sup> is stable with <i>α</i> = ½, and scales add as <i>γ</i><sup><i>α</i></sup> = <i>γ</i><sub>1</sub><sup><i>α</i></sup> + <i>γ</i><sub>2</sub><sup><i>α</i></sup> (Nolan, Proposition 1.17). So <i>n</i> copies sum to <i>n</i><sup>2</sup> · 1/<i>Z</i><sup>2</sup>, and the mean is <i>n</i> times one sample.</p>
+        <p><b>The quartiles.</b> Gaussian: ±0.674. Cauchy: ±1, since P(<i>X</i> ≤ <i>x</i>) = ½ + arctan(<i>x</i>)/π. Lévy: P(1/<i>Z</i><sup>2</sup> ≤ <i>x</i>) = P(|<i>Z</i>| ≥ 1/√<i>x</i>), which gives 0.756 and 9.85. A test on this page checks the law of the mean of 1,000 Cauchy numbers against the Cauchy law (Kolmogorov–Smirnov distance 0.014 for 2,000 means).</p>
+      </details>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Heavy tails</h3>
+          <p>Count the samples whose size is above <i>r</i>. The <em>tail</em> P(|<i class="k1" data-hl="x">X</i>| &gt; <i>r</i>) of the Gaussian falls faster than any power of <i>r</i>. The Cauchy tail is a power law:</p>
+          <p class="display-math not-typeset">P(|<i class="k1">X</i>| &gt; <i>r</i>) = (2/π) · arctan(1/<i>r</i>) ≈ 0.64 · <i>r</i><sup><span class="k3" data-hl="tail">−1</span></sup></p>
+          <p>The Lévy tail is about 0.80 · <i>r</i><sup>−1/2</sup>. On log–log axes a power law is a straight line, and its slope is −<i class="k2" data-hl="alpha">α</i>. A value 10 times larger is only 10<sup><i class="k2">α</i></sup> times rarer.</p>
+          <p>In 100,000 samples (seed 1), 277 Gaussian sizes are above 3, and 20,492 Cauchy sizes. One huge sample can move a sum of a million. For <i class="k2">α</i> ≤ 1 even E|<i class="k1">X</i>| is infinite.</p>
+        </div>
+        <figure class="live not-typeset" id="levy-tail" data-fig="levy-tail" data-opts='{"seed":1}'>
+          <figcaption><b class="k1">Blue</b>: 100,000 samples of each law. <b class="k3">Green, dashed</b>: the exact tails. The <b class="k3">shaded strip</b>, 10 ≤ <i>r</i> ≤ 1,000, is where the slopes are fitted.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>Stable laws.</b> Nolan (chapter 1) defines a stable law by the property above and lists the three laws with a closed-form density: Gaussian (<i>α</i> = 2), Cauchy (<i>α</i> = 1) and Lévy (<i>α</i> = ½, all mass on <i>x</i> &gt; 0). The generators of this page are his formulas (1.10)–(1.12).</p>
+        <p><b>Tails.</b> For <i>α</i> &lt; 2 at least one tail of a stable law is a power law: for the laws here, P(<i>X</i> &gt; <i>x</i>) is asymptotically a constant times <i>x</i><sup>−<i>α</i></sup> (Theorem 1.12). Then E|<i>X</i>|<sup><i>p</i></sup> is finite for <i>p</i> &lt; <i>α</i> and infinite for <i>p</i> ≥ <i>α</i>. So for <i>α</i> &lt; 2 the variance is infinite, and for <i>α</i> ≤ 1 the mean does not exist as a finite number (undefined for the symmetric Cauchy law, infinite for the positive Lévy law).</p>
+        <p><b>The generalized central limit theorem.</b> The classical theorem: if the variance is finite, the normalized sum <i>a</i><sub><i>n</i></sub>(<i>X</i><sub>1</sub> + … + <i>X</i><sub><i>n</i></sub>) − <i>b</i><sub><i>n</i></sub> tends to a Gaussian. Drop that condition, and a nondegenerate limit of such sums is always stable; each stable law is such a limit (Theorem 1.20). The rate at which the tails fall decides <i>α</i>. So the three laws of this chapter are not special cases: they are where sums of other heavy-tailed numbers end up.</p>
+        <p><b>The exact Lévy tail.</b> P(1/<i>Z</i><sup>2</sup> &gt; <i>r</i>) = P(|<i>Z</i>| &lt; 1/√<i>r</i>) = erf(1/√(2<i>r</i>)) ≈ √(2/(π<i>r</i>)) ≈ 0.80/√<i>r</i>.</p>
+      </details>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Lévy flights</h3>
+          <p>Now use heavy-tailed numbers as step lengths. A walker in the plane repeats one update:</p>
+<pre class="levy-code">θ = 2π·u₁               <span class="levy-note"># direction</span>
+L = (1 − u₂) ** (−1/<span class="k2">α</span>)  <span class="levy-note"># length</span>
+<span class="k1">x</span> += L·cos θ;  <span class="k1">y</span> += L·sin θ</pre>
+          <p>So P(<i>L</i> &gt; <i>r</i>) = <i>r</i><sup>−<i class="k2">α</i></sup> for <i>r</i> ≥ 1. Mandelbrot named such paths <em>Lévy flights</em>. Try</p>
+          <ol class="try">
+            <li><button class="set" data-for="levy-flight" data-set='{"alpha":2.5,"steps":3000}'><i>α</i> = 2.5</button> The steps have a finite variance; the path looks like Brownian motion.</li>
+            <li><button class="set" data-for="levy-flight" data-set='{"alpha":1.5,"steps":3000}'><i>α</i> = 1.5</button> Long jumps join clusters of short steps.</li>
+            <li><button class="set" data-for="levy-flight" data-set='{"alpha":0.7,"steps":3000}'><i>α</i> = 0.7</button> A few steps make most of the distance.</li>
+          </ol>
+          <p>The <span class="k4" data-hl="longest">longest step</span> is purple. Averaged over 200 seeds at <i>α</i> = 0.5, its share of the distance is 60 % for 1,000 steps and also for 10,000 steps. At <i>α</i> = 2 it falls from 2.3 % to 0.9 %. Compare <button class="set" data-for="levy-flight" data-set='{"alpha":0.5,"steps":300}'><i>α</i> = 0.5, <i>N</i> = 300</button> <button class="set" data-for="levy-flight" data-set='{"alpha":0.5,"steps":10000}'><i>N</i> = 10,000</button>.</p>
+        </div>
+        <figure class="live square not-typeset" id="levy-flight" data-fig="levy-flight" data-opts='{"alpha":1.5,"steps":3000,"seed":1}'>
+          <figcaption><b class="k1">Blue</b>: the path, scaled to fit. <b class="k4">Purple</b>: the longest step. The bar gives the scale; every step has length at least 1.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The longest step.</b> P(max ≤ <i>r</i>) = (1 − <i>r</i><sup>−<i>α</i></sup>)<sup><i>N</i></sup>, so the longest of <i>N</i> steps is of order <i>N</i><sup>1/<i>α</i></sup>.</p>
+        <p><b>The distance for <i>α</i> &gt; 1.</b> The mean step E<i>L</i> = <i>α</i>/(<i>α</i> − 1) is finite, so the distance is about <i>N</i> · <i>α</i>/(<i>α</i> − 1). The share is of order <i>N</i><sup>1/<i>α</i> − 1</sup> and tends to 0.</p>
+        <p><b>The distance for <i>α</i> &lt; 1.</b> E<i>L</i> is infinite. Cut the steps at the typical maximum <i>m</i> = <i>N</i><sup>1/<i>α</i></sup>: E[<i>L</i>; <i>L</i> ≤ <i>m</i>] ≈ <i>α</i>/(1 − <i>α</i>) · <i>m</i><sup>1 − <i>α</i></sup>. Times <i>N</i>, this is of order <i>N</i><sup>1/<i>α</i></sup>, the same order as the longest step. So the share does not shrink. This is a sketch; the numbers in the text are computed on this page.</p>
+      </details>
+
+      <div class="prose typeset">
+        <h3>Clusters inside clusters</h3>
+        <p>Zoom into a flight with <i class="k2">α</i> = 1.2. Each <span class="k4" data-hl="zoom">purple frame</span> is the square of the 5 × 5 grid that holds the most points. Inside it the path again shows clusters joined by long jumps, at a fifth of the scale. The tail <i>r</i><sup>−<i class="k2">α</i></sup> has no scale of its own, so no zoom picks out a typical step. Measuring such an exponent from data is the topic of <a href="/scaling/#trial">Put a power law on trial</a>.</p>
+      </div>
+
+      <figure class="live wide not-typeset" id="levy-zoom" data-fig="levy-zoom" data-opts='{"alpha":1.2,"seed":1}'>
+        <figcaption><b class="k1">Blue</b>: one flight of 20,000 steps, <i>α</i> = 1.2. <b class="k4">Purple</b>: the window of the next panel, 5 times smaller. Steps longer than a quarter of the window are faint.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter" id="petersburg" data-short="The St. Petersburg game">
+      <h2><span class="cell-no">8</span>The St. Petersburg game</h2>
+      <p class="hook">A game with an infinite expected payout, in which three games in four pay 2 or 4.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>Here is the game as a program. Its state is the <em>pot</em>. On tails the pot doubles. On heads the game stops and pays the pot.</p>
+<pre class="petersburg-code not-typeset"><span class="k1">pot</span> ← 2
+<b>repeat</b>:
+    toss a coin
+    <b>if</b> heads: pay <span class="k1">pot</span> and stop
+    <span class="k1">pot</span> ← 2 · <span class="k1">pot</span></pre>
+          <p>If the first head comes at toss <i class="k1">J</i>, the payout is <i class="k1" data-hl="Y">Y</i> = 2<sup><i class="k1">J</i></sup>. Its probability is the chance of <i class="k1">J</i> − 1 tails and then a head:</p>
+          <p class="display-math not-typeset">P(<i class="k1">J</i> = <i>j</i>) = 2<sup>−<i>j</i></sup>,&emsp;&emsp;<i class="k1">Y</i> = 2<sup><i class="k1">J</i></sup>.</p>
+          <ol class="try">
+            <li>Half of all games pay 2, a quarter pay 4. The <span data-hl="med">median</span> stays at 2 or 4.</li>
+            <li>Each <span class="k4" data-hl="rec">purple bar</span> is a <em>record</em>: a payout larger than all before it.</li>
+            <li>Press ↻ New sample. The <span data-hl="mean">mean</span> jumps at each large record.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="petersburg-games" data-fig="petersburg" data-opts='{"seed":2}'>
+          <figcaption>Each bar is one game, with the payout <i class="k1">Y</i> on a log scale. <b class="k4">Purple</b>: records. Solid line: the mean so far. Dashed line: the median so far.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Why the mean is infinite</h3>
+          <p>The expectation adds probability times payout over the toss <i>j</i> of the first head. Every term is 1.</p>
+          <p class="display-math not-typeset">E[<i class="k1">Y</i>] = Σ<sub><i>j</i> ≥ 1</sub> 2<sup>−<i>j</i></sup> · 2<sup><i>j</i></sup> = 1 + 1 + 1 + ⋯ = ∞</p>
+          <p>A real bank pays at most 2<sup><i class="k2" data-hl="m">m</i></sup>, the <em>cap</em>. The games with <i class="k1">J</i> &gt; <i class="k2">m</i> have the probability 2<sup>−<i class="k2">m</i></sup> and pay 2<sup><i class="k2">m</i></sup>: one more term 1.</p>
+          <p class="display-math not-typeset"><span class="k3" data-hl="E">E[min(<i>Y</i>, 2<sup><i class="k2">m</i></sup>)] = <i class="k2">m</i> + 1</span></p>
+          <p>Each doubling of the bank adds only 1. Compare <button class="set" data-for="petersburg-terms" data-set='{"m":3}'><i>m</i> = 3</button> <button class="set" data-for="petersburg-terms" data-set='{"m":10}'>10</button> <button class="set" data-for="petersburg-terms" data-set='{"m":30}'>30</button>. A bank of 2<sup>30</sup>, about a billion, makes the game worth 31.</p>
+        </div>
+        <figure class="live not-typeset" id="petersburg-terms" data-fig="petersburg-terms" data-opts='{"m":10}'>
+          <figcaption><b class="k1">Blue</b>: the term 2<sup>−<i>j</i></sup> · 2<sup><i>j</i></sup> = 1 of each toss <i>j</i>. <b class="k2">Ochre</b>: the games with <i>J</i> &gt; <i class="k2">m</i>, which the cap cuts to 2<sup><i class="k2">m</i></sup>. <b class="k3">Green</b>: the running sum, which ends at <i class="k2">m</i> + 1.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The tail.</b> <i>Y</i> ≥ 2<sup><i>j</i></sup> exactly when the first <i>j</i> − 1 tosses are tails. So P(<i>Y</i> ≥ 2<sup><i>j</i></sup>) = 2<sup>−(<i>j</i> − 1)</sup>, that is, P(<i>Y</i> ≥ <i>y</i>) = 2/<i>y</i> at every <i>y</i> = 2<sup><i>j</i></sup>. A tail that falls like 1/<i>y</i> is the border case: for a tail like <i>y</i><sup>−<i>a</i></sup> the mean is finite exactly when <i>a</i> &gt; 1. The chapters <a href="/scaling/#trial">Put a power law on trial</a> and <a href="#levy">Lévy flights</a> meet such tails.</p>
+        <p><b>The median.</b> P(<i>Y</i> ≤ 2) = 1/2 and P(<i>Y</i> ≥ 4) = 1/2. So every value from 2 to 4 is a median, and P(<i>Y</i> ≤ 4) = 3/4.</p>
+        <p><b>The cap.</b> min(<i>Y</i>, 2<sup><i>m</i></sup>) has the expectation Σ<sub><i>j</i> ≤ <i>m</i></sub> 2<sup>−<i>j</i></sup> · 2<sup><i>j</i></sup> + P(<i>J</i> &gt; <i>m</i>) · 2<sup><i>m</i></sup> = <i>m</i> + 2<sup>−<i>m</i></sup> · 2<sup><i>m</i></sup> = <i>m</i> + 1. The tests of this page check it a second way: they list all 2<sup><i>m</i></sup> equally likely sequences of <i>m</i> tosses, for <i>m</i> ≤ 16, and add the payouts in whole numbers. The total is (<i>m</i> + 1) · 2<sup><i>m</i></sup>.</p>
+        <p><b>The coin in the code.</b> One call of the seeded generator gives 32 random bits. The program reads them as 32 tosses, 0 for tails. The number of leading zeros is the number of tails before the first head. If all 32 bits are 0, it calls the generator again. So P(<i>J</i> = <i>j</i>) = 2<sup>−<i>j</i></sup> exactly, with no largest payout.</p>
+      </details>
+
+      <div class="prose typeset">
+        <h3>The mean of many games</h3>
+        <p>A sample mean estimates an expectation. Here there is no finite value to estimate. Play <i>n</i> games and let <i class="k1" data-hl="S">S<sub>n</sub></i> be the sum of the payouts. The mean <i class="k1">S<sub>n</sub></i>/<i>n</i> keeps growing, but slowly, like <i class="k3" data-hl="log">log₂&nbsp;<i>n</i></i>.</p>
+        <p>In <i>n</i> games, the toss index <i>j</i> occurs about <i>n</i> · 2<sup>−<i>j</i></sup> times. So each <i>j</i> up to about log₂&nbsp;<i>n</i> occurs and adds about 1 to the mean. Larger <i>j</i> are rare: they are the <span class="k4" data-hl="rec">records</span>, and they add a random excess.</p>
+        <ol class="try">
+          <li><button class="set" data-for="petersburg-means" data-set='{"runs":1}'>1 run</button> Slow declines, then a jump at a purple record.</li>
+          <li><button class="set" data-for="petersburg-means" data-set='{"runs":24}'>24 runs</button> The median follows the green line, a little above it. At <i>n</i> = 2<sup>20</sup>, log₂&nbsp;<i>n</i> = 20 and the median is 22.84.</li>
+        </ol>
+      </div>
+
+      <figure class="live wide not-typeset" id="petersburg-means" data-fig="petersburg-means" data-opts='{"runs":6}'>
+        <figcaption><b class="k1">Blue</b>: the mean payout <i class="k1">S<sub>n</sub></i>/<i>n</i> of each seeded run (thin) and their median (thick). <b class="k4">Purple</b>: records that move a mean. <b class="k3">Green</b>: log₂&nbsp;<i>n</i>.</figcaption>
+      </figure>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Feller's weak law</h3>
+          <p>Feller (1945) proved that the mean, divided by log₂&nbsp;<i>n</i>, tends to 1:</p>
+          <p class="display-math not-typeset"><i class="k1" data-hl="S">S<sub>n</sub></i> / (<i>n</i> · log₂&nbsp;<i>n</i>) → <span class="k3" data-hl="one">1</span>&ensp;in probability</p>
+          <p><em>In probability</em> means: for every ε &gt; 0, the probability that the ratio is further than ε from 1 tends to 0 as <i>n</i> grows. A large payout still throws one run up for a while.</p>
+          <p>The convergence is slow. At <i>n</i> = 2<sup>20</sup>, the median ratio of 64 seeded runs is 1.17, and the <span class="k1" data-hl="band">middle 80%</span> of them still spans 0.99 to 1.81.</p>
+        </div>
+        <figure class="live not-typeset" id="petersburg-ratio" data-fig="petersburg-ratio">
+          <figcaption><b class="k1">Blue</b>: the ratio <i class="k1">S<sub>n</sub></i>/(<i>n</i> log₂&nbsp;<i>n</i>) of 64 seeded runs: the middle 80% (band) and the median (line). <b class="k3">Green</b>: the limit 1.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>A price for <i>n</i> games</h3>
+          <p>A price per game is <em>fair</em> if payouts and fees balance in the long run. No fixed price does that here. Feller's law gives a price that grows with the number of games: a fee of <i class="k3" data-hl="fee">log₂&nbsp;<i>n</i></i> per game. Then the total payout divided by the total fee tends to 1.</p>
+          <p>In the table, the <span class="k1" data-hl="med">median mean payout</span> stays about 3 above the fee, and most players end ahead. The ratio still tends to 1, because 3 / log₂&nbsp;<i>n</i> tends to 0. So the fee is fair only as a ratio. Add an offset <button class="set" data-for="petersburg-price" data-set='{"offset":3}'><i>c</i> = +3</button> (or reset to <button class="set" data-for="petersburg-price" data-set='{"offset":0}'>0</button>) to see the share of runs ahead cross 50%.</p>
+          <p>The game has its name from the journal of the St. Petersburg academy, where Daniel Bernoulli published his analysis of it in 1738, with a different answer: value money by the logarithm of its amount, its <em>utility</em>.</p>
+        </div>
+        <figure class="live not-typeset" id="petersburg-price" data-fig="petersburg-price">
+          <figcaption>Computed on this page from 200 seeded runs. <b class="k3">Green</b>: the fee. <b class="k1">Blue</b>: the median of the mean payout. Last column: the share of runs that end above the fee.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>Feller's statement.</b> Gut and Martin-Löf (2015) state it so: if <i>X</i><sub>1</sub>, <i>X</i><sub>2</sub>, … are independent with P(<i>X</i> = 2<sup><i>k</i></sup>) = 2<sup>−<i>k</i></sup>, and <i>S<sub>n</sub></i> = <i>X</i><sub>1</sub> + ⋯ + <i>X<sub>n</sub></i>, then <i>S<sub>n</sub></i>/(<i>n</i> log₂&nbsp;<i>n</i>) → 1 in probability. This is the convention of this chapter.</p>
+        <p><b>Why the median stays above log₂&nbsp;<i>n</i>.</b> The difference <i>S<sub>n</sub></i>/<i>n</i> − log₂&nbsp;<i>n</i> does not settle to one distribution as <i>n</i> grows. Martin-Löf (1985) showed that it has a limit distribution along the sequence <i>n</i> = 2<sup><i>k</i></sup> (as Gut and Martin-Löf report). The offset of about 3 in the table is computed on this page.</p>
+        <p><b>Bernoulli's utility.</b> Let the utility of a payout <i>y</i> be log₂ <i>y</i>. Then the expected utility of the game is Σ<sub><i>j</i></sub> 2<sup>−<i>j</i></sup> · <i>j</i> = 2. This is finite, and it equals the utility of a sure payout of 2<sup>2</sup> = 4. Bernoulli applied the logarithm to the wealth of the player, not to the payout alone; this simple form leaves the wealth out.</p>
+      </details>
+    </section>
+
+    <section class="chapter" id="sandpile" data-short="Avalanches">
+  <h2><span class="cell-no">9</span>Avalanches</h2>
+  <p class="hook">Drop grains of sand on a grid, one at a time: one local rule makes avalanches of every size.</p>
+
+  <div class="row">
+    <div class="text typeset">
+      <p>The state of this program is a grid of 64 × 64 cells. Cell <i>i</i> holds <i class="k1" data-hl="h">h</i>(<i>i</i>) grains. Each pass of the outer loop drops one grain on a random cell, picked by a seeded generator. A cell with 4 grains or more is unstable, and it <em>topples</em>: it gives 1 grain to each of its 4 neighbours. A grain that leaves the grid is lost. Topplings can spread, so the program keeps a work list:</p>
+      <pre class="sandpile-code not-typeset"><span class="k1">h</span>[i] ← <span class="k1">h</span>[i] + 1            <span class="sandpile-note">// drop one grain</span>
+work ← [i]
+<b>while</b> work is not empty:
+    j ← work.take()
+    <b>while</b> <span class="k1">h</span>[j] ≥ 4:            <span class="sandpile-note">// j topples</span>
+        <span class="k1">h</span>[j] ← <span class="k1">h</span>[j] − 4;  <span class="k4">s</span> ← <span class="k4">s</span> + 1
+        <b>for</b> k <b>in</b> neighbours(j): <span class="sandpile-note">// off the grid: lost</span>
+            <span class="k1">h</span>[k] ← <span class="k1">h</span>[k] + 1
+            <b>if</b> <span class="k1">h</span>[k] = 4: work.put(k)</pre>
+      <p>The topplings caused by one grain form an <em>avalanche</em> of size <i class="k4" data-hl="s">s</i>. Bak, Tang and Wiesenfeld (1987) proposed this rule. The pile in the figure has already taken 12,288 grains. Watch at <button class="set" data-for="sandpile-drop" data-set='{"speed":2}'>2 grains/s</button>, then <button class="set" data-for="sandpile-drop" data-set='{"speed":100}'>100/s</button>. Most grains cause nothing. Now and then one grain moves thousands.</p>
+    </div>
+    <figure class="live square not-typeset" id="sandpile-drop" data-fig="sandpile">
+      <figcaption><b class="k1">Blue</b>: heights 0 to 3; stronger blue means more grains. <b class="k4">Purple</b>: cells that toppled in the latest avalanches. Ring: the last grain. Click the grid to drop a grain there. Strip: the size of each avalanche.</figcaption>
+    </figure>
+  </div>
+
+  <div class="row flip">
+    <div class="text typeset">
+      <h3>Avalanches of every size</h3>
+      <p>A seeded run drops 100,000 grains and records every size <i class="k4">s</i>. The histogram uses log bins, as in <a href="#colors">The colours of noise</a>. Over two decades the points follow a line:</p>
+      <p class="display-math not-typeset"><i>P</i>(<i class="k4">s</i>) ∝ <i class="k4">s</i><sup>−<i class="k3" data-hl="tau">τ</i></sup></p>
+      <p>The fitted slope on this grid is −1.07, so <i class="k3">τ</i> ≈ 1.07. Bak, Tang and Wiesenfeld counted the cells that topple in an avalanche, on a 50 × 50 grid, and found <i class="k3">τ</i> ≈ 0.98. <button class="set" data-for="sandpile-sizes" data-set='{"count":"area"}'>Count cells</button> gives −1.06 here. At the right end the line breaks: the grid is too small. No setting was tuned to get this law.</p>
+    </div>
+    <figure class="live not-typeset" id="sandpile-sizes" data-fig="sandpile-sizes">
+      <figcaption><b class="k4">Purple</b>: the share of avalanches of each size, from 100,000 grains (grains that topple nothing are left out). <b class="k3">Green</b>: the least-squares line over the shaded sizes.</figcaption>
+    </figure>
+  </div>
+
+  <div class="row">
+    <div class="text typeset">
+      <h3>The order does not matter</h3>
+      <p>The program takes the oldest cell from its work list: the list is a queue. A stack takes the newest cell. Add <button class="set" data-for="sandpile-order" data-set='{"extra":16}'>16</button> <button class="set" data-for="sandpile-order" data-set='{"extra":64}'>64</button> <button class="set" data-for="sandpile-order" data-set='{"extra":256}'>256</button> grains to the centre of one pile, and relax two copies. The two runs topple the cells in different orders, and their work lists have different lengths. Both stop at the same grid, and each cell <i>i</i> topples the same number of times <i class="k4" data-hl="u">u</i>(<i>i</i>). The sum runs over the neighbours <i>k</i> of <i>i</i>:</p>
+      <p class="display-math not-typeset"><i class="k1">h</i><sub>end</sub>(<i>i</i>) = <i class="k1">h</i><sub>start</sub>(<i>i</i>) − 4<i class="k4">u</i>(<i>i</i>) + Σ<sub><i>k</i> ∼ <i>i</i></sub> <i class="k4">u</i>(<i>k</i>)</p>
+      <p>This is the <em>abelian property</em>, found by Dhar (1990). It lets a program choose the cheapest order.</p>
+    </div>
+    <figure class="live not-typeset" id="sandpile-order" data-fig="sandpile-order">
+      <figcaption><b class="k1">Blue</b>: heights 0 to 3. <b class="k4">Purple</b>: unstable cells waiting in the work list, and a trail of the latest topplings. The last reading compares both grids and both tables of counts.</figcaption>
+    </figure>
+  </div>
+
+  <details class="derive typeset">
+    <summary>Work through the proof</summary>
+    <p><b>Two cells.</b> Let cells <i>i</i> and <i>j</i> both be unstable. A toppling of <i>i</i> takes grains only from <i>i</i>, so <i>j</i> stays unstable and may topple next. After both topplings, every cell has changed by the same amount in either order. Dhar's lecture notes (1999) give this argument.</p>
+    <p><b>Whole runs.</b> Call a list of topplings <em>legal</em> if each cell in it is unstable when its turn comes, and <em>stabilizing</em> if the pile is stable at the end. Levine and Peres (2017, Lemma 1.1) prove that every legal list is a rearrangement of part of any stabilizing list. Take two legal stabilizing lists. Each is a rearrangement of part of the other, so they have the same length and contain each cell equally often. The counts <i>u</i> fix the final grid by the formula above.</p>
+    <p><b>The run ends.</b> From every cell there is a path to the edge, where grains are lost. Dhar's notes require such a path, and it makes every avalanche end.</p>
+  </details>
+
+  <div class="row flip">
+    <div class="text typeset">
+      <h3>A pile from one point</h3>
+      <p>Put <i class="k2" data-hl="n">n</i> grains on the centre of an empty grid. The abelian property allows two shortcuts. A cell with <i class="k1">h</i> grains may topple ⌊<i class="k1">h</i>/4⌋ times in one step. And the pile of 4<i class="k2">n</i> grains may start from the stable pile of <i class="k2">n</i> grains. Try <button class="set" data-for="sandpile-point" data-set='{"k":10}'>2<sup>10</sup></button> <button class="set" data-for="sandpile-point" data-set='{"k":12}'>2<sup>12</sup></button> <button class="set" data-for="sandpile-point" data-set='{"k":14}'>2<sup>14</sup></button> <button class="set" data-for="sandpile-point" data-set='{"k":16}'>2<sup>16</sup></button>.</p>
+      <p>Each step of 4 times more grains about doubles the radius. The pattern keeps its shape. The cost grows faster: 15 to 16 times more topplings per step. Pegden and Smart (2013) proved that the piles, scaled to one size, converge to a limit. They describe it as a fractal pattern. As the figure shows, it is not round.</p>
+    </div>
+    <figure class="live square not-typeset" id="sandpile-point" data-fig="sandpile-point">
+      <figcaption><b class="k2"><i>n</i></b> grains on one cell, toppled while you watch. <b class="k1">Blue</b>: heights 0 to 3. <b class="k4">Purple</b>: cells with 4 grains or more. Each pile fills the square.</figcaption>
+    </figure>
+  </div>
+
+  <div class="row">
+    <div class="text typeset">
+      <h3>The pile as a source of noise</h3>
+      <p>The title of the 1987 paper was “Self-organized criticality: an explanation of 1/<i>f</i> noise”. Its authors argued that avalanches of all sizes give fluctuations on all time scales. For the pile in two dimensions they derived a spectrum <i>f</i><sup>−1.58</sup>.</p>
+      <p>To test this, give the program a clock. One time step topples all unstable cells at once, and <i class="k1" data-hl="V">V</i>(<i>t</i>) counts these topplings. Join the avalanches end to end, and measure the spectrum. The fitted slope here is <i class="k3" data-hl="beta">−β</i> = −1.67. Compare <button class="set" data-for="sandpile-signal" data-set='{"L":32}'>32 × 32</button> <button class="set" data-for="sandpile-signal" data-set='{"L":128}'>128 × 128</button>.</p>
+      <p>Jensen, Christensen and Fogedby (1989) argued for 1/<i>f</i><sup>2</sup> from small grids. On grids up to 2048 × 2048, Laurson, Alava and Zapperi (2005) found <i class="k3">β</i> = 1.59 ± 0.05, noting that small grids obscured the true slope. That is between pink and brown. For pink noise itself, see <a href="#clocks">Pink noise from many clocks</a>.</p>
+    </div>
+    <figure class="live not-typeset" id="sandpile-signal" data-fig="sandpile-signal">
+      <figcaption>Top: <b class="k1"><i>V</i>(<i>t</i>)</b>, topplings per time step. Bottom: its power spectrum (<b class="k1">blue</b>), the line fitted in the shaded band (<b class="k3">green</b>), and dashed lines of slope −1 and −2.</figcaption>
+    </figure>
+  </div>
+</section>
+
+    <section class="chapter coda coda-grid" id="more" data-short="Where this goes next, and further reading">
+      <div class="coda-text typeset">
+        <h2>Where this goes next</h2>
+        <p>The processes of this topic were built from random numbers by sums, filters and piles. The next topic, <a href="/work/">Fractals at work</a>, measures the same kind of exponents in physical processes: growth by diffusion, percolation and terrain. <a href="/data/">Fractals with data</a> estimates them from records. <a href="/chance/">By chance</a> shows what is proved about the shapes that random paths make.</p>
+        <p class="next-topic not-typeset"><a href="/work/">Continue to Fractals at work →</a></p>
+      </div>
+      <div class="coda-side typeset">
+        <h3>Further reading</h3>
+        <ul class="sources">
+          <li>R. F. Voss and J. Clarke, <i>“1/f noise” in music and speech</i>, Nature 258, 317–318 (1975), doi:10.1038/258317a0. Only the abstract was read: the power spectrum of many fluctuating physical variables varies as <i>f</i><sup>−<i>γ</i></sup> with 0.5 ≲ <i>γ</i> ≲ 1.5, and loudness fluctuations in music and speech and pitch fluctuations in music have 1/<i>f</i> spectra.</li>
+          <li>P. Abry, P. Gonçalvès and P. Flandrin, <i>Wavelets, spectrum analysis and 1/f processes</i>, in Wavelets and Statistics, Lecture Notes in Statistics 103, Springer (1995), 15–30. The author's copy at perso.ens-lyon.fr was read, sections 1.1–1.3: the definition of a self-similar process, <i>X</i>(<i>at</i>) = <i>a</i><sup><i>H</i></sup><i>X</i>(<i>t</i>) in distribution, fractional Brownian motion with 0 &lt; <i>H</i> &lt; 1, and its spectrum proportional to |<i>ν</i>|<sup>−(2<i>H</i>+1)</sup>, which they derive with P. Flandrin, IEEE Trans. Information Theory 35 (1989). Flandrin's paper is known here through this text; it was not read.</li>
+          <li>Federal Standard 1037C, <i>Telecommunications: Glossary of Telecommunication Terms</i> (1996), entry “pink noise”, read in the copy of the Internet Archive of its.bldrdoc.gov/fs-1037/dir-027/_4019.htm: “In acoustics, noise in which there is equal power per octave.”</li>
+          <li>Wikipedia, <i>Colors of noise</i>, <i>Pink noise</i> and <i>Brownian noise</i> (read December 2026), for the names only: white noise has <i>β</i> = 0, pink noise <i>β</i> = 1, Brownian noise <i>β</i> = 2; “Brown noise” is named after Robert Brown, not the colour; and “black noise” has several meanings, one of them a 1/<i>f</i><sup><i>β</i></sup> spectrum with <i>β</i> &gt; 2, which the article attributes to M. Schroeder, <i>Fractals, Chaos, Power Laws</i>, pp. 129–130. Schroeder's pages were not read for this chapter.</li>
+          <li>E. Milotti, <i>1/f noise: a pedagogical review</i>, arXiv:physics/0204033 (2002). Sections 1 and 2 and the list of references were read in the arXiv PDF: Johnson's measurement of flicker noise in vacuum tubes (1925), Schottky's single exponential relaxation (1926), whose spectrum is flat near the origin and then proportional to 1/<i>ω</i>², the superposition of relaxation processes with a distribution of relaxation rates (Bernamont, 1937), the worked case of rates spread uniformly between two values with pulses of equal size, and the three regions white, 1/<i>f</i> and 1/<i>f</i>² of the resulting spectrum. The papers of Johnson, Schottky and Bernamont are known here only through this review; they were not read.</li>
+          <li>F. Pachet, P. Roy, A. Papadopoulos and J. Sakellariou, <i>Generating 1/f noise sequences as constraint satisfaction: the Voss constraint</i>, Proceedings of IJCAI-15 (2015), 2482–2487. Section 3, Algorithm 1 and Table 1 were read in the PDF on ijcai.org: Voss's dice scheme as described by Gardner, in which the dice whose bits change from one step to the next in base 2 are tossed and the output is the sum of the dice; the remark that Voss invented it but, to the authors' knowledge, never published it; and the reference to Gardner's column.</li>
+          <li>M. Gardner, <i>Mathematical games: white and brown music, fractal curves and one-over-f fluctuations</i>, Scientific American 238(4) (1978), 16–32. Known only through Pachet et al. (2015), Milotti (2002) and Whittle's page; not read.</li>
+          <li>R. Whittle, <i>DSP generation of Pink (1/f) Noise</i>, web page at firstpr.com.au (created 1999). The section "The Voss-McCartney algorithm" was read: James McCartney's posting of 2 September 1999 to the music-dsp mailing list, quoted there, says that only one of the generators changes each sample, that the number of trailing zeroes of a counter is the index of the one to change, and that a white noise generator at the same amplitude is added. McCartney's posting is known only through this page.</li>
+          <li>The spectra of one clock, of a sum of clocks and of the dice, the fitted slopes (−1.00 and −1.55 for ten clocks), the level 1/(2 ln 2) and the schedule of the rows are computed on this page and checked by its unit tests.</li>
+          <li>A. B. Dieker, <i>Simulation of fractional Brownian motion</i>, master’s thesis, University of Twente, revised 2004 (columbia.edu/~ad3217/fbm/thesis.pdf). Read: section 1.2.1 (the definition of normalized fractional Brownian motion, its covariance, the self-similarity of <i>B</i><sub><i>H</i></sub>(<i>at</i>) and <i>a</i><sup><i>H</i></sup><i>B</i><sub><i>H</i></sub>(<i>t</i>) from the Gaussian property, fractional Gaussian noise and its covariance γ(<i>k</i>), negative covariances for <i>H</i> &lt; 1/2 and positive ones for <i>H</i> &gt; 1/2), section 2.1.3 (the Davies and Harte method: the circulant matrix of size 2<i>N</i>, its eigenvalues by the FFT, the weighting of Gaussian numbers and a second FFT), and section 3.1.3 (the discrete variations method with dilated filters, which for the filter (−1, 1) is a regression of log mean square differences on log lag).</li>
+          <li>T. Gneiting and M. Schlather, <i>Stochastic models which separate fractal dimension and Hurst effect</i>, arXiv:physics/0109031 (2001); published in SIAM Review 46, 269–282 (2004). The arXiv version was read: the abstract, the introduction with the relation <i>D</i> = <i>n</i> + 1 − <i>H</i> for a self-similar surface in <i>n</i>-dimensional space, and section II (the dimension <i>n</i> + 1 − α/2 for Gaussian functions with 1 − <i>c</i>(<i>h</i>) ∼ |<i>h</i>|<sup>α</sup>; for fractional Brownian motion the relation holds with <i>n</i> = 1; persistent and anti-persistent cases).</li>
+          <li>Wikipedia, <i>Fractional Brownian motion</i> (read December 2026). Read for the history and one property: “introduced by Mandelbrot &amp; van Ness (1968)”, and that the graph of <i>B</i><sub><i>H</i></sub> has Hausdorff and box dimension 2 − <i>H</i> with probability 1.</li>
+          <li>Wikipedia, <i>Hurst exponent</i> (read December 2026). Read for the history only: the exponent is named after Harold Edwin Hurst (1880–1978), lead researcher of studies on dam sizing for the Nile.</li>
+          <li>B. B. Mandelbrot and J. W. van Ness, <i>Fractional Brownian motions, fractional noises and applications</i>, SIAM Review 10, 422–437 (1968). The publisher’s page refused the request and no abstract could be opened. Known here through Dieker (2004), Gneiting and Schlather (2004) and Wikipedia; not read.</li>
+          <li>R. B. Davies and D. S. Harte, <i>Tests for Hurst effect</i>, Biometrika 74, 95–101 (1987). Known here through Dieker (2004), section 2.1.3; not read.</li>
+          <li>H. E. Hurst, <i>Long-term storage capacity of reservoirs</i>, Transactions of the American Society of Civil Engineers 116, 770 (1951). Known here through the reference lists of Gneiting and Schlather (2004) and Wikipedia; not read.</li>
+          <li>M. Aldridge, <i>MATH2750 Introduction to Markov Processes</i>, lecture notes, University of Leeds (2020–2021), section 3 “Gambler’s ruin”, <a href="https://mpaldridge.github.io/math2750/S03-gamblers-ruin.html">mpaldridge.github.io</a>. Section 3 was read: the set-up, the recurrence r<sub>i</sub> = p r<sub>i+1</sub> + q r<sub>i−1</sub> with r<sub>0</sub> = 1 and r<sub>m</sub> = 0, its solution (ρ<sup>a</sup> − ρ<sup>m</sup>)/(1 − ρ<sup>m</sup>) with ρ = q/p and 1 − a/m for p = 1/2, and the expected duration d<sub>a</sub> = a(m − a) for p = 1/2 and (a − m(1 − ρ<sup>a</sup>)/(1 − ρ<sup>m</sup>))/(q − p) otherwise.</li>
+          <li>A. R. Meyer, <i>Gambler’s Ruin: Expected Time</i>, slides for Mathematics for Computer Science, MIT 6.042J/18.062J (2012), <a href="https://courses.csail.mit.edu/6.042/spring18/gamblers-time-to-win.pdf">courses.csail.mit.edu</a>. All slides were read: the recurrence by total expectation, e<sub>n</sub> = n(T − n) = “(initial stake)·(intended profit)” in the fair case, and the example of 999 bets from $1 to $1000.</li>
+          <li>J. Sylvester, N. Rivera, L. Zanetti and T. Sauerwald, <i>Lecture 8: The Optional Stopping Theorem</i>, slides for the course Probability and Computation, Department of Computer Science and Technology, University of Cambridge (Lent 2019), <a href="https://www.cl.cam.ac.uk/teaching/1819/Probablty/materials/Lecture8.pdf">www.cl.cam.ac.uk</a>. The slides on the gambler’s ruin were read: the money as a martingale, P<sub>N</sub> = K/N from the optional stopping theorem, and E[T] = K(N − K) from the martingale S<sub>m</sub>² − m.</li>
+          <li>C. M. Grinstead and J. L. Snell, <i>Introduction to Probability</i>, 2nd edition, American Mathematical Society (2003); free version of the CHANCE project dated 4 July 2006, https://math.dartmouth.edu/~prob/prob/prob.pdf. Chapter 12 was read in sections 12.1 and 12.3: Theorem 12.1 (<i>u</i><sub>2<i>m</i></sub> = C(2<i>m</i>, <i>m</i>) 2<sup>−2<i>m</i></sup>), Theorem 12.2 (the first-return sum), exercises 12.1.4 and 12.1.6–8 (<i>u</i><sub>2<i>m</i></sub> ∼ 1/√(π<i>m</i>), the law of the last equalization, no equalization and never below 0 both with probability <i>u</i><sub>2<i>m</i></sub>), the arcsine approximation (2/π) arcsin √<i>x</i>, the rule for being in the lead when the walk is on the axis, and Theorem 12.4 with its proof. The quotation from Feller is taken from their historical remarks in section 1.1. For the chapter <a href="#zeros">The dust of zeros</a> also: Theorem 12.3 (<i>f</i><sub>2<i>m</i></sub> = <i>u</i><sub>2<i>m</i></sub>/(2<i>m</i> − 1)), Example 12.1 (eventual return in one dimension), Example 12.3 (the expected number of equalizations, asymptotic to √(2/π) √(2<i>m</i>)) and Exercises 2 and 4.</li>
+          <li>F. A. Grünbaum, <i>A Feynman-Kac approach to a paper of Chung and Feller on fluctuations in the coin-tossing game</i>, arXiv:1810.06092 (2018). The abstract and the introduction were read: the result of K. L. Chung and W. Feller, <i>On fluctuations in coin-tossing</i>, Proc. Nat. Acad. Sci. USA 35, 605–609 (1949), with the same rule for a step at 0 and P(<i>N</i><sub>2<i>n</i></sub> = 2<i>r</i>) = <i>u</i><sub>2<i>r</i></sub><i>u</i><sub>2<i>n</i>−2<i>r</i></sub>. The paper of Chung and Feller is known only through it; it was not read.</li>
+          <li>Wikipedia, <i>Arcsine laws (Wiener process)</i> and <i>Arcsine distribution</i> (read December 2026), for history only: there are three arcsine laws, for the time a Wiener process is positive, the time of its last zero and the time of its maximum; the best known, for the time positive, is attributed to Paul Lévy (1939); the distribution function of the arcsine distribution is (2/π) arcsin √<i>x</i>.</li>
+          <li>W. Feller, <i>An Introduction to Probability Theory and Its Applications</i>, vol. 1, 3rd edition, Wiley (1968). Known only through Grinstead and Snell, who quote it and cite it for the results on random walks used in this chapter and in <a href="#zeros">The dust of zeros</a>; not read.</li>
+          <li>P. Mörters and Y. Peres, <i>Brownian Motion</i>, Cambridge University Press (2010; the publisher and year were checked only in a web search); the draft of 25 May 2008, a free PDF at www.stat.berkeley.edu/~aldous/205B/bmbook.pdf, was read. Read: section 2.3 with Theorem 2.25 (the zero set is closed and has no isolated points), and section 4.3 from Definition 4.20 to Theorem 4.24 (the zero set of linear Brownian motion has Hausdorff dimension 1/2 almost surely), including Lemma 4.22 (an interval (a, a + ε) holds a zero with probability at most C√(ε/(a + ε))) and the count of dyadic intervals with a zero that gives the upper bound. Also read: the statement of Theorem 5.22 (Donsker’s invariance principle: the rescaled random walk converges in distribution to Brownian motion) and the overview of it in the chapter Motivation. The rest of the book was not read for this page.</li>
+          <li>The other numbers of this chapter (the counts of zeros, the fitted slopes, the simulated tail, the shares of the longest gap) are computed on this page with seeded generators, and the tests in tests/noise-zeros.test.mjs check them.</li>
+          <li>J. P. Nolan, <i>Univariate Stable Distributions: Models for Heavy Tailed Data</i>, Springer (2020), chapter 1, “Basic Properties of Univariate Stable Distributions”; the author’s draft of this chapter (2017, processed January 30, 2018) at <a href="https://edspace.american.edu/jpnolan/wp-content/uploads/sites/1720/2020/09/Chap1.pdf">edspace.american.edu</a>. Read in that draft: Definition 1.1 (stable and strictly stable); Examples 1.2–1.4 (normal, Cauchy and Lévy densities; the Lévy law is stable with α = 1/2, β = 1, all of its mass on x &gt; 0); Table 1.1 (tail probabilities); Definition 1.5 and the remark that the only possible scale is c<sub>n</sub> = n<sup>1/α</sup>; Definition 1.6 (the characteristic function, e<sup>−a<sup>α</sup>|u|<sup>α</sup></sup> in the symmetric case); Theorem 1.12 (tails asymptotically proportional to x<sup>−α</sup> for α &lt; 2) and the statement that E|X|<sup>p</sup> is finite for p &lt; α and infinite for p ≥ α; Propositions 1.16–1.17 (“one adds the αth power of the scale parameters”); section 1.7, formulas (1.10)–(1.12) (Box–Muller, tan(π(U − 1/2)) for the Cauchy law, 1/Z<sup>2</sup> for the Lévy law); section 1.8, Theorem 1.20 (generalized central limit theorem) and the remark that the rate of decay of the tails determines α. Table 1.1 prints 0.001347 for the normal P(X &gt; 3); the exact value is 0.0013499.</li>
+          <li>Wikipedia, <i>Lévy flight</i>, read for history only (December 2026): “The term ‘Lévy flight’ was coined after Paul Lévy by Benoît Mandelbrot.” Mandelbrot’s own text was not read for this page.</li>
+          <li>W. Feller, <i>Note on the law of large numbers and “fair” games</i>, Annals of Mathematical Statistics 16, 301–304 (1945). Known here only through Gut and Martin-Löf (2015), who state its result and its convention; not read. The Project Euclid page refused automated access during this work.</li>
+          <li>A. Gut and A. Martin-Löf, <i>Generalized St. Petersburg games revisited</i>, arXiv:1506.09015 (2015). The abstract, the introduction and the start of section 2 were read: the classical game with P(<i>X</i> = 2<sup><i>k</i></sup>) = 2<sup>−<i>k</i></sup>, Feller’s weak law <i>S<sub>n</sub></i>/(<i>n</i> log<sub>2</sub> <i>n</i>) → 1 in probability (“set the fee as a function of the number of games, which leads to the celebrated Feller solution”), and Martin-Löf’s 1985 theorem on convergence in distribution along the subsequence 2<sup><i>n</i></sup>.</li>
+          <li>A. Martin-Löf, <i>A limit theorem that clarifies the “Petersburg paradox”</i>, Journal of Applied Probability 22, 634–643 (1985), as reference [15] of Gut and Martin-Löf gives it. Known only through Gut and Martin-Löf (2015); not read.</li>
+          <li>M. Peterson, <i>The St. Petersburg Paradox</i>, Stanford Encyclopedia of Philosophy (first published 2019, revised 2023). The opening sections were read: the game (“the player wins $2<sup><i>n</i></sup>, where <i>n</i> is the number of times the coin was flipped”), the name after the journal <i>Commentarii Academiae Scientiarum Imperialis Petropolitanae</i>, Daniel Bernoulli’s paper of 1738 and his proposal that “the agent’s utility of wealth equals the logarithm of the monetary amount”.</li>
+          <li>P. Bak, C. Tang and K. Wiesenfeld, <i>Self-organized criticality: an explanation of 1/f noise</i>, Physical Review Letters 59 (1987) 381–384. Read in full in a scan on a course page of the University of California, San Diego (courses.physics.ucsd.edu, Physics 235): the toppling rule z → z − 4 with one grain to each neighbour, the distribution of cluster sizes D(s) ∼ s<sup>−τ</sup> with τ ≈ 0.98 for a 50 × 50 array averaged over 200 samples, the size counted as the number of affected sites, the falloff at large sizes as a finite-size effect, and the caption of Fig. 3: slope a ≈ 0.42, “yielding a ‘1/f’ noise spectrum f<sup>−1.58</sup>” in two dimensions.</li>
+          <li>D. Dhar, <i>Studying self-organized criticality with exactly solved models</i>, lecture notes, arXiv:cond-mat/9909009 (1999). Sections 1–3 and 12 were read: the BTW model with critical height 4, grains lost at the boundary, the worked 4 × 4 example (checked by a unit test of this page), the proof that two unstable sites can topple in either order, the condition that every site has a path to a dissipative site so that avalanches end, and the open question of the spectrum of the outflux.</li>
+          <li>D. Dhar, <i>Self-organized critical state of sandpile automaton models</i>, Physical Review Letters 64 (1990) 1613–1616. Known only through Dhar's lecture notes (above) and Levine and Peres (below), who credit it with the abelian property; the volume and pages are from PubMed (PMID 10041442). Not read.</li>
+          <li>L. Levine and Y. Peres, <i>Laplacian growth, sandpiles and scaling limits</i>, Bulletin of the American Mathematical Society 54 (2017) 355–382, arXiv:1611.00411. Sections 1 and 6 were read: the rule “whenever any site has 4 or more particles, it gives one particle to each of its 4 nearest neighbors”, Lemma 1.1 on legal and stabilizing toppling sequences with its proof, the odometer, Figure 1 (piles of 10<sup>5</sup> and 10<sup>6</sup> particles, which “appear to be non-circular”), and Theorem 6.1 of Pegden and Smart.</li>
+          <li>W. Pegden and C. K. Smart, <i>Convergence of the Abelian sandpile</i>, Duke Mathematical Journal 162 (2013) 627–642, arXiv:1105.0111. Only the abstract was read: from n chips at one vertex “the rescaled stable configuration seems to converge to a particular fractal pattern”, and the paper proves that the rescaled stable configurations converge to a unique limit.</li>
+          <li>H. J. Jensen, K. Christensen and H. C. Fogedby, <i>1/f noise, distribution of lifetimes, and a pile of sand</i>, Physical Review B 40 (1989) 7425–7427. Known only through Laurson, Alava and Zapperi (below), who write that it and a paper of Kertész and Kiss (1990) claimed a spectrum decaying as 1/f<sup>2</sup>. Not read.</li>
+          <li>L. Laurson, M. J. Alava and S. Zapperi, <i>Power spectra of self-organized critical sandpiles</i>, Journal of Statistical Mechanics (2005) L11001, arXiv:cond-mat/0509401. Read in full: the signal V(t) of topplings per parallel update with the avalanches joined one after the other, grids from 64 to 2048 in two dimensions, α = 1.59 ± 0.05 for the BTW model, and the remark that the earlier 1/f<sup>2</sup> results “were obscured by the small system sizes”.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer"><a href="/">Self-similarity · overview of the book</a><a href="#top">Back to top ↑</a></footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="noscript">The figures need JavaScript. You can read the text without it.</p></noscript>
+  <script type="module">import {startArticle} from '/article.mjs'; startArticle();</script>
+</body>
+</html>

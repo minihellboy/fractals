@@ -34,8 +34,8 @@ export function build(el, {map = 'logistic', bits = 19} = {}) {
     ctx.strokeStyle = LINE; ctx.lineWidth = 1;
     for (let e = 0; e <= Y_MAX; e += 4) { ctx.beginPath(); ctx.moveTo(g.l, Y(2 ** e)); ctx.lineTo(g.r, Y(2 ** e)); ctx.stroke(); if (e) { label(ctx, String(e), g.l - 6, Y(2 ** e) - 1, {align: 'right', size: 9.5}); ctx.font = `9.5px ${SANS}`; label(ctx, '2', g.l - 7 - ctx.measureText(String(e)).width, Y(2 ** e) + 5, {align: 'right', size: 12}); } else label(ctx, '1', g.l - 6, Y(1) + 4, {align: 'right', size: 12}); }
     ctx.strokeRect(g.l, g.t, g.r - g.l, g.b - g.t);
-    for (let b = 8; b <= 28; b += w < 520 ? 4 : 2) label(ctx, String(b), X(b), g.zb + 16, {align: 'center', size: 11});
-    label(ctx, w < 520 ? 'b →' : 'bits b →', g.r, g.zb + 16, {align: 'right', colour: K[1]});
+    for (let b = 8; b <= (w < 600 ? 26 : 28); b += w < 520 ? 4 : 2) label(ctx, String(b), X(b), g.zb + 16, {align: 'center', size: 11});
+    label(ctx, w < 560 ? 'b →' : 'bits b →', g.r, g.zb + 16, {align: 'right', colour: K[1]});
     // the random-map estimate
     ctx.setLineDash([6, 4]); ctx.strokeStyle = K[2]; ctx.lineWidth = state.lit === 'est' ? 3 : 1.6; ctx.beginPath();
     rows.forEach((o, i) => { const y = Y(randomMapEstimate(o.N)); i ? ctx.lineTo(X(o.bits), y) : ctx.moveTo(X(o.bits), y); }); ctx.stroke(); ctx.setLineDash([]);
@@ -72,19 +72,22 @@ export function build(el, {map = 'logistic', bits = 19} = {}) {
   const controls = el.querySelector('.fig-controls');
   const bs = slider(controls, {label: 'Bits <i class="k2">b</i>', min: B_MIN, max: B_MAX, step: 1, value: state.bits, format: v => `b = ${v}`, oninput: v => { state.bits = v; report(); fig.redraw(); }});
   const picks = choice(controls, [['logistic', 'Rounded logistic, r = 4'], ['random', 'Random map']], state.map, v => { state.map = v; report(); state.shown = 0; anim.start(); }, 'Map');
-  // point at a column to choose its b
+  // point or tap a column to choose its b
   const canvas = fig.canvas;
-  canvas.addEventListener('pointermove', e => {
+  const pickCol = e => {
     const rect = canvas.getBoundingClientRect(), g = geometry(rect.width, rect.height), b = B_MIN + Math.floor((e.clientX - rect.left - g.l) / (g.r - g.l) * (B_MAX - B_MIN + 1));
-    if (b >= B_MIN && b <= B_MAX && b !== state.bits) { state.bits = b; bs.setValue(b); report(); fig.redraw(); }
-  });
+    if (b >= B_MIN && b <= B_MAX && b !== state.bits) { state.bits = b; bs.setValue(b); report(); fig.redraw(); el.dispatchEvent(new Event('input', {bubbles: true})); }
+  };
+  canvas.addEventListener('pointermove', pickCol);
+  canvas.addEventListener('pointerdown', pickCol);
   report();
   el.addEventListener('onscreen', () => { if (!state.shown) anim.start(); });
   return {
     set(o) {
+      const changed = o.map && o.map !== state.map;
       if (o.map) { state.map = o.map; picks.select(o.map); }
       if (o.bits !== undefined) { state.bits = o.bits; bs.setValue(o.bits); }
-      report(); if (o.map) { state.shown = 0; anim.start(); } else fig.redraw();
+      report(); if (changed) { state.shown = 0; anim.start(); } else fig.redraw();
     },
     highlight(key) { state.lit = key; fig.redraw(); }
   };

@@ -228,3 +228,22 @@ test('the numbers on the page: one sample of each kind looks straight, with r² 
   const xs = paretoSample(1000, 2.5, 1);
   near(histogramFit(xs).alpha, 2.278, 5e-4); near(complementaryFit(xs).alpha, 2.452, 5e-4);
 });
+
+test('Vuong likelihood-ratio test separates the log-normal impostor at large n while r² stays above 0.99', async () => {
+  const {vuongLogNormal, truncatedLogNormalSurvival} = await import('../memory-lab/scaling/engine-trial.mjs');
+  const vpSmall = vuongLogNormal(paretoSample(1000, 2.5, 1));
+  const vlSmall = vuongLogNormal(logNormalTail(1000));
+  const vpBig = vuongLogNormal(paretoSample(100000, 2.5, 1));
+  const vlBig = vuongLogNormal(logNormalTail(100000));
+  assert.equal(vpSmall.R, 0); assert.equal(vpSmall.p, 1);
+  assert.equal(vpBig.R, 0); assert.equal(vpBig.p, 1);
+  assert.ok(vlSmall.R < 0 && vlSmall.p > .1, `n = 1000 log-normal is still hard to separate: p = ${vlSmall.p}`);
+  assert.ok(vlBig.R < -100 && vlBig.z < -8 && vlBig.p < 1e-15, `n = 100,000 log-normal decisively rejected: z = ${vlBig.z}`);
+  near(vlBig.mu, LOGNORMAL.mu, 1.2, 'fitted mu near −8');
+  near(vlBig.sigma, LOGNORMAL.sigma, .3, 'fitted sigma near 2.5');
+  // truncated survival agrees with direct Simpson integration
+  const Qa = gaussTail((0 - LOGNORMAL.mu) / LOGNORMAL.sigma);
+  for (const x of [1, 2, 10, 100]) {
+    near(truncatedLogNormalSurvival(x, LOGNORMAL.mu, LOGNORMAL.sigma, 1), gaussTail((Math.log(x) - LOGNORMAL.mu) / LOGNORMAL.sigma) / Qa, 1e-6);
+  }
+});

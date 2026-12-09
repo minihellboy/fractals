@@ -1,0 +1,9 @@
+/* Noise and chance, chapter 6, "The dust of zeros": the program beside the text. */
+@layer layout {
+  #zeros .zeros-code { margin: 14px 0; padding: 12px 16px; background: var(--wash); border: 1px solid var(--line); font: 13.5px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #zeros .zeros-code b { font-weight: 600; }
+  #zeros .zeros-note { color: var(--muted); }
+  #zeros .row.zeros-intro { align-items: start; }
+  #zeros .fig-readout i, #zeros figcaption i, #zeros .fig-controls i { font: italic 1.12em var(--serif); }
+  #zeros .trio figcaption { margin-top: 4px; }
+}

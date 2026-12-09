@@ -23,7 +23,7 @@
 
       <div class="prose typeset">
         <h3>Three force laws</h3>
-        <p>Give the body the <em>potential energy</em> <i>V</i>(<i class="k1">r</i>) = <i class="k1">r</i><sup><i class="k2">k</i></sup>/<i class="k2">k</i>. The force toward the centre then has the size <i class="k1">r</i><sup><i class="k2">k</i> − 1</sup>. The exponent <i class="k2" data-hl="k">k</i> is the one setting of the model. Gravity is <i class="k2">k</i> = −1, a spring is <i class="k2">k</i> = 2.</p>
+        <p>Give the body the <em>potential energy</em> <i>V</i>(<i class="k1">r</i>) = <i class="k1">r</i><sup><i class="k2">k</i></sup>/<i class="k2">k</i> (or ln <i class="k1">r</i> when <i class="k2">k</i> = 0). The force toward the centre then has the size <i class="k1">r</i><sup><i class="k2">k</i> − 1</sup>. The exponent <i class="k2" data-hl="k">k</i> is the one setting of the model. Gravity is <i class="k2">k</i> = −1, a spring is <i class="k2">k</i> = 2.</p>
       </div>
 
       <div class="trio">
@@ -49,7 +49,7 @@
 
       <details class="derive typeset">
         <summary>Work through the derivation</summary>
-        <p><b>The equation of motion.</b> Take a body of mass 1. The potential <i>V</i>(<b>r</b>) = <i>r</i><sup><i>k</i></sup>/<i>k</i> gives the force −∇<i>V</i> = −<i>r</i><sup><i>k</i> − 2</sup><b>r</b>. So a run of the program approximates a solution of <b>r</b>″ = −<i>r</i><sup><i>k</i> − 2</sup><b>r</b>.</p>
+        <p><b>The equation of motion.</b> Take a body of mass 1. The potential <i>V</i>(<b>r</b>) = <i>r</i><sup><i>k</i></sup>/<i>k</i> (or ln <i>r</i> for <i>k</i> = 0, the limit of (<i>r</i><sup><i>k</i></sup> − 1)/<i>k</i>) gives the force −∇<i>V</i> = −<i>r</i><sup><i>k</i> − 2</sup><b>r</b>. So a run of the program approximates a solution of <b>r</b>″ = −<i>r</i><sup><i>k</i> − 2</sup><b>r</b>.</p>
         <p><b>The scaled path.</b> Let <b>R</b>(<i>t</i>) = λ<b>r</b>(<i>t</i>/τ). Each time derivative brings a factor 1/τ, so <b>R</b>″(<i>t</i>) = (λ/τ<sup>2</sup>) <b>r</b>″(<i>t</i>/τ) = −(λ/τ<sup>2</sup>) <i>r</i><sup><i>k</i> − 2</sup><b>r</b>. The force at the new position is −<i>R</i><sup><i>k</i> − 2</sup><b>R</b> = −λ<sup><i>k</i> − 1</sup><i>r</i><sup><i>k</i> − 2</sup><b>r</b>. The two agree when λ/τ<sup>2</sup> = λ<sup><i>k</i> − 1</sup>, that is, τ<sup>2</sup> = λ<sup>2 − <i>k</i></sup> and τ = λ<sup>1 − <i>k</i>/2</sup>. The velocity is <b>R</b>′(<i>t</i>) = (λ/τ) <b>r</b>′(<i>t</i>/τ). This is why the large run starts with λ/τ times the velocity.</p>
         <p><b>The circle in one line.</b> On a circle the force supplies the acceleration toward the centre: <i>v</i><sup>2</sup>/<i>r</i> = <i>r</i><sup><i>k</i> − 1</sup>. So <i>v</i> = <i>r</i><sup><i>k</i>/2</sup> and <i>T</i> = 2π<i>r</i>/<i>v</i> = 2π<i>r</i><sup>1 − <i>k</i>/2</sup>. For the spring the outer body moves twice as fast on a path twice as long.</p>
         <p><b>Why it works.</b> The change multiplies the kinetic and the potential energy by the same factor λ<sup><i>k</i></sup>. A constant factor on the whole Lagrangian, kinetic minus potential energy, does not change the equations of motion. This is the argument of Landau and Lifshitz, in the form of Fowler's lecture notes.</p>
@@ -83,7 +83,7 @@ sumkV ← sumkV + <span class="k2">k</span><span class="k3">V</span>·dt
         <p>This is the <em>virial theorem</em> (Clausius, 1870, in a general form). Try the start speed <i class="k2">s</i> = <button class="set" data-for="kepler-virial" data-set='{"speed":0.5}'>0.5</button> <button class="set" data-for="kepler-virial" data-set='{"speed":1}'>1.0</button> <button class="set" data-for="kepler-virial" data-set='{"speed":1.2}'>1.2</button>. At <i class="k2">s</i> = 1 the orbit is a circle and the lines are flat. With <button class="set" data-for="kepler-virial" data-set='{"k":1,"speed":0.7}'><i>k</i> = 1</button> the path does not repeat, but the means still meet.</p>
       </div>
       <figure class="live wide not-typeset" id="kepler-virial" data-fig="kepler-virial" data-opts='{"k":-1,"speed":0.7}'>
-        <figcaption>Pale: 2<i class="k1">K</i> (blue) and <i class="k2">k</i><i class="k3">V</i> (green) at each moment. Thick: their running means. Purple: the limit 2<i class="k2">k</i><i>E</i>/(<i class="k2">k</i> + 2), with <i>E</i> the energy.</figcaption>
+        <figcaption>Pale: 2<i class="k1">K</i> (blue) and <i class="k2">k</i><i class="k3">V</i> (green) at each moment. Thick: their running means. Purple: the limit 2<i class="k2">k</i><i>E</i>/(<i class="k2">k</i> + 2), with <i>E</i> the energy. <b class="k2">Ochre</b>: the virial remainder <span class="k2" data-hl="rem">(<b>r</b>·<b>p</b>)/<i>t</i></span> = ⟨2<i>K</i>⟩ − ⟨<i>kV</i>⟩, decaying like 1/<i>t</i> toward 0.</figcaption>
       </figure>
 
       <details class="derive typeset">
@@ -92,7 +92,7 @@ sumkV ← sumkV + <span class="k2">k</span><span class="k3">V</span>·dt
         <p class="display-math not-typeset">(<b>r</b>·<b>p</b>)′ = <b>r</b>′·<b>p</b> + <b>r</b>·<b>p</b>′ = <i>p</i><sup>2</sup> − <b>r</b>·∇<i>V</i> = 2<i>K</i> − <i>kV</i>.</p>
         <p>The last step is Euler's rule for a function with <i>V</i>(λ<b>r</b>) = λ<sup><i>k</i></sup><i>V</i>(<b>r</b>): differentiate in λ and set λ = 1, to get <b>r</b>·∇<i>V</i> = <i>kV</i>.</p>
         <p><b>The mean.</b> Integrate from 0 to <i>t</i> and divide by <i>t</i>: ⟨2<i>K</i>⟩ − ⟨<i>kV</i>⟩ = (<b>r</b>·<b>p</b>(<i>t</i>) − <b>r</b>·<b>p</b>(0))/<i>t</i>. If the body and its speed stay bounded, the right side goes to 0 like 1/<i>t</i>. In the figure <b>r</b>·<b>p</b>(0) = 0, because the body starts at right angles to the radius.</p>
-        <p><b>The limit.</b> The energy <i>E</i> = <i>K</i> + <i>V</i> is constant, so ⟨<i>K</i>⟩ + ⟨<i>V</i>⟩ = <i>E</i>. With the theorem, ⟨<i>V</i>⟩ = 2<i>E</i>/(<i>k</i> + 2) and ⟨<i>K</i>⟩ = <i>kE</i>/(<i>k</i> + 2). For the spring the two means are equal. For gravity ⟨<i>K</i>⟩ = −<i>E</i>, so a bounded orbit has negative energy. In the figure <i>E</i> = <i>s</i><sup>2</sup>/2 + 1/<i>k</i>.</p>
+        <p><b>The limit.</b> The energy <i>E</i> = <i>K</i> + <i>V</i> is constant, so ⟨<i>K</i>⟩ + ⟨<i>V</i>⟩ = <i>E</i>. For <i>k</i> ≠ 0, −2 the theorem then gives ⟨<i>V</i>⟩ = 2<i>E</i>/(<i>k</i> + 2) and ⟨<i>K</i>⟩ = <i>kE</i>/(<i>k</i> + 2). For the spring the two means are equal. For gravity ⟨<i>K</i>⟩ = −<i>E</i>, so a bounded orbit has negative energy. In the figure <i>E</i> = <i>s</i><sup>2</sup>/2 + 1/<i>k</i>.</p>
         <p><b>History.</b> Clausius read his paper on 13 June 1870 and named the virial after the Latin <i>vis</i>, force.</p>
       </details>
     </section>

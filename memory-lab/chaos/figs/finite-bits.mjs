@@ -27,34 +27,34 @@ export function build(el, {start = '0.3'} = {}) {
   compute();
   el.insertAdjacentHTML('afterbegin', `<div class="fig-canvas"></div>`);
   el.insertAdjacentHTML('beforeend', `<div class="fig-controls"></div>`);
-  const narrow = el.clientWidth < 640;
-
   const geometry = (w, h) => {
-    const l = narrow ? 24 : 54, r = w - (narrow ? 6 : 16), t = 34, b = h - 26, rows = 57;
-    return {l, r, t, b, cw: (r - l) / COLS, rh: (b - t) / rows};
+    const narrow = w < 640, l = narrow ? 24 : 54, r = w - (narrow ? 6 : 16), t = 34, b = h - 26, rows = 57;
+    return {narrow, l, r, t, b, cw: (r - l) / COLS, rh: (b - t) / rows};
   };
-  const fig = canvasIn(el.querySelector('.fig-canvas'), narrow ? 1.25 : .5, (ctx, w, h) => {
+  const fig = canvasIn(el.querySelector('.fig-canvas'), el.clientWidth < 640 ? 1.25 : .5, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
     const g = geometry(w, h), {xs, bits, span} = run, last = xs.length - 1, now = Math.min(last, Math.floor(state.t));
     // column heads: the position of the bit after the binary point
     for (const c of [1, 10, 20, 30, 40, 50, 60]) label(ctx, String(c), g.l + (c - .5) * g.cw, g.t - 8, {align: 'center', size: 11});
-    label(ctx, narrow ? 'bit →' : 'bit after the point →', g.r, g.t - 22, {align: 'right', size: 11});
-    label(ctx, narrow ? 'n' : 'pass', g.l - 6, g.t - 8, {align: 'right', size: 11});
+    label(ctx, g.narrow ? 'bit →' : 'bit after the point →', g.r, g.t - 22, {align: 'right', size: 11});
+    label(ctx, g.narrow ? 'n' : 'pass', g.l - 6, g.t - 8, {align: 'right', size: 11});
     for (let n = 0; n <= now; n++) {
       const y = g.t + n * g.rh;
       // the bits that the double stored at the start, shifted n places to the left
-      const a = Math.max(1, span.first - n), z = Math.min(COLS, span.first + 52 - n);
-      if (z >= a) { ctx.fillStyle = state.lit === 'bits' ? 'rgba(161,76,35,.32)' : 'rgba(161,76,35,.15)'; ctx.fillRect(g.l + (a - 1) * g.cw, y, (z - a + 1) * g.cw, g.rh); }
+      if (span.first > 0) {
+        const a = Math.max(1, span.first - n), z = Math.min(COLS, span.first + 52 - n);
+        if (z >= a) { ctx.fillStyle = state.lit === 'bits' ? 'rgba(161,76,35,.32)' : 'rgba(161,76,35,.15)'; ctx.fillRect(g.l + (a - 1) * g.cw, y, (z - a + 1) * g.cw, g.rh); }
+      }
       ctx.fillStyle = n === state.row ? K[1] : K[0];
       for (let c = 0; c < COLS; c++) if (bits[n][c]) ctx.fillRect(g.l + c * g.cw + .5, y + .5, Math.max(1, g.cw - 1), Math.max(1, g.rh - 1));
-      if (n % 10 === 0 || n === last) label(ctx, String(n), g.l - 6, y + g.rh - 1, {align: 'right', size: 10.5, font: MONO, colour: n === last ? INK : MUTED});
+      if ((n % 10 === 0 && (n === last || Math.abs(n - last) > 2)) || n === last) label(ctx, String(n), g.l - 6, y + g.rh - 1, {align: 'right', size: 10.5, font: MONO, colour: n === last ? INK : MUTED});
     }
     // the bit that leaves at the next pass
-    ctx.strokeStyle = K[1]; ctx.lineWidth = state.lit === 'drop' ? 2.4 : 1.2; ctx.strokeRect(g.l, g.t, g.cw, (now + 1) * g.rh);
+    ctx.strokeStyle = K[1]; ctx.lineWidth = state.lit === 'bits' ? 2 : 1.2; ctx.strokeRect(g.l, g.t, g.cw, (now + 1) * g.rh);
     ctx.strokeStyle = LINE; ctx.lineWidth = 1; ctx.strokeRect(g.l, g.t, g.r - g.l, g.b - g.t);
     // the row of the current pass, or the row the reader points at
     const r = state.row ?? now; ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.strokeRect(g.l - 1, g.t + r * g.rh, g.r - g.l + 2, g.rh);
-    if (now === last) label(ctx, `x = 0 after ${last} passes`, g.l + 4, g.t + (last + 1) * g.rh + 14, {colour: INK, size: 12.5, weight: 500});
+    if (now === last) label(ctx, `x = 0 after ${last} passes`, g.l + 4, g.b + 16, {colour: INK, size: 12.5, weight: 500});
   });
 
   const outs = readout(el, [['n', 'Pass'], ['x', 'Computer <i class="k1">x</i>'], ['e', 'On paper']]);
@@ -72,11 +72,13 @@ export function build(el, {start = '0.3'} = {}) {
   again.addEventListener('click', restart); controls.append(again);
 
   const canvas = fig.canvas;
-  canvas.addEventListener('pointermove', e => {
+  const pickRow = e => {
     const rect = canvas.getBoundingClientRect(), g = geometry(rect.width, rect.height), n = Math.floor((e.clientY - rect.top - g.t) / g.rh);
     const last = Math.min(run.xs.length - 1, Math.floor(state.t));
     state.row = n >= 0 && n <= last ? n : null; fig.redraw(); report();
-  });
+  };
+  canvas.addEventListener('pointermove', pickRow);
+  canvas.addEventListener('pointerdown', pickRow);
   canvas.addEventListener('pointerleave', () => { state.row = null; fig.redraw(); report(); });
   report();
   el.addEventListener('onscreen', () => { if (!state.t) anim.start(); });

@@ -87,7 +87,7 @@ def build(topic, name):
     return len(sections), len(unique)
 
 
-NAMES = {'data': 'Fractals with data', 'chaos': 'Chaos from one rule', 'scaling': 'Scaling laws'}
+NAMES = {'data': 'Fractals with data', 'chaos': 'Chaos from one rule', 'scaling': 'Scaling laws', 'noise': 'Noise and chance'}
 
 if __name__ == '__main__':
     topic = sys.argv[1] if len(sys.argv) > 1 else 'data'

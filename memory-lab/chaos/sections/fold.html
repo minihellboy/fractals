@@ -57,6 +57,7 @@ repeat 100000 times:
         <p><b>The outline is enough.</b> The update is one-to-one. Its inverse is (<i>x</i>′, <i>y</i>′) ↦ (<i>y</i>′/<i>b</i>, <i>x</i>′ − 1 + <i>a</i><i>y</i>′²/<i>b</i>²). So the image of the edge of the square is the edge of its image, and the figure computes only the edge.</p>
         <p><b>A region that no state leaves.</b> Hénon proved that the quadrilateral with corners (−1.33, 0.42), (1.32, 0.133), (1.245, −0.14) and (−1.06, −0.5) is mapped into itself. After <i>n</i> passes it becomes a set with 0.3<sup><i>n</i></sup> of its area, and each of these sets holds the next. Every run that starts in the quadrilateral comes close to the states that lie in all of them, and that set has area zero.</p>
         <p><b>Two exponents.</b> Along a run, the largest <a href="#lyapunov">Lyapunov exponent</a> measures about 0.42. Since each pass multiplies areas by exactly 0.3, the two exponents add up to ln 0.3 ≈ −1.204. So the other one is about −1.62.</p>
+        <p><b>The Ikeda map.</b> In the simplified form below, <i>z</i> ← 1 + <i>u</i> <i>z</i> e<sup>i<i>t</i></sup> with <i>t</i> = 0.4 − 6/(1 + |<i>z</i>|²). Turning by an angle that depends only on radius keeps areas (determinant 1), shrinking by <i>u</i> multiplies areas by <i>u</i>², and shifting by 1 keeps areas; so the Jacobian determinant is <i>u</i>² everywhere.</p>
       </details>
 
       <div class="prose typeset">
@@ -68,7 +69,7 @@ repeat 100000 times:
         <figcaption>One run, counted into four views with equal scales on both axes. A darker pixel holds more states. The dashed box is the next view. The purple ring is the fixed point.</figcaption>
       </figure>
       <div class="prose typeset">
-        <p>All four views contain the <span class="k4" data-hl="fp">fixed point</span> (0.6314, 0.1894), a state that the update does not change. Near it, one pass multiplies distances <span class="k3" data-hl="stretch">along the strands by −1.924</span> and <span class="k3" data-hl="squeeze">across them by 0.156</span> (point at them to see the directions). So the squeeze packs each folded copy close to the others, and the same pattern comes back at smaller scales.</p>
+        <p>All four views contain the <span class="k4" data-hl="fp">fixed point</span> (0.6314, 0.1894), a state that the update does not change. Near it, one pass multiplies displacements <span class="k3" data-hl="stretch">along the strands by −1.924</span> (stretching by 1.924 and flipping direction) and <span class="k3" data-hl="squeeze">across them by 0.156</span> (point at them to see the directions). So the squeeze packs each folded copy close to the others, and the same pattern comes back at smaller scales.</p>
       </div>
 
       <div class="row">

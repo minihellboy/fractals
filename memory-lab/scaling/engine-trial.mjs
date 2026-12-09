@@ -175,3 +175,54 @@ export function logNormalTail(n, {mu = LOGNORMAL.mu, sigma = LOGNORMAL.sigma, se
   }
   return xs.sort();
 }
+
+// ——— Vuong likelihood-ratio test: power law vs left-truncated log-normal (Clauset, Shalizi & Newman 2009) ———
+const SQRT2PI = Math.sqrt(2 * Math.PI);
+function erfc(x) {
+  const z = Math.abs(x), t = 1 / (1 + z / 2);
+  const r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (.37409196 + t * (.09678418 + t * (-.18628806 + t * (.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-.82215223 + t * .17087277)))))))));
+  return x >= 0 ? r : 2 - r;
+}
+// ln Φ(−a) accurately for all real a (using Laplace's continued fraction for erfcx when a > 5).
+function logPhiNeg(a) {
+  if (a <= 5) return Math.log(erfc(a / Math.SQRT2) / 2);
+  const z = a / Math.SQRT2;
+  let cf = 0;
+  for (let k = 30; k >= 1; k--) cf = (k / 2) / (z + cf);
+  return -a * a / 2 + Math.log(1 / (2 * Math.sqrt(Math.PI) * (z + cf)));
+}
+const mills = a => Math.exp(-a * a / 2 - Math.log(SQRT2PI) - logPhiNeg(a));
+const momentRatio = a => { const h = mills(a), d = h - a; return (1 - a * h + a * a) / (d * d); };
+
+// Exact MLE of a left-truncated log-normal on x ≥ xmin, and Vuong's normalized log-likelihood ratio comparing the
+// power law (positive R) against the truncated log-normal (negative R). Because the power law is the boundary
+// a → +∞ of the truncated log-normal (moment ratio E[w²]/E[w]² = 2), R = 0 and p = 1 whenever the sample ratio ≥ 2.
+export function vuongLogNormal(xs, xmin = 1) {
+  const n = xs.length, y0 = Math.log(xmin);
+  let sw = 0, sw2 = 0;
+  for (let i = 0; i < n; i++) { const w = Math.log(xs[i]) - y0; sw += w; sw2 += w * w; }
+  const mw = sw / n, mw2 = sw2 / n, target = mw2 / (mw * mw), alpha = 1 + n / sw;
+  if (target >= 2 - 1e-12) return {R: 0, z: 0, p: 1, alpha, mu: -Infinity, sigma: Infinity};
+  let lo = -20, hi = 60;
+  for (let k = 0; k < 80; k++) { const m = (lo + hi) / 2; if (momentRatio(m) < target) lo = m; else hi = m; }
+  const a = (lo + hi) / 2, sigma = mw / (mills(a) - a), mu = y0 - a * sigma;
+  const c1 = Math.log(alpha - 1) - y0, c2 = -Math.log(sigma * SQRT2PI) - logPhiNeg(a);
+  let R = 0, s2 = 0;
+  const ds = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    const y = Math.log(xs[i]), w = y - y0;
+    const d = (c1 - alpha * w) - (c2 - y - ((y - mu) ** 2) / (2 * sigma * sigma));
+    ds[i] = d; R += d;
+  }
+  const mean = R / n;
+  for (let i = 0; i < n; i++) s2 += (ds[i] - mean) ** 2;
+  const sd = Math.sqrt(s2 / Math.max(1, n - 1)), z = sd > 0 ? R / (Math.sqrt(n) * sd) : 0;
+  return {R, z, p: erfc(Math.abs(z) / Math.SQRT2), alpha, mu, sigma};
+}
+
+// Complementary CDF of the left-truncated log-normal fit at x ≥ xmin (for drawing the curved alternative).
+export function truncatedLogNormalSurvival(x, mu, sigma, xmin = 1) {
+  if (!Number.isFinite(mu) || !Number.isFinite(sigma)) return NaN;
+  const a = (Math.log(xmin) - mu) / sigma, b = (Math.log(x) - mu) / sigma;
+  return Math.exp(logPhiNeg(b) - logPhiNeg(a));
+}

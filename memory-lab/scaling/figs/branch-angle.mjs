@@ -26,12 +26,15 @@ export function build(el, {p = .5} = {}) {
     ctx.beginPath(); ctx.arc(jx, jy, R, -Math.PI / 2 - x, -Math.PI / 2); ctx.stroke();
     ctx.beginPath(); ctx.arc(jx, jy, R, -Math.PI / 2, -Math.PI / 2 + y); ctx.stroke();
     const [lx, ly] = tip(-x / 2, R + 14), [mx, my] = tip(y / 2, R + 14);
-    label(ctx, 'x', lx, ly, {align: 'center', base: 'middle', colour: K[2], font: SERIF, size: 18});
-    label(ctx, 'y', mx, my, {align: 'center', base: 'middle', colour: K[2], font: SERIF, size: 18});
+    if (x < .28) label(ctx, 'x', jx - R * Math.sin(x) - W * r1 / 2 - 10, jy - R * Math.cos(x), {align: 'right', base: 'middle', colour: K[2], font: SERIF, size: 18});
+    else label(ctx, 'x', lx, ly, {align: 'center', base: 'middle', colour: K[2], font: SERIF, size: 18});
+    if (y < .28) label(ctx, 'y', jx + R * Math.sin(y) + W * r2 / 2 + 10, jy - R * Math.cos(y), {align: 'left', base: 'middle', colour: K[2], font: SERIF, size: 18});
+    else label(ctx, 'y', mx, my, {align: 'center', base: 'middle', colour: K[2], font: SERIF, size: 18});
     // the shares of the flow, beside the ends of the branches
     const [ax, ay] = tip(-x, L), [bx, by] = tip(y, L);
-    label(ctx, `share ${state.p.toFixed(2)}`, ax - W * r1 / 2 - 8, ay + 4, {align: 'right', colour: INK, size: 12});
-    label(ctx, `share ${(1 - state.p).toFixed(2)}`, bx + W * r2 / 2 + 8, by + 4, {colour: INK, size: 12});
+    const pCol = state.lit === 'p' ? K[1] : INK, pW = state.lit === 'p' ? 600 : '';
+    label(ctx, `share ${state.p.toFixed(2)}`, ax - W * r1 / 2 - 8, ay + 4, {align: 'right', colour: pCol, weight: pW, size: 12});
+    label(ctx, `share ${(1 - state.p).toFixed(2)}`, bx + W * r2 / 2 + 8, by + 4, {colour: pCol, weight: pW, size: 12});
   });
 
   const outs = readout(el, [['x', 'left turn <i class="k3">x</i>'], ['y', 'right turn <i class="k3">y</i>'], ['sum', 'angle of the fork <i class="k3">x</i> + <i class="k3">y</i>']]);

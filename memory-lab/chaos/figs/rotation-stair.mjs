@@ -37,14 +37,14 @@ export function build(el, {K: bend = 1, view = 'whole', omega = .36} = {}) {
   const fig = canvasIn(el.querySelector('.fig-canvas'), el.clientWidth < 560 ? .8 : .36, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
     const [from, to] = range(), whole = state.view === 'whole';
-    const box = {l: 52, r: w - 14, t: 14, b: h - 32}, A = axes(ctx, box, {x0: from, x1: to, y0: yr[0], y1: yr[1]});
+    const box = {l: 52, r: w - 14, t: 14, b: h - 36}, A = axes(ctx, box, {x0: from, x1: to, y0: yr[0], y1: yr[1]});
     plot = {box, A};
     ctx.strokeStyle = LINE; ctx.lineWidth = 1; ctx.strokeRect(box.l, box.t, box.r - box.l, box.b - box.t);
     const f = (v, d) => whole ? String(v) : v.toFixed(d);
     const xt = whole ? [0, .25, .5, .75, 1] : [from, (from + to) / 2, to], yt = whole ? [0, .25, .5, .75, 1] : [yr[0], (yr[0] + yr[1]) / 2, yr[1]];
-    for (const v of xt) label(ctx, f(v, 4), A.X(v), box.b + 16, {align: 'center', size: 11});
+    xt.forEach((v, i) => label(ctx, f(v, 4), A.X(v), box.b + 15, {align: i === 0 ? 'left' : i === xt.length - 1 ? 'right' : 'center', size: 11}));
     for (const v of yt) label(ctx, f(v, 3), box.l - 6, A.Y(v) + 4, {align: 'right', size: 11});
-    label(ctx, 'step Ω →', box.r, h - 4, {align: 'right', size: 12, colour: K[1]});
+    label(ctx, 'step Ω →', box.r, h - 3, {align: 'right', size: 12, colour: K[1], weight: state.lit === 'Omega' ? '600' : ''});
     label(ctx, 'ρ', box.l + 8, box.t + 16, {font: SERIF, size: 17, colour: K[2]});
     ctx.save(); ctx.beginPath(); ctx.rect(box.l, box.t, box.r - box.l, box.b - box.t); ctx.clip();
     // K = 0: the diagonal ρ = Ω
@@ -77,7 +77,7 @@ export function build(el, {K: bend = 1, view = 'whole', omega = .36} = {}) {
     // the chosen column
     if (state.omega >= from && state.omega <= to) {
       const x = A.X(state.omega);
-      ctx.strokeStyle = K[1]; ctx.lineWidth = state.lit === 'omega' ? 2.2 : 1.2; ctx.beginPath(); ctx.moveTo(x, box.t); ctx.lineTo(x, box.b); ctx.stroke();
+      ctx.strokeStyle = K[1]; ctx.lineWidth = state.lit === 'Omega' ? 2.4 : 1.2; ctx.beginPath(); ctx.moveTo(x, box.t); ctx.lineTo(x, box.b); ctx.stroke();
     }
     label(ctx, `K = ${state.K.toFixed(2)}`, box.r - 8, box.b - 10, {align: 'right', size: 13, colour: K[1], font: SERIF});
   });
@@ -90,17 +90,30 @@ export function build(el, {K: bend = 1, view = 'whole', omega = .36} = {}) {
   };
   const reportCover = () => { outs.cover.textContent = covered === null ? 'computing…' : `${(100 * covered).toFixed(1)} % of 0 ≤ Ω ≤ 1`; };
 
+  let coverTimer = 0;
   const run = animate(el, dt => {
     const ms = dt > 100 ? Infinity : 12;
     if (!grid.done) { grid.advance(ms); for (let i = 0; i < COLS; i++) if (!Number.isNaN(grid.rho[i])) { rho[i] = grid.rho[i]; cyc[i] = grid.cycle[i]; } }
-    if (covered === null) { if (cover.advance(dt > 100 ? Infinity : 5) >= 1) { covered = cover.result().covered; reportCover(); } }
+    if (covered === null && cover) { if (cover.advance(dt > 100 ? Infinity : 10) >= 1) { covered = cover.result().covered; reportCover(); } }
     fig.redraw();
-    return !(grid.done && covered !== null);
+    return !(grid.done && (covered !== null || !cover));
   });
 
   const controls = el.querySelector('.fig-controls');
   const ks = slider(controls, {label: 'Bend <i class="k2">K</i>', min: 0, max: 1, step: .01, value: state.K, format: v => v.toFixed(2), play: 8,
-    oninput: v => { state.K = v; restart(); restartCover(); reportColumn(); reportCover(); run.start(); }});
+    oninput: v => {
+      state.K = v; restart(); reportColumn();
+      const playing = el.querySelector('.play-button')?.getAttribute('aria-pressed') === 'true';
+      clearTimeout(coverTimer);
+      if (playing) {
+        // While ▷ sweeps K rapidly, show 'computing…' and recompute once playback settles.
+        cover = null; covered = null; reportCover();
+        coverTimer = setTimeout(() => { restartCover(); reportCover(); run.start(); }, 180);
+      } else {
+        restartCover(); reportCover();
+      }
+      run.start();
+    }});
   const views = choice(controls, Object.entries(VIEWS).map(([k, [, , t]]) => [k, t]), state.view, v => { state.view = v; rho.fill(NaN); cyc.fill(null); restart(); reportColumn(); fig.redraw(); run.start(); }, 'Window of Ω');
   reportColumn(); reportCover();
 
@@ -118,7 +131,7 @@ export function build(el, {K: bend = 1, view = 'whole', omega = .36} = {}) {
   return {
     set(o) {
       let fresh = false;
-      if (o.K !== undefined && o.K !== state.K) { state.K = o.K; ks.setValue(o.K); restartCover(); fresh = true; }
+      if (o.K !== undefined) { ks.setValue(o.K); if (o.K !== state.K) { clearTimeout(coverTimer); state.K = o.K; restartCover(); fresh = true; } }
       if (o.view && o.view !== state.view) { state.view = o.view; views.select(o.view); rho.fill(NaN); cyc.fill(null); fresh = true; }
       if (fresh) restart();
       if (o.omega !== undefined) state.omega = o.omega;

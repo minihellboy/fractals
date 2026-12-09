@@ -28,8 +28,16 @@ export function build(el, {alpha = 'golden', bits = 6} = {}) {
     let k = 0; ctx.moveTo(...at(0));
     for (let n = 1; n <= now; n++) { k = (k + A) % N; ctx.lineTo(...at(k)); }
     ctx.stroke(); ctx.globalAlpha = 1;
+    // first step arc 0 → A: emphasised when A is highlighted in the text
+    if (A > 0) {
+      ctx.strokeStyle = K[1]; ctx.lineWidth = state.lit === 'A' ? 4.5 : 2; ctx.globalAlpha = state.lit === 'A' ? 1 : .4;
+      ctx.beginPath(); ctx.arc(cx, cy, R + 8, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * A / N); ctx.stroke();
+      ctx.globalAlpha = 1;
+      if (state.lit === 'A') { const [ax, ay] = at(A); ctx.fillStyle = K[1]; ctx.beginPath(); ctx.arc(ax, ay, 5.5, 0, 7); ctx.fill(); }
+    }
     // the states of the loop that the run has visited
     if (p <= 512) { let j = 0; for (let n = 0; n < Math.min(now + 1, p); n++) { const [x, y] = at(j); ctx.fillStyle = K[3]; ctx.beginPath(); ctx.arc(x, y, state.lit === 'p' ? 5 : 3.6, 0, 7); ctx.fill(); j = (j + A) % N; } }
+    else if (state.lit === 'p') { ctx.strokeStyle = K[3]; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke(); }
     // where the run is now
     const [mx, my] = at((now * A) % N); ctx.fillStyle = K[0]; ctx.strokeStyle = PAPER; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(mx, my, 6, 0, 7); ctx.fill(); ctx.stroke();
     label(ctx, '0', cx, cy - R - 10, {align: 'center'});
@@ -39,7 +47,11 @@ export function build(el, {alpha = 'golden', bits = 6} = {}) {
   });
 
   const outs = readout(el, [['A', '<i class="k2">A</i> = round(α · 2<sup><i>b</i></sup>)'], ['g', 'gcd(<i class="k2">A</i>, 2<sup><i>b</i></sup>)'], ['p', 'Loop <i class="k4">p</i>']]);
-  const report = () => { outs.A.textContent = `${fmt(run.A)} = ${run.A.toString(2)}${sub2}`; outs.g.textContent = fmt(run.g); outs.p.textContent = fmt(run.p); };
+  const report = () => {
+    const bin = run.A.toString(2), m = bin.match(/^(.*?)(0*)$/);
+    outs.A.innerHTML = `${fmt(run.A)} = ${m[1]}<span class="k4">${m[2]}</span>${sub2}`;
+    outs.g.textContent = fmt(run.g); outs.p.textContent = fmt(run.p);
+  };
   const anim = animate(el, dt => { state.t += dt * Math.max(4, run.p / 3); fig.redraw(); return state.t < run.p; });
   const restart = () => { compute(); report(); state.t = 0; fig.redraw(); anim.start(); };
   const controls = el.querySelector('.fig-controls');

@@ -1,0 +1,77 @@
+<section class="chapter" id="sandpile" data-short="Avalanches">
+  <h2><span class="cell-no">9</span>Avalanches</h2>
+  <p class="hook">Drop grains of sand on a grid, one at a time: one local rule makes avalanches of every size.</p>
+
+  <div class="row">
+    <div class="text typeset">
+      <p>The state of this program is a grid of 64 × 64 cells. Cell <i>i</i> holds <i class="k1" data-hl="h">h</i>(<i>i</i>) grains. Each pass of the outer loop drops one grain on a random cell, picked by a seeded generator. A cell with 4 grains or more is unstable, and it <em>topples</em>: it gives 1 grain to each of its 4 neighbours. A grain that leaves the grid is lost. Topplings can spread, so the program keeps a work list:</p>
+      <pre class="sandpile-code not-typeset"><span class="k1">h</span>[i] ← <span class="k1">h</span>[i] + 1            <span class="sandpile-note">// drop one grain</span>
+work ← [i]
+<b>while</b> work is not empty:
+    j ← work.take()
+    <b>while</b> <span class="k1">h</span>[j] ≥ 4:            <span class="sandpile-note">// j topples</span>
+        <span class="k1">h</span>[j] ← <span class="k1">h</span>[j] − 4;  <span class="k4">s</span> ← <span class="k4">s</span> + 1
+        <b>for</b> k <b>in</b> neighbours(j): <span class="sandpile-note">// off the grid: lost</span>
+            <span class="k1">h</span>[k] ← <span class="k1">h</span>[k] + 1
+            <b>if</b> <span class="k1">h</span>[k] = 4: work.put(k)</pre>
+      <p>The topplings caused by one grain form an <em>avalanche</em> of size <i class="k4" data-hl="s">s</i>. Bak, Tang and Wiesenfeld (1987) proposed this rule. The pile in the figure has already taken 12,288 grains. Watch at <button class="set" data-for="sandpile-drop" data-set='{"speed":2}'>2 grains/s</button>, then <button class="set" data-for="sandpile-drop" data-set='{"speed":100}'>100/s</button>. Most grains cause nothing. Now and then one grain moves thousands.</p>
+    </div>
+    <figure class="live square not-typeset" id="sandpile-drop" data-fig="sandpile">
+      <figcaption><b class="k1">Blue</b>: heights 0 to 3; stronger blue means more grains. <b class="k4">Purple</b>: cells that toppled in the latest avalanches. Ring: the last grain. Click the grid to drop a grain there. Strip: the size of each avalanche.</figcaption>
+    </figure>
+  </div>
+
+  <div class="row flip">
+    <div class="text typeset">
+      <h3>Avalanches of every size</h3>
+      <p>A seeded run drops 100,000 grains and records every size <i class="k4">s</i>. The histogram uses log bins, as in <a href="#colors">The colours of noise</a>. Over two decades the points follow a line:</p>
+      <p class="display-math not-typeset"><i>P</i>(<i class="k4">s</i>) ∝ <i class="k4">s</i><sup>−<i class="k3" data-hl="tau">τ</i></sup></p>
+      <p>The fitted slope on this grid is −1.07, so <i class="k3">τ</i> ≈ 1.07. Bak, Tang and Wiesenfeld counted the cells that topple in an avalanche, on a 50 × 50 grid, and found <i class="k3">τ</i> ≈ 0.98. <button class="set" data-for="sandpile-sizes" data-set='{"count":"area"}'>Count cells</button> gives −1.06 here. At the right end the line breaks: the grid is too small. No setting was tuned to get this law.</p>
+    </div>
+    <figure class="live not-typeset" id="sandpile-sizes" data-fig="sandpile-sizes">
+      <figcaption><b class="k4">Purple</b>: the share of avalanches of each size, from 100,000 grains (grains that topple nothing are left out). <b class="k3">Green</b>: the least-squares line over the shaded sizes.</figcaption>
+    </figure>
+  </div>
+
+  <div class="row">
+    <div class="text typeset">
+      <h3>The order does not matter</h3>
+      <p>The program takes the oldest cell from its work list: the list is a queue. A stack takes the newest cell. Add <button class="set" data-for="sandpile-order" data-set='{"extra":16}'>16</button> <button class="set" data-for="sandpile-order" data-set='{"extra":64}'>64</button> <button class="set" data-for="sandpile-order" data-set='{"extra":256}'>256</button> grains to the centre of one pile, and relax two copies. The two runs topple the cells in different orders, and their work lists have different lengths. Both stop at the same grid, and each cell <i>i</i> topples the same number of times <i class="k4" data-hl="u">u</i>(<i>i</i>). The sum runs over the neighbours <i>k</i> of <i>i</i>:</p>
+      <p class="display-math not-typeset"><i class="k1">h</i><sub>end</sub>(<i>i</i>) = <i class="k1">h</i><sub>start</sub>(<i>i</i>) − 4<i class="k4">u</i>(<i>i</i>) + Σ<sub><i>k</i> ∼ <i>i</i></sub> <i class="k4">u</i>(<i>k</i>)</p>
+      <p>This is the <em>abelian property</em>, found by Dhar (1990). It lets a program choose the cheapest order.</p>
+    </div>
+    <figure class="live not-typeset" id="sandpile-order" data-fig="sandpile-order">
+      <figcaption><b class="k1">Blue</b>: heights 0 to 3. <b class="k4">Purple</b>: unstable cells waiting in the work list, and a trail of the latest topplings. The last reading compares both grids and both tables of counts.</figcaption>
+    </figure>
+  </div>
+
+  <details class="derive typeset">
+    <summary>Work through the proof</summary>
+    <p><b>Two cells.</b> Let cells <i>i</i> and <i>j</i> both be unstable. A toppling of <i>i</i> takes grains only from <i>i</i>, so <i>j</i> stays unstable and may topple next. After both topplings, every cell has changed by the same amount in either order. Dhar's lecture notes (1999) give this argument.</p>
+    <p><b>Whole runs.</b> Call a list of topplings <em>legal</em> if each cell in it is unstable when its turn comes, and <em>stabilizing</em> if the pile is stable at the end. Levine and Peres (2017, Lemma 1.1) prove that every legal list is a rearrangement of part of any stabilizing list. Take two legal stabilizing lists. Each is a rearrangement of part of the other, so they have the same length and contain each cell equally often. The counts <i>u</i> fix the final grid by the formula above.</p>
+    <p><b>The run ends.</b> From every cell there is a path to the edge, where grains are lost. Dhar's notes require such a path, and it makes every avalanche end.</p>
+  </details>
+
+  <div class="row flip">
+    <div class="text typeset">
+      <h3>A pile from one point</h3>
+      <p>Put <i class="k2" data-hl="n">n</i> grains on the centre of an empty grid. The abelian property allows two shortcuts. A cell with <i class="k1">h</i> grains may topple ⌊<i class="k1">h</i>/4⌋ times in one step. And the pile of 4<i class="k2">n</i> grains may start from the stable pile of <i class="k2">n</i> grains. Try <button class="set" data-for="sandpile-point" data-set='{"k":10}'>2<sup>10</sup></button> <button class="set" data-for="sandpile-point" data-set='{"k":12}'>2<sup>12</sup></button> <button class="set" data-for="sandpile-point" data-set='{"k":14}'>2<sup>14</sup></button> <button class="set" data-for="sandpile-point" data-set='{"k":16}'>2<sup>16</sup></button>.</p>
+      <p>Each step of 4 times more grains about doubles the radius. The pattern keeps its shape. The cost grows faster: 15 to 16 times more topplings per step. Pegden and Smart (2013) proved that the piles, scaled to one size, converge to a limit. They describe it as a fractal pattern. As the figure shows, it is not round.</p>
+    </div>
+    <figure class="live square not-typeset" id="sandpile-point" data-fig="sandpile-point">
+      <figcaption><b class="k2"><i>n</i></b> grains on one cell, toppled while you watch. <b class="k1">Blue</b>: heights 0 to 3. <b class="k4">Purple</b>: cells with 4 grains or more. Each pile fills the square.</figcaption>
+    </figure>
+  </div>
+
+  <div class="row">
+    <div class="text typeset">
+      <h3>The pile as a source of noise</h3>
+      <p>The title of the 1987 paper was “Self-organized criticality: an explanation of 1/<i>f</i> noise”. Its authors argued that avalanches of all sizes give fluctuations on all time scales. For the pile in two dimensions they derived a spectrum <i>f</i><sup>−1.58</sup>.</p>
+      <p>To test this, give the program a clock. One time step topples all unstable cells at once, and <i class="k1" data-hl="V">V</i>(<i>t</i>) counts these topplings. Join the avalanches end to end, and measure the spectrum. The fitted slope here is <i class="k3" data-hl="beta">−β</i> = −1.67. Compare <button class="set" data-for="sandpile-signal" data-set='{"L":32}'>32 × 32</button> <button class="set" data-for="sandpile-signal" data-set='{"L":128}'>128 × 128</button>.</p>
+      <p>Jensen, Christensen and Fogedby (1989) argued for 1/<i>f</i><sup>2</sup> from small grids. On grids up to 2048 × 2048, Laurson, Alava and Zapperi (2005) found <i class="k3">β</i> = 1.59 ± 0.05, noting that small grids obscured the true slope. That is between pink and brown. For pink noise itself, see <a href="#clocks">Pink noise from many clocks</a>.</p>
+    </div>
+    <figure class="live not-typeset" id="sandpile-signal" data-fig="sandpile-signal">
+      <figcaption>Top: <b class="k1"><i>V</i>(<i>t</i>)</b>, topplings per time step. Bottom: its power spectrum (<b class="k1">blue</b>), the line fitted in the shaded band (<b class="k3">green</b>), and dashed lines of slope −1 and −2.</figcaption>
+    </figure>
+  </div>
+</section>

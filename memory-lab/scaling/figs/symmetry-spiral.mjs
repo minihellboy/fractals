@@ -44,11 +44,13 @@ export function build(el, {u = .5} = {}) {
         const [x, y] = spiralPoint(2 * Math.PI * k, {b, phi}); if (Math.hypot(x, y) > R_MAX || Math.hypot(x, y) < .012) continue;
         ctx.beginPath(); ctx.arc(cx + R * x, cy - R * y, 3.6, 0, 7); ctx.fill();
       }
-      // the turn back, as an arc of the angle ln b / c (mod one turn)
+      // the turn back, as an arc of the angle ln b / c (full circle at exact whole turns b = 3, 9)
       if (turned && phi > 1e-6) {
-        const a = phi % (2 * Math.PI), rr = side * .46;
-        ctx.strokeStyle = K[2]; ctx.lineWidth = state.lit === 'phi' ? 3.2 : 1.8; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, -a, true); ctx.stroke();
-        const ex = cx + rr * Math.cos(a), ey = cy - rr * Math.sin(a), tx = -Math.sin(a), ty = -Math.cos(a);
+        const a = phi % (2 * Math.PI), rr = side * .46, full = a < 1e-6 || 2 * Math.PI - a < 1e-6;
+        ctx.strokeStyle = K[2]; ctx.lineWidth = state.lit === 'phi' ? 3.2 : 1.8; ctx.beginPath();
+        if (full) ctx.arc(cx, cy, rr, 0, 2 * Math.PI); else ctx.arc(cx, cy, rr, 0, -a, true);
+        ctx.stroke();
+        const aa = full ? 0 : a, ex = cx + rr * Math.cos(aa), ey = cy - rr * Math.sin(aa), tx = -Math.sin(aa), ty = -Math.cos(aa);
         ctx.fillStyle = K[2]; ctx.beginPath(); ctx.moveTo(ex + 7 * tx, ey + 7 * ty); ctx.lineTo(ex + 3.5 * ty, ey - 3.5 * tx); ctx.lineTo(ex - 3.5 * ty, ey + 3.5 * tx); ctx.fill();
       }
       ctx.restore();

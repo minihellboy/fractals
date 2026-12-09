@@ -89,7 +89,7 @@ export function build(el, {data = 'lognormal', n = 1000, mini = false, shift = 0
       paintWheel(ctx, cx, cy, R, R * .32, true);
       const shown = Math.min(n, Math.floor(state.shown)), {logs} = dataOf(state.kind), c = new Array(9).fill(0);
       for (let i = 0; i < shown; i++) c[digitAt(frac(logs[i])) - 1]++;
-      drawBars(ctx, {l: 14, r: w - 14, t: cy + R + 26, b: h - 18}, shown ? sharesOf(c) : new Array(9).fill(0), {lit: state.lit, top: c[0] / (shown || 1) > .45 ? 1 : .4, mini: true});
+      drawBars(ctx, {l: 14, r: w - 14, t: cy + R + 26, b: h - 18}, shown ? sharesOf(c) : new Array(9).fill(0), {lit: state.lit, top: state.kind === 'narrow' ? 1 : .4, mini: true});
     });
     const run = animate(el, dt => { state.shown += dt * n / 1.6; fig.redraw(); return state.shown < n; });
     el.addEventListener('onscreen', () => { if (!state.shown) run.start(); });

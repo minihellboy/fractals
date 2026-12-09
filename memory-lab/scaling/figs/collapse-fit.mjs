@@ -33,14 +33,14 @@ export function build(el, {family = 'warm'} = {}) {
   const fig = canvasIn(curveBox, perc ? .66 : .62, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
     const ks = list(), range = overlap(ks, state.c, state.a);
-    const box = {l: 34, r: w - 12, t: 12, b: h - 30};
+    const box = {l: 34, r: w - 12, t: 12, b: h - 36};
     if (!range) return;
     const {X, Y} = axes(ctx, box, {x0: range[0], x1: range[1], y0: 0, y1: 1});
     ctx.strokeStyle = LINE; ctx.lineWidth = 1;
     for (const v of [0, .5, 1]) { ctx.beginPath(); ctx.moveTo(box.l, Y(v)); ctx.lineTo(box.r, Y(v)); ctx.stroke(); label(ctx, v === .5 ? '½' : String(v), box.l - 6, Y(v) + 4, {align: 'right'}); }
     const xt = ticks(range[0], range[1], w < 420 ? 3 : 5);
-    for (const t of xt.values) label(ctx, num(t, xt.digits), X(t), box.b + 16, {align: 'center'});
-    label(ctx, 'u = (p − pc)·L^(1/ν) →', box.r, box.b + 28, {align: 'right'});
+    for (const t of xt.values) label(ctx, num(t, xt.digits), X(t), box.b + 15, {align: 'center'});
+    label(ctx, 'u = (p − pc)·L^(1/ν) →', box.r, h - 4, {align: 'right', colour: state.lit === 'nu' ? K[2] : state.lit === 'p' ? K[1] : MUTED, weight: state.lit === 'nu' || state.lit === 'p' ? '600' : ''});
     // the spread of the curves at each u
     const n = Math.max(2, Math.round((box.r - box.l) / 2)), lo = [], hi = [];
     for (let j = 0; j <= n; j++) {
@@ -77,7 +77,7 @@ export function build(el, {family = 'warm'} = {}) {
   };
   const map = perc && canvasIn(mapBox, .99, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
-    const box = {l: 40, r: w - 10, t: 12, b: h - 30}, A = axes(ctx, box, {x0: S.c[0], x1: S.c[1], y0: S.a[0], y1: S.a[1]});
+    const box = {l: 40, r: w - 10, t: 16, b: h - 36}, A = axes(ctx, box, {x0: S.c[0], x1: S.c[1], y0: S.a[0], y1: S.a[1]});
     const {m} = mapGrid(), lo = Math.log(.003), hi = Math.log(.06);
     const off = document.createElement('canvas'); off.width = MAP.nc; off.height = MAP.na;
     const octx = off.getContext('2d'), img = octx.createImageData(MAP.nc, MAP.na);
@@ -89,12 +89,12 @@ export function build(el, {family = 'warm'} = {}) {
     octx.putImageData(img, 0, 0);
     ctx.imageSmoothingEnabled = true; ctx.drawImage(off, box.l, box.t, box.r - box.l, box.b - box.t);
     ctx.strokeStyle = LINE; ctx.lineWidth = 1; ctx.strokeRect(box.l, box.t, box.r - box.l, box.b - box.t);
-    for (const v of [.58, .59, .6, .61]) label(ctx, v.toFixed(2), A.X(v), box.b + 16, {align: 'center'});
-    for (const v of [.5, .6, .7, .8, .9, 1]) label(ctx, v.toFixed(1), box.l - 6, A.Y(v) + 4, {align: 'right'});
-    label(ctx, 'pc →', box.r, box.b + 28, {align: 'right', colour: K[3]});
-    label(ctx, '1/ν', box.l - 6, box.t + 8, {colour: K[2], font: SERIF, size: 14, align: 'right'});
+    for (const v of [.58, .59, .6, .61]) label(ctx, v.toFixed(2), A.X(v), box.b + 15, {align: 'center'});
+    for (const v of [.5, .6, .7, .8, .9, 1]) label(ctx, v.toFixed(1), box.l - 6, A.Y(v) + 4, {align: 'right', colour: state.lit === 'nu' ? K[2] : MUTED});
+    label(ctx, 'pc →', box.r, h - 4, {align: 'right', colour: K[3]});
+    label(ctx, '1/ν', box.l - 6, box.t - 3, {colour: K[2], font: SERIF, size: 13.5, align: 'right', weight: state.lit === 'nu' ? '700' : ''});
     // the known values: a purple cross
-    const kx = A.X(S.known.c), ky = A.Y(S.known.a), r = state.lit === 'pc' ? 8 : 6;
+    const kx = A.X(S.known.c), ky = A.Y(S.known.a), r = state.lit === 'pc' || state.lit === 'nu' ? 8 : 6;
     ctx.strokeStyle = K[3]; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(kx - r, ky - r); ctx.lineTo(kx + r, ky + r); ctx.moveTo(kx + r, ky - r); ctx.lineTo(kx - r, ky + r); ctx.stroke();
     // the least mismatch: a dark dot
     const best = fitOf(state.from);
@@ -117,14 +117,21 @@ export function build(el, {family = 'warm'} = {}) {
       el.dataset.state = finished() ? 'done' : 'running';
     }
   };
-  const update = () => { report(); fig.redraw(); if (map) map.redraw(); };
+  let pendingBest = false;
+  const update = () => {
+    if (perc && pendingBest && finished()) {
+      const b = fitOf(state.from);
+      if (b) { pendingBest = false; put(b.c, b.a); return; }
+    }
+    report(); fig.redraw(); if (map) map.redraw();
+  };
 
   const sa = slider(controls, {label: '<i class="k3">1/ν</i>', min: S.a[0], max: S.a[1], step: .001, value: state.a, format: v => v.toFixed(3), play: 6,
-    oninput: v => { playing = false; state.a = v; update(); }});
+    oninput: v => { playing = false; pendingBest = false; state.a = v; update(); }});
   const sc = slider(controls, {label: '<i class="k4">p</i><sub>c</sub>', min: S.c[0], max: S.c[1], step: .0001, value: state.c, format: v => v.toFixed(4),
-    oninput: v => { playing = false; state.c = v; update(); }});
+    oninput: v => { playing = false; pendingBest = false; state.c = v; update(); }});
   const put = (c, a) => {
-    playing = false; for (const s of [sa, sc]) s.dispatchEvent(new Event('playstop'));
+    playing = false; pendingBest = false; state.t = 1; for (const s of [sa, sc]) s.dispatchEvent(new Event('playstop'));
     state.c = clamp(c, S.c); state.a = clamp(a, S.a); sc.setValue(state.c); sa.setValue(state.a); update();
   };
   let sizes = null;
@@ -156,7 +163,7 @@ export function build(el, {family = 'warm'} = {}) {
     set(o) {
       if (o.from && sizes) { state.from = o.from; sizes.select(o.from); }
       if (o.known) put(S.known.c, S.known.a);
-      else if (o.best) { const b = fitOf(state.from); if (b) put(b.c, b.a); else update(); }
+      else if (o.best) { const b = fitOf(state.from); if (b) put(b.c, b.a); else { pendingBest = true; update(); } }
       else if (o.a !== undefined || o.c !== undefined) put(o.c ?? state.c, o.a ?? state.a);
       else update();
     },

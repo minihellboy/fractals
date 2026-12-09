@@ -1,0 +1,11 @@
+/* Noise and chance, chapter 7 "Rare large jumps": the program in the text and the figures with three panels. */
+@layer layout {
+  #levy .levy-code { margin: 14px 0; padding: 12px 16px; background: var(--wash); border: 1px solid var(--line); font: 13px/1.6 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; color: var(--ink); white-space: pre; overflow-x: auto; }
+  #levy .levy-code b { font-weight: 600; }
+  #levy .levy-note { color: var(--muted); }
+  #levy .levy-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 24px); }
+  #levy .fig-readout i, #levy figcaption i, #levy .fig-controls i { font: italic 1.12em var(--serif); }
+  #levy .fig-readout .k4 { color: var(--k4); }
+  #levy .row > figure.square { max-width: 560px; }
+  @media (max-width: 680px) { #levy .levy-panels { grid-template-columns: minmax(0, 1fr); } }
+}

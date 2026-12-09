@@ -56,12 +56,14 @@ export function build(el, {part = 0} = {}) {
   };
   const figs = [...el.querySelectorAll('.fold-panel .fig-canvas')].map((box, i) => canvasIn(box, 1, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
-    const bx = {l: 8, r: w - 8, t: 30, b: h - 8}, {X, Y} = axes(ctx, bx, VIEW), t = progress(i), lit = (state.lit === 'a' && i === 0) || (state.lit === 'b' && i === 1);
-    ctx.strokeStyle = LINE; ctx.lineWidth = 1; ctx.strokeRect(bx.l, bx.t, bx.r - bx.l, bx.b - bx.t);
+    const bx = {l: 8, r: w - 8, t: 30, b: h - 8}, {X, Y} = axes(ctx, bx, VIEW), t = progress(i);
+    const active = state.only === i + 1, lit = (state.lit === 'a' && i === 0) || (state.lit === 'b' && i === 1) || active;
+    ctx.strokeStyle = active ? K[0] : LINE; ctx.lineWidth = active ? 1.8 : 1; ctx.strokeRect(bx.l, bx.t, bx.r - bx.l, bx.b - bx.t);
+    ctx.strokeStyle = LINE; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(X(0), bx.t); ctx.lineTo(X(0), bx.b); ctx.moveTo(bx.l, Y(0)); ctx.lineTo(bx.r, Y(0)); ctx.stroke();
     label(ctx, '0', X(0) - 5, Y(0) + 14, {align: 'right', size: 11}); label(ctx, '1', X(1), Y(0) + 14, {align: 'center', size: 11}); label(ctx, '1', bx.l + 9, Y(1) + 4, {size: 11});
     ctx.beginPath(); ctx.moveTo(X(1), Y(0) - 3); ctx.lineTo(X(1), Y(0) + 3); ctx.moveTo(bx.l, Y(1)); ctx.lineTo(bx.l + 5, Y(1)); ctx.stroke();
-    if (i === 2) { ctx.setLineDash([4, 4]); ctx.strokeStyle = MUTED; ctx.beginPath(); ctx.moveTo(X(-.6), Y(-.6)); ctx.lineTo(X(1.43), Y(1.43)); ctx.stroke(); ctx.setLineDash([]); label(ctx, 'y = x', X(1.15) + 6, Y(1.15) + 14, {font: SERIF, size: 13}); }
+    if (i === 2) { ctx.setLineDash([4, 4]); ctx.strokeStyle = MUTED; ctx.beginPath(); ctx.moveTo(X(-.6), Y(-.6)); ctx.lineTo(X(1.43), Y(1.43)); ctx.stroke(); ctx.setLineDash([]); label(ctx, 'y = x', bx.r - 6, Y(1.15) + 14, {align: 'right', font: SERIF, size: 13}); }
     label(ctx, TITLES[i], 10, 19, {colour: lit ? K[1] : INK, size: 14, weight: 500});
     const path = (pts, f) => { ctx.beginPath(); pts.forEach(([x, y], n) => { const [u, v] = f(x, y); n ? ctx.lineTo(X(u), Y(v)) : ctx.moveTo(X(u), Y(v)); }); };
     // before: dashed

@@ -39,11 +39,11 @@
           <p>Split the sum into its first wave and the rest. The rest is the whole sum again, <i class="k2">a</i> times as high and <i class="k2">b</i> times as fast:</p>
           <p class="display-math not-typeset"><i class="k1">W</i>(<i>x</i>) = cos(π<i>x</i>) + <i class="k2">a</i> · <i class="k1">W</i>(<i class="k2">b</i><i>x</i>)</p>
           <p>So <i class="k1">W</i> is a recursive function: one wave plus a smaller copy of itself. Read it as a zoom: take the window from −1/<i class="k2">b</i> to 1/<i class="k2">b</i>, remove the first wave, and stretch by <i class="k2">b</i> across and by 1/<i class="k2">a</i> up. You get the whole picture back.</p>
-          <p>Zoom <i>z</i> = <button class="set" data-for="rough-zoom" data-set='{"z":0}'>0</button> <button class="set" data-for="rough-zoom" data-set='{"z":0.5}'>0.5</button> <button class="set" data-for="rough-zoom" data-set='{"z":1}'>1</button> <button class="set" data-for="rough-zoom" data-set='{"z":2}'>2</button>. At each whole <i>z</i> the blue curve lies on the grey one. Then try <button class="set" data-for="rough-zoom" data-set='{"b":2,"z":1}'><i>b</i> = 2</button> <button class="set" data-for="rough-zoom" data-set='{"b":5,"z":1}'><i>b</i> = 5</button>.</p>
+          <p>Zoom <i>z</i> = <button class="set" data-for="rough-zoom" data-set='{"z":0}'>0</button> <button class="set" data-for="rough-zoom" data-set='{"z":0.5}'>0.5</button> <button class="set" data-for="rough-zoom" data-set='{"z":1}'>1</button> <button class="set" data-for="rough-zoom" data-set='{"z":2}'>2</button>. At each whole <i>z</i> the blue curve lies on the grey one. Try <button class="set" data-for="rough-zoom" data-set='{"b":2,"z":1}'><i>b</i> = 2</button> <button class="set" data-for="rough-zoom" data-set='{"b":5,"z":1}'><i>b</i> = 5</button>, or <button class="set" data-for="rough-zoom" data-set='{"z":1,"strip":false}'>keep first waves</button> to see the smooth cosine arch bend the copy away from the grey curve.</p>
           <p>The zoom is centred at <i class="k4" data-hl="zero">0</i>, the point that <i>x</i> ↦ <i class="k2">b</i><i>x</i> does not move. A shape made of copies of itself, stretched by different factors across and up, is <em>self-affine</em>.</p>
         </div>
         <figure class="live not-typeset" id="rough-zoom" data-fig="rough-zoom" data-opts='{"b":3}'>
-          <figcaption>Blue: the window ±<i class="k2">b</i><sup>−<i>z</i></sup> without its first <i>z</i> waves, stretched to fill the frame. Grey: the picture at <i>z</i> = 0. Purple: the centre of the zoom. Press ▷ to zoom two steps.</figcaption>
+          <figcaption>Blue: the window ±<i class="k2">b</i><sup>−<i>z</i></sup>, stretched to fill the frame (with the first <i>z</i> waves removed, or kept with their <b class="k2">ochre</b> smooth arch shown). Grey: the picture at <i>z</i> = 0. Purple: the centre of the zoom. Press ▷ to zoom two steps.</figcaption>
         </figure>
       </div>
 
@@ -60,7 +60,7 @@
           </ol>
         </div>
         <figure class="live not-typeset" id="rough-boxes" data-fig="rough-boxes" data-opts='{"a":0.7,"k":3}'>
-          <figcaption>Left or top: the graph (blue) and the boxes it meets (ochre). Right or bottom: the box counts. The green line through the dots estimates <i class="k3">D</i>; the dashed line has the slope of the formula. The estimate is low: the boxes are not small enough.</figcaption>
+          <figcaption>Left or top: the graph (blue) and the boxes it meets (ochre). Right or bottom: the box counts. The green line through the dots estimates <i class="k3">D</i>; the dashed line has the slope of the formula. For rough curves the estimate is low: the boxes are not small enough.</figcaption>
         </figure>
       </div>
       <details class="derive typeset">
@@ -75,7 +75,7 @@
           <h3>Sample it: fast waves come back slow</h3>
           <p>A program stores a curve as <em>samples</em>: its values at <i>x</i> = 0, <i class="k2" data-hl="h">h</i>, 2<i class="k2">h</i>, …, with the step <i class="k2">h</i> = 1/<i class="k2">m</i>. A wave with <i class="k1" data-hl="f">f</i> cycles per unit gives the samples cos(2π<i class="k1">f</i><i>j</i>/<i class="k2">m</i>). Adding <i class="k2">m</i> to <i class="k1">f</i> adds whole turns to each angle, and a cosine ignores the sign of <i class="k1">f</i>. So the samples show the wave at</p>
           <pre class="rough-code rough-line not-typeset">seen = abs(<span class="k1">f</span> - <span class="k2">m</span> * round(<span class="k1">f</span> / <span class="k2">m</span>))</pre>
-          <p>This is never more than <i class="k4" data-hl="nyq">m/2</i>, half the sampling rate: the <em>Nyquist frequency</em>. A faster wave shows up as a slower false wave, an <em>alias</em>.</p>
+          <p>This is never more than <i class="k4" data-hl="nyq">m/2</i>, half the sampling rate: the <em>Nyquist frequency</em>. A faster wave shows up as a slower false wave, an <em data-hl="alias">alias</em>.</p>
           <p>With <i class="k2">m</i> = 10, try <i class="k1">f</i> = <button class="set" data-for="rough-alias" data-set='{"f":3,"m":10}'>3</button> <button class="set" data-for="rough-alias" data-set='{"f":9,"m":10}'>9</button> <button class="set" data-for="rough-alias" data-set='{"f":11,"m":10}'>11</button> <button class="set" data-for="rough-alias" data-set='{"f":19,"m":10}'>19</button>. The last three give the same samples.</p>
         </div>
         <figure class="live not-typeset" id="rough-alias" data-fig="rough-alias" data-opts='{"f":9,"m":10}'>
@@ -85,10 +85,10 @@
 
       <div class="prose typeset">
         <h3>A rough curve always aliases</h3>
-        <p><i class="k1">W</i> has waves at every speed, so no step <i class="k2">h</i> is small enough. The waves with <i class="k2">b</i><sup><i>n</i></sup> ≥ <i class="k2">m</i> fold back and add slow false waves to the samples. For <button class="set" data-for="rough-sampled" data-set='{"b":2,"m":64}'><i>b</i> = 2, <i>m</i> = 64</button> the samples of waves 7, 8 and 9 are all 1: they look like a constant. Compare <button class="set" data-for="rough-sampled" data-set='{"b":3,"m":64}'><i>b</i> = 3, <i>m</i> = 64</button> and <button class="set" data-for="rough-sampled" data-set='{"b":3,"m":12}'><i>m</i> = 12</button>.</p>
+        <p><i class="k1">W</i> has waves at every speed, so no step <i class="k2">h</i> is small enough. The waves with <i class="k2">b</i><sup><i>n</i></sup> &gt; <i class="k2">m</i> fold back below the Nyquist limit and add slow false waves to the samples (and a wave right at <i class="k2">b</i><sup><i>n</i></sup> = <i class="k2">m</i> hits the limit <i class="k4">m</i>/2 itself). For <button class="set" data-for="rough-sampled" data-set='{"b":2,"m":64}'><i>b</i> = 2, <i>m</i> = 64</button> the samples of waves 7, 8 and 9 are all 1: they look like a constant. Compare <button class="set" data-for="rough-sampled" data-set='{"b":3,"m":64}'><i>b</i> = 3, <i>m</i> = 64</button> and <button class="set" data-for="rough-sampled" data-set='{"b":3,"m":12}'><i>m</i> = 12</button>.</p>
         <p>A measured record is such a list of samples. The estimates in <a href="/data/#roughness">The roughness of a record</a> see only scales above its step: the samples cannot tell whether the curve between them is rough or smooth. One more measure of these graphs, the Assouad dimension, is not known in general: see the <a href="/open/#graphs">open problem on rough graphs</a>.</p>
       </div>
       <figure class="live wide not-typeset" id="rough-sampled" data-fig="rough-sampled" data-opts='{"b":3,"m":64}'>
-        <figcaption>Left or top: <i class="k1">W</i> with 10 waves (blue) and its samples (ochre). Right or bottom: wave <i>n</i> as a bar of height <i class="k2">a</i><sup><i>n</i></sup> at the frequency its samples show: blue if true, red if folded back below <i class="k4">m</i>/2.</figcaption>
+        <figcaption>Left or top: <i class="k1">W</i> with 10 waves (blue) and its samples (ochre). Right or bottom: wave <i>n</i> as a bar of height <i class="k2">a</i><sup><i>n</i></sup> at the frequency its samples show: blue if below <i class="k4">m</i>/2, red if at or above <i class="k4">m</i>/2 (folded back).</figcaption>
       </figure>
     </section>

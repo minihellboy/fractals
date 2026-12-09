@@ -11,8 +11,14 @@ export const exponent = u => lyapunov('ikeda', {u}, {steps: 30000, skip: 2000}).
 
 export function build(el, {u = .9} = {}) {
   const state = {u, lit: null};
-  let run = null, lyap = 0;
-  const compute = () => { run = orbitPoints('ikeda', {u: state.u}, [.1, .1], POINTS, 2000); lyap = exponent(state.u); };
+  let run = null, lyap = 0, loopSize = 0;
+  const compute = () => {
+    run = orbitPoints('ikeda', {u: state.u}, [.1, .1], POINTS, 2000);
+    lyap = exponent(state.u);
+    const distinct = new Set();
+    for (let i = run.count - 200; i < run.count; i++) distinct.add(`${run.xs[i].toFixed(5)},${run.ys[i].toFixed(5)}`);
+    loopSize = distinct.size < 60 ? distinct.size : 0;
+  };
   compute();
   el.insertAdjacentHTML('afterbegin', `<div class="fig-canvas"></div>`);
   el.insertAdjacentHTML('beforeend', `<div class="fig-controls"></div>`);
@@ -24,15 +30,19 @@ export function build(el, {u = .9} = {}) {
     for (const v of [0, 1]) label(ctx, String(v), X(v), box.b + 16, {align: 'center'});
     for (const v of [-2, -1, 0]) label(ctx, minus(v), box.l - 6, Y(v) + 4, {align: 'right'});
     // a loop of a few states is drawn with large dots, a cloud with small ones
-    const distinct = new Set(); for (let i = run.count - 200; i < run.count; i++) distinct.add(`${run.xs[i].toFixed(5)},${run.ys[i].toFixed(5)}`);
-    const big = distinct.size < 60;
     ctx.fillStyle = K[0];
-    if (big) for (let i = run.count - 200; i < run.count; i++) { ctx.beginPath(); ctx.arc(X(run.xs[i]), Y(run.ys[i]), state.lit === 'x' ? 6 : 4.5, 0, 7); ctx.fill(); }
-    else { ctx.globalAlpha = .5; for (let i = 0; i < run.count; i++) ctx.fillRect(X(run.xs[i]) - .6, Y(run.ys[i]) - .6, 1.3, 1.3); ctx.globalAlpha = 1; }
-    el.dataset.loop = big ? String(distinct.size) : '';
+    if (loopSize) for (let i = run.count - 200; i < run.count; i++) { ctx.beginPath(); ctx.arc(X(run.xs[i]), Y(run.ys[i]), state.lit === 'x' ? 6 : 4.5, 0, 7); ctx.fill(); }
+    else { ctx.globalAlpha = state.lit === 'x' ? .85 : .5; for (let i = 0; i < run.count; i++) ctx.fillRect(X(run.xs[i]) - .6, Y(run.ys[i]) - .6, 1.3, 1.3); ctx.globalAlpha = 1; }
+    label(ctx, `u = ${state.u.toFixed(3)}`, box.l + 8, box.t + 16, {colour: state.lit === 'u' ? K[1] : MUTED, weight: state.lit === 'u' ? '600' : ''});
+    label(ctx, `λ = ${minus(lyap.toFixed(2))}`, box.r - 8, box.t + 16, {align: 'right', colour: state.lit === 'lambda' ? K[2] : MUTED, weight: state.lit === 'lambda' ? '600' : ''});
+    el.dataset.loop = loopSize ? String(loopSize) : '';
   });
-  const outs = readout(el, [['lyap', 'Largest exponent <i class="k3">λ</i>'], ['area', 'Area per pass ×']]);
-  const report = () => { outs.lyap.textContent = minus(lyap.toFixed(2)); outs.area.textContent = (state.u * state.u).toFixed(3); };
+  const outs = readout(el, [['lyap', 'Largest exponent <i class="k3">λ</i>'], ['area', 'Area per pass ×'], ['run', 'Long run']]);
+  const report = () => {
+    outs.lyap.textContent = minus(lyap.toFixed(2));
+    outs.area.textContent = (state.u * state.u).toFixed(3);
+    outs.run.textContent = loopSize ? `loop of ${loopSize}` : 'band (no short loop)';
+  };
   const us = slider(el.querySelector('.fig-controls'), {label: '<i class="k2">u</i>', min: .5, max: .9, step: .005, value: state.u, play: 10, format: v => v.toFixed(3),
     oninput: v => { state.u = Math.round(v * 1000) / 1000; compute(); report(); fig.redraw(); }});
   report();

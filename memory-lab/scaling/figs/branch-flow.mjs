@@ -1,7 +1,7 @@
 // What Δ does generation by generation, for an equal split. Bars: the total cross-section of all branches of
 // generation n, as a multiple of the trunk: σⁿ with σ = 2^(1 − 2/Δ). Dots: the mean speed of the flow there, σ⁻ⁿ,
 // because the total flow is the same in every generation. Logarithmic scale; the dashed line is 1.
-import {canvasIn, animate, slider, readout, label, K, INK, LINE} from '../../article.mjs';
+import {canvasIn, animate, slider, readout, label, K, INK, LINE, SERIF} from '../../article.mjs';
 import {generation, areaFactor} from '../engine-branch.mjs';
 
 const N = 10, LO = Math.log2(1 / 40), HI = Math.log2(40);
@@ -36,6 +36,7 @@ export function build(el, {delta = 3, p = .5} = {}) {
     for (let n = 0; n <= N; n++) { ctx.beginPath(); ctx.arc(X(n), Y(generation(state.shown, 2, p, n).speed), state.lit === 'u' ? 5 : 4, 0, 7); ctx.fill(); }
     label(ctx, 'bars: total cross-section', box.l + 8, box.t + 16, {colour: K[0], weight: 500});
     label(ctx, 'dots: mean speed of the flow', box.l + 8, box.t + 33, {colour: K[2], weight: 500});
+    label(ctx, `Δ = ${state.shown.toFixed(2)}`, box.r - 8, box.t + 18, {align: 'right', colour: K[1], font: SERIF, size: state.lit === 'delta' ? 18 : 15, weight: state.lit === 'delta' ? 600 : ''});
   });
 
   const outs = readout(el, [['sigma', 'factor per fork, σ'], ['area', 'cross-section in generation 10'], ['speed', 'speed in generation 10']]);

@@ -1,0 +1,97 @@
+<section class="chapter" id="zeros" data-short="The dust of zeros">
+      <h2><span class="cell-no">6</span>The dust of zeros</h2>
+      <p class="hook">Mark every step where a fair random walk is back at zero: the marks form a dust, with clusters inside clusters.</p>
+
+      <div class="row zeros-intro">
+        <div class="text typeset">
+          <p>A <em>simple random walk</em> is a program with one integer of state, <i class="k1" data-hl="s">s</i>. Each step adds +1 or −1, chosen by a fair coin from a seeded random number generator. When the state is back at 0, the program records the step number <i>t</i>. The recorded list is the <em>zero set</em> of the walk.</p>
+          <pre class="zeros-code" aria-label="The program"><span class="k1">s</span> ← 0
+<b>for</b> t <b>in</b> 1 … L:
+    <span class="k1">s</span> ← <span class="k1">s</span> + coin()      <span class="zeros-note"># +1 or −1, fair</span>
+    <b>if</b> <span class="k1">s</span> = 0: record(<span class="k4">t</span>)</pre>
+          <p>Below, the program runs for <i>L</i> = 2<sup>16</sup> = 65,536 steps. The <span class="k4" data-hl="zero">zeros</span> are not spread evenly. They come in clusters, separated by long gaps.</p>
+        </div>
+        <div class="text typeset">
+          <ol class="try">
+            <li>Move <span class="k2" data-hl="w">window 1</span>. It centres on the zero nearest to the slider. Its picture looks like the whole run.</li>
+            <li>Move <span class="k2" data-hl="w">window 2</span>. The same pattern appears at 1/64 of the length.</li>
+            <li>Compare walks <button class="set" data-for="zeros-walk" data-set='{"seed":4}'>seed 4</button> <button class="set" data-for="zeros-walk" data-set='{"seed":9}'>seed 9</button> <button class="set" data-for="zeros-walk" data-set='{"seed":7}'>seed 7</button>. Seed 7 returns only 8 times.</li>
+          </ol>
+          <p>Random Cantor sets, made by cutting at random, look alike: see <a href="/chance/#cantor">Random Cantor sets</a>.</p>
+        </div>
+      </div>
+
+      <figure class="live wide not-typeset" id="zeros-walk" data-fig="zeros" data-opts='{"seed":4}'>
+        <figcaption><b class="k1">Blue</b>: the state <i class="k1">s</i> against the step <i>t</i>. <b class="k4">Purple</b> ticks: the recorded zeros. <b class="k2">Ochre</b> frames: the zoom windows, each 1/8 of the band above; drag on the top two bands or move the sliders. Each band has its own vertical scale.</figcaption>
+      </figure>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Count the boxes that hold a zero</h3>
+          <p>Cut the run into boxes of <i class="k2" data-hl="delta">b</i> steps. As a fraction of the run, the box size is <i class="k2" data-hl="delta">δ</i> = <i class="k2">b</i>/<i>L</i>. Let <i class="k1" data-hl="N">N</i>(<i class="k2">δ</i>) be the number of boxes with at least one zero. For a full segment, <i class="k1">N</i> = 1/<i class="k2">δ</i>. For the dust, <i class="k1">N</i> grows more slowly:</p>
+          <p class="display-math not-typeset"><i class="k1">N</i>(<i class="k2">δ</i>) ∝ <i class="k2">δ</i><sup>−<i class="k3" data-hl="D">D</i></sup>,&emsp;<i class="k3" data-hl="D">D</i> = 1/2</p>
+          <p>On log–log axes the counts lie near a line of slope −<i class="k3">D</i>. The exponent <i class="k3">D</i> is the <em>box-counting dimension</em> of the set.</p>
+          <ol class="try">
+            <li>Set <button class="set" data-for="zeros-boxes" data-set='{"k":12}'><i>b</i> = 4,096</button> <button class="set" data-for="zeros-boxes" data-set='{"k":9}'>512</button> <button class="set" data-for="zeros-boxes" data-set='{"k":6}'>64</button> <button class="set" data-for="zeros-boxes" data-set='{"k":3}'>8</button>. Boxes 8 times smaller give about 3 times as many full boxes (√8 ≈ 2.8), not 8 times.</li>
+            <li>Press ↻ New walk a few times. The slope changes from walk to walk; most walks give −0.4 to −0.6. The mean count of 200 walks gives a slope close to −0.5.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="zeros-boxes" data-fig="zeros-boxes" data-opts='{"seed":4,"k":9}'>
+          <figcaption>Top: the same run in boxes of <i class="k2">b</i> steps; <b class="k2">ochre</b> boxes hold a <b class="k4">zero</b>. Bottom: <b class="k1">blue</b> dots, <i class="k1">N</i>(<i class="k2">δ</i>); filled dots are fitted. Dashed: the fitted line. <b class="k3">Green</b>: slope −1/2.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The limit.</b> With time scaled by <i>L</i> and height by √<i>L</i>, the walk tends to Brownian motion (Donsker's invariance principle; Mörters and Peres, Theorem 5.22). The zero set of Brownian motion has Hausdorff dimension 1/2, with probability one (Theorem 4.24). It is a closed set with no isolated points (Theorem 2.25). A finite walk shows the power law only between the step and the length of the run.</p>
+        <p><b>The box count in the proof.</b> Cut [0, 1] into the 2<sup><i>k</i></sup> intervals of length 2<sup>−<i>k</i></sup>. An interval (<i>a</i>, <i>a</i> + ε) holds a zero with probability at most <i>C</i> √(ε/(<i>a</i> + ε)) (Lemma 4.22). Summed over the intervals, the expected number of boxes with a zero is at most a constant times 2<sup><i>k</i>/2</sup> = δ<sup>−1/2</sup>. This gives the box-counting upper bound 1/2, and because Hausdorff dimension never exceeds box-counting dimension, it gives the same upper bound for Hausdorff dimension. A lower bound by a measure on the zeros gives 1/2 for both.</p>
+        <p><b>The lattice.</b> The walk can be at 0 only at even steps. A box of 1 or 2 steps holds at most one even step, so <i>N</i> is the same for <i>b</i> = 1 and 2. The fit therefore uses the boxes of 8 to 4,096 steps; larger boxes are fewer than 16.</p>
+        <p><b>How many zeros.</b> The expected number of returns up to step <i>L</i> = 2<i>M</i> is Σ<sub><i>m</i>=1…<i>M</i></sub> <i>u</i>(<i>m</i>) = (2<i>M</i> + 1) <i>u</i>(<i>M</i>) − 1 ≈ √(2<i>L</i>/π), with <i>u</i>(<i>m</i>) from the next section (Grinstead and Snell, Example 12.3). For <i>L</i> = 65,536 this is 203.3: four times as many steps give only twice as many zeros.</p>
+      </details>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Why there are gaps of every size</h3>
+          <p>Start a walk at 0 and run it until its first return. Call the number of steps <i class="k1" data-hl="T">T</i>, the <em>first return time</em>. The walk is still away after 2<i>n</i> steps with the probability</p>
+          <p class="display-math not-typeset"><i>P</i>(<i class="k1">T</i> &gt; 2<i>n</i>) = <span data-hl="exact">C(2<i>n</i>, <i>n</i>) / 4<sup><i>n</i></sup></span> ≈ <span class="k3" data-hl="slope">1/√(π<i>n</i>)</span></p>
+          <p>This is also the probability that the walk is at 0 at step 2<i>n</i>; call it <i>u</i>(<i>n</i>). The tail falls slowly, like <i>n</i><sup>−1/2</sup>. About 8 % of walks are still away after 100 steps, and 0.8 % after 10,000.</p>
+          <p>After each return the walk starts again with the same law. So the gaps are a sample from this slow tail: they come in every size. The mean of <i class="k1">T</i> is even infinite.</p>
+          <ol class="try">
+            <li>Run <button class="set" data-for="zeros-tail" data-set='{"n":1000}'>1,000 walks</button> <button class="set" data-for="zeros-tail" data-set='{"n":100000}'>100,000 walks</button>. The blue dots come closer to the solid curve.</li>
+            <li>Compare the measured and the exact <i>P</i>(<i class="k1">T</i> &gt; 100).</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="zeros-tail" data-fig="zeros-tail" data-opts='{"n":10000}'>
+          <figcaption>Log–log axes. Solid line: the exact tail <i>P</i>(<i class="k1">T</i> &gt; 2<i>n</i>). <b class="k3">Green</b>, dashed: 1/√(π<i>n</i>), slope −1/2. <b class="k1">Blue</b> dots: the fraction of simulated walks still away after 2<i>n</i> steps. Each walk stops at 16,384 steps.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>Returns.</b> A walk of 2<i>m</i> steps ends at 0 when it has <i>m</i> steps up and <i>m</i> down. There are C(2<i>m</i>, <i>m</i>) such walks among the 4<sup><i>m</i></sup> equally likely ones, so <i>u</i>(<i>m</i>) = C(2<i>m</i>, <i>m</i>)/4<sup><i>m</i></sup> (Grinstead and Snell, Theorem 12.1).</p>
+        <p><b>First returns.</b> The probability that the first return is at step 2<i>m</i> is <i>f</i>(<i>m</i>) = <i>u</i>(<i>m</i>)/(2<i>m</i> − 1) (Theorem 12.3). Since <i>u</i>(<i>m</i> − 1)/<i>u</i>(<i>m</i>) = 2<i>m</i>/(2<i>m</i> − 1), this equals <i>u</i>(<i>m</i> − 1) − <i>u</i>(<i>m</i>). The sum telescopes: <i>P</i>(<i>T</i> ≤ 2<i>n</i>) = <i>f</i>(1) + … + <i>f</i>(<i>n</i>) = 1 − <i>u</i>(<i>n</i>). So <i>P</i>(<i>T</i> &gt; 2<i>n</i>) = <i>u</i>(<i>n</i>). As <i>u</i>(<i>n</i>) → 0, the walk returns with probability 1.</p>
+        <p><b>The slope.</b> Stirling's formula gives <i>u</i>(<i>n</i>) ∼ 1/√(π<i>n</i>) (Grinstead and Snell, Exercise 12.1.4). On log–log axes this is a line of slope −1/2.</p>
+        <p><b>The infinite mean.</b> For a count, E[<i>T</i>] = Σ<sub><i>k</i>≥0</sub> <i>P</i>(<i>T</i> &gt; <i>k</i>). <i>T</i> is even, so <i>P</i>(<i>T</i> &gt; 2<i>n</i> + 1) = <i>P</i>(<i>T</i> &gt; 2<i>n</i>), and E[<i>T</i>] = 2 Σ<sub><i>n</i>≥0</sub> <i>u</i>(<i>n</i>). The terms fall like 1/√(π<i>n</i>), too slowly for the sum to converge. A program that waits at most 2<i>N</i> steps sees the mean E[min(<i>T</i>, 2<i>N</i>)] = 2(2<i>N</i> − 1) <i>u</i>(<i>N</i> − 1) ≈ 4√(<i>N</i>/π). It grows without bound as the limit grows.</p>
+      </details>
+
+      <div class="prose typeset">
+        <h3>The longest gap</h3>
+        <p>Cut a run at its zeros. The pieces are the <em>gaps</em>. The piece after the last zero counts too, although the walk has not come back yet. Because the tail of <i class="k1">T</i> is slow, one <span class="k4" data-hl="gap">gap</span> often takes much of the run. Three walks of 4,096 steps, seeds 1, 2 and 3:</p>
+      </div>
+
+      <div class="trio">
+        <figure class="live not-typeset" id="zeros-gap-1" data-fig="zeros-gap" data-opts='{"seed":1}'><figcaption>Seed 1</figcaption></figure>
+        <figure class="live not-typeset" id="zeros-gap-2" data-fig="zeros-gap" data-opts='{"seed":2}'><figcaption>Seed 2</figcaption></figure>
+        <figure class="live not-typeset" id="zeros-gap-3" data-fig="zeros-gap" data-opts='{"seed":3}'><figcaption>Seed 3</figcaption></figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <p>Now take 1,000 walks of 4,096 steps, seeds 1 to 1,000. On average the <span class="k4" data-hl="gap">longest gap</span> takes 62 % of the run. In 63 % of the walks it is longer than all the other gaps together.</p>
+          <p>So a run of fair coin flips is mostly one long excursion. The returns crowd into a small part of the time. The chapter on the <a href="#arcsine">arcsine law</a> measures a related share: the time spent above zero.</p>
+        </div>
+        <figure class="live not-typeset" id="zeros-share" data-fig="zeros-share">
+          <figcaption><b class="k4">Purple</b> bars: the number of walks whose longest gap takes each share of the run. <b class="k3">Green</b>: the <span data-hl="mean">mean share</span>. Ticks 1, 2, 3: the three walks above.</figcaption>
+        </figure>
+      </div>
+    </section>

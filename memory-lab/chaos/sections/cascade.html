@@ -3,10 +3,10 @@
       <p class="hook">Turn <i>r</i> up slowly. The loop length doubles again and again, faster each time, and then the loops are gone.</p>
 
       <div class="prose typeset">
-        <p>Now run the experiment for every setting at once. Each column of pixels gets its own value of <i class="k2" data-hl="r">r</i>. For each column, run the program for a few hundred passes, so that it forgets where it started. Then plot the states it keeps visiting, upward. A column with one dot is a program that converges. Two dots mean a loop of length 2. A grey band means no loop.</p>
+        <p>Now run the experiment for every setting at once. Each column of pixels gets its own value of <i class="k2" data-hl="r">r</i>. For each column, run the program for a few hundred passes, so that it forgets where it started. Then plot the states it keeps visiting, upward. A column with one dot is a program that converges. Two dots mean a loop of length 2. A blue band means no loop.</p>
       </div>
       <figure class="live wide not-typeset" id="cascade-whole" data-fig="bifurcation" data-opts='{"view":"whole"}'>
-        <figcaption>Point at a column to read its <i class="k2">r</i> and the length of its loop. The green lines mark the first doublings, at <i>r</i> = 3 and <i>r</i> = 1 + √6, the end of all doublings, <i>r</i>∞, and the start of a loop of length 3, at <i>r</i> = 1 + √8. This picture is called the <em>bifurcation diagram</em>.</figcaption>
+        <figcaption>Point at a column to read its <i class="k2">r</i> and the length of its loop. The green lines mark the first doublings, at <i>r</i> = 3 and <i>r</i> = 1 + √6, the end of the main doubling cascade, <i>r</i>∞, and the start of a loop of length 3, at <i>r</i> = 1 + √8. This picture is called the <em>bifurcation diagram</em>.</figcaption>
       </figure>
 
       <div class="row">
@@ -49,7 +49,7 @@
         <p>Rename the state: <i>z</i> = <i>r</i>/2 − <i>r</i><i class="k1">x</i>. Then one pass of the logistic map becomes one pass of <i>z</i> ← <i>z</i>² + <i>c</i>, with <i>c</i> = <i>r</i>/2 − <i>r</i>²/4. That is the loop of the <a href="/julia/">Mandelbrot set</a>. So each setting <i class="k2">r</i> of this chapter is a point <i>c</i> on the real axis of the Mandelbrot set. Below, each column of the diagram sits above its own <i>c</i>. Each doubling is the edge of one round part of the set.</p>
       </div>
       <figure class="live wide not-typeset" data-fig="bifurcation" data-opts='{"view":"whole","compact":true,"mandel":true,"marks":true,"aspect":0.42}'>
-        <figcaption>Top: the bifurcation diagram. Bottom: the Mandelbrot set near its real axis, stretched sideways so that each column has the <i>c</i> of the <i>r</i> above it.</figcaption>
+        <figcaption>Top: the bifurcation diagram. Bottom: the Mandelbrot set near its real axis, mirrored left-to-right (since <i>c</i> decreases from −0.56 to −2 as <i>r</i> increases) and stretched sideways so that each column has the <i>c</i> of the <i>r</i> above it.</figcaption>
       </figure>
       <details class="derive typeset">
         <summary>Work through the derivation</summary>

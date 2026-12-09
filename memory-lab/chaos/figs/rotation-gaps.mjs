@@ -26,21 +26,21 @@ export function build(el, {alpha = 'golden', n = 12, N = 55} = {}) {
   el.insertAdjacentHTML('beforeend', `<div class="fig-controls"></div>`);
   let stack = null;   // where the rows are drawn, for clicks
 
-  const small = el.clientWidth < 560;   // a phone: the circle above the rows
-  const fig = canvasIn(el.querySelector('.fig-canvas'), small ? 1.2 : .4, (ctx, w, h) => {
+  const fig = canvasIn(el.querySelector('.fig-canvas'), el.clientWidth < 560 ? 1.2 : .4, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
-    const narrow = small, cur = rows[state.n - 1];
+    const narrow = w < 560, cur = rows[state.n - 1];
     // left: the circle
-    const r = narrow ? Math.min(w * .24, h * .16) : Math.min(h * .36, w * .15), cx = narrow ? w / 2 : r + 34, cy = narrow ? r + 18 : h / 2;
-    const thick = state.lit === 'gap' ? 16 : 12;
+    const r = narrow ? Math.min(w * .24, h * .16) : Math.min((h - 46) * .42, w * .15), cx = narrow ? w / 2 : r + 34, cy = narrow ? r + 18 : (h - 24) / 2;
+    const thick = state.lit === 'theta' ? 14 : 12;
     ctx.lineWidth = thick;
-    cur.order.forEach((idx, i) => { ctx.strokeStyle = cur.colours[i]; arc(ctx, cx, cy, r, cur.pts[idx], cur.gaps[i] - .0015); ctx.stroke(); });
-    for (const t of cur.pts) {
-      const [x0, y0] = onCircle(cx, cy, r - thick / 2 - 3, t), [x1, y1] = onCircle(cx, cy, r + thick / 2 + 3, t);
-      ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    cur.order.forEach((idx, i) => { ctx.strokeStyle = cur.colours[i]; arc(ctx, cx, cy, r, cur.pts[idx], Math.max(0, cur.gaps[i] - .0015)); ctx.stroke(); });
+    for (let j = 0; j < cur.pts.length; j++) {
+      const t = cur.pts[j], newest = j === state.n - 1;
+      const [x0, y0] = onCircle(cx, cy, r - thick / 2 - (newest ? 5 : 3), t), [x1, y1] = onCircle(cx, cy, r + thick / 2 + (newest ? 5 : 3), t);
+      ctx.strokeStyle = newest ? K[0] : INK; ctx.lineWidth = newest ? 2.4 : 1.2; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
     }
-    const [lx, ly] = onCircle(cx, cy, r - thick / 2 - 10, cur.pts[state.n - 1]);
-    dot(ctx, lx, ly, state.lit === 'theta' ? 5.5 : 4, K[0]);
+    const [lx, ly] = onCircle(cx, cy, r - thick / 2 - 11, cur.pts[state.n - 1]);
+    dot(ctx, lx, ly, state.lit === 'theta' ? 5.5 : 4.2, K[0]);
     label(ctx, `n = ${state.n}`, cx, cy + 5, {align: 'center', font: SERIF, size: 17, colour: INK});
     // right: one row for each n
     const L = narrow ? 30 : cx + r + 70, R = w - (narrow ? 58 : 92), T = narrow ? cy + r + 52 : 14, B = h - 22, rh = (B - T) / N;

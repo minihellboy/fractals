@@ -19,8 +19,9 @@ export function build(el, {M = 3, q = .2} = {}) {
     const {M, q} = state, e = envelope(M, q), lit = state.lit, p = n => wordProbability(M, q, n), R = n => lastRank(M, n);
     const x1 = Math.log10(R(LENGTHS)) + .35, y1 = Math.log10(p(1)) + .45, y0 = Math.log10(p(LENGTHS)) - .5;
     const box = {l: 58, r: w - 14, t: 10, b: h - 38};
-    const {X, Y} = logAxes(ctx, box, {x0: 0, x1, y0, y1, yName: 'probability of one word'});
-    // the green curve through the corners
+    const {X, Y} = logAxes(ctx, box, {x0: 0, x1, y0, y1, yName: 'probability of one word', litX: lit === 'r'});
+    // the green curve through the corners (clipped inside the plot frame)
+    ctx.save(); ctx.beginPath(); ctx.rect(box.l, box.t, box.r - box.l, box.b - box.t); ctx.clip();
     ctx.strokeStyle = K[2]; ctx.lineWidth = lit === 'a' ? 3.4 : 2; ctx.beginPath();
     for (let i = 0; i <= 160; i++) { const r = 10 ** (x1 * i / 160); i ? ctx.lineTo(X(r), Y(e.at(r))) : ctx.moveTo(X(r), Y(e.at(r))); }
     ctx.stroke();
@@ -30,13 +31,16 @@ export function build(el, {M = 3, q = .2} = {}) {
       ctx.beginPath(); ctx.moveTo(X(R(n - 1) + 1), Y(p(n))); ctx.lineTo(X(R(n)), Y(p(n))); ctx.stroke();
       label(ctx, `n = ${n}`, (X(R(n - 1) + 1) + X(R(n))) / 2, Y(p(n)) - 8, {align: 'center', size: 12, colour: INK});
     }
+    ctx.restore();
     // run and fall between the corners of n = 2 and n = 3
     const a = 2, ax0 = X(R(a)), ax1 = X(R(a + 1)), ay0 = Y(p(a)), ay1 = Y(p(a + 1));
     ctx.setLineDash([3, 3]); ctx.strokeStyle = K[1]; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ax0, ay0); ctx.lineTo(ax1, ay0); ctx.lineTo(ax1, ay1); ctx.stroke(); ctx.setLineDash([]);
     arrow(ctx, ax0, ay0 - 10, ax1, ay0 - 10, K[1], lit === 'M' ? 3 : 1.6);
     label(ctx, `rank × ${(R(a + 1) / R(a)).toFixed(2)} ≈ M`, (ax0 + ax1) / 2, ay0 - 18, {align: 'center', colour: K[1], weight: lit === 'M' ? 600 : ''});
     arrow(ctx, ax1 + 12, ay0, ax1 + 12, ay1, K[1], lit === 'q' ? 3 : 1.6);
-    label(ctx, `× (1 − q)/M = ${((1 - q) / M).toPrecision(2)}`, ax1 + 20, (ay0 + ay1) / 2 + 4, {colour: K[1], weight: lit === 'q' ? 600 : ''});
+    const fallText = `× (1 − q)/M = ${((1 - q) / M).toPrecision(2)}`;
+    const flipFall = ax1 + 20 + fallText.length * 6.8 > box.r - 4;
+    label(ctx, fallText, flipFall ? ax1 - 6 : ax1 + 20, (ay0 + ay1) / 2 + 4, {align: flipFall ? 'right' : 'left', colour: K[1], weight: lit === 'q' ? 600 : ''});
     // the corners
     ctx.fillStyle = K[3];
     for (let n = 1; n <= LENGTHS; n++) { ctx.beginPath(); ctx.arc(X(R(n)), Y(p(n)), lit === 'R' ? 6 : 4.5, 0, 7); ctx.fill(); }

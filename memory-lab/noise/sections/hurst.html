@@ -1,0 +1,91 @@
+<section class="chapter" id="hurst" data-short="Zoom into a random path">
+      <h2><span class="cell-no">3</span>Zoom into a random path</h2>
+      <p class="hook">Cut a piece out of a random path, stretch it the right way, and it looks like the whole path.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <p>The <span class="k1" data-hl="B">blue line</span> is a random path <i class="k1" data-hl="B">B</i>. The <span class="k2" data-hl="window">ochre window</span> is 1/4 of its length. The right panel stretches the window by 4 in time and by 4<sup><i class="k2" data-hl="H">H</i></sup> in height. The result is not the same line, but it is the same kind of line: as rough, and as tall as the grey band.</p>
+          <ol class="try">
+            <li>Zoom deeper: <button class="set" data-for="hurst-zoom" data-set='{"depth":1}'><i>k</i> = 1</button> <button class="set" data-for="hurst-zoom" data-set='{"depth":2}'>2</button> <button class="set" data-for="hurst-zoom" data-set='{"depth":3}'>3</button>. At depth <i>k</i> the window is 4<sup>−<i>k</i></sup> long. The stretched piece stays as rough as the whole.</li>
+            <li>Use the Brownian rule, height × 2<sup><i>k</i></sup>, with <button class="set" data-for="hurst-zoom" data-set='{"H":0.75,"depth":2,"rule":"half"}'><i>H</i> = 0.75</button>. The piece comes out too flat: its steps are half as large. With <button class="set" data-for="hurst-zoom" data-set='{"H":0.25,"depth":2,"rule":"half"}'><i>H</i> = 0.25</button> they are twice too large.</li>
+            <li>Drag across the left panel to move the window.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="hurst-zoom" data-fig="hurst" data-opts='{"H":0.7,"depth":1}'>
+          <figcaption><b class="k1">Blue</b>: the path, and the window after the stretch. <b class="k2">Ochre</b>: the window. <b class="hurst-red">Red</b>: a stretch with the wrong height factor. The step-size ratio compares steps at 1/64 of the panel width.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>One rule for every scale</h3>
+        <p>A <em>fractional Brownian motion</em> <i class="k1">B</i> is a random path with <i class="k1">B</i>(0) = 0 and Gaussian values, defined by one rule for its differences:</p>
+        <p class="display-math not-typeset">E (<i class="k1">B</i>(<i>t</i> + <i>d</i>) − <i class="k1">B</i>(<i>t</i>))<sup>2</sup> = <i>d</i><sup> 2<i class="k2">H</i></sup>,&emsp;&emsp;0 &lt; <i class="k2">H</i> &lt; 1</p>
+        <p>The number <i class="k2" data-hl="H">H</i> is the <em>Hurst exponent</em>. Stretch the lag <i>d</i> by 4, and the mean square grows by 4<sup>2<i class="k2">H</i></sup>. So a typical height difference grows by 4<sup><i class="k2">H</i></sup>. That is the whole zoom. <i class="k2">H</i> = 1/2 gives ordinary <a href="/chance/#brownian">Brownian motion</a>. The exponent is named after H. E. Hurst, who studied how to size dams on the Nile. Mandelbrot and Van Ness defined <i class="k1">B</i> in 1968.</p>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>A generator in one FFT</h3>
+          <p>The steps <i class="k1" data-hl="X">X</i><sub><i>k</i></sub> = <i class="k1">B</i>(<i>k</i> + 1) − <i class="k1">B</i>(<i>k</i>) are <em>fractional Gaussian noise</em>. They are not independent. The rule fixes their covariance <i class="k3">γ</i>(<i>k</i>) (derivation below). The method of Davies and Harte makes <i>n</i> steps with exactly this covariance:</p>
+<pre class="hurst-code" aria-label="The generator">r = [γ(0), γ(1), …, γ(n), γ(n−1), …, γ(1)]   <span class="hurst-note"># 2n numbers</span>
+<span class="k3">λ</span> = fft(r)                      <span class="hurst-note"># all ≥ 0</span>
+w[k] = sqrt(<span class="k3">λ</span>[k] / 2n) * (gauss() + i*gauss())
+<span class="k1">X</span> = real(fft(w))[0 : n]        <span class="hurst-note"># exact covariance</span>
+<span class="k1">B</span> = cumsum(<span class="k1">X</span>)</pre>
+          <p>The cost is two FFTs of length 2<i>n</i>. Compare <button class="set" data-for="hurst-steps" data-set='{"H":0.25}'><i>H</i> = 0.25</button> <button class="set" data-for="hurst-steps" data-set='{"H":0.5}'>0.5</button> <button class="set" data-for="hurst-steps" data-set='{"H":0.75}'>0.75</button>. At 0.5 the <span class="k3" data-hl="lambda">weights</span> are flat: white noise.</p>
+        </div>
+        <figure class="live not-typeset" id="hurst-steps" data-fig="hurst-steps" data-opts='{"H":0.75}'>
+          <figcaption><b class="k3">Green</b>: the weights √<i>λ</i><sub><i>k</i></sub>, a filter on white noise. <b class="k1">Blue</b>: the steps <i>X</i><sub><i>k</i></sub>, then the path <i>B</i>, their running sum. The readings compare the covariance of neighbouring steps in this sample with the exact value.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>Memory in the steps</h3>
+        <p>The correlation of two neighbouring steps is</p>
+        <p class="display-math not-typeset"><i class="k3" data-hl="rho">ρ</i><sub>1</sub> = 2<sup>2<i class="k2">H</i> − 1</sup> − 1.</p>
+        <p>For <i class="k2">H</i> &lt; 1/2 it is negative. A step up tends to follow a step down, and the path zigzags: it is <em>anti-persistent</em>. For <i class="k2">H</i> = 1/2 the steps are independent. For <i class="k2">H</i> &gt; 1/2 it is positive, and trends persist. The three paths use the same seed, so only <i class="k2">H</i> differs.</p>
+      </div>
+
+      <div class="trio">
+        <figure class="live not-typeset" id="hurst-low" data-fig="hurst-trio" data-opts='{"H":0.25}'><figcaption><b class="k2">H = 0.25</b>, anti-persistent: <i class="k3">ρ</i><sub>1</sub> = −0.29.</figcaption></figure>
+        <figure class="live not-typeset" id="hurst-half" data-fig="hurst-trio" data-opts='{"H":0.5}'><figcaption><b class="k2">H = 0.5</b>, Brownian: independent steps, <i class="k3">ρ</i><sub>1</sub> = 0.</figcaption></figure>
+        <figure class="live not-typeset" id="hurst-high" data-fig="hurst-trio" data-opts='{"H":0.75}'><figcaption><b class="k2">H = 0.75</b>, persistent: <i class="k3">ρ</i><sub>1</sub> = 0.41.</figcaption></figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The covariance.</b> From 2<i>ab</i> = <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> − (<i>a</i> − <i>b</i>)<sup>2</sup> and the rule: E <i>B</i>(<i>s</i>)<i>B</i>(<i>t</i>) = (<i>s</i><sup>2<i>H</i></sup> + <i>t</i><sup>2<i>H</i></sup> − |<i>t</i> − <i>s</i>|<sup>2<i>H</i></sup>)/2.</p>
+        <p><b>Why the zoom is exact.</b> Replace <i>s</i>, <i>t</i> by <i>as</i>, <i>at</i>: the covariance is multiplied by <i>a</i><sup>2<i>H</i></sup>, which is the covariance of <i>a</i><sup><i>H</i></sup><i>B</i>. A Gaussian process with mean 0 is fixed by its covariance. So <i>B</i>(<i>at</i>) and <i>a</i><sup><i>H</i></sup><i>B</i>(<i>t</i>) have the same law (Dieker, 2004). The rule depends only on <i>d</i>, so a window moved to start at 0 is again a path <i>B</i>.</p>
+        <p><b>The steps.</b> Apply the covariance to <i>X</i><sub><i>j</i></sub> and <i>X</i><sub><i>j</i>+<i>k</i></sub>: <i>γ</i>(<i>k</i>) = (|<i>k</i> − 1|<sup>2<i>H</i></sup> − 2|<i>k</i>|<sup>2<i>H</i></sup> + |<i>k</i> + 1|<sup>2<i>H</i></sup>)/2, with <i>γ</i>(0) = 1. So <i>ρ</i><sub>1</sub> = <i>γ</i>(1) = (2<sup>2<i>H</i></sup> − 2)/2 = 2<sup>2<i>H</i>−1</sup> − 1. It is 0 exactly at <i>H</i> = 1/2.</p>
+        <p><b>The wrong rule.</b> At depth <i>k</i>, a step of the window has the size of a step of the whole path times 4<sup>−<i>kH</i></sup>. A height factor 4<sup><i>k</i>/2</sup> gives the ratio 4<sup><i>k</i>(1/2 − <i>H</i>)</sup>: 0.5 for <i>H</i> = 0.75 at <i>k</i> = 2.</p>
+        <p><b>The generator.</b> The circulant matrix has the first row <i>r</i>. Its eigenvalues are the FFT of <i>r</i>, and its top-left <i>n</i> × <i>n</i> block is the covariance of <i>n</i> steps. If every <i>λ</i><sub><i>k</i></sub> ≥ 0, then the weighted noise has exactly the covariance <i>r</i> after one more FFT (Dieker, 2004, section 2.1.3). The figure shows the smallest <i>λ</i><sub><i>k</i></sub>; it is positive for every <i>H</i> on the slider.</p>
+      </details>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Estimate <i class="k2">H</i> from a sample</h3>
+          <p>Data come without a label. To read <i class="k2">H</i> off a path, compute its mean square difference at the lags <i>d</i> = 1, 2, 4, …, 256:</p>
+          <p class="display-math not-typeset"><i class="k1">V</i>(<i>d</i>) = mean over <i>i</i> of (<i class="k1">B</i>(<i>i</i> + <i>d</i>) − <i class="k1">B</i>(<i>i</i>))<sup>2</sup></p>
+          <p>By the rule, <i class="k1">V</i>(<i>d</i>) ≈ <i>d</i><sup> 2<i class="k2">H</i></sup>: a line of <span class="k3" data-hl="slope">slope 2<i>H</i></span> on log–log axes. Fit the line; half its slope is the estimate <i class="k3" data-hl="slope">Ĥ</i>. Dieker (2004) describes this estimator among the discrete-variations methods.</p>
+          <ol class="try">
+            <li>The first sample has <i class="k2">H</i> = 0.7 and gives <i class="k3">Ĥ</i> = 0.677.</li>
+            <li>Press ↻ New sample several times. On the seeds 1 to 10, <i class="k3">Ĥ</i> lies between 0.66 and 0.75.</li>
+            <li>Set <button class="set" data-for="hurst-estimate" data-set='{"H":0.2,"seed":1}'><i>H</i> = 0.2</button> <button class="set" data-for="hurst-estimate" data-set='{"H":0.5,"seed":1}'>0.5</button> <button class="set" data-for="hurst-estimate" data-set='{"H":0.8,"seed":1}'>0.8</button>. The green line follows the ochre one.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="hurst-estimate" data-fig="hurst-estimate" data-opts='{"H":0.7}'>
+          <figcaption>Top: the sample <i class="k1">B</i>. Bottom: <b class="k1">blue</b> dots, <i>V</i>(<i>d</i>) of this sample; <b class="k3">green</b>, the fitted line of slope 2<i>Ĥ</i>; <b class="k2">ochre, dashed</b>, the exact law <i>d</i><sup>2<i>H</i></sup>.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>The same in two dimensions</h3>
+          <p>A <em>fractional Brownian surface</em> is a height map with the same rule in every direction, with the distance |<i>v</i>| in place of <i>d</i>. <em>Spectral synthesis</em> makes one: weight complex Gaussian numbers by <i>f</i><sup> −(<i class="k2">H</i> + 1)</sup> at the frequency <i>f</i>, then apply one inverse 2D FFT. Cut the map along a <span class="k4" data-hl="cut">line</span>. The heights along it are a path with the same <i class="k2">H</i>. <a href="/work/#terrain">Fractal terrain</a> builds such landscapes and turns them in 3D.</p>
+          <p>Roughness has a dimension. For a self-similar Gaussian model, the graph of a path has dimension 2 − <i class="k2">H</i>, and a surface 3 − <i class="k2">H</i> (Gneiting and Schlather, 2004). Compare <button class="set" data-for="hurst-surface" data-set='{"H":0.3}'><i>H</i> = 0.3</button> <button class="set" data-for="hurst-surface" data-set='{"H":0.8}'>0.8</button>. A grid of frequencies only approximates the surface, so <i class="k3">Ĥ</i> is near <i class="k2">H</i>, not equal to it.</p>
+        </div>
+        <figure class="live not-typeset" id="hurst-surface" data-fig="hurst-surface" data-opts='{"H":0.7}'>
+          <figcaption>Left: the surface from above, stronger blue is higher. <b class="k4">Purple</b>: the cut; drag on the map to move it. Right: the heights along the cut (<b class="k1">blue</b>).</figcaption>
+        </figure>
+      </div>
+    </section>

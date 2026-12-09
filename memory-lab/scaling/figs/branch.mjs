@@ -39,7 +39,7 @@ export function build(el, {delta = 3, p = .5, n = 7} = {}) {
   const fig = canvasIn(el.querySelector('.fig-canvas'), .82, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
     drawTree(ctx, w, h, branches, {gen: Math.floor(state.g), lit: state.lit === 'd', pad: 10});
-    label(ctx, `Δ = ${delta}`, 10, 22, {colour: K[1], font: SERIF, size: 16});
+    label(ctx, `Δ = ${delta}`, 10, 22, {colour: K[1], font: SERIF, size: state.lit === 'delta' ? 19 : 16, weight: state.lit === 'delta' ? 600 : ''});
   });
   animate(el, dt => {
     state.g = Math.min(n, state.g + dt * 3);

@@ -14,12 +14,15 @@ export function build(el, {bits = 30, x0 = .3, passes = 10000} = {}) {
   const fig = canvasIn(el.querySelector('.fig-canvas'), .72, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
     const i = Math.min(3, Math.floor(state.done)), counts = marks[i], n = sizes[i];
-    const box = {l: 30, r: w - 8, t: 24, b: h - 22}, bw = (box.r - box.l) / BINS, Y = v => box.b - Math.min(TOP, v) / TOP * (box.b - box.t);
+    const box = {l: 12, r: w - 8, t: 24, b: h - 22}, bw = (box.r - box.l) / BINS, Y = v => box.b - Math.min(TOP, v) / TOP * (box.b - box.t);
     ctx.strokeStyle = LINE; ctx.lineWidth = 1; ctx.strokeRect(box.l, box.t, box.r - box.l, box.b - box.t);
     for (let j = 0; j < BINS; j++) {
       const v = counts[j] / n; ctx.fillStyle = K[0]; ctx.globalAlpha = state.lit === 'x' ? 1 : .8;
       ctx.fillRect(box.l + j * bw + .5, Y(v), bw - 1, box.b - Y(v));
-      if (v > TOP) label(ctx, `↑ ${Math.round(v * 100)}%`, box.l + j * bw + 2, box.t + 14, {colour: K[0], size: 12, weight: 500});
+      if (v > TOP) {
+        const right = j < BINS / 2;
+        label(ctx, `↑ ${Math.round(v * 100)}%`, right ? box.l + (j + 1) * bw + 4 : box.l + j * bw - 4, box.t + 14, {align: right ? 'left' : 'right', colour: K[0], size: 12, weight: 500});
+      }
     }
     ctx.globalAlpha = 1;
     ctx.strokeStyle = K[2]; ctx.lineWidth = state.lit === 'rho' ? 3 : 1.8; ctx.beginPath();

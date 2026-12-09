@@ -55,9 +55,13 @@ export function build(el, {bits = 8, x0 = .3} = {}) {
     // the marker: where the run is now
     const [mx, my] = at(now); ctx.fillStyle = now < tail ? K[0] : K[3]; ctx.strokeStyle = PAPER; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(mx, my, 6.5, 0, 7); ctx.fill(); ctx.stroke();
     const tl = tail ? `tail t = ${fmt(tail)}` : 'no tail', pl = period === 1 ? `loop p = 1: the state ${run.end === 0 ? '0' : run.end === N ? '1' : `${fmt(run.end)}/2^${state.bits}`}` : `loop p = ${fmt(period)}`;
-    label(ctx, tl, Math.max(8, Math.min(w - 8, left + u * tail / 2)), Math.min(h - 6, cy + Math.max(22, R + 20)), {align: 'center', colour: K[0]});
-    label(ctx, pl, Math.max(70, Math.min(w - 70, cx)), Math.max(top - 6, cy - R - 10), {align: 'center', colour: K[3]});
-    label(ctx, 'start', left, cy - 12, {align: 'center'});
+    label(ctx, tl, Math.max(36, Math.min(w - 36, left + u * tail / 2)), Math.min(h - 6, cy + Math.max(22, R + 20)), {align: 'center', colour: K[0]});
+    ctx.font = `12px Geist, system-ui, sans-serif`;
+    const halfPl = ctx.measureText(pl).width / 2 + 8;
+    const plY = Math.max(top - 6, cy - R - 10);
+    label(ctx, pl, Math.max(halfPl, Math.min(w - halfPl, cx)), plY, {align: 'center', colour: K[3]});
+    const startClash = Math.abs(left - cx) < halfPl + 24 && Math.abs((cy - 12) - plY) < 16;
+    label(ctx, 'start', startClash ? left - 12 : left, startClash ? cy + 4 : cy - 12, {align: startClash ? 'right' : 'center'});
   });
 
   const outs = readout(el, [['N', 'States 2<sup><i class="k2">b</i></sup> + 1'], ['t', 'Tail <i class="k1">t</i>'], ['p', 'Loop <i class="k4">p</i>']]);

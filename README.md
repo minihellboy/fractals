@@ -1,6 +1,6 @@
 # Self-similarity — an interactive book
 
-A local interactive book with an overview page and thirteen topics in two parts, and an
+A local interactive book with an overview page and fourteen topics in two parts, and an
 accompanying Manim film.
 The first part builds the theory. The second part, *Research*, reports current
 mathematics and says how settled each statement is.
@@ -114,6 +114,9 @@ The carpet argument is a written local proof, not a Lean-certified or refereed r
 - **Scaling laws** (`/scaling/`): laws that keep their form when the units change, from
   a scale model of a concert hall to leading digits, word counts, branching trees and a
   curve rough at every scale.
+- **Noise and chance** (`/noise/`): structure from random numbers: coloured noise you can
+  hear, pink noise from many relaxation times, fractional Brownian motion, gambler's ruin,
+  the arcsine law, the zero set of a walk, stable laws, the St. Petersburg game and the sandpile.
 - **At work** (`/work/`): measurement, physics and computing. Box counting, growth by
   diffusion, percolation, the Lorenz attractor, fractal image compression, the Hilbert
   order, and terrain.
@@ -427,9 +430,9 @@ exhibits, one each, from a common brief; each statement with a name, a year or a
 was checked against a source, and the list "Further reading" on the page says how far
 each source was read.
 
-## The article topics: chaos and scaling laws
+## The article topics: chaos, scaling laws, noise and chance
 
-`/chaos/` (six chapters) and `/scaling/` (nine chapters) are long articles. Text and
+`/chaos/` (six chapters), `/scaling/` (nine chapters) and `/noise/` (nine chapters) are long articles. Text and
 figures alternate down one wide page, with the figure left, right or full width, and
 several small figures per chapter. Their models and derivations started from the user's
 "Fractal Atlas" (after Schroeder, *Fractals, Chaos, Power Laws*); the text, figures and
@@ -456,6 +459,14 @@ Scaling laws: a scale model of a concert hall, symmetry under zoom, a power law 
 how periods scale with the size of an orbit, data collapse in percolation, rank and
 frequency in *Alice's Adventures in Wonderland* and for a random typist, one rule at
 every fork (Murray's law), and the Weierstrass curve.
+
+Noise and chance (along the lines of Schroeder): the colours of noise with a Listen
+button, pink noise from many relaxation times and Voss's dice, fractional Brownian motion and a
+slice through a spectral mountain, gambler's ruin solved by value iteration, the arcsine law,
+the zero set of a walk (dimension ½), Gaussian, Cauchy and Lévy averages and Lévy flights, the
+St. Petersburg game and Feller's fee, and the abelian sandpile. `noise/engine.mjs` holds the
+shared tools (seeded noise, FFT, spectra, and `spectrumSlope`, an unbiased periodogram fit; a
+line through log-binned averages is biased by about +0.035 for 2^14 samples, and more for shorter series, so it is used only for drawing).
 
 Each page is assembled with `python scripts/build_exhibit_page.py <topic>`, which detects
 the article form and checks figure modules, `data-for` targets, ids and links. The

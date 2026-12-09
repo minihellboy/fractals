@@ -29,7 +29,7 @@ export function build(el, {M = 5, q = .2, n = 5, seed = 1, mini = false} = {}) {
     const {M, q, N} = state, e = envelope(M, q), lit = state.lit;
     const box = {l: mini ? 40 : 50, r: w - 12, t: 10, b: h - 38};
     const x1 = Math.max(3, Math.log10(N) + .3), y1 = Math.ceil(Math.log10(N * q / M) + .3);
-    const {X, Y} = logAxes(ctx, box, {x0: 0, x1, y0: -.25, y1});
+    const {X, Y} = logAxes(ctx, box, {x0: 0, x1, y0: -.25, y1, litX: lit === 'r'});
     ctx.save(); ctx.beginPath(); ctx.rect(box.l, box.t, box.r - box.l, box.b - box.t); ctx.clip();
     const rMax = 10 ** x1;
     // the expected counts of the model, one step per word length
@@ -98,7 +98,7 @@ export function build(el, {M = 5, q = .2, n = 5, seed = 1, mini = false} = {}) {
   });
   function restart() {
     typist = createTypist(state.M, state.q, state.seed); state.t = 0; done = false;
-    typist.type(Math.min(state.N, 200)); report(); run.start();
+    typist.type(Math.min(state.N, 1000)); done = typist.words >= state.N; report(); if (!done) run.start();
   }
   typist = createTypist(state.M, state.q, state.seed); typist.type(Math.min(state.N, 200)); report();
   el.dataset.seed = state.seed;

@@ -55,8 +55,9 @@ export function build(el, {r = 3.7, x0 = .3} = {}) {
   const outs = readout(el, [['n', 'Pass'], ['mean', 'Running average'], ['lambda', '<i class="k3">λ</i> over 10,000 passes']]);
   const report = () => {
     outs.n.textContent = String(state.shown);
-    outs.mean.textContent = state.shown ? run.mean[state.shown - 1].toFixed(3) : '—';
-    outs.lambda.textContent = lambda.toFixed(3);
+    const m = state.shown ? run.mean[state.shown - 1] : NaN;
+    outs.mean.textContent = !state.shown ? '—' : Number.isFinite(m) ? m.toFixed(3) : '−∞ (hit x = ½)';
+    outs.lambda.textContent = Number.isFinite(lambda) ? lambda.toFixed(3) : '−∞';
   };
 
   const tick = animate(el, dt => {

@@ -49,7 +49,7 @@
         <div class="text typeset">
           <h3>Three estimates of <i class="k2">α</i></h3>
           <ol>
-            <li><span class="kr" data-hl="hist">Histogram.</span> Count the values in bins of equal width on the log scale. Fit a line to the counts on log–log axes; its slope is −<i class="k2">α</i>.</li>
+            <li><span class="kr" data-hl="hist">Histogram.</span> Count the values in bins of equal width on the log scale, then divide each count by the bin's width to get a density (raw log-binned counts have slope −(<i class="k2">α</i> − 1)). Fit a line to the densities on log–log axes; its slope is −<i class="k2">α</i>.</li>
             <li><b data-hl="ccdf">Complementary distribution.</b> <i>P</i>(<i>x</i>), the fraction of values ≥ <i>x</i>, falls like <i>x</i><sup>−(<i class="k2">α</i> − 1)</sup>. Fit a line to it.</li>
             <li><span class="k3" data-hl="mle">Maximum likelihood</span>, one line of code: <i class="k3">α̂</i> = 1 + <i>n</i> / Σ ln(<i class="k1">x</i><sub><i>i</i></sub> / <i>x</i><sub>min</sub>).</li>
           </ol>
@@ -89,10 +89,10 @@
           <h3>Straight is not enough</h3>
           <p>The <span class="k1" data-hl="power">blue</span> sample comes from a power law with <i class="k2">α</i> = 2.5. The <span class="kr" data-hl="lognormal">red</span> one comes from a <em>log-normal</em> distribution: ln <i>X</i> is Gaussian, with mean −8 and standard deviation 2.5, and only values <i>x</i> ≥ 1 are kept.</p>
           <p>With <button class="set" data-for="trial-impostor" data-set='{"n":1000}'><i>n</i> = 1,000</button> both look roughly straight, both lines have <i>r</i>² above 0.99, and <i class="k3">α̂</i> is about 2.5 for both. With <button class="set" data-for="trial-impostor" data-set='{"n":100000}'><i>n</i> = 100,000</button> the red sample bends, but its <i>r</i>² is still 0.997.</p>
-          <p>So a straight line on log–log axes is necessary for a power law, but not sufficient (Clauset, Shalizi and Newman, 2009). Their test compares the power law with alternatives such as the log-normal.</p>
+          <p>So a straight line on log–log axes is necessary for a power law, but not sufficient (Clauset, Shalizi and Newman, 2009). Their <span class="k3" data-hl="vuong">likelihood-ratio test</span>, after Vuong (1989), compares the power law directly with a log-normal fitted to the same range (a truncated log-normal): a negative <i>R</i> favours the log-normal. At <i>n</i> = 1,000 even this test cannot decide (<i>p</i> = 0.24). At <i>n</i> = 100,000 it favours the log-normal decisively (<i>z</i> = −9.41, <i>p</i> &lt; 10<sup>−20</sup>), while <i>r</i>² still reads 0.997. For the blue sample the best log-normal is the power law itself, so <i>R</i> = 0.</p>
         </div>
         <figure class="live not-typeset" id="trial-impostor" data-fig="trial-impostor" data-opts='{"n":1000}'>
-          <figcaption>Each dot is one value <i>x</i> and the fraction of the sample at or above it. <b class="k1">Blue</b>: power law. <b class="kr">Red</b>: log-normal. Dashed: the line fitted to each.</figcaption>
+          <figcaption>Each dot is one value <i>x</i> and the fraction of the sample at or above it. <b class="k1">Blue</b>: power law. <b class="kr">Red</b>: log-normal. Dashed: straight-line fits. <b class="k3">Green</b>: the fitted truncated log-normal curve tested by Vuong's ratio <i>R</i>.</figcaption>
         </figure>
       </div>
     </section>

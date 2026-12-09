@@ -1,0 +1,87 @@
+<section class="chapter" id="clocks" data-short="Pink noise from many clocks">
+      <h2><span class="cell-no">2</span>Pink noise from many clocks</h2>
+      <p class="hook">One slow random process has a spectrum with a knee; many of them, with time constants spread evenly on a log scale, add up to a spectrum that falls like 1/<i>f</i>.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>One clock</h3>
+          <p>A <em>clock</em> here is a program with one number of state, <i class="k1" data-hl="x">x</i>. At each step it keeps a fraction <i class="k2">a</i> of <i class="k1">x</i> and adds a fresh Gaussian number <i>g</i> from a seeded generator:</p>
+          <p class="display-math not-typeset"><i class="k1">x</i> ← <i class="k2">a</i> · <i class="k1">x</i> + √(1 − <i class="k2">a</i>²) · <i>g</i>,&emsp; <i class="k2">a</i> = e<sup>−1/<i class="k2">τ</i></sup></p>
+          <p>The state remembers its past for about <i class="k2" data-hl="tau">τ</i> steps. <i class="k2">τ</i> is the <em>time constant</em>. The factor √(1 − <i class="k2">a</i>²) keeps the variance of <i class="k1">x</i> at 1. In signal processing this is a first-order recursive filter; in statistics it is the AR(1) process.</p>
+          <ol class="try">
+            <li><button class="set" data-for="clocks-one" data-set='{"tau":4}'><i>τ</i> = 4</button> A rough trace. The corner is far right.</li>
+            <li><button class="set" data-for="clocks-one" data-set='{"tau":32}'><i>τ</i> = 32</button> Slower waves. The corner moves left.</li>
+            <li><button class="set" data-for="clocks-one" data-set='{"tau":256}'><i>τ</i> = 256</button> Long swings. The spectrum is flat below the corner and falls with slope −2 above it.</li>
+          </ol>
+          <p>The <em>power spectrum</em> <i class="k3" data-hl="S">S</i>(<i>f</i>) shows how the variance divides among the frequencies <i>f</i>, in cycles per step (<a href="#colors">chapter 1</a>). For this filter it is exact:</p>
+          <p class="display-math not-typeset"><i class="k3">S</i>(<i>f</i>) = (1 − <i class="k2">a</i>²) / |1 − <i class="k2">a</i> e<sup>−2π<i>if</i></sup>|² ≈ 2<i class="k2">τ</i> / (1 + (2π<i>f</i><i class="k2">τ</i>)²)</p>
+          <p>At the <em>corner frequency</em> <i class="k4" data-hl="fc">f</i><sub class="k4">c</sub> = 1/(2π<i class="k2">τ</i>) the power is half of the flat level.</p>
+        </div>
+        <figure class="live not-typeset" id="clocks-one" data-fig="clocks" data-opts='{"tau":32}'>
+          <figcaption>Top: 512 steps of the state <b class="k1">x</b>; the <b class="k2">ochre</b> bar is <i>τ</i> steps long. Bottom: the spectrum measured from 131,072 steps (<b class="k1">blue</b>), the exact spectrum (<b class="k3">green</b>) and the corner <i>f</i><sub>c</sub> (<b class="k4">purple</b>).</figcaption>
+        </figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Many clocks</h3>
+          <p>Now run <i class="k2" data-hl="K">K</i> clocks side by side and output the sum of their states. Give them time constants that double from one clock to the next:</p>
+          <p class="display-math not-typeset"><i class="k1">x</i> = <i class="k1">x</i><sub>1</sub> + <i class="k1">x</i><sub>2</sub> + … + <i class="k1">x</i><sub><i class="k2">K</i></sub>,&emsp; <i class="k2">τ</i><sub><i>j</i></sub> = 2<sup><i>j</i></sup></p>
+          <p>Each clock adds its own knee. The <span class="k4" data-hl="fc">corners</span> sit at equal distances on the log frequency axis.</p>
+          <ol class="try">
+            <li><button class="set" data-for="clocks-many" data-set='{"K":1,"mode":"log"}'><i>K</i> = 1</button> One knee.</li>
+            <li><button class="set" data-for="clocks-many" data-set='{"K":10,"mode":"log"}'><i>K</i> = 10</button> Between the slowest and the fastest corner, the <span class="k3" data-hl="S">sum</span> is a straight line of slope −1.00. This is <em>pink noise</em>: <i class="k3">S</i>(<i>f</i>) ∝ 1/<i>f</i>.</li>
+            <li><button class="set" data-for="clocks-many" data-set='{"K":10,"mode":"linear"}'>Linear spacing</button> The same ends with equal steps: 2, 116, 229, …, 1,024. Most clocks are now slow, and the slope is −1.55.</li>
+          </ol>
+        </div>
+        <figure class="live not-typeset" id="clocks-many" data-fig="clocks-many" data-opts='{"K":10,"mode":"log"}'>
+          <figcaption>Thin <b class="k3">green</b>: the exact spectrum of each clock. Thick <b class="k3">green</b>: their sum. <b class="k1">Blue</b>: the spectrum measured from 262,144 steps of the summed signal. <b class="k4">Purple</b>: the corner of each clock. Shaded: the band of the fitted slope, from twice the slowest corner to half the fastest.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Why equal steps on a log scale</h3>
+          <p>Multiply the spectrum of each clock by <i>f</i>. On a log axis, <i>f</i> · <i class="k3">S</i>(<i>f</i>) is a <span class="k3" data-hl="bump">bump</span> of the same shape for every clock, with its peak at the <span class="k4" data-hl="fc">corner</span>. Doubling <i class="k2">τ</i> moves the bump to the left by the same distance. Equal bumps at equal distances add up to a nearly flat line:</p>
+          <p class="display-math not-typeset"><i>f</i> · <i class="k3">S</i>(<i>f</i>) ≈ <span data-hl="plateau">1/(2 ln 2)</span>,&emsp; so &emsp;<i class="k3">S</i>(<i>f</i>) ≈ 1 / (2 ln 2 · <i>f</i>)</p>
+          <p>Compare <button class="set" data-for="clocks-bumps" data-set='{"mode":"log"}'>log spacing</button> <button class="set" data-for="clocks-bumps" data-set='{"mode":"linear"}'>linear spacing</button>. With linear spacing the bumps crowd together at low frequencies, and their sum is not flat.</p>
+        </div>
+        <figure class="live not-typeset" id="clocks-bumps" data-fig="clocks-bumps" data-opts='{"mode":"log"}'>
+          <figcaption><i>f</i> · <i>S</i>(<i>f</i>) for ten clocks (thin <b class="k3">green</b>), their sum (thick <b class="k3">green</b>) and the level 1/(2 ln 2) (dashed). <b class="k4">Purple</b>: the peaks, at the corners.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>One clock.</b> The covariance of <i>x</i><sub><i>n</i></sub> and <i>x</i><sub><i>n</i>+<i>m</i></sub> is <i>a</i><sup>|<i>m</i>|</sup>. Its Fourier series is the spectrum: Σ<sub><i>m</i></sub> <i>a</i><sup>|<i>m</i>|</sup> e<sup>−2π<i>ifm</i></sup> = (1 − <i>a</i>²)/(1 − 2<i>a</i> cos 2π<i>f</i> + <i>a</i>²). For large <i>τ</i> and small <i>f</i>, 1 − <i>a</i> ≈ 1/<i>τ</i>, and the denominator is about 1/<i>τ</i>² + (2π<i>f</i>)². This gives the Lorentzian 2<i>τ</i>/(1 + (2π<i>fτ</i>)²). It halves at 2π<i>fτ</i> = 1.</p>
+        <p><b>The bump.</b> Put <i>u</i> = 2π<i>fτ</i>. Then <i>f</i> · 2<i>τ</i>/(1 + <i>u</i>²) = (1/π) · <i>u</i>/(1 + <i>u</i>²) = sech(ln <i>u</i>)/(2π). As a function of ln <i>f</i> it is the same curve for every <i>τ</i>, moved by ln <i>τ</i>.</p>
+        <p><b>The sum.</b> With <i>τ</i><sub><i>j</i></sub> = <i>τ</i><sub>0</sub><i>r</i><sup><i>j</i></sup>, the bumps are spaced by ln <i>r</i>. Far from both ends their sum is close to the integral divided by the spacing: (1/ln <i>r</i>) · ∫ sech(<i>s</i>) d<i>s</i> / (2π) = 1/(2 ln <i>r</i>). So <i>S</i>(<i>f</i>) ≈ 1/(2 ln <i>r</i> · <i>f</i>) for 1/<i>τ</i><sub>max</sub> ≪ 2π<i>f</i> ≪ 1/<i>τ</i><sub>min</sub>. A density of time constants ∝ d<i>τ</i>/<i>τ</i> gives the same: ∫ 2<i>τ</i>/(1 + (2π<i>fτ</i>)²) d<i>τ</i>/<i>τ</i> = [arctan(2π<i>fτ</i>)]/(π<i>f</i>) ≈ 1/(2<i>f</i>) inside the band. For equal steps in <i>τ</i> the integral is ln(1 + (2π<i>fτ</i>)²)/(4π²<i>f</i>²) between the ends: <i>f</i><sup>−2</sup> times a logarithm, steeper than 1/<i>f</i>.</p>
+        <p><b>History</b> (after Milotti, 2002). Johnson (1925) measured an unexpected flicker noise in vacuum tubes. Schottky (1926) modelled it with one relaxation: flat, then 1/<i>f</i><sup>2</sup>. Bernamont (1937) used a spread of relaxation rates. With rates <i>λ</i> uniform between two values and pulses of one size, the spectrum is ∫ d<i>λ</i>/(<i>λ</i>² + <i>ω</i>²); <i>λ</i> = 1/<i>τ</i> turns it into the integral above (up to a factor of 2).</p>
+        <p><b>The dice.</b> A die held for <i>T</i> steps has, averaged over time, the covariance <i>σ</i>² · max(0, 1 − |<i>m</i>|/<i>T</i>) and the spectrum <i>σ</i>² sin²(π<i>fT</i>)/(<i>T</i> sin²(π<i>f</i>)): flat below about 1/<i>T</i>, then falling like <i>f</i><sup>−2</sup> on average. With <i>T</i> = 2<sup><i>k</i></sup> the rows are spaced by a factor 2.</p>
+      </details>
+
+      <div class="prose typeset">
+        <h3>A cheaper program: dice</h3>
+        <p><i class="k2">K</i> clocks cost <i class="k2">K</i> multiplications and <i class="k2">K</i> Gaussian numbers per step. A table of dice does a similar job with two random numbers per step. Row <i>k</i> holds one die, and the program rerolls it once every 2<sup><i>k</i></sup> steps. So row <i>k</i> is a crude clock with a memory of 2<sup><i>k</i></sup> steps. The output is the sum of the rows.</p>
+        <p>The function <span class="k4" data-hl="ctz">ctz(<i>n</i>)</span> counts the trailing zero bits of the step number <i>n</i>. It is <i>j</i> for the odd multiples of 2<sup><i>j</i></sup>, so row <i>j</i> + 1 comes up once every 2<sup><i>j</i>+1</sup> steps.</p>
+      </div>
+
+      <figure class="live wide not-typeset" id="clocks-dice" data-fig="clocks-dice" data-opts='{"K":8}'>
+        <figcaption>Left: the program and its last steps; <b class="k4">purple</b> cells were rerolled at that step. Right: the spectrum of the sum (<b class="k1">blue</b>, 131,072 steps), the exact spectrum (grey) and a line of slope −1 (<b class="k3">green</b>).</figcaption>
+      </figure>
+
+      <div class="prose typeset">
+        <ol class="try">
+          <li>Watch the <span class="k4" data-hl="ctz">purple cells</span>. Row 1 changes every 2 steps, row 2 every 4, row 3 every 8.</li>
+          <li>Set <button class="set" data-for="clocks-dice" data-set='{"K":4}'><i>K</i> = 4</button> <button class="set" data-for="clocks-dice" data-set='{"K":8}'>8</button> <button class="set" data-for="clocks-dice" data-set='{"K":12}'>12</button>. Each new row doubles the longest hold time, so the band of <span class="k3" data-hl="slope">slope −1</span> grows by one octave.</li>
+          <li>Press ♪ Listen. The sound card plays the same program, one step per sample, for 4 seconds.</li>
+        </ol>
+        <p>In Voss's original scheme, which Gardner made known in 1978, every die whose bit changes between <i>n</i> − 1 and <i>n</i> is rerolled (Pachet et al., 2015). McCartney (1999) rerolled one die per step, chosen by the trailing zeros, and added a white row like row 0.</p>
+      </div>
+
+      <div class="trio">
+        <figure class="live not-typeset" id="clocks-k6" data-fig="clocks-octaves" data-opts='{"K":6}'><figcaption><b class="k2">K = 6</b> · a band of one octave</figcaption></figure>
+        <figure class="live not-typeset" id="clocks-k9" data-fig="clocks-octaves" data-opts='{"K":9}'><figcaption><b class="k2">K = 9</b> · four octaves</figcaption></figure>
+        <figure class="live not-typeset" id="clocks-k12" data-fig="clocks-octaves" data-opts='{"K":12}'><figcaption><b class="k2">K = 12</b> · seven octaves; the measured slope stays near −1</figcaption></figure>
+      </div>
+    </section>

@@ -3,7 +3,7 @@
 // log–log axes, and the straight line fitted to it by least squares (red). Right: the complementary distribution
 // P(x) = fraction of values ≥ x, and the line fitted to it (dark). Both panels show the true law (dashed, ochre) and
 // the law with the maximum-likelihood exponent α̂ (green).
-import {canvasIn, slider, readout, label, K, INK, MUTED, RED, SERIF} from '../../article.mjs';
+import {canvasIn, slider, readout, label, K, INK, MUTED, PAPER, RED, SERIF} from '../../article.mjs';
 import {paretoSample, mle, histogramFit, complementaryFit, density, survival} from '../engine-trial.mjs';
 import {fmt, scale, frame, curve, decades, decadeLabel, ccdfDots, groupDigits} from './trial.mjs';
 
@@ -44,7 +44,7 @@ ${H} = 1 + n / sum(log(${X} / x_min) for ${X} in xs)   <span class="trial-note">
     curve(ctx, b, X, Y, x => density(a, x), 1, top, {colour: K[1], width: width('alpha'), dash: [6, 5]});
     if (fit) curve(ctx, b, X, Y, x => Math.exp(fit.intercept) * x ** fit.slope, 1, top, {colour: RED, width: width('hist')});
     curve(ctx, b, X, Y, x => density(ah, x), 1, top, {colour: K[2], width: width('mle')});
-    ctx.fillStyle = K[0]; ctx.strokeStyle = '#fffefa'; ctx.lineWidth = 1;
+    ctx.fillStyle = K[0]; ctx.strokeStyle = PAPER; ctx.lineWidth = 1;
     for (const q of full) { ctx.beginPath(); ctx.arc(X(q.mid), Y(q.density), state.lit === 'x' ? 4.8 : 3.8, 0, 7); ctx.fill(); ctx.stroke(); }
   });
   const comp = canvasIn(el.querySelector('[data-panel=complementary]'), .82, (ctx, w, h) => {

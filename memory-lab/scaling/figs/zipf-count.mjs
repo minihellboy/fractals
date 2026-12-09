@@ -1,10 +1,10 @@
 // "Count the words": a program reads Alice's Adventures in Wonderland word by word into a hash map, and the figure
 // plots the count f of each word against its rank r, while the program runs. Zipf's table for Ulysses (purple)
 // and the line f = C / r of slope −1 through the counts of Alice (green) are drawn on the same axes.
-import {canvasIn, animate, choice, readout, label, K, INK, MUTED, LINE, FAINT, SERIF} from '../../article.mjs';
+import {canvasIn, animate, choice, readout, label, K, MUTED, LINE, FAINT} from '../../article.mjs';
 import {wordsOf, ranked, rankSteps, fitSlope, zipfConstant, ULYSSES} from '../engine-zipf.mjs';
 import {TEXT} from './zipf-text.mjs';
-import {logAxes, int, minus, symbol, TABLE_RANKS, tableHTML} from './zipf-plot.mjs';
+import {logAxes, int, minus, TABLE_RANKS, tableHTML} from './zipf-plot.mjs';
 
 const WORDS = wordsOf(TEXT), RATE = 5000;           // words read per second
 const LIN = {ranks: 60, top: 3000};                  // the window of the linear axes
@@ -33,14 +33,15 @@ ranked = sort(count)</pre>
     ctx.clearRect(0, 0, w, h);
     const box = {l: 50, r: w - 14, t: 12, b: h - 38}, lit = state.lit;
     let X, Y;
-    if (state.axes === 'log') ({X, Y} = logAxes(ctx, box, {x0: 0, x1: 4.6, y0: -.25, y1: 4}));
+    if (state.axes === 'log') ({X, Y} = logAxes(ctx, box, {x0: 0, x1: 4.6, y0: -.25, y1: 4, litX: lit === 'r'}));
     else {
       X = r => box.l + (r - .5) / LIN.ranks * (box.r - box.l); Y = f => box.b - f / LIN.top * (box.b - box.t);
       ctx.lineWidth = 1;
       for (let f = 0; f <= LIN.top; f += 1000) { ctx.strokeStyle = f ? FAINT : LINE; ctx.beginPath(); ctx.moveTo(box.l, Y(f)); ctx.lineTo(box.r, Y(f)); ctx.stroke(); label(ctx, int(f), box.l - 6, Y(f) + 4, {align: 'right', size: 11}); }
-      for (const r of [1, 10, 20, 30, 40, 50, 60]) label(ctx, String(r), X(r), box.b + 15, {align: 'center', size: 11});
+      for (const r of [1, 10, 20, 30, 40, 50, 60]) label(ctx, String(r), X(r), box.b + 15, {align: 'center', size: 11, colour: lit === 'r' ? K[0] : undefined, weight: lit === 'r' ? 600 : ''});
       ctx.strokeStyle = LINE; ctx.strokeRect(box.l, box.t, box.r - box.l, box.b - box.t);
-      label(ctx, 'rank r →', box.r, box.b + 30, {align: 'right'}); label(ctx, 'count f', box.l + 8, box.t + 16);
+      if (lit === 'r') { ctx.strokeStyle = K[0]; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(box.l, box.b); ctx.lineTo(box.r, box.b); ctx.stroke(); }
+      label(ctx, 'rank r →', box.r, box.b + 30, {align: 'right', colour: lit === 'r' ? K[0] : undefined, weight: lit === 'r' ? 600 : ''}); label(ctx, 'count f', box.l + 8, box.t + 16);
     }
     ctx.save(); ctx.beginPath(); ctx.rect(box.l, box.t, box.r - box.l, box.b - box.t); ctx.clip();
     // the line f = C / r through the counts of Alice

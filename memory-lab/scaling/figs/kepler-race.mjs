@@ -41,7 +41,7 @@ export function build(el, {k = -1, lambda = 2, mini = false} = {}) {
       }
       body(R, TAU * t / state.ratio);
     } else {
-      const [x, y] = P(R, 0); label(ctx, '?', x + 9, y + 7, {colour: K[0], font: SERIF, size: 21, weight: 600});
+      const [x, y] = P(R, 0); label(ctx, '?', Math.min(B.l + B.side - 10, x + 7), y + 7, {align: 'center', colour: K[0], font: SERIF, size: 20, weight: 600});
     }
     label(ctx, 'r = 1', cx, cy + s * .55, {align: 'center', colour: MUTED, font: SERIF, size: 13});
     label(ctx, `r = ${R}`, cx - R * s * .72 - 2, cy - R * s * .72 - 4, {align: 'right', colour: lit === 'lam' ? K[1] : MUTED, font: SERIF, size: 13});
@@ -74,7 +74,7 @@ export function build(el, {k = -1, lambda = 2, mini = false} = {}) {
   };
 
   const boxes = el.querySelectorAll('.fig-canvas'), figs = [];
-  if (mini) figs.push(canvasIn(boxes[0], 1.12, (ctx, w, h) => { ctx.clearRect(0, 0, w, h); orbits(ctx, {l: w * .15, t: 0, side: w * .7}); timeline(ctx, {l: 40, r: w - 10, t: w * .7 + 10, b: h - 54}); }));
+  if (mini) figs.push(canvasIn(boxes[0], 1.18, (ctx, w, h) => { ctx.clearRect(0, 0, w, h); orbits(ctx, {l: w * .15, t: 0, side: w * .7}); timeline(ctx, {l: 40, r: w - 10, t: w * .7 + 8, b: h - 54}); }));
   else {
     figs.push(canvasIn(boxes[0], 1, (ctx, w, h) => { ctx.clearRect(0, 0, w, h); orbits(ctx, {l: 0, t: 0, side: w}); }));
     figs.push(canvasIn(boxes[1], .62, (ctx, w, h) => { ctx.clearRect(0, 0, w, h); timeline(ctx, {l: 50, r: w - 14, t: 34, b: h - 40}); }));

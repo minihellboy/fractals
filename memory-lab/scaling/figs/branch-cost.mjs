@@ -48,9 +48,11 @@ export function build(el, {Q = 1} = {}) {
     ctx.fillStyle = K[3]; ctx.beginPath(); ctx.arc(X(ds), cy, state.lit === 'dstar' ? 7.5 : 5.5, 0, 7); ctx.fill();
     label(ctx, 'd*', X(ds) + 6, box.b - 6, {colour: K[3], font: SERIF, size: 16});
 
-    // names on the curves
-    const dp = Math.max(.3, Math.min(.62 * ds, D1)), yp = Math.min(C1 - .15, pumping(dp, Q));
-    label(ctx, 'pumping ∝ Q²/d⁴', X(dp) + 8, Y(yp) + 4, {colour: K[1]});
+    // names on the curves (solve d on the pumping curve at clamped yp so the label never crosses it)
+    const yp = Math.min(2.3, pumping(Math.max(.3, .62 * ds), Q));
+    const dp = Math.pow(8 * ETA * Q * Q / (Math.PI * yp), .25) * 2;
+    const leftPump = dp > .85;
+    label(ctx, 'pumping ∝ Q²/d⁴', leftPump ? X(dp) - 8 : X(dp) + 8, Y(yp) + 4, {align: leftPump ? 'right' : 'left', colour: K[1]});
     label(ctx, 'keeping ∝ d²', X(1.45) + 10, Y(keeping(1.45)) + 16, {colour: INK});
     const dsum = Math.min(D1 - .45, ds + .45);
     if (cost(dsum, Q) < C1 - .1) label(ctx, 'sum', X(dsum) - 10, Y(cost(dsum, Q)) - 8, {align: 'right', colour: K[2], weight: 600});

@@ -155,8 +155,9 @@ export function accumulate(kind, p, state, count, rasters) {
     if (henonMap) { const nx = 1 - a * x * x + y; y = b * x; x = nx; }
     else { const t = .4 - 6 / (1 + x * x + y * y), c = Math.cos(t), s = Math.sin(t), nx = 1 + u * (x * c - y * s); y = u * (x * s + y * c); x = nx; }
     for (const {r, sx, sy} of R) {
-      if (x < r.x0 || x >= r.x1 || y < r.y0 || y >= r.y1) continue;
-      const i = ((x - r.x0) * sx) | 0, j = ((r.y1 - y) * sy) | 0;
+      if (x < r.x0 || x >= r.x1 || y <= r.y0 || y > r.y1) continue;
+      const i = Math.min(r.w - 1, Math.max(0, ((x - r.x0) * sx) | 0));
+      const j = Math.min(r.h - 1, Math.max(0, ((r.y1 - y) * sy) | 0));
       r.counts[j * r.w + i]++; r.hits++;
     }
   }

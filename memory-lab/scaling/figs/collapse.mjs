@@ -57,11 +57,13 @@ export function build(el) {
   el.insertAdjacentHTML('afterbegin', '<div class="fig-canvas"></div><div class="fig-controls"></div><div class="fig-out"></div>');
   const fig = canvasIn(el.querySelector('.fig-canvas'), .62, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
-    const box = {l: 34, r: w - 12, t: 12, b: h - 30}, {X, Y} = axes(ctx, box, {x0: P_RANGE[0], x1: P_RANGE[1], y0: 0, y1: 1});
+    const box = {l: 34, r: w - 12, t: 12, b: h - 36}, {X, Y} = axes(ctx, box, {x0: P_RANGE[0], x1: P_RANGE[1], y0: 0, y1: 1});
     ctx.strokeStyle = LINE; ctx.lineWidth = 1;
     for (const v of [0, .5, 1]) { ctx.beginPath(); ctx.moveTo(box.l, Y(v)); ctx.lineTo(box.r, Y(v)); ctx.stroke(); label(ctx, v === .5 ? '½' : String(v), box.l - 6, Y(v) + 4, {align: 'right'}); }
-    for (const v of [.4, .5, .6, .7, .8]) label(ctx, v.toFixed(1), X(v), box.b + 16, {align: 'center'});
-    label(ctx, 'p →', box.r, box.b + 28, {align: 'right', colour: K[1], font: SERIF, size: 14});
+    const litP = state.lit === 'p';
+    if (litP) { ctx.strokeStyle = K[1]; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(box.l, box.b); ctx.lineTo(box.r, box.b); ctx.stroke(); ctx.lineWidth = 1; }
+    for (const v of [.4, .5, .6, .7, .8]) label(ctx, v.toFixed(1), X(v), box.b + 15, {align: v === .8 ? 'right' : v === .4 ? 'left' : 'center', colour: litP ? K[1] : MUTED});
+    label(ctx, 'p →', box.r, h - 4, {align: 'right', colour: K[1], font: SERIF, size: 14, weight: litP ? '600' : ''});
     // the threshold
     ctx.strokeStyle = K[3]; ctx.lineWidth = state.lit === 'pc' ? 3 : 1.5; ctx.setLineDash([5, 4]);
     ctx.beginPath(); ctx.moveTo(X(P_C), box.t); ctx.lineTo(X(P_C), box.b); ctx.stroke(); ctx.setLineDash([]);

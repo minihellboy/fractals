@@ -28,7 +28,7 @@
             <li>Go across to the dashed line. Now the output is the next input.</li>
           </ol>
           <p>Drag across the picture to change the start. Then move <i class="k2">r</i> slowly from 2.8 to 4, or press ▷.</p>
-          <p>Where the curve meets the dashed line, <i>f</i>(<i class="k4" data-hl="xs">x*</i>) = <i class="k4">x*</i>. A program that reaches such a <em>fixed point</em> stops changing. The equation <i class="k2">r</i><i>x</i>(1 − <i>x</i>) = <i>x</i> gives <i class="k4">x*</i> = 1 − 1/<i class="k2">r</i>. The purple dots mark where the loop ends.</p>
+          <p>Where the curve meets the dashed line, <i>f</i>(<i class="k4" data-hl="xs">x*</i>) = <i class="k4">x*</i>. A program that reaches such a <em>fixed point</em> stops changing. The equation <i class="k2">r</i><i>x</i>(1 − <i>x</i>) = <i>x</i> gives <i>x</i> = 0 and, for <i class="k2">r</i> &gt; 1, <i class="k4">x*</i> = 1 − 1/<i class="k2">r</i>. The purple dots mark where the loop ends.</p>
         </div>
         <figure id="cobweb-main" data-fig="cobweb" class="live square not-typeset" data-opts='{"r":2.8}'></figure>
       </div>
@@ -44,7 +44,7 @@
           <h3>Why one value becomes two at <i>r</i> = 3</h3>
           <p>Start the program a little off the fixed point, at <i class="k4">x*</i> + <i class="k2" data-hl="e">e</i>. One pass moves it to about <i class="k4">x*</i> + <i class="k3" data-hl="s">s</i> · <i class="k2">e</i>, where <i class="k3" data-hl="s">s</i> is the slope of the curve at <i class="k4">x*</i>. So each pass multiplies the error by the same number:</p>
           <p class="display-math not-typeset"><i class="k2" data-hl="e">e</i> ← <i class="k3" data-hl="s">s</i> · <i class="k2">e</i>,&emsp;&emsp;<i class="k3">s</i> = <i>f</i> ′(<i class="k4">x*</i>) = 2 − <i>r</i></p>
-          <p>While |<i class="k3">s</i>| &lt; 1 the error shrinks, and the program converges to <i class="k4">x*</i>. At <i>r</i> = 3 the slope reaches −1. Beyond it, the error grows and changes sign on every pass: the state jumps from one side of <i class="k4">x*</i> to the other. It settles on two values, one on each side.</p>
+          <p>While |<i class="k3">s</i>| &lt; 1 the error shrinks, and the program converges to <i class="k4">x*</i>. At <i>r</i> = 3 the slope reaches −1. Beyond it, the error grows and changes sign on every pass: the state jumps from one side of <i class="k4">x*</i> to the other. Just beyond <i>r</i> = 3 it settles on two values, one on each side.</p>
           <p>Compare <button class="set" data-for="cobweb-slope" data-set='{"r":2.8}'><i>r</i> = 2.8</button> <button class="set" data-for="cobweb-slope" data-set='{"r":3.0}'><i>r</i> = 3.0</button> <button class="set" data-for="cobweb-slope" data-set='{"r":3.2}'><i>r</i> = 3.2</button>.</p>
         </div>
         <figure class="live not-typeset" id="cobweb-slope" data-fig="slope" data-opts='{"r":2.8}'></figure>
@@ -54,6 +54,6 @@
         <summary>Work through the derivation</summary>
         <p><b>The slope.</b> The derivative of <i>f</i>(<i>x</i>) = <i>r</i><i>x</i>(1 − <i>x</i>) is <i>f</i> ′(<i>x</i>) = <i>r</i>(1 − 2<i>x</i>). Put in <i>x*</i> = 1 − 1/<i>r</i>: <i>f</i> ′(<i>x*</i>) = <i>r</i>(1 − 2 + 2/<i>r</i>) = 2 − <i>r</i>.</p>
         <p><b>The error.</b> By Taylor's theorem, <i>f</i>(<i>x*</i> + <i>e</i>) = <i>x*</i> + <i>f</i> ′(<i>x*</i>)<i>e</i> + <i>O</i>(<i>e</i>²). So for a small error, <i>e</i><sub><i>n</i></sub> ≈ <i>s</i><sup><i>n</i></sup><i>e</i><sub>0</sub>. This decides convergence when |<i>s</i>| ≠ 1.</p>
-        <p><b>The loop of length 2.</b> Its two values solve <i>f</i>(<i>f</i>(<i>x</i>)) = <i>x</i> without being fixed points: <i>x</i><sub>±</sub> = (<i>r</i> + 1 ± √((<i>r</i> − 3)(<i>r</i> + 1))) / (2<i>r</i>). They are real only for <i>r</i> ≥ 3. One pass of the loop of 2 multiplies an error by <i>f</i> ′(<i>x</i><sub>+</sub>) · <i>f</i> ′(<i>x</i><sub>−</sub>) = −<i>r</i>² + 2<i>r</i> + 4. This reaches −1 at <i>r</i> = 1 + √6 ≈ 3.449. There the loop of 2 becomes a loop of 4, for the same reason.</p>
+        <p><b>The loop of length 2.</b> Its two values solve <i>f</i>(<i>f</i>(<i>x</i>)) = <i>x</i> without being fixed points: <i>x</i><sub>±</sub> = (<i>r</i> + 1 ± √((<i>r</i> − 3)(<i>r</i> + 1))) / (2<i>r</i>). They are distinct and real for <i>r</i> &gt; 3 (at <i>r</i> = 3 both meet <i>x*</i> = 2/3). One pass of the loop of 2 multiplies an error by <i>f</i> ′(<i>x</i><sub>+</sub>) · <i>f</i> ′(<i>x</i><sub>−</sub>) = −<i>r</i>² + 2<i>r</i> + 4. This reaches −1 at <i>r</i> = 1 + √6 ≈ 3.449. There the loop of 2 becomes a loop of 4, for the same reason.</p>
       </details>
     </section>

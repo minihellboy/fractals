@@ -138,3 +138,17 @@ test('the wave picture: the model field at (s x, s y, s t) with the frequency f/
   near(unitMismatch(LAWS.wiggle, 3), 0, 1e-12); near(unitMismatch(LAWS.wiggle, 1 / 3), 0, 1e-12);
   assert.ok(unitMismatch(LAWS.wiggle, 2) > .1, 'the wiggly law keeps its form for k = 3 only (and its powers)');
 });
+
+test('audible clap impulse response: ideal matches hall, room air damps highs, dried air restores them', async () => {
+  const {clapResponse, AUDIO_BANDS} = await import('../memory-lab/scaling/engine-hall.mjs');
+  const hall = clapResponse({scale: 1, air: 'room', stretch: 1, rate: 22050});
+  const ideal = clapResponse({scale: .1, air: 'ideal', stretch: 10, rate: 22050});
+  const room = clapResponse({scale: .1, air: 'room', stretch: 10, rate: 22050});
+  const dry = clapResponse({scale: .1, air: 'dry', stretch: 10, rate: 22050});
+  assert.equal(hall.bandEnergy.length, AUDIO_BANDS.length);
+  for (let b = 0; b < AUDIO_BANDS.length; b++) near(ideal.bandEnergy[b], hall.bandEnergy[b], 1e-12 * hall.bandEnergy[b], `ideal band ${AUDIO_BANDS[b]} Hz`);
+  // at 4 kHz (index 5) and 8 kHz (index 6), room air in the 1:10 model damps far more than the hall; dried air is much closer
+  assert.ok(room.bandEnergy[5] < .7 * hall.bandEnergy[5], '4 kHz damped in humid model');
+  assert.ok(dry.bandEnergy[5] > room.bandEnergy[5] * 1.3, 'dried air restores 4 kHz energy');
+  assert.ok(hall.samples.every(Number.isFinite) && room.samples.every(Number.isFinite));
+});

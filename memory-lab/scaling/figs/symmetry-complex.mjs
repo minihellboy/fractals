@@ -24,7 +24,7 @@ export function build(el, {lambda = 3} = {}) {
     const N = 900, xs = Array.from({length: N + 1}, (_, i) => LO * (HI / LO) ** (i / N));
     const path = (g, colour, width, dash = []) => { ctx.strokeStyle = colour; ctx.lineWidth = width; ctx.setLineDash(dash); ctx.beginPath(); xs.forEach((x, i) => i ? ctx.lineTo(X(x), Y(g(x))) : ctx.moveTo(X(x), Y(g(x)))); ctx.stroke(); ctx.setLineDash([]); };
     path(x => x ** p.alpha, K[2], state.lit === 'alpha' ? 2.6 : 1.4, [6, 5]);
-    path(x => logPeriodic(x, p), K[0], 2.2);
+    path(x => logPeriodic(x, p), K[0], state.lit === 'f' ? 3.2 : 2.2);
     ctx.fillStyle = K[3];
     for (let k = 0; state.lambda ** -k >= LO; k++) { const x = state.lambda ** -k; ctx.beginPath(); ctx.arc(X(x), Y(logPeriodic(x, p)), state.lit === 'lambda' ? 5 : 3.6, 0, 7); ctx.fill(); }
     label(ctx, 'f', P.l + 10, P.t + 16, {colour: K[0], font: SERIF, size: 16});

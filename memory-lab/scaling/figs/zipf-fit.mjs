@@ -1,7 +1,7 @@
 // "A fitted slope is not the exponent": the exact steps of the model (no randomness) and the least-squares line that
 // a program fits to them on log–log axes, over the ranks 1 … 10^W. Green: the curve of slope close to −a. Ochre,
 // dashed: the fitted line, an estimate of −a. The error of the estimate shrinks only like 1/W.
-import {canvasIn, slider, choice, readout, K, INK, MUTED, FAINT} from '../../article.mjs';
+import {canvasIn, slider, choice, readout, K, INK} from '../../article.mjs';
 import {envelope, modelSteps, modelFit, logRanks, stepValue} from '../engine-zipf.mjs';
 import {logAxes, minus, symbol} from './zipf-plot.mjs';
 
@@ -19,7 +19,7 @@ export function build(el, {M = 2, W = 2} = {}) {
     const {q, rMax, e, fit} = fitNow(), {M} = state, lit = state.lit;
     const y1 = Math.log10(q / M) + .9, y0 = Math.log10(e.at(10 ** X1)) - .6;
     const box = {l: 50, r: w - 14, t: 10, b: h - 38};
-    const {X, Y} = logAxes(ctx, box, {x0: 0, x1: X1, y0, y1, yName: 'probability of one word'});
+    const {X, Y} = logAxes(ctx, box, {x0: 0, x1: X1, y0, y1, yName: 'probability of one word', litX: lit === 'r'});
     // the window of the fit
     ctx.fillStyle = 'rgba(161, 76, 35, .07)'; ctx.fillRect(box.l, box.t, X(rMax) - box.l, box.b - box.t);
     ctx.save(); ctx.beginPath(); ctx.rect(box.l, box.t, box.r - box.l, box.b - box.t); ctx.clip();
@@ -37,7 +37,7 @@ export function build(el, {M = 2, W = 2} = {}) {
     ctx.fillStyle = K[1];
     const steps = modelSteps(M, q, rMax).map(s => ({from: s.from, to: s.to, count: s.p}));
     for (const r of logRanks(rMax)) { ctx.beginPath(); ctx.arc(X(r), Y(stepValue(steps, r).count), 2.2, 0, 7); ctx.fill(); }
-    ctx.strokeStyle = K[1]; ctx.lineWidth = lit === 's' ? 3.4 : 2; ctx.setLineDash([7, 5]); ctx.beginPath();
+    ctx.strokeStyle = K[1]; ctx.lineWidth = lit === 'a' ? 2.6 : 2; ctx.setLineDash([7, 5]); ctx.beginPath();
     ctx.moveTo(X(1), Y(10 ** fit.intercept)); ctx.lineTo(X(10 ** X1), Y(10 ** (fit.intercept + fit.slope * X1))); ctx.stroke(); ctx.setLineDash([]);
     ctx.restore();
     symbol(ctx, `fitted slope ${minus(fit.slope.toFixed(3))}`, box.r - 10, box.t + 18, K[1], {align: 'right', size: 14});

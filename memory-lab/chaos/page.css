@@ -29,7 +29,8 @@
   #lyapunov .lyapunov-arrow { margin-left: 10px; }
   #lyapunov .lyapunov-bitrow { display: grid; grid-template-columns: 1.4em minmax(0, 1fr); column-gap: 6px; align-items: baseline; margin-top: 8px; }
   #lyapunov .lyapunov-name { font: italic 17px/1 var(--serif); }
-  #lyapunov .lyapunov-digits { display: grid; grid-template-columns: repeat(52, minmax(0, 1fr)); font-size: clamp(8px, 1.05vw, 14px); line-height: 1.9; color: var(--ink); border: 1px solid var(--line-strong); background: var(--paper); }
+  #lyapunov .lyapunov-digits { display: grid; grid-template-columns: repeat(52, minmax(0, 1fr)); font-size: clamp(9px, 1.05vw, 14px); line-height: 1.9; color: var(--ink); border: 1px solid var(--line-strong); background: var(--paper); overflow-x: auto; }
+  @media (max-width: 480px) { #lyapunov .lyapunov-digits { grid-template-columns: repeat(52, minmax(9px, 1fr)); } }
   #lyapunov .lyapunov-digits span { text-align: center; border-left: 1px solid var(--line); }
   #lyapunov .lyapunov-digits span:first-child { border-left: 0; }
   #lyapunov .lyapunov-digits .first { outline: 2px solid var(--ink); outline-offset: -2px; }

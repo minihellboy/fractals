@@ -53,8 +53,10 @@ export function build(el, {n = 10, band = 4, air = 'room'} = {}) {
       if (Math.abs(yh - y1) > .01) { ctx.strokeStyle = RED; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(X(x1), Y(y1)); ctx.lineTo(X(x1), Y(yh)); ctx.stroke(); }
       ctx.strokeStyle = K[3]; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(X(x1), Y(y1), 6.5, 0, 7); ctx.stroke();
       ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(X(x1), Y(yh), 4, 0, 7); ctx.fill();
-      label(ctx, 'model needs', X(x1) + 10, Y(y1) + 4, {colour: K[3]});
-      label(ctx, 'model has', X(x1) + 10, Y(yh) + (yh > y1 ? -4 : 14), {colour: INK});
+      const rightSide = X(x1) > box.r - 96;
+      const lx = rightSide ? X(x1) - 10 : X(x1) + 10, align = rightSide ? 'right' : 'left';
+      label(ctx, 'model needs', lx, Y(y1) + 4, {align, colour: K[3]});
+      label(ctx, 'model has', lx, Y(yh) + (yh > y1 ? -4 : 14), {align, colour: INK});
     }
   };
   const fig = canvasIn(el.querySelector('.fig-canvas'), el.clientWidth < 560 ? .9 : .7, draw);
@@ -64,10 +66,12 @@ export function build(el, {n = 10, band = 4, air = 'room'} = {}) {
   const controls = el.querySelector('.fig-controls');
   let outs;
   const report = () => {
-    const v = values();
+    const v = values(), ratio = v.have / v.need;
     outs.need.textContent = `${perMetre(v.need)} dB/m at ${hz(v.fm)}`;
     outs.have.textContent = `${perMetre(v.have)} dB/m`;
-    outs.ratio.textContent = `× ${(v.have / v.need).toFixed(2)}`;
+    outs.ratio.textContent = `× ${ratio.toFixed(2)}`;
+    const tag = outs.ratio.previousSibling;
+    if (tag) tag.textContent = ratio > 1.02 ? 'Too much' : ratio < .98 ? 'Too little' : 'Match';
   };
   const redo = () => { report(); fig.redraw(); };
   const ns = slider(controls, {label: 'Scale <i class="k2">s</i> = 1 :', min: 2, max: 50, step: 1, value: state.n, format: v => String(v), oninput: v => { state.n = v; redo(); }});
@@ -75,7 +79,7 @@ export function build(el, {n = 10, band = 4, air = 'room'} = {}) {
   const picks = choice(controls, [['room', 'room air'], ['dry', 'dried air'], ['still', 'no relaxation']], state.air, v => { state.air = v; redo(); }, 'Air in the model');
   outs = readout(el, [['need', 'Model needs <i class="k4">m</i>′'], ['have', 'Its air gives'], ['ratio', 'Too much']]);
   report();
-  el.insertAdjacentHTML('beforeend', `<figcaption><b class="k1">Blue</b>: room air at 20 °C. Grey: dried air; dashed: no relaxation. <span class="k4">Purple</span>: what the model needs, the blue curve moved along the <span class="k3">green</span> arrow. <span class="hall-bad">Red</span>: the excess.</figcaption>`);
+  el.insertAdjacentHTML('beforeend', `<figcaption><b class="k1">Blue</b>: room air at 20 °C. Grey: dried air; dashed: no relaxation. <span class="k4">Purple</span>: what the model needs, the blue curve moved along the <span class="k3">green</span> arrow. <span class="hall-bad">Red</span>: the difference.</figcaption>`);
 
   let played = false;
   animate(el, dt => {

@@ -40,12 +40,12 @@ export function build(el, {k = -1} = {}) {
     ctx.restore();
     for (const kk of [-1, 1, 2]) {
       const end = Math.min(Math.max(Y(TAU * 5 ** exponent(kk)), box.t + 8), box.b - 4);
-      label(ctx, `k = ${minus(kk)}`, box.r + 6, end + 4, {colour: kk === state.k ? K[2] : MUTED, size: 11.5, font: SERIF});
+      label(ctx, `k = ${minus(kk)}`, box.r + 6, end + 4, {colour: kk === state.k ? (lit === 'k' ? K[1] : K[2]) : MUTED, size: 11.5, font: SERIF, weight: lit === 'k' && kk === state.k ? 700 : ''});
     }
     // the measurements
     ctx.fillStyle = K[0];
     for (const [r, T] of state.dots) { ctx.beginPath(); ctx.arc(X(r), Y(T), lit === 'T' ? 6.5 : 5, 0, TAU); ctx.fill(); }
-    label(ctx, `slope 1 − k/2 = ${frac(exponent(state.k))}`, box.l + 10, box.t + 34, {colour: K[2], size: 12.5, weight: 500});
+    label(ctx, `slope 1 − k/2 = ${frac(exponent(state.k))}`, box.l + 10, box.t + 34, {colour: lit === 'k' ? K[1] : K[2], size: 12.5, weight: lit === 'k' ? 700 : 500});
   });
 
   const outs = readout(el, [['fit', 'Slope fitted to the dots'], ['law', 'Law: <i class="k3">p</i> = 1 − <i class="k2">k</i>/2'], ['steps', 'Passes of the loop']]);

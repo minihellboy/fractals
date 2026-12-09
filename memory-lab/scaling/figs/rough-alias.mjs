@@ -34,8 +34,9 @@ export function build(el, {f = 9, m = 10} = {}) {
       ctx.fillStyle = K[1]; ctx.beginPath(); ctx.arc(X(x), Y(y), state.lit === 'h' ? 6 : 4.5, 0, 7); ctx.fill();
     }
     if (state.lit === 'h' && m >= 2) { ctx.strokeStyle = K[1]; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(0), T.b - 6); ctx.lineTo(X(1 / m), T.b - 6); ctx.stroke(); label(ctx, 'h = 1/m', X(1 / m) + 6, T.b - 3, {colour: K[1]}); }
-    label(ctx, `wave: ${fmt(f)} cycles per unit`, l, T.t - 8, {colour: K[0]});
-    label(ctx, folded ? `the samples show ${fmt(fa)} cycles` : 'the samples show the true wave', r, T.t - 8, {align: 'right', colour: folded ? RED : INK});
+    const cyc = v => `${fmt(v)} ${Math.abs(v - 1) < 1e-9 ? 'cycle' : 'cycles'}`;
+    label(ctx, w < 410 ? `wave: ${cyc(f)}` : `wave: ${cyc(f)} per unit`, l, T.t - 8, {colour: K[0]});
+    label(ctx, folded ? (w < 410 ? `samples: ${cyc(fa)}` : `the samples show ${cyc(fa)}`) : (w < 410 ? 'true wave' : 'the samples show the true wave'), r, T.t - 8, {align: 'right', colour: folded ? RED : INK});
     label(ctx, '0', X(0), T.b + 14, {align: 'center', size: 11}); label(ctx, '1', X(1), T.b + 14, {align: 'center', size: 11});
     label(ctx, 'x', X(.5), T.b + 14, {align: 'center', font: SERIF, size: 14});
 

@@ -13,7 +13,7 @@ export function build(el, {count = 12} = {}) {
     ctx.clearRect(0, 0, w, h);
     const k = Math.min(rows.length, Math.floor(state.shown));
     // left: gaps, log scale
-    const A = {l: 50, r: w * .5 - 16, t: 14, b: h - 30}, lo = -9, hi = 1;
+    const A = {l: 50, r: w * .5 - 16, t: 14, b: h - 30}, lo = -8, hi = 2;
     const X = n => A.l + (n - .5) / (rows.length) * (A.r - A.l), Y = v => A.b - (Math.log10(v) - lo) / (hi - lo) * (A.b - A.t);
     ctx.strokeStyle = LINE; ctx.strokeRect(A.l, A.t, A.r - A.l, A.b - A.t);
     const sup = e => String(e).split('').map(c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('');
@@ -24,14 +24,14 @@ export function build(el, {count = 12} = {}) {
       ctx.fillRect(X(o.n) - bw / 2, Y(o.gap), bw, A.b - Y(o.gap));
     }
     for (let i = 0; i < rows.length; i += 2) label(ctx, String(rows[i].n), X(rows[i].n), A.b + 15, {align: 'center', size: 11});
-    label(ctx, 'gap Rₙ − Rₙ₋₁', A.l + 8, A.t + 14, {colour: K[1]});
+    label(ctx, 'gap Rₙ − Rₙ₋₁', A.r - 6, A.t + 14, {align: 'right', colour: K[1]});
     label(ctx, 'n →', A.r, h - 6, {align: 'right'});
     // right: ratios
     const B = {l: w * .5 + 44, r: w - 10, t: 14, b: h - 30}, y0 = 4.6, y1 = 4.75;
     const XB = n => B.l + (n - 1.5) / (rows.length - 1) * (B.r - B.l), YB = v => B.b - (Math.min(y1, Math.max(y0, v)) - y0) / (y1 - y0) * (B.b - B.t);
     ctx.strokeStyle = LINE; ctx.strokeRect(B.l, B.t, B.r - B.l, B.b - B.t);
     ctx.setLineDash([5, 4]); ctx.strokeStyle = K[2]; ctx.lineWidth = state.lit === 'delta' ? 2.4 : 1.3; ctx.beginPath(); ctx.moveTo(B.l, YB(DELTA)); ctx.lineTo(B.r, YB(DELTA)); ctx.stroke(); ctx.setLineDash([]); ctx.lineWidth = 1;
-    label(ctx, `δ = ${DELTA.toFixed(6)}…`, B.r - 6, YB(DELTA) - 7, {align: 'right', colour: K[2]});
+    label(ctx, `δ = ${DELTA.toFixed(6)}…`, B.r - 6, YB(DELTA) + 14, {align: 'right', colour: K[2]});
     for (const v of [4.6, 4.65, 4.7, 4.75]) label(ctx, v.toFixed(2), B.l - 6, YB(v) + 4, {align: 'right', size: 11});
     ctx.strokeStyle = K[0]; ctx.beginPath(); let started = false;
     for (let i = 1; i < k; i++) { const o = rows[i]; if (!Number.isFinite(o.ratio)) continue; started ? ctx.lineTo(XB(o.n), YB(o.ratio)) : ctx.moveTo(XB(o.n), YB(o.ratio)); started = true; }

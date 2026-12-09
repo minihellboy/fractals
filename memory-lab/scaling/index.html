@@ -19,7 +19,7 @@
     <a class="skip-link" href="#hall">Skip to the first chapter</a>
   <header class="masthead">
     <a class="brand" href="/" aria-label="Self-similarity overview"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 2h10v10H2zM16 2h10v10H16zM2 16h10v10H2zM16 16h4v4h-4zM22 16h4v4h-4zM22 22h4v4h-4z" fill="currentColor"/></svg><span>Self-similarity</span></a>
-    <nav class="menus" aria-label="Book pages"><details class="menu here"><summary>Theory</summary><div class="topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/chaos/">Chaos</a><a href="/space/">In space</a><a href="/scaling/" aria-current="page">Scaling laws</a><a href="/work/">At work</a><a href="/data/">With data</a></div></details><details class="menu"><summary>Topics</summary><div class="topics"><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></div></details><details class="menu"><summary>Research</summary><div class="topics"><a href="/open/research/">Research guide</a><a href="/open/research/problems/">Problem list</a><strong>Results</strong><a href="/open/research/profiles/">Which shadow profiles exist</a><a href="/open/research/fixed-dimension/">Shadows of a set of given dimension</a><a href="/open/research/local-shadows/">Local shadows and sums of finite sets</a><a href="/open/research/carpet-bounds/">How many transitions a carpet can have</a><a href="/open/research/four-crossings/">Four crossings and the six-map maximum</a><strong>Short notes</strong><a href="/notes/six-maps/">Why six maps give ten transitions</a><a href="/notes/distance-bounds/">Why distance estimates work</a></div></details><details class="menu"><summary>Experiments</summary><div class="topics"><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a><a href="/experiments/distance/">Distance to a fractal</a><a href="/experiments/quaternion/">Julia sets in four dimensions</a></div></details></nav>
+    <nav class="menus" aria-label="Book pages"><details class="menu here"><summary>Theory</summary><div class="topics"><a href="/ifs/">IFS</a><a href="/memory/">IFS with memory</a><a href="/julia/">Julia &amp; Mandelbrot</a><a href="/chaos/">Chaos</a><a href="/space/">In space</a><a href="/scaling/" aria-current="page">Scaling laws</a><a href="/noise/">Noise and chance</a><a href="/work/">At work</a><a href="/data/">With data</a></div></details><details class="menu"><summary>Topics</summary><div class="topics"><a href="/zoom/">Zooming in</a><a href="/overlaps/">Overlaps</a><a href="/projections/">Projections</a><a href="/chance/">By chance</a><a href="/open/">Open problems</a></div></details><details class="menu"><summary>Research</summary><div class="topics"><a href="/open/research/">Research guide</a><a href="/open/research/problems/">Problem list</a><strong>Results</strong><a href="/open/research/profiles/">Which shadow profiles exist</a><a href="/open/research/fixed-dimension/">Shadows of a set of given dimension</a><a href="/open/research/local-shadows/">Local shadows and sums of finite sets</a><a href="/open/research/carpet-bounds/">How many transitions a carpet can have</a><a href="/open/research/four-crossings/">Four crossings and the six-map maximum</a><strong>Short notes</strong><a href="/notes/six-maps/">Why six maps give ten transitions</a><a href="/notes/distance-bounds/">Why distance estimates work</a></div></details><details class="menu"><summary>Experiments</summary><div class="topics"><a href="/experiments/carpet/">Carpet designer</a><a href="/experiments/shadows/">Two shadows of one set</a><a href="/experiments/distance/">Distance to a fractal</a><a href="/experiments/quaternion/">Julia sets in four dimensions</a></div></details></nav>
     <span class="page-name">Scaling laws</span>
     <nav class="progress" aria-label="Chapters of this topic"><span id="progress-label" class="progress-label"></span><ol id="progress-ticks"></ol></nav>
     <label class="theme-choice" hidden><span class="sr-only">Color theme</span><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
@@ -67,7 +67,7 @@
           <pre class="hall-code not-typeset"><b>for each</b> image source:
     <i data-hl="d">d</i> = distance(image, listener)
     echo at time <span class="k1">t</span> = <i data-hl="d">d</i> / c</pre>
-          <p>Multiply every length by <i class="k2">s</i>: each <i data-hl="d">d</i> becomes <i class="k2">s</i><i>d</i>, each echo comes at <i class="k2">s</i><i class="k1">t</i>. Show <button class="set" data-for="hall-mirror" data-set='{"order":0,"t":0.06}'>the direct path</button> <button class="set" data-for="hall-mirror" data-set='{"order":1,"t":0.12}'>one wall</button> <button class="set" data-for="hall-mirror" data-set='{"order":2,"t":0.18}'>two walls</button>.</p>
+          <p>Multiply every length by <i class="k2">s</i>: each <i data-hl="d">d</i> becomes <i class="k2">s</i><i>d</i>, each echo comes at <i class="k2">s</i><i class="k1">t</i>. Show <button class="set" data-for="hall-mirror" data-set='{"order":0,"t":0.06}'>the direct path</button> <button class="set" data-for="hall-mirror" data-set='{"order":1,"t":0.12}'>one wall</button> <button class="set" data-for="hall-mirror" data-set='{"order":2,"t":0.18}'>two walls</button> (the images in the eight surrounding copies).</p>
         </div>
         <figure class="live not-typeset" id="hall-mirror" data-fig="hall-mirror" data-opts='{"order":1}'></figure>
       </div>
@@ -76,7 +76,7 @@
         <div class="text typeset">
           <h3>Two echograms, one clock</h3>
           <p>An <em>echogram</em> is the output: one bar per echo, at its arrival time, as high as its level.</p>
-          <p>Stretch the model's time by <i class="k2" data-hl="k">k</i> = <button class="set" data-for="hall-echo" data-set='{"k":1}'>1</button> <button class="set" data-for="hall-echo" data-set='{"k":3}'>3</button> <button class="set" data-for="hall-echo" data-set='{"k":10}'>10</button>. At <i class="k2">k</i> = 1/<i class="k2">s</i> each bar stands under its partner in the hall, at every scale.</p>
+          <p>Stretch the model's time by <i class="k2" data-hl="k">k</i> = <button class="set" data-for="hall-echo" data-set='{"n":10,"k":1}'>1</button> <button class="set" data-for="hall-echo" data-set='{"n":10,"k":3}'>3</button> <button class="set" data-for="hall-echo" data-set='{"n":10,"k":10}'>10</button>. At <i class="k2">k</i> = 1/<i class="k2">s</i> each bar stands under its partner in the hall, at every scale. Press ♪ Hear hall and ♪ Hear model to hear the stretched handclap match.</p>
         </div>
         <figure class="live not-typeset" id="hall-echo" data-fig="hall-echo" data-opts='{"mode":"time","n":10}'></figure>
       </div>
@@ -96,7 +96,7 @@
           <h3>Dried air and nitrogen</h3>
           <p>Late echoes travel far, so the model's are too weak: the last by 5.8 dB.</p>
           <p>Oxygen absorbs most near its <em>relaxation frequency</em>, which water vapour sets: about 35 kHz in room air, 0.3 kHz at 2 % humidity. So model makers dry the air or use nitrogen. The 1 : 10 model of the Copenhagen Concert Hall was filled with nitrogen (Gonchar 2010).</p>
-          <p>Try <button class="set" data-for="hall-dry" data-set='{"air":"room"}'>room air</button> <button class="set" data-for="hall-dry" data-set='{"air":"dry"}'>dried air</button> <button class="set" data-for="hall-dry" data-set='{"air":"ideal"}'>corrected</button>.</p>
+          <p>Try <button class="set" data-for="hall-dry" data-set='{"air":"room"}'>room air</button> <button class="set" data-for="hall-dry" data-set='{"air":"dry"}'>dried air</button> <button class="set" data-for="hall-dry" data-set='{"air":"ideal"}'>corrected</button>, and compare ♪ Hear hall with ♪ Hear model: room air audibly dulls the model's high frequencies, while dried air restores them.</p>
         </div>
         <figure class="live not-typeset" id="hall-dry" data-fig="hall-echo" data-opts='{"mode":"air","n":10,"air":"room"}'></figure>
       </div>
@@ -113,18 +113,18 @@
         <div class="text typeset">
           <h3>The rule behind every scale model</h3>
           <p>A law of physics cannot depend on our units. So it can depend only on <em>numbers without units</em>: combinations in which the units cancel. Buckingham (1914) proved this in general.</p>
-          <div class="theorem not-typeset"><b>Buckingham's Π theorem.</b> A complete equation between <i>N</i> quantities in <i>U</i> fundamental units is a relation between <i>N</i> − <i>U</i> independent products of their powers, each without units.</div>
-          <p>The echoes have seven quantities (the pressures <i>p</i> and <i>p</i><sub>0</sub> at listener and source, <i class="k1">t</i>, <i>L</i>, <i>f</i>, <i>c</i>, <i class="k1">m</i>) in three units (metre, second, pascal). Four numbers remain:</p>
-          <p class="display-math not-typeset"><i>p</i>/<i>p</i><sub>0</sub> = Φ(<span class="k3" data-hl="pi"><i>c</i><i>t</i>/<i>L</i></span>, <span class="k3" data-hl="pi"><i>f</i><i>L</i>/<i>c</i></span>, <span class="k3" data-hl="pi"><i>m</i><i>L</i></span>)</p>
+          <div class="theorem not-typeset"><b>Buckingham's Π theorem.</b> A complete equation between <i>N</i> quantities spanning <i>U</i> independent dimensions is a relation between <i>N</i> − <i>U</i> independent products of their powers, each without units.</div>
+          <p>The echoes have seven quantities (the pressures <i>p</i> and <i>p</i><sub>0</sub> at listener and source, <i class="k1">t</i>, <i>L</i>, <i>f</i>, <i>c</i>, <i class="k1">m</i>) spanning three independent units (metre, second, and pascal for pressure). Four numbers remain:</p>
+          <p class="display-math not-typeset"><i>p</i>/<i>p</i><sub>0</sub> = Φ(<span class="k3" data-hl="pi-t"><i>c</i><i>t</i>/<i>L</i></span>, <span class="k3" data-hl="pi-f"><i>f</i><i>L</i>/<i>c</i></span>, <span class="k3" data-hl="pi-m"><i>m</i><i>L</i></span>)</p>
           <p>Keep them, and the model copies the hall.</p>
         </div>
         <figure class="still not-typeset" id="hall-groups">
           <table class="data-table">
             <thead><tr><th>Number without units</th><th>Hall, 2 kHz</th><th>Model 1 : 10, 20 kHz, room air</th></tr></thead>
             <tbody>
-              <tr><th><span class="k3"><i>c</i><i>t</i>/<i>L</i></span>, time in room crossings, at the direct sound</th><td>0.536</td><td>0.536</td></tr>
-              <tr><th><span class="k3"><i>f</i><i>L</i>/<i>c</i></span>, room length in wavelengths</th><td>209.8</td><td>209.8</td></tr>
-              <tr><th><span class="k3"><i>m</i><i>L</i></span>, decibels lost in one room length</th><td>0.36</td><td class="hall-bad">1.89</td></tr>
+              <tr><th><span class="k3" data-hl="pi-t"><i>c</i><i>t</i>/<i>L</i></span>, time in room crossings, at the direct sound</th><td>0.536</td><td>0.536</td></tr>
+              <tr><th><span class="k3" data-hl="pi-f"><i>f</i><i>L</i>/<i>c</i></span>, room length in wavelengths</th><td>209.8</td><td>209.8</td></tr>
+              <tr><th><span class="k3" data-hl="pi-m"><i>m</i><i>L</i></span>, decibels lost in one room length</th><td>0.36</td><td class="hall-bad">1.89</td></tr>
             </tbody>
           </table>
           <figcaption>The <span class="hall-bad">third</span> number is five times too large: the late echoes lose too much.</figcaption>
@@ -137,7 +137,7 @@
           <p>Suppose a law <i>y</i> = <i>F</i>(<i>x</i>) keeps its form when the unit of <i>x</i> changes by a factor <i class="k2" data-hl="k">k</i>:</p>
           <p class="display-math not-typeset"><i>F</i>(<i class="k2">k</i><i>x</i>) = <i>g</i>(<i class="k2">k</i>) · <i>F</i>(<i>x</i>)&emsp;for all <i>x</i>.</p>
           <p>If this holds for every <i class="k2">k</i>, then <i>F</i>(<i>x</i>) = <i>C</i> · <i>x</i><sup><i class="k3" data-hl="a">a</i></sup>, a <em>power law</em>: on logarithmic axes, a line of slope <i class="k3">a</i>.</p>
-          <p>Test <button class="set" data-for="hall-form" data-set='{"law":"power","k":2}'>a power law</button> <button class="set" data-for="hall-form" data-set='{"law":"exponential","k":2}'>an exponential</button> <button class="set" data-for="hall-form" data-set='{"law":"wiggle","k":3}'>a wave, <i>k</i> = 3</button> <button class="set" data-for="hall-form" data-set='{"law":"wiggle","k":2}'>a wave, <i>k</i> = 2</button>. The wave works only for <i>k</i> = 3, 9, …: see <a href="#symmetry">the next chapter</a>.</p>
+          <p>Test <button class="set" data-for="hall-form" data-set='{"law":"power","k":2}'>a power law</button> <button class="set" data-for="hall-form" data-set='{"law":"exponential","k":2}'>an exponential</button> <button class="set" data-for="hall-form" data-set='{"law":"wiggle","k":3}'>a wave, <i>k</i> = 3</button> <button class="set" data-for="hall-form" data-set='{"law":"wiggle","k":2}'>a wave, <i>k</i> = 2</button>. The wave works only for integer powers of 3 (<i>k</i> = …, 1/3, 1, 3, 9, …): see <a href="#symmetry">the next chapter</a>.</p>
         </div>
         <figure class="live not-typeset" id="hall-form" data-fig="hall-form" data-opts='{"law":"power","k":2}'></figure>
       </div>
@@ -146,7 +146,7 @@
         <summary>Work through the proof</summary>
         <p>Let <i>F</i> be positive and continuous, with <i>F</i>(<i>k</i><i>x</i>) = <i>g</i>(<i>k</i>)<i>F</i>(<i>x</i>) for all <i>k</i>, <i>x</i> &gt; 0. Put <i>x</i> = 1: <i>g</i>(<i>k</i>) = <i>F</i>(<i>k</i>)/<i>F</i>(1). So <i>G</i> = <i>F</i>/<i>F</i>(1) satisfies <i>G</i>(<i>k</i><i>x</i>) = <i>G</i>(<i>k</i>)<i>G</i>(<i>x</i>).</p>
         <p>Write <i>x</i> = e<sup><i>u</i></sup> and <i>H</i>(<i>u</i>) = ln <i>G</i>(e<sup><i>u</i></sup>). Then <i>H</i>(<i>u</i> + <i>v</i>) = <i>H</i>(<i>u</i>) + <i>H</i>(<i>v</i>). With <i>a</i> = <i>H</i>(1), this gives <i>H</i>(<i>u</i>) = <i>a</i><i>u</i> for every rational <i>u</i>, and by continuity for every real <i>u</i>. So <i>F</i>(<i>x</i>) = <i>F</i>(1) · <i>x</i><sup><i>a</i></sup>.</p>
-        <p><b>The air, once more.</b> Let the absorption be a power law, <i>m</i> = <i>C</i><i>f</i><sup><i>a</i></sup>. The rule <i>m</i>′(<i>f</i>/<i>s</i>) = <i>m</i>(<i>f</i>)/<i>s</i> then asks for <i>m</i>′ = <i>s</i><sup><i>a</i>−1</sup> · <i>C</i><i>f</i><sup><i>a</i></sup>. One air serves both rooms only for <i>a</i> = 1. The classical part has <i>a</i> = 2: this is the limit of drying.</p>
+        <p><b>The air, once more.</b> Let the absorption be a power law, <i>m</i>(<i>f</i>) = <i>C</i><i>f</i><sup><i>a</i></sup>. The rule <i>m</i>′(<i>f</i>/<i>s</i>) = <i>m</i>(<i>f</i>)/<i>s</i>, written in terms of the model frequency <i>f</i>′ = <i>f</i>/<i>s</i>, asks for <i>m</i>′(<i>f</i>′) = <i>s</i><sup><i>a</i>−1</sup> · <i>C</i>(<i>f</i>′)<sup><i>a</i></sup>. One air serves both rooms only for <i>a</i> = 1. The classical part has <i>a</i> = 2: this is the limit of drying.</p>
         <p>If the law holds only for the factors of a fixed set, such as 3, 9, 27, …, other solutions exist, like the wave in the figure. <a href="#trial">Put a power law on trial</a> shows how to recognise a power law in data.</p>
       </details>
     </section>
@@ -166,7 +166,7 @@
           <h3>The spiral: every zoom fits, after a turn</h3>
           <p>The <em>logarithmic spiral</em> is the curve <i>r</i> = e<sup><i>c</i>θ</sup> in polar coordinates. Here <i>c</i> = ln 3 / 2π, so each turn multiplies the radius by 3. The zoom by <i class="k2">b</i> moves the point at angle θ to the radius <i class="k2">b</i> · e<sup><i>c</i>θ</sup>, and</p>
           <p class="display-math not-typeset"><i class="k2">b</i> · e<sup><i>c</i>θ</sup> = e<sup><i>c</i>(θ + <span class="k3" data-hl="phi">ln <i>b</i> / <i>c</i></span>)</sup></p>
-          <p>So the zoomed point is on the spiral again, <span class="k3" data-hl="phi">ln <i>b</i> / <i>c</i></span> further on. Zooming is turning, and a turn back cancels it.</p>
+          <p>That is the spiral's radius at angle θ + <span class="k3" data-hl="phi">ln <i>b</i> / <i>c</i></span>. So zooming looks like turning, and turning the zoomed copy forward by <span class="k3" data-hl="phi">ln <i>b</i> / <i>c</i></span> puts it right back onto the spiral.</p>
           <ol class="try">
             <li>Left: the copy seems to rotate as <i class="k2">b</i> grows. It fits only at <button class="set" data-for="symmetry-spiral" data-set='{"b":3}'><i>b</i> = 3</button> and <button class="set" data-for="symmetry-spiral" data-set='{"b":9}'><i>b</i> = 9</button>.</li>
             <li>Right: the dots move outward; the curve stays.</li>
@@ -202,7 +202,7 @@
         <summary>Work through the derivation</summary>
         <p><b>Only the powers of 3 fit the Cantor set.</b> Because 3<i>C</i> ∩ [0, 1] = <i>C</i>, the zooms by <i>b</i> and by 3<i>b</i> give the same picture in the window. So take 1 &lt; <i>b</i> &lt; 3. No gap of <i>C</i> is longer than 1/3. If <i>b</i> ≤ 3/2, the copy has the gap from <i>b</i>/3 to 2<i>b</i>/3 inside the window. Its length is <i>b</i>/3 &gt; 1/3, so the copy is not <i>C</i>. If <i>b</i> &gt; 3/2, then 1/<i>b</i> lies in the gap from 1/3 to 2/3. The copy is then (<i>b</i>/3)·<i>C</i>, which ends at <i>b</i>/3 &lt; 1, but <i>C</i> contains the point 1. So the mismatch is at least 1 − <i>b</i>/3.</p>
         <p><b>The mismatch.</b> It is the <em>Hausdorff distance</em>: the smallest <i>d</i> such that each point of either set is within <i>d</i> of a point of the other. The figures compute it from the 8,192 ends of the intervals after twelve passes, with an error below 4 · 3<sup>−12</sup>.</p>
-        <p><b>Only three kinds of shapes.</b> The factors <i>b</i> with <i>bA</i> = <i>A</i> form a group: products and inverses of such factors are such factors. The logarithm turns the zooms into shifts, ln(<i>bx</i>) = ln <i>b</i> + ln <i>x</i>, so the numbers ln <i>b</i> form a group <i>G</i> under addition. If <i>A</i> is closed, so is <i>G</i>: a limit of symmetries is a symmetry. Let ℓ be the greatest lower bound of the positive elements of <i>G</i>. If ℓ &gt; 0, every element is a whole multiple of ℓ; otherwise some <i>g</i> − <i>k</i>ℓ would lie in <i>G</i> between 0 and ℓ. If ℓ = 0, the multiples of small elements come as close as we like to every number, and <i>G</i> is all numbers. So exactly one of these holds: only <i>b</i> = 1 fits; the fitting zooms are the powers λ<sup><i>k</i></sup> of one smallest factor λ &gt; 1; or every zoom fits.</p>
+        <p><b>Only three kinds of shapes.</b> Consider a closed set <i>A</i> (for the Cantor set, its unbounded extension ⋃<sub><i>k</i>≥0</sub> 3<sup><i>k</i></sup><i>C</i>, or equivalently its symmetries near 0). The factors <i>b</i> &gt; 0 with <i>bA</i> = <i>A</i> form a group: products and inverses of such factors are such factors. The logarithm turns the zooms into shifts, ln(<i>bx</i>) = ln <i>b</i> + ln <i>x</i>, so the numbers ln <i>b</i> form a closed group <i>G</i> under addition. If <i>G</i> = {0}, only <i>b</i> = 1 fits. Otherwise <i>G</i> has positive elements; let ℓ be their greatest lower bound. Since <i>G</i> is closed, ℓ lies in <i>G</i>. If ℓ &gt; 0, every element is a whole multiple of ℓ; otherwise some <i>g</i> − <i>k</i>ℓ would lie in <i>G</i> between 0 and ℓ. If ℓ = 0, the multiples of small elements come as close as we like to every number, and <i>G</i> is all numbers. So exactly one of these holds: only <i>b</i> = 1 fits; the fitting zooms are the powers λ<sup><i>k</i></sup> of one smallest factor λ &gt; 1; or every zoom fits.</p>
       </details>
 
       <div class="row">
@@ -304,7 +304,7 @@
         <div class="text typeset">
           <h3>Three estimates of <i class="k2">α</i></h3>
           <ol>
-            <li><span class="kr" data-hl="hist">Histogram.</span> Count the values in bins of equal width on the log scale. Fit a line to the counts on log–log axes; its slope is −<i class="k2">α</i>.</li>
+            <li><span class="kr" data-hl="hist">Histogram.</span> Count the values in bins of equal width on the log scale, then divide each count by the bin's width to get a density (raw log-binned counts have slope −(<i class="k2">α</i> − 1)). Fit a line to the densities on log–log axes; its slope is −<i class="k2">α</i>.</li>
             <li><b data-hl="ccdf">Complementary distribution.</b> <i>P</i>(<i>x</i>), the fraction of values ≥ <i>x</i>, falls like <i>x</i><sup>−(<i class="k2">α</i> − 1)</sup>. Fit a line to it.</li>
             <li><span class="k3" data-hl="mle">Maximum likelihood</span>, one line of code: <i class="k3">α̂</i> = 1 + <i>n</i> / Σ ln(<i class="k1">x</i><sub><i>i</i></sub> / <i>x</i><sub>min</sub>).</li>
           </ol>
@@ -344,10 +344,10 @@
           <h3>Straight is not enough</h3>
           <p>The <span class="k1" data-hl="power">blue</span> sample comes from a power law with <i class="k2">α</i> = 2.5. The <span class="kr" data-hl="lognormal">red</span> one comes from a <em>log-normal</em> distribution: ln <i>X</i> is Gaussian, with mean −8 and standard deviation 2.5, and only values <i>x</i> ≥ 1 are kept.</p>
           <p>With <button class="set" data-for="trial-impostor" data-set='{"n":1000}'><i>n</i> = 1,000</button> both look roughly straight, both lines have <i>r</i>² above 0.99, and <i class="k3">α̂</i> is about 2.5 for both. With <button class="set" data-for="trial-impostor" data-set='{"n":100000}'><i>n</i> = 100,000</button> the red sample bends, but its <i>r</i>² is still 0.997.</p>
-          <p>So a straight line on log–log axes is necessary for a power law, but not sufficient (Clauset, Shalizi and Newman, 2009). Their test compares the power law with alternatives such as the log-normal.</p>
+          <p>So a straight line on log–log axes is necessary for a power law, but not sufficient (Clauset, Shalizi and Newman, 2009). Their <span class="k3" data-hl="vuong">likelihood-ratio test</span>, after Vuong (1989), compares the power law directly with a log-normal fitted to the same range (a truncated log-normal): a negative <i>R</i> favours the log-normal. At <i>n</i> = 1,000 even this test cannot decide (<i>p</i> = 0.24). At <i>n</i> = 100,000 it favours the log-normal decisively (<i>z</i> = −9.41, <i>p</i> &lt; 10<sup>−20</sup>), while <i>r</i>² still reads 0.997. For the blue sample the best log-normal is the power law itself, so <i>R</i> = 0.</p>
         </div>
         <figure class="live not-typeset" id="trial-impostor" data-fig="trial-impostor" data-opts='{"n":1000}'>
-          <figcaption>Each dot is one value <i>x</i> and the fraction of the sample at or above it. <b class="k1">Blue</b>: power law. <b class="kr">Red</b>: log-normal. Dashed: the line fitted to each.</figcaption>
+          <figcaption>Each dot is one value <i>x</i> and the fraction of the sample at or above it. <b class="k1">Blue</b>: power law. <b class="kr">Red</b>: log-normal. Dashed: straight-line fits. <b class="k3">Green</b>: the fitted truncated log-normal curve tested by Vuong's ratio <i>R</i>.</figcaption>
         </figure>
       </div>
     </section>
@@ -443,9 +443,9 @@ for n in 1, 2, 3, …:
             <tr><td>2</td><td>176,093</td><td>176,091.3</td></tr>
             <tr><td>3</td><td>124,937</td><td>124,938.7</td></tr>
             <tr><td>4</td><td>96,911</td><td>96,910.0</td></tr>
-            <tr><td>5</td><td>79,182</td><td>79,181.3</td></tr>
+            <tr><td>5</td><td>79,182</td><td>79,181.2</td></tr>
             <tr><td>6</td><td>66,947</td><td>66,946.8</td></tr>
-            <tr><td>7</td><td>57,990</td><td>57,992.0</td></tr>
+            <tr><td>7</td><td>57,990</td><td>57,991.9</td></tr>
             <tr><td>8</td><td>51,154</td><td>51,152.5</td></tr>
             <tr><td>9</td><td>45,756</td><td>45,757.5</td></tr>
           </tbody>
@@ -478,7 +478,7 @@ for n in 1, 2, 3, …:
 
       <div class="prose typeset">
         <h3>Three force laws</h3>
-        <p>Give the body the <em>potential energy</em> <i>V</i>(<i class="k1">r</i>) = <i class="k1">r</i><sup><i class="k2">k</i></sup>/<i class="k2">k</i>. The force toward the centre then has the size <i class="k1">r</i><sup><i class="k2">k</i> − 1</sup>. The exponent <i class="k2" data-hl="k">k</i> is the one setting of the model. Gravity is <i class="k2">k</i> = −1, a spring is <i class="k2">k</i> = 2.</p>
+        <p>Give the body the <em>potential energy</em> <i>V</i>(<i class="k1">r</i>) = <i class="k1">r</i><sup><i class="k2">k</i></sup>/<i class="k2">k</i> (or ln <i class="k1">r</i> when <i class="k2">k</i> = 0). The force toward the centre then has the size <i class="k1">r</i><sup><i class="k2">k</i> − 1</sup>. The exponent <i class="k2" data-hl="k">k</i> is the one setting of the model. Gravity is <i class="k2">k</i> = −1, a spring is <i class="k2">k</i> = 2.</p>
       </div>
 
       <div class="trio">
@@ -504,7 +504,7 @@ for n in 1, 2, 3, …:
 
       <details class="derive typeset">
         <summary>Work through the derivation</summary>
-        <p><b>The equation of motion.</b> Take a body of mass 1. The potential <i>V</i>(<b>r</b>) = <i>r</i><sup><i>k</i></sup>/<i>k</i> gives the force −∇<i>V</i> = −<i>r</i><sup><i>k</i> − 2</sup><b>r</b>. So a run of the program approximates a solution of <b>r</b>″ = −<i>r</i><sup><i>k</i> − 2</sup><b>r</b>.</p>
+        <p><b>The equation of motion.</b> Take a body of mass 1. The potential <i>V</i>(<b>r</b>) = <i>r</i><sup><i>k</i></sup>/<i>k</i> (or ln <i>r</i> for <i>k</i> = 0, the limit of (<i>r</i><sup><i>k</i></sup> − 1)/<i>k</i>) gives the force −∇<i>V</i> = −<i>r</i><sup><i>k</i> − 2</sup><b>r</b>. So a run of the program approximates a solution of <b>r</b>″ = −<i>r</i><sup><i>k</i> − 2</sup><b>r</b>.</p>
         <p><b>The scaled path.</b> Let <b>R</b>(<i>t</i>) = λ<b>r</b>(<i>t</i>/τ). Each time derivative brings a factor 1/τ, so <b>R</b>″(<i>t</i>) = (λ/τ<sup>2</sup>) <b>r</b>″(<i>t</i>/τ) = −(λ/τ<sup>2</sup>) <i>r</i><sup><i>k</i> − 2</sup><b>r</b>. The force at the new position is −<i>R</i><sup><i>k</i> − 2</sup><b>R</b> = −λ<sup><i>k</i> − 1</sup><i>r</i><sup><i>k</i> − 2</sup><b>r</b>. The two agree when λ/τ<sup>2</sup> = λ<sup><i>k</i> − 1</sup>, that is, τ<sup>2</sup> = λ<sup>2 − <i>k</i></sup> and τ = λ<sup>1 − <i>k</i>/2</sup>. The velocity is <b>R</b>′(<i>t</i>) = (λ/τ) <b>r</b>′(<i>t</i>/τ). This is why the large run starts with λ/τ times the velocity.</p>
         <p><b>The circle in one line.</b> On a circle the force supplies the acceleration toward the centre: <i>v</i><sup>2</sup>/<i>r</i> = <i>r</i><sup><i>k</i> − 1</sup>. So <i>v</i> = <i>r</i><sup><i>k</i>/2</sup> and <i>T</i> = 2π<i>r</i>/<i>v</i> = 2π<i>r</i><sup>1 − <i>k</i>/2</sup>. For the spring the outer body moves twice as fast on a path twice as long.</p>
         <p><b>Why it works.</b> The change multiplies the kinetic and the potential energy by the same factor λ<sup><i>k</i></sup>. A constant factor on the whole Lagrangian, kinetic minus potential energy, does not change the equations of motion. This is the argument of Landau and Lifshitz, in the form of Fowler's lecture notes.</p>
@@ -538,7 +538,7 @@ sumkV ← sumkV + <span class="k2">k</span><span class="k3">V</span>·dt
         <p>This is the <em>virial theorem</em> (Clausius, 1870, in a general form). Try the start speed <i class="k2">s</i> = <button class="set" data-for="kepler-virial" data-set='{"speed":0.5}'>0.5</button> <button class="set" data-for="kepler-virial" data-set='{"speed":1}'>1.0</button> <button class="set" data-for="kepler-virial" data-set='{"speed":1.2}'>1.2</button>. At <i class="k2">s</i> = 1 the orbit is a circle and the lines are flat. With <button class="set" data-for="kepler-virial" data-set='{"k":1,"speed":0.7}'><i>k</i> = 1</button> the path does not repeat, but the means still meet.</p>
       </div>
       <figure class="live wide not-typeset" id="kepler-virial" data-fig="kepler-virial" data-opts='{"k":-1,"speed":0.7}'>
-        <figcaption>Pale: 2<i class="k1">K</i> (blue) and <i class="k2">k</i><i class="k3">V</i> (green) at each moment. Thick: their running means. Purple: the limit 2<i class="k2">k</i><i>E</i>/(<i class="k2">k</i> + 2), with <i>E</i> the energy.</figcaption>
+        <figcaption>Pale: 2<i class="k1">K</i> (blue) and <i class="k2">k</i><i class="k3">V</i> (green) at each moment. Thick: their running means. Purple: the limit 2<i class="k2">k</i><i>E</i>/(<i class="k2">k</i> + 2), with <i>E</i> the energy. <b class="k2">Ochre</b>: the virial remainder <span class="k2" data-hl="rem">(<b>r</b>·<b>p</b>)/<i>t</i></span> = ⟨2<i>K</i>⟩ − ⟨<i>kV</i>⟩, decaying like 1/<i>t</i> toward 0.</figcaption>
       </figure>
 
       <details class="derive typeset">
@@ -547,7 +547,7 @@ sumkV ← sumkV + <span class="k2">k</span><span class="k3">V</span>·dt
         <p class="display-math not-typeset">(<b>r</b>·<b>p</b>)′ = <b>r</b>′·<b>p</b> + <b>r</b>·<b>p</b>′ = <i>p</i><sup>2</sup> − <b>r</b>·∇<i>V</i> = 2<i>K</i> − <i>kV</i>.</p>
         <p>The last step is Euler's rule for a function with <i>V</i>(λ<b>r</b>) = λ<sup><i>k</i></sup><i>V</i>(<b>r</b>): differentiate in λ and set λ = 1, to get <b>r</b>·∇<i>V</i> = <i>kV</i>.</p>
         <p><b>The mean.</b> Integrate from 0 to <i>t</i> and divide by <i>t</i>: ⟨2<i>K</i>⟩ − ⟨<i>kV</i>⟩ = (<b>r</b>·<b>p</b>(<i>t</i>) − <b>r</b>·<b>p</b>(0))/<i>t</i>. If the body and its speed stay bounded, the right side goes to 0 like 1/<i>t</i>. In the figure <b>r</b>·<b>p</b>(0) = 0, because the body starts at right angles to the radius.</p>
-        <p><b>The limit.</b> The energy <i>E</i> = <i>K</i> + <i>V</i> is constant, so ⟨<i>K</i>⟩ + ⟨<i>V</i>⟩ = <i>E</i>. With the theorem, ⟨<i>V</i>⟩ = 2<i>E</i>/(<i>k</i> + 2) and ⟨<i>K</i>⟩ = <i>kE</i>/(<i>k</i> + 2). For the spring the two means are equal. For gravity ⟨<i>K</i>⟩ = −<i>E</i>, so a bounded orbit has negative energy. In the figure <i>E</i> = <i>s</i><sup>2</sup>/2 + 1/<i>k</i>.</p>
+        <p><b>The limit.</b> The energy <i>E</i> = <i>K</i> + <i>V</i> is constant, so ⟨<i>K</i>⟩ + ⟨<i>V</i>⟩ = <i>E</i>. For <i>k</i> ≠ 0, −2 the theorem then gives ⟨<i>V</i>⟩ = 2<i>E</i>/(<i>k</i> + 2) and ⟨<i>K</i>⟩ = <i>kE</i>/(<i>k</i> + 2). For the spring the two means are equal. For gravity ⟨<i>K</i>⟩ = −<i>E</i>, so a bounded orbit has negative energy. In the figure <i>E</i> = <i>s</i><sup>2</sup>/2 + 1/<i>k</i>.</p>
         <p><b>History.</b> Clausius read his paper on 13 June 1870 and named the virial after the Latin <i>vis</i>, force.</p>
       </details>
     </section>
@@ -620,7 +620,7 @@ sumkV ← sumkV + <span class="k2">k</span><span class="k3">V</span>·dt
 
       <div class="prose typeset">
         <h3>The same test on the simulation</h3>
-        <p>Now the percolation curves. Make the ochre band thin with the sliders, or drag on the map of <i class="k2">m</i>. Try <button class="set" data-for="collapse-fit" data-set='{"known":true}'>the known values</button> <i class="k4">p</i><sub class="k4">c</sub> = 0.5927 and <i class="k3">1/ν</i> = 3/4, then <button class="set" data-for="collapse-fit" data-set='{"best":true}'>the least mismatch</button>, then <button class="set" data-for="collapse-fit" data-set='{"from":16,"best":true}'>the least mismatch without <i>L</i> = 8</button>.</p>
+        <p>Now the percolation curves. Make the ochre band thin with the sliders, or drag on the map of <i class="k2">m</i>. Try <button class="set" data-for="collapse-fit" data-set='{"from":8,"known":true}'>the known values</button> <i class="k4">p</i><sub class="k4">c</sub> = 0.5927 and <i class="k3">1/ν</i> = 3/4, then <button class="set" data-for="collapse-fit" data-set='{"from":8,"best":true}'>the least mismatch</button>, then <button class="set" data-for="collapse-fit" data-set='{"from":16,"best":true}'>the least mismatch without <i>L</i> = 8</button>.</p>
       </div>
       <figure class="live wide not-typeset" id="collapse-fit" data-fig="collapse-fit" data-opts='{"family":"perc"}'>
         <figcaption>Curves: the simulation against <i>u</i>, ochre band their spread. Map: <i class="k2">m</i> for each pair (<i class="k4">p</i><sub>c</sub>, <i class="k3">1/ν</i>); the ochre fades where <i class="k2">m</i> is small. Ring: the sliders. Purple cross: the known values. Black dot: the least <i class="k2">m</i>.</figcaption>
@@ -636,7 +636,7 @@ sumkV ← sumkV + <span class="k2">k</span><span class="k3">V</span>·dt
         <summary>Work through the derivation</summary>
         <p><b>Why a random order gives every <i>p</i>.</b> In a uniformly random order, the first <i>n</i> cells are a uniformly random set of <i>n</i> cells. Independent cells with probability <i>p</i> give such a set, with <i>n</i> binomial. That is the sum above. With weighted union and path compression, each step takes very nearly constant time, so one sample costs time linear in <i>N</i> (Newman and Ziff 2001).</p>
         <p><b>Why one curve.</b> Near <i>p</i><sub>c</sub>, clusters have a typical size, the <em>correlation length</em> ξ ∼ |<i>p</i> − <i>p</i><sub>c</sub>|<sup>−ν</sup>. A grid of side <i>L</i> only sees the ratio <i>L</i>/ξ, and the side of <i>p</i><sub>c</sub>. This ratio is a function of (<i>p</i> − <i>p</i><sub>c</sub>) · <i>L</i><sup>1/ν</sup>. So the width of the rise shrinks like <i>L</i><sup>−1/ν</sup> (Newman and Ziff 2001). This is the usual reasoning of physicists, not a proof. Fisher and Barber (1972) set up a scaling theory of this kind.</p>
-        <p><b>A collapse fixes both numbers.</b> Suppose <i>R</i><sub><i>L</i></sub>(<i>p</i>) = Φ((<i>p</i> − <i>p</i><sub>c</sub>) · <i>L</i><sup>1/ν</sup>) exactly, with Φ strictly increasing, and two sizes <i>L</i><sub>1</sub> ≠ <i>L</i><sub>2</sub> agree on an interval of the axis <i>u</i> = (<i>p</i> − <i>c</i>) · <i>L</i><sup><i>a</i></sup>. At <i>u</i>, size <i>L</i> is read at <i>p</i> = <i>c</i> + <i>u</i> · <i>L</i><sup>−<i>a</i></sup>, so its value is Φ((<i>c</i> − <i>p</i><sub>c</sub>) · <i>L</i><sup>1/ν</sup> + <i>u</i> · <i>L</i><sup>1/ν − <i>a</i></sup>). Equal values mean equal arguments, for every <i>u</i> of the interval. Both sides are linear in <i>u</i>. Equal slopes give <i>L</i><sub>1</sub><sup>1/ν − <i>a</i></sup> = <i>L</i><sub>2</sub><sup>1/ν − <i>a</i></sup>, so <i>a</i> = 1/ν. Equal constants then give <i>c</i> = <i>p</i><sub>c</sub>. ∎ The warm-up uses Φ(<i>u</i>) = 1/(1 + e<sup>−<i>u</i>/0.06</sup>).</p>
+        <p><b>A collapse fixes both numbers.</b> Suppose <i>R</i><sub><i>L</i></sub>(<i>p</i>) = Φ((<i>p</i> − <i>p</i><sub>c</sub>) · <i>L</i><sup>1/ν</sup>) exactly, with Φ strictly increasing and 1/ν ≠ 0, and two sizes <i>L</i><sub>1</sub> ≠ <i>L</i><sub>2</sub> agree on an interval of the axis <i>u</i> = (<i>p</i> − <i>c</i>) · <i>L</i><sup><i>a</i></sup>. At <i>u</i>, size <i>L</i> is read at <i>p</i> = <i>c</i> + <i>u</i> · <i>L</i><sup>−<i>a</i></sup>, so its value is Φ((<i>c</i> − <i>p</i><sub>c</sub>) · <i>L</i><sup>1/ν</sup> + <i>u</i> · <i>L</i><sup>1/ν − <i>a</i></sup>). Equal values mean equal arguments, for every <i>u</i> of the interval. Both sides are linear in <i>u</i>. Equal slopes give <i>L</i><sub>1</sub><sup>1/ν − <i>a</i></sup> = <i>L</i><sub>2</sub><sup>1/ν − <i>a</i></sup>, so <i>a</i> = 1/ν. Since <i>L</i><sub>1</sub><sup>1/ν</sup> ≠ <i>L</i><sub>2</sub><sup>1/ν</sup>, equal constants then give <i>c</i> = <i>p</i><sub>c</sub>. ∎ The warm-up uses Φ(<i>u</i>) = 1/(1 + e<sup>−<i>u</i>/0.06</sup>).</p>
         <p><b>The theorem.</b> For site percolation on the triangular lattice, where <i>p</i><sub>c</sub> = 1/2, the correlation length satisfies ξ(<i>p</i>) = |<i>p</i> − 1/2|<sup>−4/3 + o(1)</sup> as <i>p</i> → 1/2 (Smirnov and Werner 2001, Theorem 1). Physicists had predicted ν = 4/3 before; Smirnov and Werner name den Nijs (1979) and Nienhuis and coworkers. They list other lattices as an open question. Ziff (1992) found that <i>R</i><sub><i>L</i></sub>(<i>p</i><sub>c</sub>) tends to 1/2 on the square grid.</p>
       </details>
     </section>
@@ -666,7 +666,7 @@ sumkV ← sumkV + <span class="k2">k</span><span class="k3">V</span>·dt
 <b>repeat</b> N <b>times</b>:
     <b>do</b>: append 1 random letter of <span class="k2">M</span>
     <b>until</b> random() &lt; <span class="k2">q</span></pre>
-    <p>The same counting program ranks the monkey's words. Try <button class="set" data-for="zipf-monkey" data-set='{"M":5,"q":0.2}'><i>M</i> = 5, <i>q</i> = 0.2</button> <button class="set" data-for="zipf-monkey" data-set='{"M":26,"q":0.18}'><i>M</i> = 26, <i>q</i> = 0.18</button> <button class="set" data-for="zipf-monkey" data-set='{"M":2,"q":0.3333333333333333}'><i>M</i> = 2, <i>q</i> = 1/3</button>. The counts make a staircase along a line. In a text of <button class="set" data-for="zipf-monkey" data-set='{"n":3}'>1,000 words</button>, most words occur once, and the tail is flat.</p>
+    <p>The same counting program ranks the monkey's words. Try <button class="set" data-for="zipf-monkey" data-set='{"M":5,"q":0.2,"n":5}'><i>M</i> = 5, <i>q</i> = 0.2</button> <button class="set" data-for="zipf-monkey" data-set='{"M":26,"q":0.18,"n":5}'><i>M</i> = 26, <i>q</i> = 0.18</button> <button class="set" data-for="zipf-monkey" data-set='{"M":2,"q":0.3333333333333333,"n":5}'><i>M</i> = 2, <i>q</i> = 1/3</button>. The counts make a staircase along a line. In a text of <button class="set" data-for="zipf-monkey" data-set='{"n":3}'>1,000 words</button>, most words occur once, and the tail is flat.</p>
   </div>
   <figure class="live wide not-typeset" id="zipf-monkey" data-fig="zipf-monkey">
     <figcaption><b class="k1">Blue</b>: the counts of the typed text. <b>Thin dark</b>: the expected counts, one step per word length. <b class="k3">Green</b>: a curve of slope close to −<i class="k3">a</i>. <b class="k4">Purple</b>: the last rank of each length.</figcaption>
@@ -682,12 +682,12 @@ sumkV ← sumkV + <span class="k2">k</span><span class="k3">V</span>·dt
         <li><i class="k2" data-hl="M">M</i> times as many words: the step ends about <i class="k2">M</i> times further right.</li>
         <li>Each word is (1 − <i class="k2" data-hl="q">q</i>)/<i class="k2">M</i> times as probable: the step is lower.</li>
       </ol>
-      <p>So the <span class="k4" data-hl="R">corners</span> lie on a line of slope −fall/run:</p>
+      <p>So the <span class="k4" data-hl="R">corners</span> lie on a curve whose slope approaches −fall/run:</p>
       <p class="display-math not-typeset"><i class="k3" data-hl="a">a</i> = (ln <i class="k2">M</i> − ln(1 − <i class="k2">q</i>)) / ln <i class="k2">M</i> = 1 − ln(1 − <i class="k2">q</i>)/ln <i class="k2">M</i></p>
       <p>Compare <button class="set" data-for="zipf-steps" data-set='{"q":0.05}'><i>q</i> = 0.05</button> <button class="set" data-for="zipf-steps" data-set='{"q":0.5}'><i>q</i> = 0.5</button>.</p>
     </div>
     <figure class="live not-typeset" id="zipf-steps" data-fig="zipf-steps">
-      <figcaption>Exact probabilities, no random text. <b>Black</b>: one step per length <i>n</i>. <b class="k2">Ochre</b>: run and fall between two <b class="k4">purple</b> corners. <b class="k3">Green</b>: the curve through the corners.</figcaption>
+      <figcaption>Exact probabilities, no random text. <b>Dark</b>: one step per length <i>n</i>. <b class="k2">Ochre</b>: run and fall between two <b class="k4">purple</b> corners. <b class="k3">Green</b>: the curve through the corners.</figcaption>
     </figure>
   </div>
 
@@ -721,14 +721,14 @@ sumkV ← sumkV + <span class="k2">k</span><span class="k3">V</span>·dt
       <p>The error falls only like 1/<i>W</i>, for <i>W</i> decades. Real counts are also random, and their tail is flat. So the fits in the figures above use only words that occur at least 5 times. Compare <a href="#trial">Put a power law on trial</a>.</p>
     </div>
     <figure class="live not-typeset" id="zipf-fit" data-fig="zipf-fit">
-      <figcaption><b>Black</b>: the exact steps; the shaded ranks enter the fit. <b class="k2">Ochre</b>: the fitted points and line. <b class="k3">Green</b>: the curve of slope close to −<i class="k3">a</i>.</figcaption>
+      <figcaption><b>Dark</b>: the exact steps; the shaded ranks enter the fit. <b class="k2">Ochre</b>: the fitted points and line. <b class="k3">Green</b>: the curve of slope close to −<i class="k3">a</i>.</figcaption>
     </figure>
   </div>
 
   <details class="derive typeset">
     <summary>Work through the bound on the error</summary>
-    <p>Write log <i>p</i> = −<i>a</i> log <i>r</i> + <i>h</i>. By the bounds above, <i>h</i> varies by at most a fixed amount <i>c</i>, about <i>a</i> · log(<i>M</i>(1 + <i>B</i>)). The least-squares slope is −<i>a</i> plus the covariance of log <i>r</i> and <i>h</i>, divided by the variance of log <i>r</i>.</p>
-    <p>For points spread evenly over <i>W</i> decades, the standard deviation of log <i>r</i> is about <i>W</i>/√12. A quantity that varies by at most <i>c</i> has a standard deviation of at most <i>c</i>/2. By the Cauchy–Schwarz inequality, the error is at most about √3 · <i>c</i>/<i>W</i>. The unit tests check this bound for eight typists up to 3 million ranks. For two letters the steps are tall, so <i>c</i> is large and many decades are needed.</p>
+    <p>Write log<sub>10</sub> <i>p</i> = −<i>a</i> log<sub>10</sub> <i>r</i> + <i>h</i>. By the bounds above, <i>h</i> varies by at most a fixed amount <i>c</i>, about <i>a</i> · log<sub>10</sub>(<i>M</i>(1 + <i>B</i>)). The least-squares slope is −<i>a</i> plus the covariance of log<sub>10</sub> <i>r</i> and <i>h</i>, divided by the variance of log<sub>10</sub> <i>r</i>.</p>
+    <p>For points spread evenly over <i>W</i> decades, the standard deviation of log<sub>10</sub> <i>r</i> is about <i>W</i>/√12. A quantity that varies by at most <i>c</i> has a standard deviation of at most <i>c</i>/2. By the Cauchy–Schwarz inequality, the error is at most about √3 · <i>c</i>/<i>W</i>. The unit tests check this bound for eight typists up to 3 million ranks. For two letters the rank shift <i>B</i> = <i>M</i>/(<i>M</i> − 1) = 2 and the exponent <i>a</i> are both large, so <i>C</i>(<i>r</i> + <i>B</i>)<sup>−<i>a</i></sup> bends strongly at small ranks and many decades are needed before the fitted slope nears −<i>a</i>.</p>
   </details>
 
   <div class="prose typeset">
@@ -839,7 +839,7 @@ sumkV ← sumkV + <span class="k2">k</span><span class="k3">V</span>·dt
         <h3>Trees, arteries and the tips</h3>
         <p>Leonardo da Vinci wrote that “all the branches of a tree at every stage of its height when put together are equal in thickness to the trunk”. Eloy (2011) reads this as Δ = 2. He reports 1.8 &lt; Δ &lt; 2.3 for a large number of species, and explains the rule by the stresses from the wind.</p>
         <p>One network can use both rules. In the model of West, Brown and Enquist (1997), the large arteries have Δ = 2, which stops pressure waves from reflecting at the forks. The small vessels have Δ = 3.</p>
-        <p>The lengths make a fractal too. A branch with the share <i>q</i> of the flow has the length <i>q</i><sup>1/<i>D</i></sup>, here with <i>D</i> = 2. So each half of the tree is a scaled copy of the whole. The dimension <i>s</i> of the tips solves <a href="/ifs/#moran">Moran’s equation</a> <i>p</i><sup><i>s</i>/<i>D</i></sup> + (1 − <i>p</i>)<sup><i>s</i>/<i>D</i></sup> = 1, so <i>s</i> = <i>D</i> for every <i>p</i>.</p>
+        <p>The lengths make a fractal too. A branch with the share <i>q</i> of the flow has the length <i>q</i><sup>1/<i>D</i></sup>, here with <i>D</i> = 2. So each half of the tree is a scaled copy of the whole. The similarity dimension <i>s</i> of the tips solves <a href="/ifs/#moran">Moran’s equation</a> <i>p</i><sup><i>s</i>/<i>D</i></sup> + (1 − <i>p</i>)<sup><i>s</i>/<i>D</i></sup> = 1, so <i>s</i> = <i>D</i> for every <i>p</i> (equal to the Hausdorff dimension when the subtrees do not overlap).</p>
       </div>
     </section>
 
@@ -884,11 +884,11 @@ sumkV ← sumkV + <span class="k2">k</span><span class="k3">V</span>·dt
           <p>Split the sum into its first wave and the rest. The rest is the whole sum again, <i class="k2">a</i> times as high and <i class="k2">b</i> times as fast:</p>
           <p class="display-math not-typeset"><i class="k1">W</i>(<i>x</i>) = cos(π<i>x</i>) + <i class="k2">a</i> · <i class="k1">W</i>(<i class="k2">b</i><i>x</i>)</p>
           <p>So <i class="k1">W</i> is a recursive function: one wave plus a smaller copy of itself. Read it as a zoom: take the window from −1/<i class="k2">b</i> to 1/<i class="k2">b</i>, remove the first wave, and stretch by <i class="k2">b</i> across and by 1/<i class="k2">a</i> up. You get the whole picture back.</p>
-          <p>Zoom <i>z</i> = <button class="set" data-for="rough-zoom" data-set='{"z":0}'>0</button> <button class="set" data-for="rough-zoom" data-set='{"z":0.5}'>0.5</button> <button class="set" data-for="rough-zoom" data-set='{"z":1}'>1</button> <button class="set" data-for="rough-zoom" data-set='{"z":2}'>2</button>. At each whole <i>z</i> the blue curve lies on the grey one. Then try <button class="set" data-for="rough-zoom" data-set='{"b":2,"z":1}'><i>b</i> = 2</button> <button class="set" data-for="rough-zoom" data-set='{"b":5,"z":1}'><i>b</i> = 5</button>.</p>
+          <p>Zoom <i>z</i> = <button class="set" data-for="rough-zoom" data-set='{"z":0}'>0</button> <button class="set" data-for="rough-zoom" data-set='{"z":0.5}'>0.5</button> <button class="set" data-for="rough-zoom" data-set='{"z":1}'>1</button> <button class="set" data-for="rough-zoom" data-set='{"z":2}'>2</button>. At each whole <i>z</i> the blue curve lies on the grey one. Try <button class="set" data-for="rough-zoom" data-set='{"b":2,"z":1}'><i>b</i> = 2</button> <button class="set" data-for="rough-zoom" data-set='{"b":5,"z":1}'><i>b</i> = 5</button>, or <button class="set" data-for="rough-zoom" data-set='{"z":1,"strip":false}'>keep first waves</button> to see the smooth cosine arch bend the copy away from the grey curve.</p>
           <p>The zoom is centred at <i class="k4" data-hl="zero">0</i>, the point that <i>x</i> ↦ <i class="k2">b</i><i>x</i> does not move. A shape made of copies of itself, stretched by different factors across and up, is <em>self-affine</em>.</p>
         </div>
         <figure class="live not-typeset" id="rough-zoom" data-fig="rough-zoom" data-opts='{"b":3}'>
-          <figcaption>Blue: the window ±<i class="k2">b</i><sup>−<i>z</i></sup> without its first <i>z</i> waves, stretched to fill the frame. Grey: the picture at <i>z</i> = 0. Purple: the centre of the zoom. Press ▷ to zoom two steps.</figcaption>
+          <figcaption>Blue: the window ±<i class="k2">b</i><sup>−<i>z</i></sup>, stretched to fill the frame (with the first <i>z</i> waves removed, or kept with their <b class="k2">ochre</b> smooth arch shown). Grey: the picture at <i>z</i> = 0. Purple: the centre of the zoom. Press ▷ to zoom two steps.</figcaption>
         </figure>
       </div>
 
@@ -905,7 +905,7 @@ sumkV ← sumkV + <span class="k2">k</span><span class="k3">V</span>·dt
           </ol>
         </div>
         <figure class="live not-typeset" id="rough-boxes" data-fig="rough-boxes" data-opts='{"a":0.7,"k":3}'>
-          <figcaption>Left or top: the graph (blue) and the boxes it meets (ochre). Right or bottom: the box counts. The green line through the dots estimates <i class="k3">D</i>; the dashed line has the slope of the formula. The estimate is low: the boxes are not small enough.</figcaption>
+          <figcaption>Left or top: the graph (blue) and the boxes it meets (ochre). Right or bottom: the box counts. The green line through the dots estimates <i class="k3">D</i>; the dashed line has the slope of the formula. For rough curves the estimate is low: the boxes are not small enough.</figcaption>
         </figure>
       </div>
       <details class="derive typeset">
@@ -920,7 +920,7 @@ sumkV ← sumkV + <span class="k2">k</span><span class="k3">V</span>·dt
           <h3>Sample it: fast waves come back slow</h3>
           <p>A program stores a curve as <em>samples</em>: its values at <i>x</i> = 0, <i class="k2" data-hl="h">h</i>, 2<i class="k2">h</i>, …, with the step <i class="k2">h</i> = 1/<i class="k2">m</i>. A wave with <i class="k1" data-hl="f">f</i> cycles per unit gives the samples cos(2π<i class="k1">f</i><i>j</i>/<i class="k2">m</i>). Adding <i class="k2">m</i> to <i class="k1">f</i> adds whole turns to each angle, and a cosine ignores the sign of <i class="k1">f</i>. So the samples show the wave at</p>
           <pre class="rough-code rough-line not-typeset">seen = abs(<span class="k1">f</span> - <span class="k2">m</span> * round(<span class="k1">f</span> / <span class="k2">m</span>))</pre>
-          <p>This is never more than <i class="k4" data-hl="nyq">m/2</i>, half the sampling rate: the <em>Nyquist frequency</em>. A faster wave shows up as a slower false wave, an <em>alias</em>.</p>
+          <p>This is never more than <i class="k4" data-hl="nyq">m/2</i>, half the sampling rate: the <em>Nyquist frequency</em>. A faster wave shows up as a slower false wave, an <em data-hl="alias">alias</em>.</p>
           <p>With <i class="k2">m</i> = 10, try <i class="k1">f</i> = <button class="set" data-for="rough-alias" data-set='{"f":3,"m":10}'>3</button> <button class="set" data-for="rough-alias" data-set='{"f":9,"m":10}'>9</button> <button class="set" data-for="rough-alias" data-set='{"f":11,"m":10}'>11</button> <button class="set" data-for="rough-alias" data-set='{"f":19,"m":10}'>19</button>. The last three give the same samples.</p>
         </div>
         <figure class="live not-typeset" id="rough-alias" data-fig="rough-alias" data-opts='{"f":9,"m":10}'>
@@ -930,19 +930,19 @@ sumkV ← sumkV + <span class="k2">k</span><span class="k3">V</span>·dt
 
       <div class="prose typeset">
         <h3>A rough curve always aliases</h3>
-        <p><i class="k1">W</i> has waves at every speed, so no step <i class="k2">h</i> is small enough. The waves with <i class="k2">b</i><sup><i>n</i></sup> ≥ <i class="k2">m</i> fold back and add slow false waves to the samples. For <button class="set" data-for="rough-sampled" data-set='{"b":2,"m":64}'><i>b</i> = 2, <i>m</i> = 64</button> the samples of waves 7, 8 and 9 are all 1: they look like a constant. Compare <button class="set" data-for="rough-sampled" data-set='{"b":3,"m":64}'><i>b</i> = 3, <i>m</i> = 64</button> and <button class="set" data-for="rough-sampled" data-set='{"b":3,"m":12}'><i>m</i> = 12</button>.</p>
+        <p><i class="k1">W</i> has waves at every speed, so no step <i class="k2">h</i> is small enough. The waves with <i class="k2">b</i><sup><i>n</i></sup> &gt; <i class="k2">m</i> fold back below the Nyquist limit and add slow false waves to the samples (and a wave right at <i class="k2">b</i><sup><i>n</i></sup> = <i class="k2">m</i> hits the limit <i class="k4">m</i>/2 itself). For <button class="set" data-for="rough-sampled" data-set='{"b":2,"m":64}'><i>b</i> = 2, <i>m</i> = 64</button> the samples of waves 7, 8 and 9 are all 1: they look like a constant. Compare <button class="set" data-for="rough-sampled" data-set='{"b":3,"m":64}'><i>b</i> = 3, <i>m</i> = 64</button> and <button class="set" data-for="rough-sampled" data-set='{"b":3,"m":12}'><i>m</i> = 12</button>.</p>
         <p>A measured record is such a list of samples. The estimates in <a href="/data/#roughness">The roughness of a record</a> see only scales above its step: the samples cannot tell whether the curve between them is rough or smooth. One more measure of these graphs, the Assouad dimension, is not known in general: see the <a href="/open/#graphs">open problem on rough graphs</a>.</p>
       </div>
       <figure class="live wide not-typeset" id="rough-sampled" data-fig="rough-sampled" data-opts='{"b":3,"m":64}'>
-        <figcaption>Left or top: <i class="k1">W</i> with 10 waves (blue) and its samples (ochre). Right or bottom: wave <i>n</i> as a bar of height <i class="k2">a</i><sup><i>n</i></sup> at the frequency its samples show: blue if true, red if folded back below <i class="k4">m</i>/2.</figcaption>
+        <figcaption>Left or top: <i class="k1">W</i> with 10 waves (blue) and its samples (ochre). Right or bottom: wave <i>n</i> as a bar of height <i class="k2">a</i><sup><i>n</i></sup> at the frequency its samples show: blue if below <i class="k4">m</i>/2, red if at or above <i class="k4">m</i>/2 (folded back).</figcaption>
       </figure>
     </section>
 
     <section class="chapter coda coda-grid" id="more" data-short="Where this goes next, and further reading">
       <div class="coda-text typeset">
         <h2>Where this goes next</h2>
-        <p>The exponents of this topic came from rules: a change of units, a zoom, a force, a branching rule. The next topic, <a href="/work/">Fractals at work</a>, measures exponents in physical processes: the length of a coast, growth by diffusion, and percolation. <a href="/data/">Fractals with data</a> estimates them from records. The curve of <a href="#rough">the last exhibit</a> returns in <a href="/open/">Open problems</a>, where this book works on open questions about such graphs.</p>
-        <p class="next-topic not-typeset"><a href="/work/">Continue to Fractals at work →</a></p>
+        <p>The exponents of this topic came from rules: a change of units, a zoom, a force, a branching rule. The next topic, <a href="/noise/">Noise and chance</a>, builds scaling laws from random numbers: coloured noise, random paths, and averages that never settle. <a href="/work/">Fractals at work</a> measures exponents in physical processes, and <a href="/data/">Fractals with data</a> estimates them from records. The curve of <a href="#rough">the last exhibit</a> returns in <a href="/open/">Open problems</a>, where this book works on open questions about such graphs.</p>
+        <p class="next-topic not-typeset"><a href="/noise/">Continue to Noise and chance →</a></p>
       </div>
       <div class="coda-side typeset">
         <h3>Further reading</h3>
@@ -958,7 +958,8 @@ sumkV ← sumkV + <span class="k2">k</span><span class="k3">V</span>·dt
           <li>J. Gonchar, <i>Continuing education: Copenhagen Concert Hall</i>, Architectural Record (February 2010), with the box “Model behavior”. The model at 1 : 10 by Nagata Acoustics, the frequencies 10 times higher, and the filling with nitrogen.</li>
           <li>D. Sornette, <i>Discrete scale invariance and complex dimensions</i>, Physics Reports 297 (1998), 239–270. The extended arXiv version, cond-mat/9707012 (updated October 1998), was read: the abstract, the introduction, section 2 (the definitions of continuous and discrete scale invariance, and the power law as the solution of continuous scale invariance) and section 3.1 (the Cantor set, which is identical to itself only under magnifications by the powers of 3, the log-periodic form of the number of its pieces, and complex exponents). The published version was not read.</li>
           <li>MacTutor History of Mathematics, University of St Andrews, <i>Equiangular Spiral</i>, in the collection of famous curves. The equation <i>r</i> = <i>a</i> exp(θ cot <i>b</i>), the constant angle with every radius, the geometric progression of the crossings of a radius, and the date 1692 for Jacob Bernoulli's name <i>spira mirabilis</i>.</li>
-          <li>A. Clauset, C. R. Shalizi and M. E. J. Newman, <i>Power-law distributions in empirical data</i>, SIAM Review 51, 661–703 (2009), arXiv:0706.1062. The arXiv version was read: the definitions, the maximum-likelihood estimator, its derivation and its equivalence to the Hill estimator, Table 3.1 (1.19 for a line through a histogram with logarithmic bins and 2.50(2) for maximum likelihood, 10,000 values, α = 2.5) and the remark that a biased regression estimate comes with an error that gives no warning, section 4 (“being roughly straight on a log-log plot is a necessary but not sufficient condition for power-law behavior”), section 6 on the log-normal and the conclusions, appendix A on linear regression and r² (“some, like the log-normal, can approximate a power law closely over many orders of magnitude, resulting in high values of r²”), and appendix D on generating random numbers.</li>
+          <li>A. Clauset, C. R. Shalizi and M. E. J. Newman, <i>Power-law distributions in empirical data</i>, SIAM Review 51, 661–703 (2009), arXiv:0706.1062. The arXiv version was read: the definitions, the maximum-likelihood estimator, its derivation and its equivalence to the Hill estimator, Table 3.1 (1.19 for a line through a histogram with logarithmic bins and 2.50(2) for maximum likelihood, 10,000 values, α = 2.5) and the remark that a biased regression estimate comes with an error that gives no warning, section 4 (“being roughly straight on a log-log plot is a necessary but not sufficient condition for power-law behavior”), section 5 on alternative distributions and the likelihood-ratio test (the sign of the log likelihood ratio <i>R</i>, positive when the power law is the better fit, and the method of Vuong for its standard deviation), section 6 on the log-normal and the conclusions, appendix A on linear regression and r² (“some, like the log-normal, can approximate a power law closely over many orders of magnitude, resulting in high values of r²”), appendix C on likelihood-ratio tests (the normalized ratio <i>n</i><sup>−1/2</sup><i>R</i>/σ and the two-sided <i>p</i> = erfc(|<i>R</i>|/√(2<i>n</i>σ²)), equation C.6), and appendix D on generating random numbers; Table 2.1 gives the log-normal normalized on <i>x</i> ≥ <i>x</i><sub>min</sub>.</li>
+          <li>Q. H. Vuong, <i>Likelihood ratio tests for model selection and non-nested hypotheses</i>, Econometrica 57, 307–333 (1989), as Clauset, Shalizi and Newman cite it (their reference 63). Known here through their paper. It was not read for this page.</li>
           <li>M. E. J. Newman, <i>Power laws, Pareto distributions and Zipf’s law</i>, Contemporary Physics 46, 323–351 (2005), arXiv:cond-mat/0412004. In the arXiv version, the section on measuring power laws was read: logarithmic bins, the cumulative distribution, which needs no bins and keeps every value, and the maximum-likelihood formula.</li>
           <li>B. M. Hill, Annals of Statistics 3, 1163 (1975), as Clauset, Shalizi and Newman cite it for the Hill estimator. Known here through their paper. It was not read for this page.</li>
           <li>A. Berger and T. P. Hill, <i>A basic theory of Benford's Law</i>, Probability Surveys 8 (2011). The introduction with the law and its history, Theorem 4.2 (the uniform characterization), Section 4.2 on scale invariance with the remarks on Pinkham, Hamming and Knuth and Theorem 4.20, Example 4.6 with the bound 8.516 · 10<sup>−10</sup> for a normal logarithm, Proposition 4.8 (Weyl), Theorem 6.20 with the discussion after it, and the list of references were read for this page. The list gives Newcomb's note as Amer. J. Math. 9, 201–205; this page follows Hill (1995), the primer and MathWorld, which give volume 4, pages 39–40.</li>

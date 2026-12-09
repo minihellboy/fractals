@@ -25,7 +25,7 @@ export function build(el, {data = 'random'} = {}) {
       <div class="fig-canvas"></div>
     </div>
     <div class="fig-controls"></div>
-    <figcaption>Left: the program and the number it reads now. Right: the share of each first <i class="k4">d</i> so far (blue) and Benford's law (green marks).</figcaption>`;
+    <figcaption>Left: the program and the number it reads now. Right: the share of each first digit <i class="k4">d</i> so far (blue) and Benford's law (green marks).</figcaption>`;
   const code = el.querySelector('.bf-code');
   const counts = () => { const c = new Array(9).fill(0), {digits} = listOf(state.kind); for (let i = 0; i < state.read; i++) c[digits[i] - 1]++; return c; };
 

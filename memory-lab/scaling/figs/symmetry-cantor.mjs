@@ -54,7 +54,7 @@ export function build(el, {b = 2} = {}) {
       const ya = m.inCopy ? yBoth + row * .75 : yBoth + row * .25, yb = m.inCopy ? yBoth + row * .25 : yBoth + row * .75, xm = Math.min(X(m.from), X(m.to)), xM = Math.max(X(m.from), X(m.to));
       ctx.strokeStyle = RED; ctx.fillStyle = RED; ctx.lineWidth = state.lit === 'd' ? 3.4 : 2.2;
       ctx.beginPath(); ctx.moveTo(X(m.from), ya); ctx.lineTo(X(m.from), yBoth - 5); ctx.lineTo(X(m.to), yBoth - 5); ctx.lineTo(X(m.to), yb); ctx.stroke();
-      label(ctx, `d = ${m.d.toFixed(3)}`, (xm + xM) / 2, yBoth - 9, {align: 'center', colour: RED, weight: 600});
+      label(ctx, `d = ${m.d.toFixed(3)}`, Math.max(L + 34, Math.min(Rr - 34, (xm + xM) / 2)), yBoth - 9, {align: 'center', colour: RED, weight: 600});
     } else {
       label(ctx, 'd = 0: the copy is C', X(.5), yBoth - 9, {align: 'center', colour: K[3], weight: 600});
     }

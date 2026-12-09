@@ -34,20 +34,22 @@ export function build(el, {pick = '2/5'} = {}) {
   const shown = () => Math.min(N, Math.floor(state.t));
 
   const writeCode = () => {
-    const i = STEPS.findIndex(s => s.key === state.pick), s = STEPS[i], n = Math.max(1, shown()), xs = orbits[i];
+    const i = STEPS.findIndex(s => s.key === state.pick), s = STEPS[i], n = shown(), xs = orbits[i];
     const A = `<span class="k2${state.lit === 'alpha' ? ' lit' : ''}">alpha</span>`, T = `<span class="k1${state.lit === 'theta' ? ' lit' : ''}">theta</span>`;
     const value = s.q ? s.text : `${s.value.toFixed(6)}…`;
+    const trace = n > 0
+      ? `pass ${n}:  <span class="k1">${f3(xs[n])}</span> = (<span class="k1">${f3(xs[n - 1])}</span> + <span class="k2">${f3(s.value)}</span>) % 1${s.q && n >= s.q ? `\n<span class="k4">back at 0 after ${s.q} passes</span>` : ''}`
+      : `pass 0:  <span class="k1">0.000</span> (start)`;
     code.innerHTML = `${A} = <span class="k2">${value}</span>
 ${T} = <span class="k1">0</span>
 <b>repeat</b>:
     ${T} = (${T} + ${A}) % 1
-<span class="rotation-trace">pass ${n}:  <span class="k1">${f3(xs[n])}</span> = (<span class="k1">${f3(xs[n - 1])}</span> + <span class="k2">${f3(s.value)}</span>) % 1${s.q && n >= s.q ? `\n<span class="k4">back at 0 after ${s.q} passes</span>` : ''}</span>`;
+<span class="rotation-trace">${trace}</span>`;
   };
 
-  const small = el.clientWidth < 560;   // a phone: shorter verdicts
-  const fig = canvasIn(el.querySelector('.fig-canvas'), small ? .5 : .39, (ctx, w, h) => {
+  const fig = canvasIn(el.querySelector('.fig-canvas'), el.clientWidth < 560 ? .5 : .39, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
-    const k = shown(), cell = w / 3, r = Math.min(cell / 2 - 18, (h - 66) / 2), cy = (h - 44) / 2 + 2;
+    const k = shown(), cell = w / 3, tight = cell < 215, r = Math.min(cell / 2 - 18, (h - 66) / 2), cy = (h - 44) / 2 + 2;
     STEPS.forEach((s, i) => {
       const cx = cell * (i + .5), xs = orbits[i];
       if (s.key === state.pick) { ctx.strokeStyle = LINE; ctx.lineWidth = 1; ctx.strokeRect(cell * i + 4, 2, cell - 8, h - 4); }
@@ -72,11 +74,12 @@ ${T} = <span class="k1">0</span>
         const [x, y] = onCircle(cx, cy, r, xs[k]); dot(ctx, x, y, 6, K[0]);
       }
       // the label and the verdict
-      label(ctx, `α = ${s.text}`, cx, h - 30, {align: 'center', font: SERIF, size: small ? 14 : 16, colour: K[1]});
+      label(ctx, `α = ${s.text}`, cx, h - 30, {align: 'center', font: SERIF, size: tight ? 14 : 16, colour: K[1]});
       const distinct = s.q ? Math.min(k + 1, s.q) : k + 1;
       const back = s.q && k >= s.q;
-      const verdict = small ? (back ? `back after ${s.q}` : `${distinct} points`) : back ? `back at the start after ${s.q} passes` : `${k} passes, ${distinct} different points`;
-      label(ctx, verdict, cx, h - 10, {align: 'center', colour: back ? K[3] : MUTED, size: small ? 11.5 : 12.5});
+      const pts = `${distinct} point${distinct === 1 ? '' : 's'}`;
+      const verdict = tight ? (back ? `back after ${s.q}` : pts) : back ? `back at the start after ${s.q} passes` : `${k} pass${k === 1 ? '' : 'es'}, ${distinct} different point${distinct === 1 ? '' : 's'}`;
+      label(ctx, verdict, cx, h - 10, {align: 'center', colour: back ? K[3] : MUTED, size: tight ? 11.5 : 12.5});
     });
   });
 

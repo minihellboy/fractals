@@ -3,7 +3,7 @@
 // W, which takes the new wave in. Buttons choose how many waves N the loop adds.
 // This module also exports plotRange, which the other figures of the chapter use to draw a curve with more detail
 // than pixels: one stroke per column of pixels, from the lowest to the highest value in that column.
-import {canvasIn, animate, choice, readout, label, K, INK, MUTED, LINE, FAINT, SERIF} from '../../article.mjs';
+import {canvasIn, animate, choice, readout, label, K, INK, MUTED, LINE} from '../../article.mjs';
 import {term, partialSum, columnRange} from '../engine-rough.mjs';
 
 // Draw f over [x0, x1] between the pixel columns l and r; Y maps a value to a pixel row.
@@ -55,20 +55,21 @@ ${W}(x) = 0
     const appear = Math.min(1, t / .3);
     plotRange(ctx, x => term(A, B, n, x), -1, 1, l, r, ty, {colour: MUTED, width: 1.3, alpha: .25 + .75 * appear});
     label(ctx, `wave n = ${n}:  ${f3(A ** n)} · cos(${B ** n}πx)`, l + 6, T.t - 7, {colour: INK});
-    for (const v of [-1, 1]) label(ctx, String(v), l - 6, ty(v) + 4, {align: 'right', size: 11});
+    for (const v of [-1, 1]) label(ctx, v < 0 ? `−${-v}` : String(v), l - 6, ty(v) + 4, {align: 'right', size: 11});
     if (state.lit === 'a') {             // the height of this wave
       ctx.strokeStyle = K[1]; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(r - 14, ty(0)); ctx.lineTo(r - 14, ty(A ** n)); ctx.stroke();
       label(ctx, `aⁿ = ${f3(A ** n)}`, r - 20, ty(A ** n) - 4, {align: 'right', colour: K[1]});
     }
     if (state.lit === 'b') {             // one period of this wave, 2/bⁿ
-      const p = 2 / B ** n, X = x => l + (x + 1) / 2 * (r - l);
-      ctx.strokeStyle = K[1]; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(0), T.b - 6); ctx.lineTo(X(Math.min(1, p)), T.b - 6); ctx.stroke();
-      label(ctx, `one period = 2/bⁿ = ${f3(p)}`, X(0), T.b - 10, {colour: K[1]});
+      const p = 2 / B ** n, X = x => l + (x + 1) / 2 * (r - l), xStart = p > 1 ? -1 : 0, xEnd = Math.min(1, xStart + p);
+      ctx.strokeStyle = K[1]; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(xStart), T.b - 6); ctx.lineTo(X(xEnd), T.b - 6); ctx.stroke();
+      label(ctx, `one period = 2/bⁿ = ${f3(p)}`, Math.min(r - 145, X(xStart) + 4), T.b - 10, {colour: K[1]});
     }
     if (state.lit === 'slope') {         // the steepest tangent of this wave, at x = 1/(2bⁿ)
       const x1 = 1 / (2 * B ** n), s = Math.PI * (A * B) ** n, X = x => l + (x + 1) / 2 * (r - l), dx = .9 / s;
       ctx.strokeStyle = K[2]; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(X(x1 - dx), ty(s * dx)); ctx.lineTo(X(x1 + dx), ty(-s * dx)); ctx.stroke();
-      label(ctx, `steepest slope π(ab)ⁿ = ${s.toFixed(1)}`, X(x1) + 10, T.t + 14, {colour: K[2]});
+      const flip = X(x1) + 165 > r;
+      label(ctx, `steepest slope π(ab)ⁿ = ${s.toFixed(1)}`, flip ? X(x1) - 10 : X(x1) + 10, T.t + 14, {align: flip ? 'right' : 'left', colour: K[2]});
     }
     // bottom: the sum
     const S = {t: h * .43, b: h - 24}, top = 1 / (1 - A) * 1.05, sy = v => (S.t + S.b) / 2 - v / top * (S.b - S.t) / 2;
@@ -79,8 +80,8 @@ ${W}(x) = 0
     plotRange(ctx, x => partialSum(A, B, n, x) + mix * term(A, B, n, x), -1, 1, l, r, sy, {colour: K[0], width: lit ? 2.4 : 1.5});
     const count = mix > 0 ? n + 1 : n;
     label(ctx, `W = sum of ${count} wave${count === 1 ? '' : 's'}`, l + 6, S.t - 7, {colour: K[0]});
-    for (const v of [-3, 0, 3]) label(ctx, String(v), l - 6, sy(v) + 4, {align: 'right', size: 11});
-    for (const v of [-1, 0, 1]) label(ctx, String(v), l + (v + 1) / 2 * (r - l), h - 8, {align: 'center', size: 11});
+    for (const v of [-3, 0, 3]) label(ctx, v < 0 ? `−${-v}` : String(v), l - 6, sy(v) + 4, {align: 'right', size: 11});
+    for (const v of [-1, 0, 1]) label(ctx, v < 0 ? `−${-v}` : String(v), l + (v + 1) / 2 * (r - l), h - 8, {align: 'center', size: 11});
   });
 
   const outs = readout(el, [['N', 'Waves added'], ['h', 'Height of the last, <i class="k2">a</i><sup><i>n</i></sup>'], ['s', 'Its steepest slope, <i class="k3">π(<i>ab</i>)<sup><i>n</i></sup></i>']]);
@@ -107,7 +108,7 @@ ${W}(x) = 0
 
   const caption = el.querySelector('figcaption'); if (caption) el.append(caption);     // the caption under the controls
   return {
-    set(o) { if (o.N) { state.N = o.N; picks.select(o.N); } restart(); },
+    set(o) { state.started = true; if (o.N) { state.N = o.N; picks.select(o.N); } restart(); },
     highlight(key) { state.lit = key; writeCode(); fig.redraw(); }
   };
 }

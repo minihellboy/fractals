@@ -364,6 +364,70 @@
     "terms": "Where this goes next"
   },
   {
+    "title": "Noise and chance",
+    "url": "/noise/"
+  },
+  {
+    "title": "The colours of noise",
+    "url": "/noise/#colors",
+    "topic": "Noise and chance",
+    "terms": "The colours of noise"
+  },
+  {
+    "title": "Pink noise from many clocks",
+    "url": "/noise/#clocks",
+    "topic": "Noise and chance",
+    "terms": "Pink noise from many clocks"
+  },
+  {
+    "title": "Zoom into a random path",
+    "url": "/noise/#hurst",
+    "topic": "Noise and chance",
+    "terms": "Zoom into a random path"
+  },
+  {
+    "title": "A walk hits a wall",
+    "url": "/noise/#ruin",
+    "topic": "Noise and chance",
+    "terms": "A walk hits a wall"
+  },
+  {
+    "title": "How unfair a fair game looks",
+    "url": "/noise/#arcsine",
+    "topic": "Noise and chance",
+    "terms": "How unfair a fair game looks"
+  },
+  {
+    "title": "The dust of zeros",
+    "url": "/noise/#zeros",
+    "topic": "Noise and chance",
+    "terms": "The dust of zeros"
+  },
+  {
+    "title": "Rare large jumps",
+    "url": "/noise/#levy",
+    "topic": "Noise and chance",
+    "terms": "Rare large jumps"
+  },
+  {
+    "title": "The St. Petersburg game",
+    "url": "/noise/#petersburg",
+    "topic": "Noise and chance",
+    "terms": "The St. Petersburg game"
+  },
+  {
+    "title": "Avalanches",
+    "url": "/noise/#sandpile",
+    "topic": "Noise and chance",
+    "terms": "Avalanches"
+  },
+  {
+    "title": "Where this goes next, and further reading",
+    "url": "/noise/#more",
+    "topic": "Noise and chance",
+    "terms": "Where this goes next"
+  },
+  {
     "title": "At work",
     "url": "/work/"
   },

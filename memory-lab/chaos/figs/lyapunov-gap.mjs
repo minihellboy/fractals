@@ -38,9 +38,10 @@ export function build(el, {r = 3.7, k = 10} = {}) {
     if (slope > 0) {
       const run10 = 1 / slope, n0 = Math.max(4, end * .35), y0 = d0 + slope * n0;
       if (n0 + run10 < N) {
-        ctx.strokeStyle = K[2]; ctx.lineWidth = state.lit === 'digit' ? 2.6 : 1.3;
+        ctx.strokeStyle = K[2]; ctx.lineWidth = state.lit === 'lambda' ? 2.4 : 1.3;
         ctx.beginPath(); ctx.moveTo(X(n0), Y(y0)); ctx.lineTo(X(n0 + run10), Y(y0)); ctx.lineTo(X(n0 + run10), Y(y0 + 1)); ctx.stroke();
-        label(ctx, `${run10.toFixed(1)} passes`, X(n0 + run10 / 2), Y(y0) + 15, {align: 'center', colour: K[2]});
+        const midX = X(n0 + run10 / 2), nearLeft = midX < box.l + 44;
+        label(ctx, `${run10.toFixed(1)} passes`, nearLeft ? X(n0) : midX, Math.min(box.b - 6, Y(y0) + 15), {align: nearLeft ? 'left' : 'center', colour: K[2]});
         label(ctx, '× 10', X(n0 + run10) + 5, Y(y0 + .5) + 4, {colour: K[2]});
       }
     }

@@ -1,0 +1,100 @@
+<section class="chapter" id="colors" data-short="The colours of noise">
+      <h2><span class="cell-no">1</span>The colours of noise</h2>
+      <p class="hook">One list of random numbers, filtered in four ways, gives four noises that you can see and hear: white, pink, brown and black.</p>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>A program of three lines</h3>
+          <p>A <em>seeded random number generator</em> gives a list of independent Gaussian numbers <i class="k1" data-hl="x">x</i>. This list is <em>white noise</em>. The program changes it in the frequency domain: it transforms the list, multiplies frequency bin <i>f</i> by a gain, and transforms back.</p>
+          <p class="display-math not-typeset">gain(<i>f</i>) = <i>f</i><sup>−<i class="k2" data-hl="beta">β</i>/2</sup></p>
+          <p>The exponent <i class="k2" data-hl="beta">β</i> is the only setting.</p>
+          <ol class="try">
+            <li><button class="set" data-for="colors-make" data-set='{"beta":0}'>white, <i>β</i> = 0</button> Every gain is 1. The list comes back unchanged.</li>
+            <li><button class="set" data-for="colors-make" data-set='{"beta":1}'>pink, <i>β</i> = 1</button> Slow waves appear under the fast ones.</li>
+            <li><button class="set" data-for="colors-make" data-set='{"beta":2}'>brown, <i>β</i> = 2</button> The slow waves win. The signal wanders.</li>
+            <li><button class="set" data-for="colors-make" data-set='{"beta":3}'>black, <i>β</i> = 3</button> Almost smooth.</li>
+          </ol>
+          <p>Press ♪ Listen, then press the colours. Each step moves power to lower tones.</p>
+        </div>
+        <figure class="live not-typeset" id="colors-make" data-fig="colors" data-opts='{"beta":1}'></figure>
+      </div>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>The spectrum is a straight line</h3>
+          <p>The <em>power spectrum</em> <i class="k1" data-hl="P">P</i>(<i>f</i>) is the squared size of bin <i>f</i> after the transform. The program multiplies each bin by <i>f</i><sup>−<i class="k2">β</i>/2</sup>, so it multiplies its power by the square of that:</p>
+          <p class="display-math not-typeset"><i class="k1" data-hl="P">P</i>(<i>f</i>) ∝ <i>f</i><sup> −<i class="k2" data-hl="beta">β</i></sup></p>
+          <p>On log–log axes this is a line of <span class="k3" data-hl="slope">slope −<i>β</i></span>. Compare <button class="set" data-for="colors-spectrum" data-set='{"beta":0}'>white</button> <button class="set" data-for="colors-spectrum" data-set='{"beta":1}'>pink</button> <button class="set" data-for="colors-spectrum" data-set='{"beta":2}'>brown</button> <button class="set" data-for="colors-spectrum" data-set='{"beta":3}'>black</button>.</p>
+          <p>One bin alone scatters widely, because it is one random number. Averages over neighbouring bins follow the line. Pink noise is also called <em>1/<i>f</i> noise</em>.</p>
+        </div>
+        <figure class="live not-typeset" id="colors-spectrum" data-fig="colors-spectrum" data-opts='{"beta":1}'>
+          <figcaption>Grey: the power of each bin. <b class="k1">Blue</b>: averages over a quarter octave. <b class="k3">Green</b>: a line of slope −<i class="k2">β</i>. The reading is the slope fitted to all bins.</figcaption>
+        </figure>
+      </div>
+
+      <div class="row">
+        <div class="text typeset">
+          <h3>Power per octave</h3>
+          <p>An <em>octave</em> is a band from <i>f</i> to 2<i>f</i>. The next octave holds twice as many bins. Each of them has about 2<sup>−<i class="k2">β</i></sup> times the power of a bin one octave lower. So:</p>
+          <p class="display-math not-typeset">power of the next octave = <span class="k3" data-hl="ratio">2<sup>1 − <i>β</i></sup></span> × power of this one</p>
+          <ol class="try">
+            <li><button class="set" data-for="colors-octaves" data-set='{"beta":0}'>white</button> The power doubles from octave to octave.</li>
+            <li><button class="set" data-for="colors-octaves" data-set='{"beta":1}'>pink</button> Every octave has the same power.</li>
+            <li><button class="set" data-for="colors-octaves" data-set='{"beta":2}'>brown</button> The power halves.</li>
+          </ol>
+          <p>This is the definition of pink noise in acoustics: noise with <em>equal power per octave</em>.</p>
+        </div>
+        <figure class="live not-typeset" id="colors-octaves" data-fig="colors-octaves" data-opts='{"beta":1}'>
+          <figcaption><b class="k1">Blue</b>: the power in each octave, on a log scale. <b class="k3">Green</b>: the factor 2<sup>1 − <i class="k2">β</i></sup> per octave. The pale bars hold only 1, 2 and 4 bins and are left out of the fit.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The octave sum.</b> The program gives bin <i>k</i> the expected power <i>c</i> · <i>k</i><sup>−<i>β</i></sup>. The octave from bin <i>K</i> to bin 2<i>K</i> − 1 has the expected power <i>c</i> Σ <i>k</i><sup>−<i>β</i></sup>. For large <i>K</i> the sum is close to the integral</p>
+        <p class="display-math not-typeset">∫<sub><i>K</i></sub><sup>2<i>K</i></sup> <i>u</i><sup>−<i>β</i></sup> d<i>u</i> = <i>K</i><sup>1−<i>β</i></sup> · (2<sup>1−<i>β</i></sup> − 1) / (1 − <i>β</i>),&emsp; and ln 2 for <i>β</i> = 1.</p>
+        <p>Replace <i>K</i> by 2<i>K</i>: the integral changes by the factor 2<sup>1−<i>β</i></sup>. For pink noise it does not change at all. The exact sums approach this ratio quickly: for pink noise the ratio of the octaves from bin 16 and from bin 8 is 0.977, and from bin 512 and bin 256 it is 0.999.</p>
+        <p><b>The fitted slope.</b> The power of one bin of Gaussian noise is its expected value times an exponential random number. So ln <i>P</i>(<i>k</i>) is low by the same constant at every <i>k</i>, and a straight-line fit to the logarithms of all bins has no bias. The fit gives the bin <i>k</i> the weight 1/<i>k</i>, so that each octave counts once. A fit to averages of a few bins would be biased, because the logarithm of an average of <i>m</i> such numbers is low by about 1/(2<i>m</i>).</p>
+        <p><b>The names.</b> White noise is named after white light. Brown noise is named after Robert Brown and Brownian motion, not after the colour. The name black is used for <i>β</i> &gt; 2 by some authors, and it has other meanings as well.</p>
+      </details>
+
+      <div class="row flip">
+        <div class="text typeset">
+          <h3>Brown noise is a running sum</h3>
+          <p>A second program makes brown noise. It adds up the white numbers, one per step of a loop:</p>
+          <pre class="colors-code not-typeset"><span class="k1">y</span> ← 0
+<b>for</b> t <b>in</b> 0 … n − 1:
+    <span class="k1">y</span> ← <span class="k1">y</span> + x[t]</pre>
+          <p>The state <i class="k1" data-hl="y">y</i> is a <em>random walk</em>. Its spectrum falls faster: the fitted slope drops from about 0 to about −2. Press <button class="set" data-for="colors-sum" data-set='{"seed":2}'>seed 2</button> <button class="set" data-for="colors-sum" data-set='{"seed":3}'>seed 3</button>. The <span class="k3" data-hl="slope">difference</span> stays at −2.00.</p>
+          <p>So one running sum adds 2 to <i class="k2">β</i>. White noise becomes brown, and pink noise becomes black.</p>
+        </div>
+        <figure class="live not-typeset" id="colors-sum" data-fig="colors-sum">
+          <figcaption>Left: white noise <i>x</i> (grey) and its <b class="k1">running sum</b> <i class="k1">y</i> (after subtracting the mean of <i>x</i>). Right: their spectra, averaged over quarter octaves, and the fitted <b class="k3">lines</b>. The fit uses frequencies up to 1/8 cycle per sample.</figcaption>
+        </figure>
+      </div>
+
+      <details class="derive typeset">
+        <summary>Work through the derivation</summary>
+        <p><b>The transform of a difference.</b> The loop gives <i>x</i><sub><i>t</i></sub> = <i>y</i><sub><i>t</i></sub> − <i>y</i><sub><i>t</i>−1</sub>. In the discrete Fourier transform of length <i>n</i>, a delay of one sample multiplies bin <i>k</i> by e<sup>−2π<i>ik</i>/<i>n</i></sup>. So <i>X</i><sub><i>k</i></sub> = (1 − e<sup>−2π<i>ik</i>/<i>n</i></sup>) <i>Y</i><sub><i>k</i></sub>. With |1 − e<sup>−<i>iω</i></sup>|² = 2 − 2 cos <i>ω</i> = 4 sin²(<i>ω</i>/2):</p>
+        <p class="display-math not-typeset"><i>P</i><sub><i>y</i></sub>(<i>f</i>) = <i>P</i><sub><i>x</i></sub>(<i>f</i>) / (4 sin²(π<i>f</i>)) ≈ <i>P</i><sub><i>x</i></sub>(<i>f</i>) / (2π<i>f</i>)²,&emsp;<i>f</i> = <i>k</i>/<i>n</i>.</p>
+        <p>The power at <i>f</i> is divided by about <i>f</i>², so the exponent <i>β</i> grows by 2.</p>
+        <p><b>The ends.</b> The transform treats the list as a loop, with <i>y</i><sub>−1</sub> = <i>y</i><sub><i>n</i>−1</sub>. The formula is exact when the sum ends where it starts. So the figure first subtracts the mean of <i>x</i>. Then <i>y</i><sub><i>n</i>−1</sub> = 0.</p>
+        <p><b>The fit.</b> Up to <i>f</i> = 1/8, 2 sin(π<i>f</i>) is within 3 % of 2π<i>f</i>. The gain does not depend on the sample. So the difference of the two fitted slopes is the same for every seed: −1.997.</p>
+      </details>
+
+      <div class="prose typeset">
+        <h3>A window looks like the whole</h3>
+        <p>Cut the <span class="k4" data-hl="window">first quarter</span> out of a brown signal. Stretch it by 4 in time and by <i class="k2">2</i> in value. It looks like the whole, in roughness and in size. A shape that stays alike when time and value are stretched by different factors is <em>self-affine</em>. For a random walk the factor is 4<sup>1/2</sup> = 2, because the spread of <i>n</i> steps grows like √<i>n</i>.</p>
+        <p>Fractional Brownian motion with Hurst exponent <i>H</i> has the spectrum <i>f</i><sup> −(2<i>H</i> + 1)</sup> (Abry, Gonçalvès and Flandrin, 1995). So for 1 &lt; <i class="k2">β</i> &lt; 3, <i>H</i> = (<i class="k2">β</i> − 1)/2, and the factor is 4<sup><i>H</i></sup>. White and pink noise need a factor of about 1. <a href="#hurst">Zoom into a random path</a> measures <i>H</i>.</p>
+      </div>
+      <div class="trio">
+        <figure class="live not-typeset" id="colors-zoom-white" data-fig="colors-zoom" data-opts='{"kind":"white"}'><figcaption><b>White</b> · × 1 in value. A quarter is as wide as the whole.</figcaption></figure>
+        <figure class="live not-typeset" id="colors-zoom-pink" data-fig="colors-zoom" data-opts='{"kind":"pink"}'><figcaption><b>Pink</b> · × 1 in value. Close, but the quarter is a little narrower.</figcaption></figure>
+        <figure class="live not-typeset" id="colors-zoom-brown" data-fig="colors-zoom" data-opts='{"kind":"brown"}'><figcaption><b>Brown</b> · × <span class="k2">2</span> = 4<sup>1/2</sup> in value. Without it, the quarter would be half as wide.</figcaption></figure>
+      </div>
+
+      <div class="prose typeset">
+        <h3>Where 1/<i>f</i> noise was found</h3>
+        <p>Voss and Clarke (1975) wrote that many fluctuating physical quantities have spectra close to <i>f</i><sup> −<i>γ</i></sup>, with <i>γ</i> between about 0.5 and 1.5. They found 1/<i>f</i> spectra in the loudness of music and speech, and in the pitch of music. <a href="#clocks">The next chapter</a> builds pink noise from many slow processes.</p>
+      </div>
+    </section>

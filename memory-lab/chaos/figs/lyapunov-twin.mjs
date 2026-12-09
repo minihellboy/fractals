@@ -26,7 +26,7 @@ export function build(el, {r = 3.7} = {}) {
 
   const writeCode = () => {
     const n = state.shown, d = digits(run.a[n], run.b[n]);
-    const R = `<span class="k2">r</span>`, A = `<span class="k1">a</span>`, B = `<span class="k2${state.lit === 'e' ? ' lit' : ''}">b</span>`;
+    const R = `<span class="k2">r</span>`, A = `<span class="k1${state.lit === 'x' ? ' lit' : ''}">a</span>`, B = `<span class="k2${state.lit === 'e' ? ' lit' : ''}">b</span>`;
     code.innerHTML = `${R} = <span class="k2">${state.r}</span>
 ${A} = 0.3
 ${B} = 0.3 + 1e-10  <span class="loop-trace"># the bug</span>
@@ -37,7 +37,7 @@ ${B} = 0.3 + 1e-10  <span class="loop-trace"># the bug</span>
 <span class="loop-trace">pass ${n}:</span>
   ${A} = ${d.a}
   ${B} = ${d.b}
-<span class="loop-trace">  ${d.same >= 12 ? 'all 12 decimals agree' : d.same === 0 ? 'no decimal agrees' : `${d.same} decimal${d.same > 1 ? 's' : ''} agree`}</span>`;
+<span class="loop-trace">  ${d.same >= 12 ? 'all 12 decimals agree' : d.same === 0 ? 'no decimal agrees' : d.same === 1 ? '1 decimal agrees' : `${d.same} decimals agree`}</span>`;
   };
 
   const fig = canvasIn(el.querySelector('.fig-canvas'), .7, (ctx, w, h) => {
@@ -54,8 +54,9 @@ ${B} = 0.3 + 1e-10  <span class="loop-trace"># the bug</span>
       ctx.beginPath(); ctx.moveTo(X(split), box.t); ctx.lineTo(X(split), box.b); ctx.stroke(); ctx.setLineDash([]);
       label(ctx, `pass ${split}: they differ by > 0.1`, X(split) + (X(split) > w * .6 ? -6 : 6), box.t + 14, {align: X(split) > w * .6 ? 'right' : 'left', colour: K[1]});
     }
-    // run b under run a: while they agree, only a shows
-    for (const [xs, colour, size, line] of [[run.b, K[1], 4.2, 1.6], [run.a, K[0], 2.6, 1.1]]) {
+    // run b under run a: while they agree, blue covers ochre; once separated, both show
+    const litA = state.lit === 'x', litB = state.lit === 'e';
+    for (const [xs, colour, size, line] of [[run.b, K[1], litB ? 4.2 : 3.2, litB ? 2 : 1.3], [run.a, K[0], litA ? 4.2 : 3.2, litA ? 2 : 1.3]]) {
       ctx.strokeStyle = colour; ctx.globalAlpha = .45; ctx.lineWidth = line; ctx.beginPath();
       for (let n = 0; n <= k; n++) n ? ctx.lineTo(X(n), Y(xs[n])) : ctx.moveTo(X(n), Y(xs[n]));
       ctx.stroke(); ctx.globalAlpha = 1; ctx.fillStyle = colour;

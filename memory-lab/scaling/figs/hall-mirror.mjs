@@ -73,7 +73,7 @@ export function build(el, {order = 1, t = .1} = {}) {
     outs.last.textContent = last ? `d = ${last.d.toFixed(1)} m, at d/c = ${ms(last.d / c)}` : 'none yet';
   };
   const ts = slider(controls, {label: 'Time after the pulse, <i class="k1">t</i>', min: 0, max: T_END * 1000, step: .5, value: state.t * 1000, format: v => `${v.toFixed(1)} ms`, play: 7,
-    oninput: v => { state.t = v / 1000; report(); fig.redraw(); }});
+    oninput: v => { played = true; state.t = v / 1000; report(); fig.redraw(); }});
   const picks = choice(controls, [[0, 'direct'], [1, '+ 1 wall'], [2, '+ 2 walls']], state.order, v => { state.order = Number(v); report(); fig.redraw(); }, 'Images shown');
   outs = readout(el, [['got', 'Echoes that have reached the listener'], ['last', 'Latest:']]);
   report();

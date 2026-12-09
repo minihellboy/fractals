@@ -31,25 +31,32 @@ export function canvasIn(box, aspect, draw) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     draw(ctx, w, h);
   };
-  new ResizeObserver(fit).observe(box);
+  const ro = new ResizeObserver(fit);
+  ro.observe(box);
   fit();
-  return {canvas, ctx, size, redraw: () => { const dpr = Math.min(2, window.devicePixelRatio || 1); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(ctx, size.w, size.h); }};
+  return {canvas, ctx, size, redraw: () => { const dpr = Math.min(2, window.devicePixelRatio || 1); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(ctx, size.w, size.h); }, destroy: () => ro.disconnect()};
 }
 
 // An animation that runs while its figure is on the screen. tick(dt in seconds) returns false to stop.
 // Under reduced motion the figure gets one call with a large dt, so it can jump to its final state.
+// A run that leaves the screen resumes when the figure comes back; a run that ended (tick returned false) or was
+// stopped does not, so a value the reader or a text button has set is not overwritten. start() runs it again.
 export function animate(el, tick) {
-  let frame = 0, last = 0, stopped = false;
+  let frame = 0, last = 0, stopped = false, wanted = true;
   const run = now => {
     if (stopped) return;
     const dt = last ? Math.min(.1, (now - last) / 1000) : 0; last = now;
     if (!onScreen.has(el)) { frame = 0; last = 0; return; }
-    if (tick(dt) === false) { frame = 0; return; }
+    if (tick(dt) === false) { frame = 0; wanted = false; return; }
     frame = requestAnimationFrame(run);
   };
-  const start = () => { stopped = false; if (reducedMotion) { tick(1e6); return; } if (!frame) { last = 0; frame = requestAnimationFrame(run); } };
-  el.addEventListener('onscreen', start);
-  return {start, stop: () => { stopped = true; cancelAnimationFrame(frame); frame = 0; }, get running() { return frame !== 0; }};
+  const start = () => {
+    stopped = false; wanted = true;
+    if (reducedMotion) { wanted = false; tick(1e6); return; }
+    if (!frame) { last = 0; frame = requestAnimationFrame(run); }
+  };
+  el.addEventListener('onscreen', () => { if (wanted) start(); });
+  return {start, stop: () => { stopped = true; wanted = false; cancelAnimationFrame(frame); frame = 0; }, get running() { return frame !== 0; }};
 }
 
 // A labelled slider with a live value. Returns the input.
@@ -99,36 +106,64 @@ export function label(ctx, text, x, y, {align = 'left', base = 'alphabetic', col
   ctx.font = `${weight} ${size}px ${font}`; ctx.fillStyle = colour; ctx.textAlign = align; ctx.textBaseline = base; ctx.fillText(text, x, y);
 }
 
+// Build a figure once; every caller gets the same promise of its api.
+const building = new WeakMap();
 function startFigure(el) {
+  if (building.has(el)) return building.get(el);
   const name = el.dataset.fig;
-  import(`./${document.body.dataset.figs || 'figs'}/${name}.mjs`).then(async ({build}) => {
+  const ready = import(`./${document.body.dataset.figs || 'figs'}/${name}.mjs`).then(async ({build}) => {
     const api = await build(el, JSON.parse(el.dataset.opts || '{}')) || {};
     apis.set(el, api);
     playable(el);
+    $$('[data-hl]', el).forEach(t => { if (!t.hasAttribute('tabindex')) t.tabIndex = 0; });
     el.dataset.built = 'true';
     if (onScreen.has(el)) el.dispatchEvent(new Event('onscreen'));
-  }).catch(error => { el.dataset.built = 'error'; console.error(`figure ${name}:`, error); });
+    return api;
+  }).catch(error => { el.dataset.built = 'error'; console.error(`figure ${name}:`, error); return null; });
+  building.set(el, ready);
+  return ready;
 }
 
+// Stop the play buttons of a figure's sliders (a text button, a hand on the canvas, or the figure leaving the screen).
+const stopPlay = el => el.querySelectorAll('input[type=range][data-play]').forEach(i => i.dispatchEvent(new Event('playstop')));
+
 export function startArticle() {
-  const started = new WeakSet();
   const watch = new IntersectionObserver(entries => entries.forEach(e => {
     const el = e.target;
-    if (e.isIntersecting) { onScreen.add(el); if (!started.has(el)) { started.add(el); startFigure(el); } else el.dispatchEvent(new Event('onscreen')); }
-    else onScreen.delete(el);
+    if (e.isIntersecting) { onScreen.add(el); if (!building.has(el)) startFigure(el); else el.dispatchEvent(new Event('onscreen')); }
+    else {
+      onScreen.delete(el);
+      stopPlay(el);
+      el.dispatchEvent(new Event('offscreen'));
+    }
   }), {rootMargin: '200px'});
   $$('figure.live').forEach(el => watch.observe(el));
 
-  // Values in the text: set the figure, and bring it into view if it is far away.
-  document.addEventListener('click', e => {
+  // Values in the text: set the figure (building it first if the reader has not reached it yet),
+  // and bring it into view if it is far away.
+  document.addEventListener('click', async e => {
     const b = e.target.closest('button.set'); if (!b) return;
-    const el = document.getElementById(b.dataset.for), api = el && apis.get(el);
+    const el = document.getElementById(b.dataset.for);
+    const api = el && (apis.get(el) || await startFigure(el));
     if (!api?.set) return;
+    stopPlay(el);
     api.set(JSON.parse(b.dataset.set));
     $$(`button.set[data-for="${b.dataset.for}"]`).forEach(o => o.setAttribute('aria-pressed', String(o === b)));
     const r = el.getBoundingClientRect();
     if (r.bottom < 60 || r.top > window.innerHeight - 60) el.scrollIntoView({behavior: reducedMotion ? 'instant' : 'smooth', block: 'center'});
   });
+
+  // Manual use of a figure's own controls clears any pressed text-preset button pointing at that figure. A hand on
+  // the canvas also stops the figure's play buttons. Figures that change on hover alone send an 'input' event.
+  const clearPressed = e => {
+    const fig = e.target.closest?.('figure.live[id]'); if (!fig) return;
+    if (e.type === 'click' && !e.target.closest?.('.fig-buttons button, .fig-step')) return;
+    if (e.type === 'pointerdown') { if (!e.target.closest?.('canvas')) return; stopPlay(fig); }
+    $$(`button.set[data-for="${fig.id}"][aria-pressed="true"]`).forEach(o => o.setAttribute('aria-pressed', 'false'));
+  };
+  document.addEventListener('input', clearPressed);
+  document.addEventListener('click', clearPressed);
+  document.addEventListener('pointerdown', clearPressed);
 
   // Symbols: point at one in the text, and every figure of the chapter shows the same thing.
   const light = (term, on) => {
